@@ -14,6 +14,11 @@ import { Button } from "@/components/ui/button";
 import { feedFilterParsers, serializeFeedFilters } from "@/lib/feed-filters";
 import { cn } from "@/lib/utils";
 import { pickRandomStyleNameAction } from "./random-preset-button";
+import {
+  serializeDesignSystemSearchParams,
+  useDesignSystemSearchParams,
+} from "@/app/(www)/(create)/lib/search-params";
+import { StyleName } from "@/registry/styles";
 
 type Props = {
   currentStyleName: string;
@@ -24,18 +29,30 @@ type Props = {
 export function PresetNav({ currentStyleName, prev, next }: Props) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const [filters] = useQueryStates(feedFilterParsers);
+  const [params] = useDesignSystemSearchParams();
 
-  const queryString = serializeFeedFilters(filters);
-  const hrefFor = (code: string) => `/customize/${code}${queryString}`;
+  const hrefFor = (style: StyleName) => {
+    // const href = serializeDesignSystemSearchParams({
+    //   ...params,
+    //   style,
+    // });
+
+    // return `/customize${href}`;
+
+    const searchParams = new URLSearchParams(window.location.search);
+
+    searchParams.set("style", style);
+
+    return `/customize?${searchParams.toString()}`;
+  };
 
   const goRandom = () => {
     startTransition(async () => {
-      const code = await pickRandomStyleNameAction({
+      const style = await pickRandomStyleNameAction({
         exclude: currentStyleName,
       });
-      if (!code) return;
-      const href = hrefFor(code);
+      if (!style) return;
+      const href = hrefFor(style);
       router.prefetch(href);
       router.push(href);
     });
@@ -43,7 +60,7 @@ export function PresetNav({ currentStyleName, prev, next }: Props) {
 
   return (
     <div className="flex items-center">
-      {prev ? (
+      {/* {prev ? (
         <Button
           variant="ghost"
           size="icon"
@@ -62,7 +79,7 @@ export function PresetNav({ currentStyleName, prev, next }: Props) {
         >
           <HugeiconsIcon icon={ArrowLeft01Icon} size={16} />
         </Button>
-      )}
+      )} */}
       <Button
         variant="ghost"
         size="icon"
@@ -74,7 +91,7 @@ export function PresetNav({ currentStyleName, prev, next }: Props) {
       >
         <HugeiconsIcon icon={ShuffleIcon} size={16} />
       </Button>
-      {next ? (
+      {/* {next ? (
         <Button
           variant="ghost"
           size="icon"
@@ -88,7 +105,7 @@ export function PresetNav({ currentStyleName, prev, next }: Props) {
         <Button variant="ghost" size="icon" aria-label="Next preset" disabled>
           <HugeiconsIcon icon={ArrowRight01Icon} size={16} />
         </Button>
-      )}
+      )} */}
     </div>
   );
 }

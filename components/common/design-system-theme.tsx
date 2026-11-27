@@ -4,7 +4,7 @@ import React, { ReactNode, useMemo } from "react";
 import { useTheme } from "next-themes";
 
 import { StyleName } from "@/registry/styles";
-import { themePalettes } from "@/registry/registry-palettes";
+import { ThemeMode, themePalettes } from "@/registry/registry-palettes";
 import { designSystemTokens } from "@/registry/bases/base/shared/design-system/design-system-tokens";
 import {
   getStyleFontClassname,
@@ -17,7 +17,7 @@ interface DesignSystemThemeProps {
   style: StyleName;
   palette?: keyof typeof themePalettes;
   radius?: string;
-  theme?: "light" | "dark";
+  theme?: ThemeMode;
   className?: string;
 }
 
@@ -43,7 +43,7 @@ export function DesignSystemTheme({
 
     // Apply palette variables using the style-specific prefix
     if (palette) {
-      const paletteVars = themePalettes[palette][theme as "light" | "dark"];
+      const paletteVars = themePalettes[palette][theme as ThemeMode];
 
       Object.entries(paletteVars).forEach(([key, value]) => {
         vars[`--${prefix}-${key}`] = `oklch(${value})`;

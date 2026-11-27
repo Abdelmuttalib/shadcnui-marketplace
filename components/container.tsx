@@ -1,7 +1,7 @@
 import type { ClassValue } from "clsx";
 import type { ReactNode } from "react";
 
-import { cn } from "@/utils/cn";
+import { cn } from "@/lib/utils";
 
 interface ContainerProps {
   children: ReactNode;

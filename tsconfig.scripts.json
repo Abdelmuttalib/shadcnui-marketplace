@@ -2,6 +2,7 @@
   "$schema": "https://json.schemastore.org/tsconfig",
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "types": ["node"],
     "target": "ES2017",
     "module": "ESNext",
     "moduleResolution": "node",

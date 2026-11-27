@@ -17,7 +17,6 @@ export function SiteHeader() {
     BreadcrumbSeparator,
   } = useDesignSystem();
 
-  // @ts-expect-error: dynamic module export
   const { toggleSidebar } = useSidebar();
 
   return (

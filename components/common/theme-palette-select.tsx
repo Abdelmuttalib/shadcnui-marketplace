@@ -17,19 +17,29 @@ import {
   mainPaletteColorsKeys,
   ThemePaletteName,
   themePalettesListEntries,
-  ThemePaletteVariableKey,
 } from "@/registry/registry-palettes";
+import { formatCssValueColor, getResolvedTheme } from "@/lib/registry";
 
 export function ThemePaletteSelect() {
   const { resolvedTheme } = useTheme();
 
-  const activePalette = useThemePaletteStore((state) => state.activePalette);
-  const setActivePalette = useThemePaletteStore(
-    (state) => state.setActivePalette
-  );
+  const [params, setParams] = useDesignSystemSearchParams();
+
+  const activePalette =
+    params.palette ?? getDefaultPaletteForStyle(params.style);
+
+  function handlePaletteChange(value: ThemePaletteName | null) {
+    const styleDefaultPalette = getDefaultPaletteForStyle(params.style);
+
+    void setParams({
+      palette: value === styleDefaultPalette ? null : value,
+    });
+  }
+
+  const resTheme = getResolvedTheme(resolvedTheme);
 
   return (
-    <Select value={activePalette} onValueChange={setActivePalette as any}>
+    <Select value={activePalette} onValueChange={handlePaletteChange}>
       <SelectTrigger
         aria-label="Select color palette"
         className="flex w-full gap-2 rounded-none"
@@ -54,15 +64,9 @@ export function ThemePaletteSelect() {
                         index === mainPaletteColorsKeys.length - 1,
                     })}
                     style={{
-                      backgroundColor: `oklch(${
-                        palette[
-                          resolvedTheme
-                            ? resolvedTheme === "system"
-                              ? "light"
-                              : (resolvedTheme as "light" | "dark")
-                            : "light"
-                        ][color as ThemePaletteVariableKey]
-                      })`,
+                      backgroundColor: formatCssValueColor(
+                        palette[resTheme] ? palette[resTheme][color] : "1 0 0"
+                      ),
                     }}
                     title={`${color}`}
                   ></div>
@@ -76,57 +80,92 @@ export function ThemePaletteSelect() {
   );
 }
 
+import { PALETTES } from "@/registry/registry-palettes";
+
+import { useDesignSystemSearchParams } from "@/app/(www)/(create)/lib/search-params";
+import { getDefaultPaletteForStyle } from "@/registry/styles-palette";
+
 export function PaletteSelectorInline() {
   const { resolvedTheme } = useTheme();
 
-  const activePalette = useThemePaletteStore((state) => state.activePalette);
-  const setActivePalette = useThemePaletteStore(
-    (state) => state.setActivePalette
-  );
+  const resTheme = getResolvedTheme(resolvedTheme);
+
+  const [params, setParams] = useDesignSystemSearchParams();
+
+  const activePalette =
+    params.palette ?? getDefaultPaletteForStyle(params.style);
+
+  function handlePaletteChange(value: ThemePaletteName | null) {
+    const styleDefaultPalette = getDefaultPaletteForStyle(params.style);
+
+    void setParams({
+      palette: !value || value === styleDefaultPalette ? null : value,
+    });
+  }
 
   return (
-    <Select value={activePalette} onValueChange={setActivePalette as any}>
+    <Select value={activePalette} onValueChange={handlePaletteChange}>
       <SelectTrigger
         aria-label="Select palette"
-        className="group text-foreground/80 hover:border-primary/30 hover:text-foreground focus:ring-primary/20 data-[state=open]:border-primary/30 data-[state=open]:bg-primary/[0.08] data-[state=open]:text-foreground dark:hover:border-primary/25 relative h-9 rounded-none border border-white/20 bg-white/[0.12] px-3.5 text-[13px] font-medium capitalize shadow-[0_2px_12px_-4px_rgba(0,0,0,0.08)] backdrop-blur-xl transition-all duration-200 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/40 before:to-transparent hover:bg-white/[0.18] focus:ring-1 focus:ring-offset-0 data-[size=default]:h-9 dark:border-white/[0.12] dark:bg-white/[0.045] dark:shadow-[0_2px_12px_-4px_rgba(0,0,0,0.2)] dark:hover:bg-white/[0.08] [&>svg]:size-3.5 [&>svg]:opacity-50 [&>svg]:transition-transform data-[state=open]:[&>svg]:rotate-180"
+        className={cn(
+          "group relative min-w-[112px] rounded-full px-4 data-[size=default]:h-10",
+          "border-border/60 border",
+          "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px",
+          "before:via-foreground/15 before:bg-linear-to-r before:from-transparent before:to-transparent",
+          "bg-white/55 backdrop-blur-xl backdrop-saturate-150",
+          "text-foreground text-sm font-medium capitalize",
+          "shadow-[0_2px_10px_rgba(0,0,0,0.035)]",
+          "transition-all duration-200",
+          "hover:border-white/90 hover:bg-white/80",
+          "focus:ring-primary/15 focus:ring-2 focus:ring-offset-0",
+          "data-[state=open]:border-primary/20",
+          "data-[state=open]:bg-white/80",
+          "dark:border-white/[0.10]",
+          "dark:bg-white/[0.04]",
+          "dark:text-foreground",
+          "dark:hover:border-white/[0.16]",
+          "dark:hover:bg-white/[0.08]",
+          "dark:data-[state=open]:bg-white/[0.09]",
+          "[&>svg]:size-3.5",
+          "[&>svg]:text-muted-foreground",
+          "[&>svg]:opacity-70",
+          "[&>svg]:transition-transform",
+          "data-[state=open]:[&>svg]:rotate-180"
+        )}
       >
-        <SelectValue placeholder={"Select palette"} />
+        <SelectValue placeholder="Select palette" />
       </SelectTrigger>
-      <SelectContent className="w-full rounded-none">
-        {themePalettesListEntries.map(([paletteName, palette], index) => {
-          return (
-            <SelectItem
-              key={`theme-palette-${paletteName}`}
-              className={cn("flex rounded-none lg:flex-row")}
-              value={paletteName as ThemePaletteName}
-            >
-              <div className="border-foreground/15 flex rounded-none border">
-                {mainPaletteColorsKeys.map((color, index) => (
-                  <div
-                    key={`theme-palette-${paletteName}-${color}-${index}`}
-                    className={cn("size-5", {
-                      "rounded-l-none": index === 0,
-                      "rounded-r-none":
-                        index === mainPaletteColorsKeys.length - 1,
-                    })}
-                    style={{
-                      backgroundColor: `oklch(${
-                        palette[
-                          resolvedTheme
-                            ? resolvedTheme === "system"
-                              ? "light"
-                              : (resolvedTheme as "light" | "dark")
-                            : "light"
-                        ][color as ThemePaletteVariableKey]
-                      })`,
-                    }}
-                    title={`${color}`}
-                  ></div>
-                ))}
-              </div>
-            </SelectItem>
-          );
-        })}
+
+      <SelectContent className="w-full">
+        {/* Use the style's default palette */}
+        <SelectItem value={null}>Style default</SelectItem>
+
+        {PALETTES.map(([paletteName, palette]) => (
+          <SelectItem
+            key={`theme-palette-${paletteName}`}
+            className={cn("flex rounded-none lg:flex-row")}
+            value={paletteName}
+          >
+            <div className="border-foreground/15 flex rounded-none border">
+              {mainPaletteColorsKeys.map((color, index) => (
+                <div
+                  key={`theme-palette-${paletteName}-${color}-${index}`}
+                  className={cn("size-5", {
+                    "rounded-l-none": index === 0,
+                    "rounded-r-none":
+                      index === mainPaletteColorsKeys.length - 1,
+                  })}
+                  style={{
+                    backgroundColor: formatCssValueColor(
+                      palette[resTheme] ? palette[resTheme][color] : "1 0 0"
+                    ),
+                  }}
+                  title={color}
+                />
+              ))}
+            </div>
+          </SelectItem>
+        ))}
       </SelectContent>
     </Select>
   );

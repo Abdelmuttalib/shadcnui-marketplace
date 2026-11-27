@@ -61,7 +61,7 @@ const BADGE_VARIANTS: React.ComponentProps<typeof Badge>["variant"][] = [
 ];
 
 export function ShowcaseComponents() {
-  const style = "default-v4";
+  const style = "carbon";
 
   return (
     <div className="grid gap-4 lg:grid-cols-4 lg:gap-6">

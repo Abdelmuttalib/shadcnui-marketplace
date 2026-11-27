@@ -37,6 +37,7 @@ export function ListWithPagination<T>({
   className,
 }: Props<T>) {
   const [items, setItems] = useState<T[]>(initialItems);
+  console.log("SSS", items);
   const [cursor, setCursor] = useState<string | null>(initialCursor);
   const [isPending, startTransition] = useTransition();
 

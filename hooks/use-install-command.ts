@@ -39,8 +39,8 @@ export function useInstallCommand({
   packageManager: packageManagerProp,
   local = false,
 }: UseInstallCommandOptions = {}) {
-  const storeBase = useStyleStore((state) => state.base);
-  const storeStyle = useStyleStore((state) => state.style);
+  const { base: storeBase } = useStyleStore();
+  const { style: storeStyle } = useStyleStore();
 
   const activePalette = useThemePaletteStore((state) => state.activePalette);
 

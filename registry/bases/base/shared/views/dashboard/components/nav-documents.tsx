@@ -34,7 +34,6 @@ export function NavDocuments({
     useSidebar,
   } = useDesignSystem();
 
-  // @ts-expect-error: dynamic module export
   const { isMobile } = useSidebar();
 
   return (

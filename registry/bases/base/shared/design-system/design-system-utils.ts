@@ -1,11 +1,11 @@
-import { themePalettes } from "@/registry/registry-palettes";
+import { ThemeMode, themePalettes } from "@/registry/registry-palettes";
 import { getStyleVariablesPrefix } from "@/registry/styles-components";
 
 import { designSystemTokens } from "./design-system-tokens";
 import { StyleName } from "@/registry/styles";
 import { getDefaultStyle, getStyleByName } from "@/lib/services/presets";
 
-export type DesignSystemTheme = "light" | "dark";
+export type DesignSystemThemeMode = ThemeMode;
 
 export type DesignSystemPalette = keyof typeof themePalettes;
 
@@ -16,9 +16,9 @@ export function getDesignSystemVariables({
   theme,
 }: {
   style: StyleName;
-  palette?: DesignSystemPalette;
-  radius?: string;
-  theme: DesignSystemTheme;
+  palette?: DesignSystemPalette | null;
+  radius?: string | null;
+  theme: DesignSystemThemeMode;
 }): Record<string, string> {
   const prefix = getStyleVariablesPrefix(style);
 
@@ -37,7 +37,9 @@ export function getDesignSystemVariables({
     const paletteVariables = themePalettes[palette][theme];
 
     Object.entries(paletteVariables).forEach(([key, value]) => {
-      variables[`--${prefix}-${key}`] = `oklch(${value})`;
+      variables[`--${prefix}-${key}`] = value.includes("oklch")
+        ? value
+        : `oklch(${value})`;
     });
   }
 

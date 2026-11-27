@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/select";
 import { useMounted } from "@/hooks/use-mounted";
 import { type ThemeColorType, useThemeColor } from "@/hooks/use-theme-color";
-import { cn } from "@/utils/cn";
+import { cn } from "@/lib/utils";
 import { PRIMARY_THEME_COLORS } from "@/utils/theme-colors";
 
 export function ThemeModeSelect() {

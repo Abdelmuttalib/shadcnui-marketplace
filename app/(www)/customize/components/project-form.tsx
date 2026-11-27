@@ -101,10 +101,46 @@ export function ProjectForm({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button className={cn(className)} />}>
+      <DialogTrigger
+        render={
+          <Button
+            className={cn(
+              "group relative rounded-full px-4 data-[size=default]:h-10",
+              "w-full min-w-[112px]",
+              "h-10",
+              "border border-white/60",
+              "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px",
+              "before:via-foreground/15 before:bg-linear-to-r before:from-transparent before:to-transparent",
+              // "bg-white/55 ",
+              "backdrop-blur-xl backdrop-saturate-150",
+              // "text-foreground",
+              "text-sm font-medium capitalize",
+              "shadow-[0_2px_10px_rgba(0,0,0,0.035)]",
+              "transition-all duration-200",
+              "hover:border-white/90",
+              // " hover:bg-white/80",
+              "focus:ring-primary/15 focus:ring-2 focus:ring-offset-0",
+              "data-[state=open]:border-primary/20",
+              "data-[state=open]:bg-white/80",
+              "dark:border-white/[0.10]",
+              // "dark:bg-white/[0.04]",
+              // "dark:text-foreground",
+              "dark:hover:border-white/[0.16]",
+              // "dark:hover:bg-white/[0.08]",
+              "dark:data-[state=open]:bg-white/[0.09]",
+              "[&>svg]:size-3.5",
+              "[&>svg]:text-muted-foreground",
+              "[&>svg]:opacity-70",
+              "[&>svg]:transition-transform",
+              "data-[state=open]:[&>svg]:rotate-180",
+              className
+            )}
+          />
+        }
+      >
         Get Code
       </DialogTrigger>
-      <DialogContent className="no-scrollbar flex max-h-[calc(100svh-2rem)] flex-col rounded-none p-0 shadow-xl sm:max-w-md md:max-w-lg">
+      <DialogContent className="no-scrollbar flex max-h-[calc(100svh-2rem)] flex-col p-0 shadow-xl sm:max-w-md md:max-w-xl">
         <div className="flex min-w-0 flex-1 flex-col gap-0 overflow-hidden">
           <DialogHeader className="border-b px-6 py-5">
             <DialogTitle>Install</DialogTitle>

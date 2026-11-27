@@ -2,21 +2,17 @@
 import { PageContainer } from "@/components/common/page-container";
 import { PageHeader } from "@/components/common/page-header";
 
-import { STYLES } from "@/registry/styles";
+import { StyleName, STYLES } from "@/registry/styles";
 import { getStyleVariablesPrefix } from "@/registry/styles-components";
 import { StylePreview } from "../components/styles-preview-cards";
 
-import { ExamplesTabsNav } from "@/components/draft";
-
 import Footer from "@/components/landing/footer";
-import { HalftoneBackground } from "@/components/landing/halftone-bg";
 import { SignatureMark } from "@/components/landing/signature-mark";
 
 import { LineFieldBackground } from "@/components/landing/line-field-bg";
-import { PageExampleSelect } from "@/components/common/page-example-select";
 import { mainPaletteColorsKeys } from "@/registry/registry-palettes";
 
-function StyleHero({ style }: { style: string }) {
+function StyleHero({ style }: { style: StyleName }) {
   const s = `--${getStyleVariablesPrefix(style)}-primary`;
   const c = `--${getStyleVariablesPrefix(style)}`;
 
@@ -48,8 +44,6 @@ function StyleHero({ style }: { style: string }) {
                 />
               ))}
             </div>
-
-            <PageExampleSelect />
           </div>
         </div>
       </div>
@@ -60,7 +54,7 @@ function StyleHero({ style }: { style: string }) {
 export default async function StylePage({
   params,
 }: {
-  params: Promise<{ style: string }>;
+  params: Promise<{ style: StyleName }>;
 }) {
   const { style } = await params;
 
@@ -129,7 +123,7 @@ export default async function StylePage({
                   </p> */}
                 </div>
                 <div className="relative w-full py-2">
-                  <ExamplesTabsNav />
+                  {/* <ExamplesTabsNav /> */}
                 </div>
               </div>
 

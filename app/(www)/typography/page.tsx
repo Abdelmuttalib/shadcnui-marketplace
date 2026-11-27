@@ -75,7 +75,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 const typographyComponentCode = `
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { cn } from "@/utils/cn";
+import { cn } from "@/lib/utils";
 
 type TypographyFontSize =
   | "xs"

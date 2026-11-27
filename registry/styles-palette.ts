@@ -1,9 +1,11 @@
-import { themePalettes } from "./registry-palettes";
+import { getStyleByName } from "@/lib/services/presets";
+import { ThemeMode, themePalettes } from "./registry-palettes";
+import { StyleName } from "./styles";
 import { getStyleVariablesPrefix } from "./styles-components";
 
 export type StylePalette = keyof typeof themePalettes;
 
-export type PaletteTheme = "light" | "dark";
+export type PaletteTheme = ThemeMode;
 
 export type PaletteVariables = Record<string, string>;
 
@@ -31,7 +33,7 @@ export function getStylePaletteVariables({
   theme,
   radius,
 }: {
-  style: string;
+  style: StyleName;
   palette: StylePalette;
   theme: PaletteTheme;
   radius: string;
@@ -98,7 +100,7 @@ export function getStylePaletteCss({
   palette,
   selector,
 }: {
-  style: string;
+  style: StyleName;
   palette: StylePalette;
   selector: string;
 }) {
@@ -124,4 +126,12 @@ export function getStylePaletteCss({
       ${buildDeclarations(paletteDefinition.dark)}
     }
   `;
+}
+
+export function getDefaultPaletteForStyle(styleName: StyleName) {
+  const style = getStyleByName(styleName);
+
+  if (!style) return null;
+
+  return style?.defaultPalette;
 }

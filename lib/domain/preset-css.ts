@@ -165,9 +165,17 @@ export function getScopedCss(code: string, selector: string): string {
 }
 
 export type StyleColors = {
+  background: string;
+  foreground: string;
+  popover: string;
+  sidebar: string;
   primary: string;
   secondary: string;
   chart1: string;
+  chart2: string;
+  chart3: string;
+  chart4: string;
+  chart5: string;
   card: string;
   accent: string;
   destructive: string;
@@ -177,9 +185,17 @@ export function extractPresetColors(config: PresetConfig): StyleColors {
   const { cssVars } = buildRegistryTheme(presetConfigToDesignSystem(config));
   const merged = { ...(cssVars.theme ?? {}), ...(cssVars.light ?? {}) };
   return {
+    background: merged.background ?? "oklch(0 0 0)",
+    foreground: merged.foreground ?? "oklch(1 0 0)",
+    popover: merged.popover ?? "oklch(0 0 0)",
     primary: merged.primary ?? "oklch(0 0 0)",
     secondary: merged.secondary ?? "oklch(1 0 0)",
     chart1: merged["chart-1"] ?? "oklch(0.7 0 0)",
+    chart2: merged["chart-2"] ?? "oklch(0.7 0 0)",
+    chart3: merged["chart-3"] ?? "oklch(0.7 0 0)",
+    chart4: merged["chart-4"] ?? "oklch(0.7 0 0)",
+    chart5: merged["chart-5"] ?? "oklch(0.7 0 0)",
+    sidebar: merged.sidebar ?? "oklch(0.95 0.1 0)",
     card: merged.card ?? "oklch(0.95 0.1 0)",
     accent: merged.accent ?? "oklch(0.95 0.1 0)",
     destructive: merged.destructive ?? "oklch(0.55 0.2 25)",
@@ -190,9 +206,17 @@ export function extractStyleColors(config: PresetConfig): StyleColors {
   const { cssVars } = buildRegistryTheme(presetConfigToDesignSystem(config));
   const merged = { ...(cssVars.theme ?? {}), ...(cssVars.light ?? {}) };
   return {
+    background: merged.background ?? "oklch(0 0 0)",
+    foreground: merged.foreground ?? "oklch(1 0 0)",
+    popover: merged.popover ?? "oklch(0 0 0)",
     primary: merged.primary ?? "oklch(0 0 0)",
     secondary: merged.secondary ?? "oklch(1 0 0)",
     chart1: merged["chart-1"] ?? "oklch(0.7 0 0)",
+    chart2: merged["chart-2"] ?? "oklch(0.7 0 0)",
+    chart3: merged["chart-3"] ?? "oklch(0.7 0 0)",
+    chart4: merged["chart-4"] ?? "oklch(0.7 0 0)",
+    chart5: merged["chart-5"] ?? "oklch(0.7 0 0)",
+    sidebar: merged.sidebar ?? "oklch(0.95 0.1 0)",
     card: merged.card ?? "oklch(0.95 0.1 0)",
     accent: merged.accent ?? "oklch(0.95 0.1 0)",
     destructive: merged.destructive ?? "oklch(0.55 0.2 25)",
@@ -206,8 +230,16 @@ export function extractStyleColorsVariables(style: Style): StyleColors {
     primary: `var(--${styleCssPrefix}-primary)`,
     secondary: `var(--${styleCssPrefix}-secondary)`,
     chart1: `var(--${styleCssPrefix}-chart-1)`,
+    chart2: `var(--${styleCssPrefix}-chart-2)`,
+    chart3: `var(--${styleCssPrefix}-chart-3)`,
+    chart4: `var(--${styleCssPrefix}-chart-4)`,
+    chart5: `var(--${styleCssPrefix}-chart-5)`,
     card: `var(--${styleCssPrefix}-card)`,
     accent: `var(--${styleCssPrefix}-accent)`,
     destructive: `var(--${styleCssPrefix}-destructive)`,
+    background: `var(--${styleCssPrefix}-background)`,
+    foreground: `var(--${styleCssPrefix}-foreground)`,
+    popover: `var(--${styleCssPrefix}-popover)`,
+    sidebar: `var(--${styleCssPrefix}-sidebar)`,
   };
 }

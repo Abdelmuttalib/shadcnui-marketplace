@@ -66,7 +66,6 @@ export function AppearanceForm() {
                 <FormControl>
                   <select
                     className={cn(
-                      // @ts-expect-error: dynamic module export
                       buttonVariants({ variant: "outline" }),
                       "bg-input hover:bg-input hover:text-foreground w-[200px] appearance-none border-b border-b-gray-500 font-normal"
                     )}

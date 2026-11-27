@@ -11,6 +11,9 @@ import { type Base, BASES } from "@/registry/bases";
 import { bodyFonts, fonts, headingFonts } from "@/registry/fonts";
 import { type Style, STYLES } from "@/registry/styles";
 import { type Theme, THEMES } from "@/registry/themes";
+import { EXAMPLES } from "./bases/base/shared/examples-registry";
+import { ExampleName } from "./bases/base/shared/example-renderer";
+import { DEFAULT_RADIUS, RADIIS } from "./registry-palettes";
 
 const SHADCN_VERSION = "latest";
 const DEFAULT_RADIUS_VALUE = "0.625rem";
@@ -58,134 +61,61 @@ export function getInheritedHeadingFontValue(font: FontValue) {
   return `var(${getBodyFont(font)?.font.variable ?? "--font-sans"})`;
 }
 
-export const MENU_ACCENTS = [
-  { value: "subtle", label: "Subtle" },
-  { value: "bold", label: "Bold" },
-] as const;
+export type Radius = (typeof RADIIS)[number];
 
-export type MenuAccent = (typeof MENU_ACCENTS)[number];
-export type MenuAccentValue = MenuAccent["value"];
+export type RadiusValue = Radius;
 
-export const MENU_COLORS = [
-  { value: "default", label: "Default" },
-  { value: "inverted", label: "Inverted" },
-  { value: "default-translucent", label: "Default Translucent" },
-  { value: "inverted-translucent", label: "Inverted Translucent" },
-] as const;
-
-export type MenuColor = (typeof MENU_COLORS)[number];
-
-export type MenuColorValue = MenuColor["value"];
-
-export const RADII = [
-  { name: "default", label: "Default", value: "" },
-  { name: "none", label: "None", value: "0" },
-  { name: "small", label: "Small", value: "0.45rem" },
-  { name: "medium", label: "Medium", value: "0.625rem" },
-  { name: "large", label: "Large", value: "0.875rem" },
-] as const;
-
-export type Radius = (typeof RADII)[number];
-
-export type RadiusValue = Radius["name"];
-
-export const designSystemConfigSchema = z
-  .object({
-    base: z.enum(BASES.map((b) => b.name) as [BaseName, ...BaseName[]]),
-    style: z.enum(STYLES.map((s) => s.name) as [StyleName, ...StyleName[]]),
-    iconLibrary: z.enum(
-      Object.keys(iconLibraries) as [IconLibraryName, ...IconLibraryName[]]
-    ),
-    baseColor: z
-      .enum(
-        BASE_COLORS.map((c) => c.name) as [BaseColorName, ...BaseColorName[]]
-      )
-      .default("neutral"),
-    theme: z.enum(THEMES.map((t) => t.name) as [ThemeName, ...ThemeName[]]),
-    chartColor: z
-      .enum(THEMES.map((t) => t.name) as [ChartColorName, ...ChartColorName[]])
-      .optional(),
-    font: z.enum(fontValues).default("inter"),
-    fontHeading: z.enum(fontHeadingValues).default("inherit"),
-    item: z.string().optional(),
-    rtl: z.boolean().default(false),
-    pointer: z.boolean().default(false),
-    menuAccent: z
-      .enum(
-        MENU_ACCENTS.map((a) => a.value) as [
-          MenuAccentValue,
-          ...MenuAccentValue[],
-        ]
-      )
-      .default("subtle"),
-    menuColor: z
-      .enum(
-        MENU_COLORS.map((m) => m.value) as [MenuColorValue, ...MenuColorValue[]]
-      )
-      .default("default"),
-    radius: z
-      .enum(RADII.map((r) => r.name) as [RadiusValue, ...RadiusValue[]])
-      .default("default"),
-    template: z
-      .enum([
-        "next",
-        "next-monorepo",
-        "start",
-        "react-router",
-        "vite",
-        "vite-monorepo",
-        "react-router-monorepo",
-        "start-monorepo",
-        "astro",
-        "astro-monorepo",
-        "laravel",
-      ])
-      .default("next")
-      .optional(),
-  })
-  .transform((data) => ({
-    ...data,
-    chartColor: data.chartColor ?? data.theme,
-  }))
-  .refine(
-    (data) => {
-      const availableThemes = getThemesForBaseColor(data.baseColor);
-      return availableThemes.some((t) => t.name === data.theme);
-    },
-    (data) => ({
-      message: `Theme "${data.theme}" is not available for base color "${data.baseColor}"`,
-      path: ["theme"],
-    })
-  )
-  .refine(
-    (data) => {
-      const availableThemes = getThemesForBaseColor(data.baseColor);
-      return availableThemes.some((t) => t.name === data.chartColor);
-    },
-    (data) => ({
-      message: `Chart color "${data.chartColor}" is not available for base color "${data.baseColor}"`,
-      path: ["chartColor"],
-    })
-  );
+export const designSystemConfigSchema = z.object({
+  base: z.enum(BASES.map((b) => b.name) as [BaseName, ...BaseName[]]),
+  style: z.enum(STYLES.map((s) => s.name) as [StyleName, ...StyleName[]]),
+  iconLibrary: z.enum(
+    Object.keys(iconLibraries) as [IconLibraryName, ...IconLibraryName[]]
+  ),
+  theme: z.enum(THEMES.map((t) => t.name) as [ThemeName, ...ThemeName[]]),
+  font: z.enum(fontValues).default("inter"),
+  fontHeading: z.enum(fontHeadingValues).default("inherit"),
+  item: z.string().optional(),
+  rtl: z.boolean().default(false),
+  pointer: z.boolean().default(false),
+  radius: z
+    .enum(RADIIS.map((r) => r) as [RadiusValue, ...RadiusValue[]])
+    .nullable(),
+  template: z
+    .enum([
+      "next",
+      "next-monorepo",
+      "start",
+      "react-router",
+      "vite",
+      "vite-monorepo",
+      "react-router-monorepo",
+      "start-monorepo",
+      "astro",
+      "astro-monorepo",
+      "laravel",
+    ])
+    .default("next")
+    .optional(),
+  example: z
+    .enum(EXAMPLES.map((r) => r) as [ExampleName, ...ExampleName[]])
+    .default("preview"),
+});
 
 export type DesignSystemConfig = z.infer<typeof designSystemConfigSchema>;
 
 export const DEFAULT_CONFIG: DesignSystemConfig = {
   base: "base",
-  style: "nova",
-  baseColor: "neutral",
+  style: "libelle",
   theme: "neutral",
-  chartColor: "neutral",
   iconLibrary: "lucide",
   font: "inter",
   fontHeading: "inherit",
   item: "Item",
   rtl: false,
   pointer: false,
-  menuAccent: "subtle",
-  menuColor: "default",
-  radius: "default",
+  radius: null,
   template: "next",
+  example: "preview",
 };
 
 export type Preset = {
@@ -194,445 +124,29 @@ export type Preset = {
   description: string;
 } & Omit<DesignSystemConfig, "pointer">;
 
-export const PRESETS: Preset[] = [
-  // Radix.
-  {
-    name: "radix-vega",
-    title: "Vega (Radix)",
-    description: "Vega / Lucide / Inter",
-    base: "radix",
-    style: "vega",
-    baseColor: "neutral",
+export type BaseStyle = {
+  name: string;
+  title: string;
+  description: string;
+} & Omit<DesignSystemConfig, "pointer">;
+
+const BASES_STYLES: BaseStyle[] = BASES.flatMap((base) =>
+  STYLES.map((style) => ({
+    name: `${base}-${style.name}`,
+    title: `${style.title} (${base})`,
+    description: `${style.title} / ${style.iconLibrary} / ${style.font}`,
+    base: base.name,
+    style: style.name,
     theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "lucide",
-    font: "inter",
-    fontHeading: "inherit",
+    example: "preview",
+    iconLibrary: style.iconLibrary,
+    font: style.font,
+    fontHeading: style.fontHeading,
     item: "Item",
     rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "radix-nova",
-    title: "Nova (Radix)",
-    description: "Nova / Lucide / Geist",
-    base: "radix",
-    style: "nova",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "lucide",
-    font: "geist",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "radix-maia",
-    title: "Maia (Radix)",
-    description: "Maia / Hugeicons / Figtree",
-    base: "radix",
-    style: "maia",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "hugeicons",
-    font: "figtree",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "radix-lyra",
-    title: "Lyra (Radix)",
-    description: "Lyra / Tabler / JetBrains Mono",
-    base: "radix",
-    style: "lyra",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "phosphor",
-    font: "jetbrains-mono",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "radix-mira",
-    title: "Mira (Radix)",
-    description: "Mira / Hugeicons / Inter",
-    base: "radix",
-    style: "mira",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "hugeicons",
-    font: "inter",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "radix-luma",
-    title: "Luma (Radix)",
-    description: "Luma / Lucide / Inter",
-    base: "radix",
-    style: "luma",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "lucide",
-    font: "inter",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  // Aria.
-  {
-    name: "aria-vega",
-    title: "Vega (Aria)",
-    description: "Vega / Lucide / Inter",
-    base: "aria",
-    style: "vega",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "lucide",
-    font: "inter",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "base-nova",
-    title: "Nova (Base)",
-    description: "Nova / Lucide / Geist",
-    base: "base",
-    style: "nova",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "lucide",
-    font: "geist",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "base-maia",
-    title: "Maia (Base)",
-    description: "Maia / Hugeicons / Figtree",
-    base: "base",
-    style: "maia",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "hugeicons",
-    font: "figtree",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "base-lyra",
-    title: "Lyra (Base)",
-    description: "Lyra / Tabler / JetBrains Mono",
-    base: "base",
-    style: "lyra",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "phosphor",
-    font: "jetbrains-mono",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "base-mira",
-    title: "Mira (Base)",
-    description: "Mira / Hugeicons / Inter",
-    base: "base",
-    style: "mira",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "hugeicons",
-    font: "inter",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "base-luma",
-    title: "Luma (Base)",
-    description: "Luma / Lucide / Inter",
-    base: "base",
-    style: "luma",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "lucide",
-    font: "inter",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  // Base.
-  {
-    name: "base-vega",
-    title: "Vega (Base)",
-    description: "Vega / Lucide / Inter",
-    base: "base",
-    style: "vega",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "lucide",
-    font: "inter",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "aria-nova",
-    title: "Nova (Aria)",
-    description: "Nova / Lucide / Geist",
-    base: "aria",
-    style: "nova",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "lucide",
-    font: "geist",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "aria-maia",
-    title: "Maia (Aria)",
-    description: "Maia / Hugeicons / Figtree",
-    base: "aria",
-    style: "maia",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "hugeicons",
-    font: "figtree",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "aria-lyra",
-    title: "Lyra (Aria)",
-    description: "Lyra / Tabler / JetBrains Mono",
-    base: "aria",
-    style: "lyra",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "phosphor",
-    font: "jetbrains-mono",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "aria-mira",
-    title: "Mira (Aria)",
-    description: "Mira / Hugeicons / Inter",
-    base: "aria",
-    style: "mira",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "hugeicons",
-    font: "inter",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "aria-luma",
-    title: "Luma (Aria)",
-    description: "Luma / Lucide / Inter",
-    base: "aria",
-    style: "luma",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "lucide",
-    font: "inter",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  // Rhea.
-  {
-    name: "radix-rhea",
-    title: "Rhea (Radix)",
-    description: "Rhea / Lucide / Inter",
-    base: "radix",
-    style: "rhea",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "lucide",
-    font: "inter",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "base-rhea",
-    title: "Rhea (Base)",
-    description: "Rhea / Lucide / Inter",
-    base: "base",
-    style: "rhea",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "lucide",
-    font: "inter",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "aria-rhea",
-    title: "Rhea (Aria)",
-    description: "Rhea / Lucide / Inter",
-    base: "aria",
-    style: "rhea",
-    baseColor: "neutral",
-    theme: "neutral",
-    chartColor: "neutral",
-    iconLibrary: "lucide",
-    font: "inter",
-    fontHeading: "inherit",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  // Sera.
-  {
-    name: "radix-sera",
-    title: "Sera (Radix)",
-    description: "Sera / Lucide / Noto Sans + Playfair Display",
-    base: "radix",
-    style: "sera",
-    baseColor: "taupe",
-    theme: "taupe",
-    chartColor: "taupe",
-    iconLibrary: "lucide",
-    font: "noto-sans",
-    fontHeading: "playfair-display",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "base-sera",
-    title: "Sera (Base)",
-    description: "Sera / Lucide / Noto Sans + Playfair Display",
-    base: "base",
-    style: "sera",
-    baseColor: "taupe",
-    theme: "taupe",
-    chartColor: "taupe",
-    iconLibrary: "lucide",
-    font: "noto-sans",
-    fontHeading: "playfair-display",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-  {
-    name: "aria-sera",
-    title: "Sera (Aria)",
-    description: "Sera / Lucide / Noto Sans + Playfair Display",
-    base: "aria",
-    style: "sera",
-    baseColor: "taupe",
-    theme: "taupe",
-    chartColor: "taupe",
-    iconLibrary: "lucide",
-    font: "noto-sans",
-    fontHeading: "playfair-display",
-    item: "Item",
-    rtl: false,
-    menuAccent: "subtle",
-    menuColor: "default",
-    radius: "default",
-  },
-];
+    radius: style.defaultRadius,
+  }))
+);
 
 export function getThemesForBaseColor(baseColorName: string) {
   const baseColorNames = BASE_COLORS.map((bc) => bc.name);
@@ -698,12 +212,13 @@ export function parseRegistryBaseParts(value: string | null) {
 
 // Builds a registry:theme item from a design system config.
 export function buildRegistryTheme(config: DesignSystemConfig) {
-  const baseColor = getBaseColor(config.baseColor);
+  // const baseColor = getBaseColor(config.baseColor);
+  const baseColor = getBaseColor("neutral");
   const theme = getTheme(config.theme);
 
   if (!baseColor || !theme) {
     throw new Error(
-      `Base color "${config.baseColor}" or theme "${config.theme}" not found`
+      `Base color "${"neutral"}" or theme "${config.theme}" not found`
     );
   }
 
@@ -719,39 +234,27 @@ export function buildRegistryTheme(config: DesignSystemConfig) {
   const themeVars: Record<string, string> = {};
 
   // Apply chart color override.
-  const chartTheme = getTheme(config.chartColor);
-  if (chartTheme) {
-    const chartLight = chartTheme.cssVars?.light as Record<string, string>;
-    const chartDark = chartTheme.cssVars?.dark as Record<string, string>;
-    for (let i = 1; i <= 5; i++) {
-      const key = `chart-${i}`;
-      if (chartLight?.[key]) lightVars[key] = chartLight[key];
-      if (chartDark?.[key]) darkVars[key] = chartDark[key];
-    }
-  }
-
-  // Apply menu accent transformation.
-  if (config.menuAccent === "bold") {
-    lightVars.accent = lightVars.primary;
-    lightVars["accent-foreground"] = lightVars["primary-foreground"];
-    darkVars.accent = darkVars.primary;
-    darkVars["accent-foreground"] = darkVars["primary-foreground"];
-    // lightVars["sidebar-accent"] = lightVars.primary
-    // lightVars["sidebar-accent-foreground"] = lightVars["primary-foreground"]
-    // darkVars["sidebar-accent"] = darkVars.primary
-    // darkVars["sidebar-accent-foreground"] = darkVars["primary-foreground"]
-  }
+  // const chartTheme = getTheme(config.chartColor);
+  // if (chartTheme) {
+  //   const chartLight = chartTheme.cssVars?.light as Record<string, string>;
+  //   const chartDark = chartTheme.cssVars?.dark as Record<string, string>;
+  //   for (let i = 1; i <= 5; i++) {
+  //     const key = `chart-${i}`;
+  //     if (chartLight?.[key]) lightVars[key] = chartLight[key];
+  //     if (chartDark?.[key]) darkVars[key] = chartDark[key];
+  //   }
+  // }
 
   // Apply radius transformation.
-  if (config.radius && config.radius !== "default") {
-    const radius = RADII.find((r) => r.name === config.radius);
-    if (radius && radius.value) {
-      lightVars.radius = radius.value;
+  if (config.radius) {
+    const radius = RADIIS.find((r) => r === config.radius);
+    if (radius) {
+      lightVars.radius = radius;
     }
   }
 
   return {
-    name: `${config.baseColor}-${config.theme}`,
+    name: `${"indigo"}-${config.theme}`,
     type: "registry:theme" as const,
     cssVars: {
       theme: Object.keys(themeVars).length > 0 ? themeVars : undefined,
@@ -763,11 +266,10 @@ export function buildRegistryTheme(config: DesignSystemConfig) {
 
 export function buildThemeForPreset(config: DesignSystemConfig) {
   const registryTheme = buildRegistryTheme(config);
-  const radius = RADII.find((r) => r.name === config.radius);
-  const radiusValue =
-    config.radius === "default"
-      ? (registryTheme.cssVars?.light?.radius ?? DEFAULT_RADIUS_VALUE)
-      : (radius?.value ?? registryTheme.cssVars?.light?.radius);
+  const radius = RADIIS.find((r) => r === config.radius);
+  const radiusValue = config.radius
+    ? (registryTheme.cssVars?.light?.radius ?? DEFAULT_RADIUS_VALUE)
+    : (radius ?? registryTheme.cssVars?.light?.radius);
 
   return registryItemSchema.parse({
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
@@ -832,10 +334,8 @@ export function buildRegistryBase(config: DesignSystemConfig) {
       style: `${config.base}-${config.style}`,
       iconLibrary: iconLibraryItem.name,
       rtl: config.rtl,
-      menuColor: config.menuColor,
-      menuAccent: config.menuAccent,
       tailwind: {
-        baseColor: config.baseColor,
+        // baseColor: config.baseColor,
       },
     },
     dependencies,
@@ -875,10 +375,8 @@ export function buildPartialRegistryBase(
   const normalizedFontHeading =
     config.fontHeading === config.font ? "inherit" : config.fontHeading;
   const partialConfig: {
-    menuColor?: DesignSystemConfig["menuColor"];
-    menuAccent?: DesignSystemConfig["menuAccent"];
     tailwind?: {
-      baseColor?: string;
+      // baseColor?: string;
     };
   } = {};
   const registryDependencies: string[] = [];
@@ -887,10 +385,8 @@ export function buildPartialRegistryBase(
   if (uniqueParts.includes("theme")) {
     const registryTheme = buildRegistryTheme(config);
 
-    partialConfig.menuColor = config.menuColor;
-    partialConfig.menuAccent = config.menuAccent;
     partialConfig.tailwind = {
-      baseColor: config.baseColor,
+      // baseColor: config.baseColor,
     };
 
     if (registryTheme.cssVars.theme) {

@@ -1065,7 +1065,6 @@ function ComboboxMultiple() {
     useComboboxAnchor,
   } = useDesignSystem();
 
-  // @ts-expect-error: dynamic module export
   const anchor = useComboboxAnchor();
 
   return (
@@ -1117,7 +1116,6 @@ function ComboboxMultipleDisabled() {
     useComboboxAnchor,
   } = useDesignSystem();
 
-  // @ts-expect-error: dynamic module export
   const anchor = useComboboxAnchor();
 
   return (
@@ -1175,9 +1173,7 @@ function ComboboxMultipleInvalid() {
     FieldLabel,
   } = useDesignSystem();
 
-  // @ts-expect-error: dynamic module export
   const anchor1 = useComboboxAnchor();
-  // @ts-expect-error: dynamic module export
   const anchor2 = useComboboxAnchor();
 
   return (
@@ -1272,7 +1268,6 @@ function ComboboxMultipleNoRemove() {
     useComboboxAnchor,
   } = useDesignSystem();
 
-  // @ts-expect-error: dynamic module export
   const anchor = useComboboxAnchor();
 
   return (

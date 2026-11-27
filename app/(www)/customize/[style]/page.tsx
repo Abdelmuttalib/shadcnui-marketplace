@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { StyleTopBar } from "@/components/style-top-bar";
 import { getStyleByName, listStyles } from "@/lib/services/presets";
+import { DEFAULT_STYLE_NAME, StyleName } from "@/registry/styles";
 
 type PageParams = { style: string };
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -21,11 +22,10 @@ export async function generateMetadata({
   params: Promise<PageParams>;
 }): Promise<Metadata> {
   const { style: styleName } = await params;
-  const style = await getStyleByName(styleName);
+  const style = getStyleByName(styleName);
   if (!style) return { title: "Style not found" };
-  const title = `${style.title ?? style.name} — shadcn.style`;
-  const description =
-    style.description ?? `Style ${style.name} — a ${"custom"} shadcn style.`;
+  const title = `${style.title} — shadcn.style`;
+  const description = style.description ?? `a custom shadcn style.`;
   return {
     title,
     description,
@@ -41,8 +41,9 @@ export default async function StylePreviewPage({
   params: Promise<PageParams>;
   searchParams: Promise<SearchParams>;
 }) {
-  const { style: styleName } = await params;
-  const sp = await searchParams;
+  const { style: styleN } = await searchParams;
+
+  const styleName = (styleN as StyleName) ?? DEFAULT_STYLE_NAME;
   // const sourceRaw = typeof sp.source === "string" ? sp.source : undefined;
   // const sortRaw = typeof sp.sort === "string" ? sp.sort : undefined;
   // const sort = sortRaw && isPresetSort(sortRaw) ? sortRaw : undefined;

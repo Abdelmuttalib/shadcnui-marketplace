@@ -30,7 +30,6 @@ export function TeamSwitcher({
     DropdownMenuShortcut,
   } = useDesignSystem();
 
-  // @ts-expect-error: dynamic module export
   const { isMobile } = useSidebar();
   const [activeTeam, setActiveTeam] = React.useState(teams[0]);
   if (!activeTeam) {

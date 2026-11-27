@@ -9,6 +9,8 @@ const withBundleAnalyzer = bundleAnalyzer({
 const nextConfig = {
   reactStrictMode: true,
 
+  devIndicators: false,
+
   webpack: (config) => {
     config.resolve.fallback = {
       fs: false,

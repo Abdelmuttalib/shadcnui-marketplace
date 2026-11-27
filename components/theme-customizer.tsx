@@ -5,7 +5,7 @@ import React, { ReactNode } from "react";
 
 import { useStyleStore } from "@/hooks/use-style-store";
 import { useThemePaletteStore } from "@/lib/use-theme-palette-store";
-import { themePalettes } from "@/registry/registry-palettes";
+import { ThemeMode, themePalettes } from "@/registry/registry-palettes";
 import { getStyleVariablesPrefix } from "@/registry/styles-components";
 import { StyleName } from "@/registry/styles";
 
@@ -36,6 +36,8 @@ export function ThemeCustomizerWrapper({ children }: ThemeWrapperProps) {
     if (typeof document === "undefined") return;
 
     if (!element) return;
+
+    if (!vars) return;
 
     const cssVars = Object.entries(vars);
     // const cssVars = Object.entries(themePalettes["palette-9"]["dark"]);
@@ -96,7 +98,7 @@ export function ThemeCustomizerWrapper({ children }: ThemeWrapperProps) {
         } else {
           onAddInlineStylesToHtmlElement(
             themePalettes[activePalette][
-              (theme ? (theme as "light" | "dark") : "light") || "light"
+              (theme ? (theme as ThemeMode) : "light") || "light"
             ],
             style,
             htmlElement

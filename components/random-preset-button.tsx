@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { feedFilterParsers } from "@/lib/feed-filters";
 import { cn } from "@/lib/utils";
 import { getRandomStyleName } from "@/lib/services/presets";
+import { StyleName } from "@/registry/styles";
 
 type ButtonProps = React.ComponentProps<typeof Button>;
 
@@ -20,7 +21,7 @@ type Props = Omit<ButtonProps, "onClick" | "disabled" | "children"> & {
 
 export function pickRandomStyleNameAction(
   input: { exclude?: string } = {}
-): string | null {
+): StyleName | null {
   return getRandomStyleName({ exclude: input.exclude });
 }
 

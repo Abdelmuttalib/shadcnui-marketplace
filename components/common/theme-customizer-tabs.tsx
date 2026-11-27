@@ -10,6 +10,7 @@ import { useThemePaletteStore } from "@/lib/use-theme-palette-store";
 import { cn } from "@/lib/utils";
 import {
   mainPaletteColorsKeys,
+  ThemeMode,
   ThemePaletteName,
   themePalettesListEntries,
   ThemePaletteVariableKey,
@@ -222,7 +223,7 @@ module.exports = {
                             palette[
                               resolvedTheme === "system"
                                 ? "light"
-                                : (resolvedTheme as "light" | "dark")
+                                : (resolvedTheme as ThemeMode)
                             ][colorKey as ThemePaletteVariableKey]
                           })`,
                         }}

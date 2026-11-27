@@ -27,7 +27,7 @@ export function PresetSidebarToggle() {
         strokeWidth={1.5}
         className={cn(
           "motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)]",
-          hidden && "-scale-x-100",
+          hidden && "-scale-x-100"
         )}
       />
     </Button>

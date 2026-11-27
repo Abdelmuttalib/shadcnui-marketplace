@@ -30,7 +30,6 @@ export function NavUser({
     DropdownMenuTrigger,
   } = useDesignSystem();
 
-  // @ts-expect-error: dynamic module export
   const { isMobile } = useSidebar();
   return (
     <SidebarMenu>

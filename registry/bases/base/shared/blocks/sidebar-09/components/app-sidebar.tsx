@@ -189,8 +189,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
   // IRL you should use the url/router.
   const [activeItem, setActiveItem] = React.useState(data.navMain[0]);
   const [mails, setMails] = React.useState(data.mails);
-  // @ts-expect-error: dynamic module export
   const { setOpen } = useSidebar();
+
   return (
     <Sidebar
       collapsible="icon"

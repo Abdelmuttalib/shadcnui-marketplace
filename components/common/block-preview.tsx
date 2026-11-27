@@ -11,7 +11,7 @@ import { RichBadge } from "@/components/ui/rich-badge";
 import { Typography } from "@/components/ui/typography";
 import { BlockPlan } from "@/config/types";
 import { RegistryItemPlan } from "@/registry/registry-blocks";
-import { cn } from "@/utils/cn";
+import { cn } from "@/lib/utils";
 
 export function BlockPreview({
   id,
@@ -153,7 +153,7 @@ export function BlockPreview({
             <div className="flex w-full items-center justify-between gap-2">
               <div className="flex gap-0.5 outline-none">
                 <Button
-                  className={cn("rounded-none bg-transparent", {
+                  className={cn("rounded-lg bg-transparent", {
                     "text-muted-foreground border-transparent": !preview,
                   })}
                   variant={preview ? "outline" : "ghost"}
@@ -164,7 +164,7 @@ export function BlockPreview({
                   Preview
                 </Button>
                 <Button
-                  className={cn("rounded-none bg-transparent", {
+                  className={cn("rounded-lg bg-transparent", {
                     "text-muted-foreground border-transparent": preview,
                   })}
                   variant={!preview ? "outline" : "ghost"}
@@ -197,7 +197,7 @@ export function BlockPreview({
                       variant={breakpoint === bp.label ? "outline" : "ghost"}
                       size="icon-sm"
                       onClick={() => setBreakpoint(bp.label)}
-                      className={cn("rounded-none", {
+                      className={cn("rounded-md", {
                         "border-input bg-input/40": breakpoint === bp.label,
                       })}
                       disabled={!preview}
@@ -213,11 +213,14 @@ export function BlockPreview({
           <div className="flex h-full w-full gap-2 overflow-hidden">
             {preview ? (
               <div
-                className={cn("h-fit w-full overflow-hidden border", {
-                  "max-w-md": breakpoint === "sm",
-                  "max-w-screen-md": breakpoint === "md",
-                  "max-w-full": breakpoint === "lg",
-                })}
+                className={cn(
+                  "h-fit w-full overflow-hidden rounded-lg border",
+                  {
+                    "max-w-md": breakpoint === "sm",
+                    "max-w-screen-md": breakpoint === "md",
+                    "max-w-full": breakpoint === "lg",
+                  }
+                )}
               >
                 <iframe
                   loading="lazy"

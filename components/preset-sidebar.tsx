@@ -25,6 +25,8 @@ import {
 } from "@/lib/domain/source-labels";
 import { feedFilterParsers, serializeFeedFilters } from "@/lib/feed-filters";
 import type { StyleWithColors } from "@/lib/services/presets";
+import { cn } from "@/lib/utils";
+import { useDesignSystemSearchParams } from "@/app/(www)/(create)/lib/search-params";
 
 type Props = {
   initialItems: StyleWithColors[];
@@ -46,28 +48,16 @@ const SORT_LABELS: Record<PresetSort, string> = {
 };
 
 export function PresetSidebar({ initialItems, initialCursor }: Props) {
-  const activeCode = useSelectedLayoutSegment();
+  const [params, setParams] = useDesignSystemSearchParams();
+
   const rootRef = useRef<HTMLDivElement>(null);
-  useScrollActiveIntoView(rootRef, activeCode);
-  const isAuthed = false;
-  const [filters, setFilters] = useQueryStates(feedFilterParsers, {
-    clearOnDefault: true,
-    startTransition,
-  });
+  useScrollActiveIntoView(rootRef, params.style);
 
   const searchParams = useSearchParams();
 
   const queryString = searchParams?.toString()
     ? `?${searchParams.toString()}`
     : "";
-
-  // const queryString = serializeFeedFilters(filters);
-  const activeSource: "all" | PresetView = filters.source ?? "all";
-  const activeSort = filters.sort;
-
-  const setSource = (value: "all" | PresetView) =>
-    setFilters({ source: value === "all" ? null : value });
-  const setSort = (value: PresetSort) => setFilters({ sort: value });
 
   return (
     <div ref={rootRef} className="flex h-full flex-col">
@@ -149,32 +139,11 @@ export function PresetSidebar({ initialItems, initialCursor }: Props) {
         )}
       </div> */}
 
-      <ListWithPagination<StyleWithColors>
-        className="[scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        initialItems={initialItems}
-        initialCursor={initialCursor}
-        queryKey={`${filters.source ?? "all"}:${filters.sort}`}
-        fetchPage={(cursor) => [] as any}
-        getKey={(item) => item.name}
-        renderItem={(item) => (
-          <PresetListItem
-            style={item}
-            isActive={activeCode === item.name}
-            queryString={queryString}
-          />
-        )}
-        empty={
-          <SidebarEmptyState
-            source={activeSource}
-            onShowAll={() => setSource("all")}
-          />
-        }
-        loadingIndicator={
-          <li className="text-muted-foreground p-4 text-center text-xs">
-            Loading…
-          </li>
-        }
-      />
+      <div className={cn("flex flex-1 flex-col overflow-y-auto")}>
+        {initialItems.map((item) => (
+          <PresetListItem style={item} isActive={params.style === item.name} />
+        ))}
+      </div>
     </div>
   );
 }

@@ -18,7 +18,6 @@ export default function AuthenticationPage() {
         <Link
           href="/examples/authentication"
           className={cn(
-            // @ts-expect-error: dynamic import module export
             buttonVariants({ variant: "ghost" }),
             "absolute top-4 right-4 md:top-8 md:right-8"
           )}

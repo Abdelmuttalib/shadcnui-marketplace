@@ -45,7 +45,9 @@ export function AssignIssue() {
   } = useDesignSystem();
 
   // @ts-expect-error: dynamic module export
+  const { isMobile } = useSidebar();
   const anchor = useComboboxAnchor();
+
   return (
     <Card className="w-full max-w-sm" size="sm">
       <CardHeader className="border-b">

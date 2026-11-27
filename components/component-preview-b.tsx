@@ -8,7 +8,7 @@ import React from "react";
 import { StyleSelect } from "@/components/common/style-select";
 import { Button } from "@/components/ui/button";
 import { BlockPlan } from "@/config/types";
-import { cn } from "@/utils/cn";
+import { cn } from "@/lib/utils";
 
 import { RichBadge } from "./ui/rich-badge";
 import { Typography } from "./ui/typography";

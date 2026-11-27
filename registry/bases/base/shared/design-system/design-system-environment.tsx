@@ -1,6 +1,6 @@
 "use client";
 
-import React, {
+import {
   CSSProperties,
   ReactNode,
   useEffect,
@@ -17,18 +17,16 @@ import { cn } from "cn";
 
 import {
   DesignSystemPalette,
-  DesignSystemTheme as ThemeMode,
+  DesignSystemThemeMode as ThemeMode,
   getDesignSystemVariables,
 } from "./design-system-utils";
 
-import { useThemePaletteStore } from "@/lib/use-theme-palette-store";
-
 import { DesignSystemPortalContext } from "./design-system-context";
-import {
-  getStylePaletteCss,
-  getStylePaletteVariables,
-} from "@/registry/styles-palette";
+import { getStylePaletteCss } from "@/registry/styles-palette";
 import { StyleName } from "@/registry/styles";
+import { getResolvedTheme } from "@/lib/registry";
+import { useThemePaletteStore } from "@/lib/use-theme-palette-store";
+import { useDesignSystemSearchParams } from "@/app/(www)/(create)/lib/search-params";
 
 interface DesignSystemEnvironmentProps {
   children: ReactNode;
@@ -82,26 +80,13 @@ export function DesignSystemEnvironment({
 }: DesignSystemEnvironmentProps) {
   const { resolvedTheme } = useTheme();
 
-  const activePalette = useThemePaletteStore((state) => state.activePalette);
-  const activeRadius = useThemePaletteStore((state) => state.activeRadius);
-
-  const [previewTheme, setPreviewTheme] = useState<ThemeMode | undefined>();
-
-  const [previewPalette, setPreviewPalette] = useState<
-    DesignSystemPalette | undefined
-  >(palette ?? activePalette);
-
-  const [previewRadius, setPreviewRadius] = useState<string | undefined>(
-    radius ?? activeRadius ?? undefined
-  );
-
   // Explicit theme prop takes priority.
   // Otherwise, use next-themes resolvedTheme.
   // const theme: ThemeMode = themeProp ?? (resolvedTheme as ThemeMode) ?? "light";
   // const theme: ThemeMode =
   //   themeProp ?? previewTheme ?? (resolvedTheme as ThemeMode) ?? "light";
-  const theme: ThemeMode =
-    themeProp ?? previewTheme ?? (resolvedTheme as ThemeMode) ?? "light";
+  // const theme: ThemeMode =
+  //   themeProp ?? previewTheme ?? (resolvedTheme as ThemeMode) ?? "light";
 
   const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(
     null
@@ -109,20 +94,38 @@ export function DesignSystemEnvironment({
 
   const portalContainerRef = useRef<HTMLElement | null>(null);
 
-  const selectedPalette = previewPalette ?? palette ?? activePalette;
+  const [params] = useDesignSystemSearchParams();
 
-  const selectedRadius = previewRadius ?? radius ?? activeRadius ?? undefined;
+  const activePalette = params.palette;
+
+  const activeRadius = params.radius;
+
+  // Props from ExampleRenderer are authoritative.
+  const selectedPalette = palette ?? activePalette;
+  const selectedRadius = radius ?? activeRadius;
+
+  const theme: ThemeMode = themeProp ?? getResolvedTheme(resolvedTheme);
 
   // Regular design system variables.
+  // const variables = useMemo(
+  //   () =>
+  //     getDesignSystemVariables({
+  //       style,
+  //       palette: selectedPalette,
+  //       radius: selectedRadius,
+  //       theme: theme,
+  //     }),
+  //   [style, selectedRadius, theme, resolvedTheme, selectedPalette]
+  // );
   const variables = useMemo(
     () =>
       getDesignSystemVariables({
         style,
-        palette: undefined,
+        palette: selectedPalette,
         radius: selectedRadius,
         theme,
       }),
-    [style, selectedRadius, theme]
+    [style, selectedPalette, selectedRadius, theme]
   );
 
   // const variables = useMemo(
@@ -208,17 +211,35 @@ export function DesignSystemEnvironment({
   //   });
   // }, [style, selectedPalette, theme, selectedRadius]);
 
+  // const paletteCss = useMemo(() => {
+  //   if (!selectedPalette) return "";
+
+  //   console.log("selectedPalette", selectedPalette);
+
+  //   return getStylePaletteCss({
+  //     style,
+  //     palette: selectedPalette,
+  //     selector: ".design-system-environment",
+  //   });
+  // }, [style, selectedPalette]);
+
   const paletteCss = useMemo(() => {
     if (!selectedPalette) return "";
 
-    return getStylePaletteCss({
+    const paletteCss = getStylePaletteCss({
       style,
       palette: selectedPalette,
       selector: ".design-system-environment",
     });
-  }, [style, selectedPalette]);
+    console.log(
+      "paletteVariables",
+      paletteCss,
+      "selectedPalette",
+      selectedPalette
+    );
 
-  console.log("paletteVariables", paletteCss);
+    return paletteCss;
+  }, [style, selectedPalette]);
 
   const environmentVariables = variables;
 
@@ -277,33 +298,67 @@ export function DesignSystemEnvironment({
   //   };
   // }, []);
 
-  useEffect(() => {
-    function handleMessage(event: MessageEvent) {
-      if (event.origin !== window.location.origin) return;
+  // useEffect(() => {
+  //   function handleMessage(event: MessageEvent) {
+  //     if (event.origin !== window.location.origin) return;
 
-      if (event.data?.type !== "THEME_UPDATE") return;
+  //     if (event.data?.type !== "THEME_UPDATE") return;
 
-      const { palette, radius, theme } = event.data;
+  //     const { palette, radius, theme } = event.data;
 
-      if (palette !== undefined) {
-        setPreviewPalette(palette);
-      }
+  //     if (palette !== undefined) {
+  //       setPreviewPalette(palette);
+  //     }
 
-      if (radius !== undefined) {
-        setPreviewRadius(radius);
-      }
+  //     if (radius !== undefined) {
+  //       setPreviewRadius(radius);
+  //     }
 
-      if (theme !== undefined) {
-        setPreviewTheme(theme);
-      }
-    }
+  //     if (theme !== undefined) {
+  //       setPreviewTheme(theme);
+  //     }
+  //   }
 
-    window.addEventListener("message", handleMessage);
+  //   window.addEventListener("message", handleMessage);
 
-    return () => {
-      window.removeEventListener("message", handleMessage);
-    };
-  }, []);
+  //   return () => {
+  //     window.removeEventListener("message", handleMessage);
+  //   };
+  // }, []);
+
+  // useEffect(() => {
+  //   function handleMessage(event: MessageEvent) {
+  //     if (event.origin !== window.location.origin) return;
+
+  //     if (event.source !== window.parent) return;
+
+  //     if (event.data?.type !== "PREVIEW_UPDATE") return;
+
+  //     const config = event.data.config;
+
+  //     if (!config || typeof config !== "object") return;
+
+  //     const { palette, radius, theme } = config;
+
+  //     if (palette !== undefined) {
+  //       setPreviewPalette(palette);
+  //     }
+
+  //     if (radius !== undefined) {
+  //       setPreviewRadius(radius);
+  //     }
+
+  //     if (theme === "light" || theme === "dark") {
+  //       setPreviewTheme(theme);
+  //     }
+  //   }
+
+  //   window.addEventListener("message", handleMessage);
+
+  //   return () => {
+  //     window.removeEventListener("message", handleMessage);
+  //   };
+  // }, []);
 
   // Keep the portal root synchronized with the environment.
   useLayoutEffect(() => {

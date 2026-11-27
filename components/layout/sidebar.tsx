@@ -13,7 +13,7 @@ import React from "react";
 // import LanguageSwitcher from "@/components/language-switcher";
 // import ThemeSwitcher from "@/components/theme-switcher";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/utils/cn";
+import { cn } from "@/lib/utils";
 
 type DashboardLinkT = {
   text: string;
@@ -63,14 +63,14 @@ export function SideBar({
       className={cn("bg-background", {
         "hidden h-full min-h-screen w-full flex-col lg:flex lg:w-64":
           mode === "normal",
-        "fixed inset-0 z-50 flex h-[100svh] w-full flex-col  backdrop-blur-md backdrop-filter transition-colors duration-300 lg:hidden":
+        "fixed inset-0 z-50 flex h-[100svh] w-full flex-col backdrop-blur-md backdrop-filter transition-colors duration-300 lg:hidden":
           mode === "mobile",
       })}
     >
       <div className="relative mx-4 flex-1 overflow-y-auto py-4 lg:pl-0">
         {setShowSidebarMenu && (
           <Button
-            className="absolute left-0 top-4 focus:border-2 focus:border-gray-800"
+            className="absolute top-4 left-0 focus:border-2 focus:border-gray-800"
             variant="outline"
             size="sm"
             onClick={() => setShowSidebarMenu(false)}
@@ -91,7 +91,7 @@ export function SideBar({
               <Link
                 href={link.href}
                 className={cn(
-                  "text-foreground-lighter dark:hover:bg-layer-3 dark:hover:text-foreground-muted inline-flex w-full items-center gap-x-3 rounded bg-background px-4 py-2.5 text-sm font-medium hover:bg-card",
+                  "text-foreground-lighter dark:hover:bg-layer-3 dark:hover:text-foreground-muted bg-background hover:bg-card inline-flex w-full items-center gap-x-3 rounded px-4 py-2.5 text-sm font-medium",
                   {
                     "bg-layer-3 text-foreground hover:text-foreground dark:hover:text-foreground":
                       pathname === link.href,

@@ -25,7 +25,6 @@ import { Project, ScriptKind } from "ts-morph";
 import { legacyStyles } from "../registry/_legacy-styles";
 import { BASE_COLORS } from "../registry/base-colors";
 import { BASES, type Base } from "../registry/bases";
-import { PRESETS } from "../registry/config";
 import { fonts } from "../registry/fonts";
 import { Style, STYLES } from "../registry/styles.ts";
 
@@ -3217,7 +3216,8 @@ async function cleanUpTemporaryFiles(styleNames: string[]) {
 }
 
 async function buildConfig() {
-  const config = { presets: PRESETS };
+  // const config = { presets: PRESETS };
+  const config = { presets: [] };
   const outputPath = path.join(process.cwd(), "public/r/config.json");
   await writeIfChanged(
     outputPath,

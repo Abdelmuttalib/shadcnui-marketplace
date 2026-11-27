@@ -64,11 +64,11 @@ export default function RootLayout({
         />
       </head>
       <body suppressHydrationWarning>
-        <AppProviders>
-          <NuqsAdapter>
+        <NuqsAdapter>
+          <AppProviders>
             <div className="relative min-h-dvh">{children}</div>
-          </NuqsAdapter>
-        </AppProviders>
+          </AppProviders>
+        </NuqsAdapter>
         <Analytics />
       </body>
     </html>

@@ -5,41 +5,9 @@ import { StylesColorsNav } from "./components/styles-colors-nav";
 
 import { motion } from "framer-motion";
 import Footer from "@/components/landing/footer";
-import { HalftoneBackground } from "@/components/landing/halftone-bg";
 import { SignatureMark } from "@/components/landing/signature-mark";
 
 import { LineFieldBackground } from "@/components/landing/line-field-bg";
-
-function StylesHero() {
-  return (
-    <motion.div
-      initial={false}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className="relative flex w-full flex-col justify-center pt-6 pb-6 md:pt-10 lg:h-full lg:pb-0"
-    >
-      <div className="space-y-6">
-        <div className="space-y-2">
-          <div className="flex items-center gap-1.5">
-            {/* <UsersIcon className="text-foreground/60 h-4 w-4" /> */}
-            <span className="text-foreground/60 text-sm">Colors</span>
-          </div>
-          <h1 className="text-2xl leading-tight tracking-tight text-neutral-800 md:text-3xl xl:text-4xl dark:text-neutral-200">
-            Colors
-            {/* <br />
-            <span className="text-foreground/50"> & Design Systems.</span> */}
-          </h1>
-          {/* <p className="text-foreground/70 dark:text-foreground/50 max-w-[260px] text-sm leading-relaxed">
-            Explore a collection of beautifully crafted shadcn/ui blocks.
-          </p> */}
-          <div className="relative w-full py-2">
-            <StylesColorsNav />
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
 
 export default function ColorsPageClient() {
   return (
@@ -51,7 +19,24 @@ export default function ColorsPageClient() {
             <div className="hidden lg:block">
               <LineFieldBackground />
             </div>
-            <StylesHero />
+            <motion.div
+              initial={false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+              className="relative flex w-full flex-col justify-center pt-6 pb-6 md:pt-10 lg:h-full lg:pb-0"
+            >
+              <div className="space-y-6">
+                <div className="space-y-2">
+                  <h1 className="text-2xl leading-tight tracking-tight text-neutral-800 md:text-3xl xl:text-4xl dark:text-neutral-200">
+                    Colors
+                  </h1>
+
+                  <div className="relative w-full py-2">
+                    <StylesColorsNav />
+                  </div>
+                </div>
+              </div>
+            </motion.div>
             <div className="absolute right-6 bottom-4 left-10 z-3">
               <SignatureMark compact />
             </div>
@@ -62,7 +47,6 @@ export default function ColorsPageClient() {
             <div className="space-y-8 px-5 lg:p-8">
               {/* Mobile header */}
               <div className="border-foreground/6 relative -mx-5 mb-5 overflow-hidden border-b px-5 sm:-mx-6 sm:px-6 lg:hidden">
-                <HalftoneBackground />
                 <div className="relative space-y-2 py-16">
                   <div className="flex items-center gap-1.5">
                     {/* <UsersIcon className="text-foreground/60 h-4 w-4" /> */}

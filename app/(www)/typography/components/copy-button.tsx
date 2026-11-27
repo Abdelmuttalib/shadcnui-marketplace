@@ -21,7 +21,7 @@ export function CopyButton({ code }: { code: string }) {
       variant="outline"
       size="sm"
       onClick={onCopyCode}
-      className="bg-card dark:bg-card absolute top-2 right-12 z-50 rounded-none text-xs transition-transform duration-300 ease-in-out [&_svg]:size-3 [&_svg]:transition-transform"
+      className="bg-card dark:bg-card absolute top-2 right-12 z-50 text-xs transition-transform duration-300 ease-in-out [&_svg]:size-3 [&_svg]:transition-transform"
     >
       {copied ? (
         <CheckIcon className="size-3" />

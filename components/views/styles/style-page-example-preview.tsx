@@ -3,22 +3,22 @@
 import React from "react";
 
 import { RichBadge } from "@/components/ui/rich-badge";
-import { PageExampleType, useStyleStore } from "@/hooks/use-style-store";
+import { useStyleStore } from "@/hooks/use-style-store";
 import {
   getStyleBackgroundClassname,
   getStyleFontClassname,
   getStyleRadius,
   renderStylePageExample,
 } from "@/registry/styles-components";
-import { cn } from "@/utils/cn";
+import { cn } from "@/lib/utils";
 import { StyleName } from "@/registry/styles";
 import { ExampleName } from "@/registry/bases/base/shared/example-renderer";
-import Glow from "@/components/ui/glow";
+import { getStyleByName } from "@/lib/services/presets";
 
 export function StylePageExamplePreview({
   id,
   styleProp = "carbon",
-  pageExampleTypeProp,
+  activeExample,
   className,
   style,
   hideBadge = false,
@@ -28,12 +28,14 @@ export function StylePageExamplePreview({
   styleProp?: StyleName;
   className?: string;
   coloredEdge?: boolean;
-  pageExampleTypeProp?: ExampleName;
+  activeExample?: ExampleName;
   style?: React.CSSProperties;
   hideBadge?: boolean;
   screenWidth?: boolean;
 }) {
-  const activeExample = useStyleStore((state) => state.activeExample);
+  const { activeExample: activeExampleStore } = useStyleStore();
+
+  const s = getStyleByName(styleProp);
 
   return (
     <div
@@ -77,7 +79,8 @@ export function StylePageExamplePreview({
             >
               {renderStylePageExample(
                 styleProp,
-                pageExampleTypeProp || activeExample
+                activeExample || activeExampleStore,
+                s?.defaultPalette
               )}
             </div>
           </div>

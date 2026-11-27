@@ -19,7 +19,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Typography } from "@/components/ui/typography";
-import { cn } from "@/utils/cn";
+import { cn } from "@/lib/utils";
 import { formatShortDate } from "@/utils/date";
 
 const chatsData = [
@@ -224,10 +224,10 @@ export function Chat() {
         <title>Chat</title>
       </Head>
 
-      <div className="flex h-[90svh] w-full flex-col divide-x divide-border border-t border-border md:flex-row">
+      <div className="divide-border border-border flex h-[90svh] w-full flex-col divide-x border-t md:flex-row">
         {/* messages */}
-        <div className="flex h-full w-full flex-col gap-y-5 bg-background py-4 md:max-w-md">
-          <div className="flex  w-full items-center justify-between md:px-6 md:pr-3.5">
+        <div className="bg-background flex h-full w-full flex-col gap-y-5 py-4 md:max-w-md">
+          <div className="flex w-full items-center justify-between md:px-6 md:pr-3.5">
             <Typography as="h3" variant="lg/medium">
               Messages
             </Typography>
@@ -239,7 +239,7 @@ export function Chat() {
           </div>
           <div className="w-full md:px-6">
             <div className="relative">
-              <Search className="text-foreground-lighter absolute left-2 top-1/2 z-10 w-[18px] -translate-y-1/2 transform md:left-3" />
+              <Search className="text-foreground-lighter absolute top-1/2 left-2 z-10 w-[18px] -translate-y-1/2 transform md:left-3" />
               <Input
                 type="text"
                 placeholder="Search"
@@ -289,7 +289,7 @@ export function Chat() {
                         {chat.messages.sent[0].message}
                       </Typography>
                       {indx % 2 === 0 && (
-                        <span className="h-2.5 w-2.5 rounded bg-primary"></span>
+                        <span className="bg-primary h-2.5 w-2.5 rounded"></span>
                       )}
                     </div>
                   </div>
@@ -300,8 +300,8 @@ export function Chat() {
         </div>
         {/* chat */}
         <div className="w-full">
-          <div className="flex h-full flex-col gap-y-5 bg-background">
-            <div className="flex w-full items-center justify-between bg-background px-6 py-3 shadow-sm">
+          <div className="bg-background flex h-full flex-col gap-y-5">
+            <div className="bg-background flex w-full items-center justify-between px-6 py-3 shadow-sm">
               <div className="flex gap-x-4">
                 <div className="col-span-1 block h-16 w-16 overflow-hidden rounded-full">
                   <img
@@ -339,7 +339,7 @@ export function Chat() {
               </div>
             </div>
 
-            <div className="h-full flex-1 rounded bg-background px-2 py-4 md:px-6">
+            <div className="bg-background h-full flex-1 rounded px-2 py-4 md:px-6">
               <div className="flex flex-col gap-y-5 py-7">
                 <div className="flex h-full flex-col gap-y-7">
                   <div className="flex items-start justify-start gap-x-2">
@@ -350,7 +350,7 @@ export function Chat() {
                         className="h-full w-full object-cover"
                       />
                     </div>
-                    <div className="bg-layer-3 flex-none rounded-lg border border-border p-3">
+                    <div className="bg-layer-3 border-border flex-none rounded-lg border p-3">
                       <Typography
                         as="p"
                         variant="sm/medium"
@@ -361,7 +361,7 @@ export function Chat() {
                     </div>
                   </div>
                   <div className="flex items-start justify-end gap-x-2">
-                    <div className="rounded-lg bg-primary p-2.5 md:p-3">
+                    <div className="bg-primary rounded-lg p-2.5 md:p-3">
                       <Typography
                         as="p"
                         variant="sm/medium"
@@ -381,7 +381,7 @@ export function Chat() {
                 </div>
               </div>
             </div>
-            <div className="flex gap-x-2 bg-background py-6 md:px-6">
+            <div className="bg-background flex gap-x-2 py-6 md:px-6">
               <div className="relative w-full">
                 <Input
                   type="text"
@@ -416,7 +416,7 @@ export function Chat() {
           </div>
         </div>
         {/* messages */}
-        <div className="hidden h-full w-full max-w-md flex-col gap-y-7 bg-background px-6 py-4 2xl:flex">
+        <div className="bg-background hidden h-full w-full max-w-md flex-col gap-y-7 px-6 py-4 2xl:flex">
           <Typography as="h4" variant="lg/medium">
             Profile Details
           </Typography>

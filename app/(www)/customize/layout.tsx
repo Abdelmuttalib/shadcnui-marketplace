@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { FeedAside } from "@/components/feed-aside";
-import { Header } from "@/components/header";
 import { PresetSidebar } from "@/components/preset-sidebar";
 // import { PreviewSurface } from "@/components/preview-surface";
 import { listStylesWithColors } from "@/lib/services/presets";
@@ -22,8 +21,8 @@ export default async function CustomizeLayout({
       </Suspense>
 
       <div className="flex h-full min-h-0 flex-1 flex-col">
-        <Header />
-        <div className="mt-(--landing-topbar-height) flex min-h-0 flex-1">
+        {/* mt-(--landing-topbar-height) */}
+        <div className="mt-(--landing-topbar-height) flex min-h-0 flex-1 lg:mt-auto">
           <FeedAside>
             <Suspense fallback={null}>
               <PresetSidebar initialItems={items} initialCursor={nextCursor} />

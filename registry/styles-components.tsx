@@ -6,6 +6,7 @@ import {
   type ExampleName,
   type ExampleStyle,
 } from "@/registry/bases/base/shared/example-renderer";
+import { ThemePaletteName } from "./registry-palettes";
 
 export function getStyleBackgroundClassname(styleName: StyleName) {
   const style = getStyleByName(styleName);
@@ -71,8 +72,18 @@ export function prefixCssVariable(cssVariable: string, prefix: string) {
   return cssVariable.replace(/^--/, `--${prefix}-`);
 }
 
-export function renderStylePageExample(style: StyleName, page: ExampleName) {
-  return <ExampleRenderer style={style as ExampleStyle} name={page} />;
+export function renderStylePageExample(
+  style: StyleName,
+  page: ExampleName,
+  palette?: ThemePaletteName
+) {
+  return (
+    <ExampleRenderer
+      style={style as ExampleStyle}
+      palette={palette}
+      name={page}
+    />
+  );
 }
 
 export function renderStyleHero(style: StyleName) {

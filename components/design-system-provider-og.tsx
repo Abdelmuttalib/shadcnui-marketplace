@@ -19,7 +19,7 @@ export function DesignSystemProviderOG({
   children,
   style,
 }: Props) {
-  const vars = flattenHexVars(theme);
+  const vars = flattenHexVars(theme.cssVars);
 
   const cssVarStyle: Record<string, string> = {};
   for (const [key, value] of Object.entries(vars)) {

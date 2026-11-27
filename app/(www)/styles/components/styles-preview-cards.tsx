@@ -16,7 +16,7 @@ import {
 } from "@/registry/styles-components";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
-import { STYLES } from "@/registry/styles";
+import { StyleName, STYLES } from "@/registry/styles";
 
 export function StylePreview({
   className,
@@ -24,15 +24,15 @@ export function StylePreview({
   ...props
 }: {
   className?: string;
-  s: string;
+  s: StyleName;
 }) {
-  const activeExample = useStyleStore((state) => state.activeExample);
+  const { activeExample } = useStyleStore();
 
   return (
     <StylePageExamplePreview
       id={activeExample}
       styleProp={s}
-      pageExampleTypeProp={activeExample}
+      activeExample={activeExample}
       hideBadge={true}
       className="overflow-auto"
       screenWidth
@@ -42,7 +42,7 @@ export function StylePreview({
 }
 
 export function StylesPreviews({ className }: { className?: string }) {
-  const activeExample = useStyleStore((state) => state.activeExample);
+  const { activeExample } = useStyleStore();
 
   return (
     <div
@@ -130,10 +130,9 @@ export function StylesPreviews({ className }: { className?: string }) {
                   <StylePageExamplePreview
                     id={activeExample}
                     styleProp={style.name}
-                    pageExampleTypeProp={activeExample}
+                    activeExample={activeExample}
                     hideBadge={true}
                     className="overflow-auto"
-
                     screenWidth
                   />
                 </div>
@@ -147,7 +146,7 @@ export function StylesPreviews({ className }: { className?: string }) {
 }
 
 export function StylesPreviewCards({ className }: { className?: string }) {
-  const activeExample = useStyleStore((state) => state.activeExample);
+  const { activeExample } = useStyleStore();
 
   return (
     <div
@@ -231,7 +230,7 @@ export function StylesPreviewCards({ className }: { className?: string }) {
                     <StylePageExamplePreview
                       id={activeExample}
                       styleProp={style.name}
-                      pageExampleTypeProp={activeExample}
+                      activeExample={activeExample}
                       hideBadge={true}
                       className="absolute top-0 left-0 z-20 rounded-none"
                     />
@@ -246,8 +245,8 @@ export function StylesPreviewCards({ className }: { className?: string }) {
   );
 }
 
-export function StylePreviewCard({ style }: { style: string }) {
-  const activeExample = useStyleStore((state) => state.activeExample);
+export function StylePreviewCard({ style }: { style: StyleName }) {
+  const { activeExample } = useStyleStore();
 
   const s = `--${getStyleVariablesPrefix(style)}-primary`;
   const c = `--${getStyleVariablesPrefix(style)}`;
@@ -317,7 +316,7 @@ export function StylePreviewCard({ style }: { style: string }) {
             <StylePageExamplePreview
               id={activeExample || "dashboard"}
               styleProp={style as any}
-              pageExampleTypeProp={activeExample || "dashboard"}
+              activeExample={activeExample || "dashboard"}
               hideBadge={true}
               className="absolute top-0 left-0 z-20 w-[70vw] max-w-[70vw]"
             />
@@ -329,7 +328,7 @@ export function StylePreviewCard({ style }: { style: string }) {
 }
 
 export function StylesPagesExamplesPreviews() {
-  const activeExample = useStyleStore((state) => state.activeExample);
+  const { activeExample } = useStyleStore();
 
   return (
     <div className="grid gap-10">
@@ -393,7 +392,7 @@ export function StylesPagesExamplesPreviews() {
                   <StylePageExamplePreview
                     id={activeExample}
                     styleProp={styleData.name as any}
-                    pageExampleTypeProp={activeExample}
+                    activeExample={activeExample}
                     hideBadge={true}
                     className="overflow-auto"
                     screenWidth
@@ -409,7 +408,7 @@ export function StylesPagesExamplesPreviews() {
 }
 
 export function StylesExamples() {
-  const activeExample = useStyleStore((state) => state.activeExample);
+  const { activeExample } = useStyleStore();
 
   return (
     <>
@@ -421,7 +420,7 @@ export function StylesExamples() {
               key={styleData.title + styleData.name + index}
               id={activeExample + styleData.title + styleData.name + index}
               styleProp={styleData.name as any}
-              pageExampleTypeProp={activeExample}
+              activeExample={activeExample}
               hideBadge={true}
               className={`sticky top-32 overflow-auto`}
               coloredEdge

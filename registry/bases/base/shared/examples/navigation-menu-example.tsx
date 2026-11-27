@@ -158,7 +158,6 @@ function NavigationMenuBasic() {
           <NavigationMenuItem>
             <NavigationMenuLink
               render={<Link href="/docs" />}
-              // @ts-expect-error: dynamic module export
               className={navigationMenuTriggerStyle()}
             >
               Documentation

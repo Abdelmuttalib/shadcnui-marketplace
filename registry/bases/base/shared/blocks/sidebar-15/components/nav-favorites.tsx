@@ -27,7 +27,6 @@ export function NavFavorites({
     DropdownMenuTrigger,
   } = useDesignSystem();
 
-  // @ts-expect-error: dynamic module export
   const { isMobile } = useSidebar();
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">

@@ -3,6 +3,7 @@ import path from "node:path";
 import postcss from "postcss";
 
 import { styles } from "../registry/styles";
+import { ThemeMode } from "@/registry/registry-palettes";
 
 const CSS_PATH = path.resolve("app/globals.css");
 
@@ -45,7 +46,7 @@ const THEME_VARIABLE_KEYS = [
 
 type ThemeVariableKey = (typeof THEME_VARIABLE_KEYS)[number];
 
-type ColorMode = "light" | "dark";
+type ColorMode = ThemeMode;
 
 type Palette = Partial<Record<ThemeVariableKey, string>>;
 

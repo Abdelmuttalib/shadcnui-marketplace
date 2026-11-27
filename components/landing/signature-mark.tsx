@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site-config";
 
 export function SignatureMark({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="text-foreground/50 flex items-center justify-between gap-3 font-mono text-[11px] select-none">
+    <div className="text-foreground/50 flex items-center justify-between gap-3 px-3 font-mono text-[11px] select-none md:px-4">
       {compact ? (
         <span className="text-[10px]">
           © {new Date().getFullYear()} {siteConfig.name}.
@@ -13,12 +13,12 @@ export function SignatureMark({ compact = false }: { compact?: boolean }) {
         </span>
       ) : (
         <div className="flex items-center gap-3">
-          <Link
+          {/* <Link
             href="/community"
             className="hover:text-foreground/80 transition-colors"
           >
             Community
-          </Link>
+          </Link> */}
         </div>
       )}
       <div className="flex items-center gap-3">

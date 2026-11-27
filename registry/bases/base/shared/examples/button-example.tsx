@@ -918,7 +918,6 @@ function ButtonExamples() {
             />
           </Button>
         </div>
-        {/* @ts-expect-error: dynamic module export */}
         <a href="#" className={buttonVariants()}>
           Link
         </a>

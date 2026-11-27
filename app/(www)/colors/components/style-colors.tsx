@@ -3,7 +3,6 @@
 import { useState } from "react";
 
 import { getStyleVariablesPrefix } from "@/registry/styles-components";
-import { StyleFontWrapper } from "@/components/style-font-wrapper";
 
 import { converter, parse } from "culori";
 import { StyleName, STYLES } from "@/registry/styles";
@@ -34,7 +33,7 @@ function Subsection({
   return (
     <div className="space-y-4">
       <div className="space-y-1">
-        <h3 className="text-base font-medium capitalize">{title}</h3>
+        <h3 className="text-lg capitalize lg:text-xl">{title}</h3>
         {description ? (
           <p className="text-foreground/50 max-w-prose text-[13px] leading-relaxed">
             {description}
@@ -179,53 +178,51 @@ function StyleColors({
 
   return (
     <div className="grid scroll-mt-16 gap-6" id={`${style}-colors`}>
-      <StyleFontWrapper sStyle={style}>
-        <Subsection title={`${style} Colors`} description="">
-          {/* <div className="bg-foreground/10 border-foreground/10 grid grid-cols-2 gap-px border sm:grid-cols-3 lg:grid-cols-4">
+      <Subsection title={`${style} Colors`} description="">
+        {/* <div className="bg-foreground/10 border-foreground/10 grid grid-cols-2 gap-px border sm:grid-cols-3 lg:grid-cols-4">
           {colorTokens.map((t) => (
             <ColorSwatch key={t.name} name={t.name} label={t.label} />
           ))}
         </div> */}
 
-          <div className="bg-foreground/10 border-foreground/10 grid grid-cols-1 gap-px border md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-            {styleSpecificVariables.map((variable) => {
-              const isCopied = copiedVariable === variable;
+        <div className="bg-foreground/10 border-foreground/10 grid grid-cols-1 gap-px border md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+          {styleSpecificVariables.map((variable) => {
+            const isCopied = copiedVariable === variable;
 
-              const v = hideVariables
-                ? variable.replace(`-${stylePrefix}`, "")
-                : variable;
+            const v = hideVariables
+              ? variable.replace(`-${stylePrefix}`, "")
+              : variable;
 
-              return (
-                <button
-                  key={variable}
-                  type="button"
-                  onClick={() => copyColor(variable)}
-                  className="bg-background hover:bg-foreground/[0.02] group grid gap-2 space-y-2 p-3 text-left transition-colors"
-                  title="Click to copy color"
-                >
-                  <div
-                    className="border-foreground/10 h-14 w-full border"
-                    style={{ backgroundColor: `var(${variable})` }}
-                  />
-                  <div className="space-y-0.5">
-                    <div className="flex items-baseline justify-between gap-2 capitalize">
-                      <p className="text-[11px] font-medium">
-                        {v.replace("--", "").replace("-", " ")}
-                      </p>
-                      {/* <p className="text-foreground/60 font-mono text-[10px]">
+            return (
+              <button
+                key={variable}
+                type="button"
+                onClick={() => copyColor(variable)}
+                className="bg-background hover:bg-foreground/2 group grid gap-2 space-y-2 p-3 text-left transition-colors"
+                title="Click to copy color"
+              >
+                <div
+                  className="border-foreground/10 h-14 w-full border"
+                  style={{ backgroundColor: `var(${variable})` }}
+                />
+                <div className="space-y-0.5">
+                  <div className="flex items-baseline justify-between gap-2 capitalize">
+                    <p className="text-[11px] font-medium">
+                      {v.replace("--", "").replace("-", " ")}
+                    </p>
+                    {/* <p className="text-foreground/60 font-mono text-[10px]">
                         {isCopied ? "Copied" : `var(${v})`}
                       </p> */}
-                    </div>
-                    <p className="text-foreground/45 font-mono text-[10px]">
-                      {isCopied ? "Copied" : v}
-                    </p>
                   </div>
-                </button>
-              );
-            })}
-          </div>
-        </Subsection>
-      </StyleFontWrapper>
+                  <p className="text-foreground/45 font-mono text-[10px]">
+                    {isCopied ? "Copied" : v}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </Subsection>
     </div>
   );
 }

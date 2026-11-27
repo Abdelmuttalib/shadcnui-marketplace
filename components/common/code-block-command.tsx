@@ -65,12 +65,12 @@ export function CodeBlockCommand({
           <Terminal className="text-background size-3" />
         </div>
 
-        <TabsList className="h-auto rounded-none bg-transparent p-0">
+        <TabsList className="h-auto bg-transparent p-0">
           {availableManagers.map((manager) => (
             <TabsTrigger
               key={manager}
               value={manager}
-              className="data-[state=active]:border-input data-[state=active]:bg-background! h-7 rounded-none border border-transparent px-2 pt-0.5 font-mono text-xs shadow-none!"
+              className="data-[state=active]:border-input data-[state=active]:bg-background! h-7 border border-transparent px-2 pt-0.5 font-mono text-xs shadow-none!"
             >
               {manager}
             </TabsTrigger>

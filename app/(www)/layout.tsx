@@ -5,6 +5,8 @@ import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { fontVariables } from "@/lib/fonts";
 import { StaggeredNavFiles } from "@/components/landing/staggered-nav-files";
+import { Customizer } from "@/components/common/customizer";
+import { SignatureMark } from "@/components/landing/signature-mark";
 
 export const metadata: Metadata = {
   title: {
@@ -44,6 +46,8 @@ export default function RootLayout({
       <main className="relative">
         <StaggeredNavFiles />
         {children}
+        <Customizer />
+        {/* <SignatureMark compact /> */}
         <DevTools />
       </main>
     </div>

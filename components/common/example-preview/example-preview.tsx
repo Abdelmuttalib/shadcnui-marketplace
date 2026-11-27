@@ -2,37 +2,53 @@
 
 import { useTheme } from "next-themes";
 
-import { useThemePaletteStore } from "@/lib/use-theme-palette-store";
-import { useStyleStore } from "@/hooks/use-style-store";
-
 import { cn } from "cn";
 
 import { ExamplePreviewFrame } from "./example-preview-frame";
+import { useDesignSystemSearchParams } from "@/app/(www)/(create)/lib/search-params";
 
 import type { ExamplePreviewProps } from "./example-preview.types";
 import { DEFAULT_STYLE } from "@/registry/styles";
+import { getStyleByName } from "@/lib/services/presets";
+import { getResolvedTheme } from "@/lib/registry";
+import { ThemeMode } from "@/registry/registry-palettes";
 
 export function ExamplePreview({
   style: styleProp,
   name: nameProp,
   className,
-  aspectRatio = "2528/1440",
+  aspectRatio,
   onLoad,
+  rounded = true,
 }: ExamplePreviewProps) {
+  const [params] = useDesignSystemSearchParams();
   const { resolvedTheme } = useTheme();
 
   // const activeStyle = useStyleStore((state) => state.style);
-  const activeStyle = useStyleStore((state) => state.style);
-  const activeExample = useStyleStore((state) => state.activeExample);
-
-  const activePalette = useThemePaletteStore((state) => state.activePalette);
-
-  const activeRadius = useThemePaletteStore((state) => state.activeRadius);
+  const {
+    style: activeStyle,
+    example: activeExample,
+    palette: activePalette,
+    radius: activeRadius,
+  } = params;
 
   const style = styleProp ?? activeStyle ?? DEFAULT_STYLE.name;
   const name = nameProp ?? activeExample;
+  const radius = activeRadius ?? undefined;
+  const palette = activePalette ?? undefined;
+  const theme = getResolvedTheme(resolvedTheme);
 
   const src = `/example/${style}/${name}`;
+
+  const styleData = getStyleByName(style);
+
+  const config = {
+    style,
+    example: name,
+    palette,
+    radius,
+    theme: theme as ThemeMode,
+  };
 
   return (
     <div
@@ -40,15 +56,16 @@ export function ExamplePreview({
         "border-border bg-background relative w-full overflow-hidden",
         className
       )}
+      style={{
+        borderRadius: rounded ? styleData?.defaultRadius : 0,
+      }}
     >
       <ExamplePreviewFrame
         src={src}
-        palette={activePalette}
-        radius={activeRadius}
-        theme={resolvedTheme}
+        config={config}
         onLoad={onLoad}
-        className={cn("block w-full border-0")}
-        style={{ aspectRatio }}
+        className={cn("block h-full w-full border-0")}
+        style={{ aspectRatio, minHeight: "inherit" }}
       />
 
       {/* <style jsx>{`

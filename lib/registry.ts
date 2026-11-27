@@ -1,3 +1,21 @@
+import { ThemeMode } from "@/registry/registry-palettes";
+
+export function formatCssValueColor(
+  value: string,
+  format: "oklch" | "hsl" | "rgb" = "oklch"
+): string {
+  return value.includes(`${format}(`) ? value : `${format}(${value})`;
+}
+
+export function getResolvedTheme(resolvedTheme?: string): ThemeMode {
+  return resolvedTheme
+    ? resolvedTheme === "system"
+      ? "light"
+      : (resolvedTheme as ThemeMode)
+    : "light";
+  // return resolvedTheme === "dark" ? "dark" : "light";
+}
+
 // import { promises as fs } from "fs";
 // import { tmpdir } from "os";
 // import path from "path";

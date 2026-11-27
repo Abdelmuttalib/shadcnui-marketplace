@@ -15,52 +15,52 @@ import { InstallDialog } from "@/components/install-dialog";
 import { Button } from "@/components/ui/button";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { copyTriggerAtom } from "@/lib/atoms/preset-ui";
+import { WallpaperIcon } from "lucide-react";
+import { useInstallCommand } from "@/hooks/use-install-command";
+import { ShareCustomizationButton } from "@/app/(www)/customize/components/share-customization-button";
+import { useDesignSystemSearchParams } from "@/app/(www)/(create)/lib/search-params";
 
-export function StyleActions({
-  code,
-  likeSlot,
-}: {
-  code: string;
-  likeSlot: ReactNode;
-}) {
+export function StyleActions() {
+  const [params] = useDesignSystemSearchParams();
+  const style = params.style;
   const { copyToClipboard, isCopied } = useCopyToClipboard({});
+
+  const { command } = useInstallCommand();
 
   const trigger = useAtomValue(copyTriggerAtom);
   const lastTrigger = useRef(trigger);
+
   useEffect(() => {
     if (trigger === lastTrigger.current) return;
     lastTrigger.current = trigger;
-    copyToClipboard(code);
-  }, [trigger, code, copyToClipboard]);
-
-  const shadcnCreateUrl = useMemo(
-    () => `https://ui.shadcn.com/create?preset=${encodeURIComponent(code)}`,
-    [code]
-  );
+    copyToClipboard(command);
+  }, [trigger, command, copyToClipboard]);
 
   const onCopy = useCallback(
-    () => copyToClipboard(code),
-    [copyToClipboard, code]
+    () => copyToClipboard(command),
+    [copyToClipboard, command]
   );
 
   const shareOnX = useCallback(() => {
     const origin = typeof window !== "undefined" ? window.location.origin : "";
-    const shareUrl = `${origin}/feed/${encodeURIComponent(code)}`;
-    const text = `--preset=${code}`;
+    const shareUrl = `${origin}/customize?style=${encodeURIComponent(style)}`;
+    const text = `style=${style}`;
     const intent = `https://x.com/intent/post?text=${encodeURIComponent(
       text
     )}&url=${encodeURIComponent(shareUrl)}`;
     window.open(intent, "_blank", "noopener,noreferrer");
-  }, [code]);
+  }, [style]);
 
   return (
     <div className="flex items-center gap-0.5">
+      <ShareCustomizationButton />
+
       <Button
         variant="ghost"
         size="icon"
         onClick={onCopy}
-        aria-label="Copy preset code"
-        title="Copy preset code"
+        aria-label="Copy code"
+        title="Copy code"
       >
         <CopyStateIcon
           state={isCopied}
@@ -72,7 +72,7 @@ export function StyleActions({
       </Button>
 
       <InstallDialog
-        code={code}
+        code={command}
         trigger={
           <Button
             variant="ghost"
@@ -97,16 +97,17 @@ export function StyleActions({
 
       <Button
         variant="ghost"
-        size="icon"
-        aria-label="Open in shadcn/create"
-        title="Open in shadcn/create"
-        // biome-ignore lint/a11y/useAnchorContent: Button children become anchor content via Base UI render prop
-        render={<a href={shadcnCreateUrl} target="_blank" rel="noreferrer" />}
-      >
-        <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} />
-      </Button>
-
-      {likeSlot}
+        render={
+          <a
+            href={`/customize/${style}/og`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Preview OG Image"
+          >
+            <WallpaperIcon />
+          </a>
+        }
+      ></Button>
     </div>
   );
 }

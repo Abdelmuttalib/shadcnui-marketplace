@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { cn } from "@/utils/cn";
+import { cn } from "@/lib/utils";
 
 type TypographyFontSize =
   | "xs"
@@ -17,15 +17,12 @@ type TypographyFontSize =
   | "7xl";
 
 type TypographyFontWeight =
-  | "normal"
-  | "medium"
-  | "semibold"
-  | "bold"
-  | "extrabold";
+  "normal" | "medium" | "semibold" | "bold" | "extrabold";
 
 // extend type of props to include html attributes for the element
 interface TypographyProps
-  extends React.HTMLAttributes<HTMLElement>,
+  extends
+    React.HTMLAttributes<HTMLElement>,
     VariantProps<typeof typographyVariants> {
   as?: React.ElementType;
   variant?: `${TypographyFontSize}/${TypographyFontWeight}`;

@@ -9,7 +9,7 @@ export function StylesColorsNav() {
       {STYLES.map((style) => (
         <Link
           href={`#${style.name}-colors`}
-          className="bg-accent/50 border p-1 px-2 text-sm backdrop-blur-2xl"
+          className="bg-accent/20 rounded-md border p-1.5 px-2.5 text-sm backdrop-blur-xl"
         >
           <span className="capitalize">{style.name}</span> colors
         </Link>

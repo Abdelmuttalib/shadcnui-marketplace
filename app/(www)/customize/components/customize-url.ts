@@ -1,6 +1,6 @@
-import { DEFAULT_ACTIVE_EXAMPLE } from "@/hooks/use-style-store";
 import { CustomizeTheme } from "@/lib/customize-params";
 import { DEFAULT_BASE_NAME } from "@/registry/bases";
+import { DEFAULT_ACTIVE_EXAMPLE } from "@/registry/bases/base/shared/examples-config";
 import {
   DEFAULT_RADIUS,
   DEFAULT_THEME_PALETTE,

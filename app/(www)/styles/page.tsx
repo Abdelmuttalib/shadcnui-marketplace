@@ -1,7 +1,5 @@
 "use client";
 
-import { ExamplesTabsNav } from "@/components/draft";
-
 import { StylesPreviews } from "./components/styles-preview-cards";
 
 import { motion } from "framer-motion";
@@ -10,7 +8,7 @@ import { HalftoneBackground } from "@/components/landing/halftone-bg";
 import { SignatureMark } from "@/components/landing/signature-mark";
 
 import { LineFieldBackground } from "@/components/landing/line-field-bg";
-import { PageExampleSelect } from "@/components/common/page-example-select";
+import { ExampleSelectorInline } from "@/components/common/example-preview/example-selector";
 
 function StylesHero() {
   return (
@@ -22,20 +20,14 @@ function StylesHero() {
     >
       <div className="space-y-6">
         <div className="space-y-2">
-          <div className="flex items-center gap-1.5">
-            {/* <UsersIcon className="text-foreground/60 h-4 w-4" /> */}
-            <span className="text-foreground/60 text-sm">Styles</span>
-          </div>
           <h1 className="text-2xl leading-tight tracking-tight text-neutral-800 md:text-3xl xl:text-4xl dark:text-neutral-200">
             Styles
-            <br />
-            <span className="text-foreground/50"> & Design Systems.</span>
           </h1>
           {/* <p className="text-foreground/70 dark:text-foreground/50 max-w-[260px] text-sm leading-relaxed">
             Explore a collection of beautifully crafted shadcn/ui blocks.
           </p> */}
           <div className="relative w-full py-2">
-            <PageExampleSelect />
+            <ExampleSelectorInline />
           </div>
         </div>
       </div>
@@ -66,13 +58,8 @@ export default function StylesPageClient() {
               <div className="border-foreground/6 relative -mx-5 mb-5 overflow-hidden border-b px-5 sm:-mx-6 sm:px-6 lg:hidden">
                 <HalftoneBackground />
                 <div className="relative space-y-2 py-16">
-                  <div className="flex items-center gap-1.5">
-                    {/* <UsersIcon className="text-foreground/60 h-4 w-4" /> */}
-                    <span className="text-foreground/60 text-sm">Styles</span>
-                  </div>
                   <h1 className="text-2xl leading-tight tracking-tight text-neutral-800 md:text-3xl xl:text-4xl dark:text-neutral-200">
                     Styles{" "}
-                    <span className="text-foreground/50">& Design Systems</span>
                   </h1>
                   {/* <p className="text-foreground/70 dark:text-foreground/50 text-sm leading-relaxed">
                     Explore a collection of beautifully crafted shadcn/ui
@@ -80,7 +67,7 @@ export default function StylesPageClient() {
                   </p> */}
                 </div>
                 <div className="relative w-full py-2">
-                  <ExamplesTabsNav />
+                  <ExampleSelectorInline />
                 </div>
               </div>
 

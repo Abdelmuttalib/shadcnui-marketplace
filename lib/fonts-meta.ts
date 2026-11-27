@@ -25,6 +25,8 @@ import {
   Roboto_Slab,
   Source_Sans_3,
   Space_Grotesk,
+  Ubuntu,
+  Poppins,
 } from "next/font/google";
 
 import {
@@ -168,6 +170,18 @@ const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
 });
 
+const ubuntu = Ubuntu({
+  subsets: ["latin"],
+  variable: "--font-ubuntu",
+  weight: ["300", "400", "500", "700"],
+});
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-poppins",
+});
+
 const PREVIEW_FONTS = {
   geist: geistSans,
   inter,
@@ -195,6 +209,8 @@ const PREVIEW_FONTS = {
   "playfair-display": playfairDisplay,
   "eb-garamond": ebGaramond,
   "instrument-serif": instrumentSerif,
+  ubuntu,
+  poppins,
 } satisfies Record<FontName, PreviewFont>;
 
 function createFontOption(name: FontName) {

@@ -2,6 +2,12 @@
 
 import { DesignSystemTheme } from "@/components/common/design-system-theme";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  ThemeMode,
+  ThemePaletteName,
+  ThemeRadius,
+} from "@/registry/registry-palettes";
+import { StyleName } from "@/registry/styles";
 import dynamic from "next/dynamic";
 import * as React from "react";
 
@@ -94,15 +100,110 @@ interface ExampleRendererProps {
   style: ExampleStyle;
   name: ExampleName;
   palette?: string;
+  radius?: string;
+  theme?: ThemeMode;
 }
 
+function ExampleReadyMarker() {
+  React.useEffect(() => {
+    document.documentElement.dataset.exampleReady = "true";
+
+    return () => {
+      delete document.documentElement.dataset.exampleReady;
+    };
+  }, []);
+
+  return null;
+}
+
+// export function ExampleRenderer({
+//   style,
+//   name,
+//   palette,
+// }: ExampleRendererProps) {
+//   const Adapter = adapters[style];
+//   const Example = examples[name];
+
+//   return (
+//     <React.Suspense
+//       fallback={
+//         <Skeleton className="isolate min-h-[151px] w-full self-start rounded-2xl md:h-full md:max-h-full md:min-h-0 md:w-(--customizer-width)" />
+//       }
+//     >
+//       <Adapter palette={palette}>
+//         <>
+//           <ExampleReadyMarker />
+//           <Example />
+//         </>
+//       </Adapter>
+//     </React.Suspense>
+//   );
+// }
+
 export function ExampleRenderer({
-  style,
-  name,
-  palette,
+  style: initialStyle,
+  name: initialName,
+  palette: initialPalette,
+  radius: initialRadius,
+  theme: initialTheme,
 }: ExampleRendererProps) {
-  const Adapter = adapters[style];
-  const Example = examples[name];
+  // ONE source of truth for the entire iframe configuration.
+  const [config, setConfig] = React.useState({
+    style: initialStyle,
+    name: initialName,
+    palette: initialPalette,
+    radius: initialRadius,
+    theme: initialTheme,
+  });
+
+  React.useEffect(() => {
+    function handleMessage(event: MessageEvent) {
+      // Security checks.
+      if (event.origin !== window.location.origin) return;
+      if (event.source !== window.parent) return;
+
+      if (event.data?.type !== "PREVIEW_UPDATE") return;
+
+      const next = event.data.config;
+
+      if (!next || typeof next !== "object") return;
+
+      // Validate style and example.
+      const validStyle =
+        typeof next.style === "string" && Object.hasOwn(adapters, next.style);
+
+      const validExample =
+        typeof next.example === "string" &&
+        Object.hasOwn(examples, next.example);
+
+      if (!validStyle || !validExample) return;
+
+      // Update EVERYTHING together.
+      setConfig((current) => ({
+        style: next.style,
+        name: next.example,
+
+        // Preserve the current value if a property
+        // wasn't included in the incoming message.
+        palette: Object.hasOwn(next, "palette")
+          ? next.palette
+          : current.palette,
+
+        radius: Object.hasOwn(next, "radius") ? next.radius : current.radius,
+
+        theme: Object.hasOwn(next, "theme") ? next.theme : current.theme,
+      }));
+    }
+
+    window.addEventListener("message", handleMessage);
+
+    return () => {
+      window.removeEventListener("message", handleMessage);
+    };
+  }, []);
+
+  const Adapter = adapters[config.style];
+  const Example = examples[config.name];
 
   return (
     <React.Suspense
@@ -110,33 +211,54 @@ export function ExampleRenderer({
         <Skeleton className="isolate min-h-[151px] w-full self-start rounded-2xl md:h-full md:max-h-full md:min-h-0 md:w-(--customizer-width)" />
       }
     >
-      {/* <DesignSystemTheme style={style}> */}
-      <Adapter palette={palette}>
-        <Example />
+      <Adapter
+        key={config.style}
+        palette={config.palette}
+        radius={config.radius}
+        theme={config.theme}
+      >
+        <>
+          <ExampleReadyMarker />
+
+          <Example key={`${config.style}-${config.name}`} />
+        </>
       </Adapter>
-      {/* </DesignSystemTheme> */}
     </React.Suspense>
   );
 }
+
+// interface ExampleRendererProps {
+//   style: ExampleStyle;
+//   name: ExampleName;
+//   palette?: string;
+//   radius?: string;
+//   theme?: ThemeMode;
+// }
 
 export function ItemRenderer({
   style,
   name,
   palette,
+  name: initialName,
+  palette: initialPalette,
+  radius: initialRadius,
+  theme: initialTheme,
   children,
 }: {
-  style: ExampleStyle;
-  name?: ExampleName;
-  palette?: string;
+  style: StyleName;
+  name?: string;
+  palette?: ThemePaletteName;
+  radius?: ThemeRadius;
+  theme?: ThemeMode;
   children: React.ReactNode;
 }) {
   const Adapter = adapters[style];
 
   return (
     <React.Suspense fallback={null}>
-      <DesignSystemTheme style={style}>
-        <Adapter palette={palette}>{children}</Adapter>
-      </DesignSystemTheme>
+      <Adapter palette={palette} radius={initialRadius} theme={initialTheme}>
+        {children}
+      </Adapter>
     </React.Suspense>
   );
 }

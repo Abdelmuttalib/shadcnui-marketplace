@@ -31,7 +31,6 @@ export function SidebarNav({ className, items, ...props }: SidebarNavProps) {
           key={item.href}
           href={item.href}
           className={cn(
-            // @ts-expect-error: dynamic module export
             buttonVariants({ variant: "ghost" }),
             "justify-start border-t-2 border-transparent lg:border-t-0 lg:border-l-2",
             pathname === item.href

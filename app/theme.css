@@ -7,6 +7,12 @@
  * provides equivalent `animate-accordion-down/up` utilities.
  */
 @theme inline {
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+  --color-glass-highlight: var(--glass-highlight);
+  --color-glass-shadow: var(--glass-shadow·);
+  --color-ambient: var(--ambient);
+
   --color-libelle-background: var(--libelle-background);
   --color-libelle-foreground: var(--libelle-foreground);
   --color-libelle-card: var(--libelle-card);

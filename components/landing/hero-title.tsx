@@ -8,16 +8,17 @@ export function HeroTitle() {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="pointer-events-none relative z-[2] flex h-full w-full flex-col justify-center pt-16 pb-6"
+      className="pointer-events-none relative z-2 flex h-full w-full flex-col justify-center pt-16 pb-6"
     >
       <div>
-        <h1 className="pt-3 text-2xl leading-tight tracking-tight text-balance text-neutral-800 sm:pt-4 md:text-3xl xl:text-4xl dark:text-neutral-200">
-          shadcn/ui, reimagined across design systems.
+        <h1 className="text-foreground text-2xl leading-tight tracking-tight text-balance md:text-3xl lg:text-4xl xl:text-5xl">
+          shadcn/ui, <br /> <span className="tabular-nums">12</span> design
+          systems.
         </h1>
 
-        <p className="text-foreground/70 dark:text-foreground/60 pt-2 text-sm leading-relaxed">
+        {/* <p className="text-foreground/70 dark:text-foreground/60 pt-2 text-sm leading-relaxed">
           12 design systems. One familiar foundation.
-        </p>
+        </p> */}
 
         {/* CTA Buttons */}
         {/* <div className="pointer-events-auto flex flex-wrap items-center gap-2 pt-4 sm:gap-3 sm:pt-5">

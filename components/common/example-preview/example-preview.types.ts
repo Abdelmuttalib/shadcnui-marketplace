@@ -14,4 +14,6 @@ export interface ExamplePreviewProps {
   aspectRatio?: string;
 
   onLoad?: () => void;
+
+  rounded?: boolean;
 }

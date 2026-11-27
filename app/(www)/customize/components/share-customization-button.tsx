@@ -30,7 +30,7 @@ export function ShareCustomizationButton() {
   }
 
   return (
-    <Button variant="outline" size="sm" onClick={handleShare}>
+    <Button variant="ghost" size="sm" onClick={handleShare}>
       {copied ? "Copied!" : error ? "Couldn't copy" : "Share"}
     </Button>
   );

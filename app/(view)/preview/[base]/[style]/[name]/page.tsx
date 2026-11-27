@@ -9,7 +9,7 @@ import { siteConfig } from "@/lib/config";
 import { absoluteUrl } from "@/lib/utils";
 // import { Toaster as BaseToaster } from "@/registry/bases/base/ui/toast";
 import { type Base, BASES } from "@/registry/config";
-import { Style, STYLES, styles } from "@/registry/styles";
+import { Style, StyleName, STYLES, styles } from "@/registry/styles";
 import {
   getStyleFontClassname,
   getStyleVariablesPrefix,
@@ -125,7 +125,7 @@ export default async function BlockPage({
 }: {
   params: Promise<{
     base: string;
-    style: string;
+    style: StyleName;
     name: string;
   }>;
 }) {
@@ -146,13 +146,11 @@ export default async function BlockPage({
     return notFound();
   }
 
-  const prefix = getStyleVariablesPrefix(style.name as any);
-
   const styleFont = getStyleFontClassname(style.name as any);
 
   return (
     <div className={`bg-background relative ${styleFont}`}>
-      <ItemRenderer style={style.name as any}>
+      <ItemRenderer style={style.name}>
         <Component />
       </ItemRenderer>
       {/* <DesignSystemProvider>

@@ -7,7 +7,7 @@ import {
   type StyleColors,
 } from "@/lib/domain/preset-css";
 import type { PresetSort, PresetSource } from "@/lib/domain/source-labels";
-import { DEFAULT_STYLE, Style, STYLES } from "@/registry/styles";
+import { DEFAULT_STYLE, Style, StyleName, STYLES } from "@/registry/styles";
 
 const FEED_PAGE_SIZE = 24;
 const FEATURED_BRAND_SLUGS = ["vercel", "claude", "linear", "stripe"];
@@ -22,7 +22,9 @@ export type StyleWithColors = Style & {
   fonts: StyleFonts | null;
 };
 
-export function enrichStylesWithColors(items: Style[]): StyleWithColors[] {
+export function enrichStylesWithColors(
+  items: readonly Style[]
+): StyleWithColors[] {
   return items.map((s) => {
     const style = STYLES.find((st) => st.name === s.name);
     if (!style) return { ...s, colors: null, fonts: null };
@@ -47,13 +49,6 @@ export const listStylesWithColors = cache(
 
 // ---------- CRUD ----------
 
-export type ListFilters = {
-  source?: PresetSource;
-  sort?: PresetSort;
-  cursor?: string;
-  limit?: number;
-};
-
 export type PresetSummary = {
   id: string;
   code: string;
@@ -66,7 +61,7 @@ export type PresetSummary = {
 };
 
 type ListStylesResult = {
-  items: Style[];
+  items: readonly Style[];
   nextCursor: string | null;
 };
 
@@ -150,8 +145,8 @@ export const getAdjacentCodes = cache(
 
 export function getRandomStyleName(
   options: { exclude?: string; source?: PresetSource } = {}
-): string | null {
-  const stylesLength = STYLES.length;
+): StyleName | null {
+  const stylesLength: number = STYLES.length;
   if (stylesLength === 0) return null;
 
   let randomIndex = Math.floor(Math.random() * stylesLength);
