@@ -46,12 +46,6 @@ export function StyleOverview() {
     }
   }, [style, currentFont]);
 
-  // const currentStyle = getStyleByName(style);
-
-  console.log({
-    urlStyle: params.style,
-  });
-
   return (
     <Card>
       <CardContent className="style-lyra:gap-4 style-mira:gap-4 flex flex-col gap-6">

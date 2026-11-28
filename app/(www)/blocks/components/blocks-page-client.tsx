@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { blocksRegistry } from "@/config/blocks-registry";
@@ -17,8 +16,6 @@ export function BlocksPageClient() {
     count: blocksRegistry[block as BlockCategory].length,
   }));
 
-  const filteredBlocksData = blocksData;
-
   return (
     <div className="relative min-h-dvh pt-14 lg:pt-0">
       <div className="text-foreground relative">
@@ -28,12 +25,7 @@ export function BlocksPageClient() {
             <div className="hidden lg:block">
               <LineFieldBackground />
             </div>
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
-              className="relative flex w-full flex-col justify-center pt-6 pb-6 md:pt-10 lg:h-full lg:pb-0"
-            >
+            <div className="relative flex w-full flex-col justify-center pt-6 pb-6 md:pt-10 lg:h-full lg:pb-0">
               <div className="space-y-6">
                 <div className="space-y-2">
                   <div className="flex items-center gap-1.5">
@@ -51,7 +43,7 @@ export function BlocksPageClient() {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
 
           {/* Right side — Stats & platforms */}
@@ -60,10 +52,6 @@ export function BlocksPageClient() {
               {/* Mobile header */}
               <div className="border-foreground/6 relative -mx-5 mb-5 overflow-hidden border-b px-5 sm:-mx-6 sm:px-6 lg:hidden">
                 <div className="relative space-y-2 py-16">
-                  <div className="flex items-center gap-1.5">
-                    {/* <UsersIcon className="text-foreground/60 h-4 w-4" /> */}
-                    <span className="text-foreground/60 text-sm">Blocks</span>
-                  </div>
                   <h1 className="text-2xl leading-tight tracking-tight text-neutral-800 md:text-3xl xl:text-4xl dark:text-neutral-200">
                     Block{" "}
                     <span className="text-foreground/50">Collection.</span>
@@ -80,20 +68,16 @@ export function BlocksPageClient() {
                 <span className="bg-foreground/15 h-px flex-1" />
               </h2>
 
-              {filteredBlocksData.length > 0 ? (
+              {blocksData.length > 0 ? (
                 <div className="border-foreground/8 relative mb-2 grid grid-cols-1 overflow-hidden border md:grid-cols-2 2xl:grid-cols-3">
-                  {filteredBlocksData?.map((block, i) => (
+                  {blocksData?.map((block, i) => (
                     <>
                       <Link
                         key={block.name}
                         href={"href" in block ? block.href : "#"}
                         className="contents"
                       >
-                        <motion.div
-                          whileHover={{
-                            y: -2,
-                            transition: { duration: 0.2, ease: "easeOut" },
-                          }}
+                        <div
                           className={cn(
                             "group/card border-foreground/8 hover:bg-foreground/2 relative h-full min-h-[100px] p-4 transition-all duration-200 hover:z-10 hover:shadow-[inset_0_1px_0_0_rgba(128,128,128,0.1)] lg:p-5",
                             // Bottom border: all except last; 3-col last row starts at 6
@@ -154,7 +138,7 @@ export function BlocksPageClient() {
                               className="shadow-foreground/5 hidden border dark:block"
                             />
                           </div>
-                        </motion.div>
+                        </div>
                       </Link>
 
                       {/* + marks at grid intersections */}
