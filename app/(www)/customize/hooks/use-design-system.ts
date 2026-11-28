@@ -1,6 +1,6 @@
 "use client";
 
-import { useDesignSystemSearchParams } from "../../(create)/lib/search-params";
+import { useDesignSystemSearchParams } from "../../customize/lib/search-params";
 
 // Returns the canonical preset code derived from the current search params.
 export function usePresetCode() {

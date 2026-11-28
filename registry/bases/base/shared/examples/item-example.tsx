@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { IconPlaceholder } from "@/app/(www)/(create)/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,

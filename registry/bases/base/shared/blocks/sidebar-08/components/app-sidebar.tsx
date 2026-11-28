@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { IconPlaceholder } from "@/app/(www)/(create)/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import { NavMain } from "@/registry/bases/base/shared/blocks/sidebar-08/components/nav-main";
 import { NavProjects } from "@/registry/bases/base/shared/blocks/sidebar-08/components/nav-projects";
 import { NavSecondary } from "@/registry/bases/base/shared/blocks/sidebar-08/components/nav-secondary";

@@ -174,7 +174,7 @@ ExamplePreviewFrame.displayName = "ExamplePreviewFrame";
 
 // "use client";
 
-// import { useDesignSystemSearchParams } from "@/app/(www)/(create)/lib/search-params";
+// import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
 // import { ThemePaletteName } from "@/registry/registry-palettes";
 // import {
 //   forwardRef,

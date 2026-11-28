@@ -3,7 +3,7 @@
 import Link from "next/link";
 import * as React from "react";
 
-import { IconPlaceholder } from "@/app/(www)/(create)/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,

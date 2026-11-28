@@ -2,7 +2,7 @@
 
 import { type IconLibraryName } from "shadcn/icons";
 
-import { IconPlaceholder } from "@/app/(www)/(create)/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 
 import { useDesignSystem } from "../../../components/design-system-provider";
 

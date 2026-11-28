@@ -26,7 +26,7 @@ import { getStylePaletteCss } from "@/registry/styles-palette";
 import { StyleName } from "@/registry/styles";
 import { getResolvedTheme } from "@/lib/registry";
 import { useThemePaletteStore } from "@/lib/use-theme-palette-store";
-import { useDesignSystemSearchParams } from "@/app/(www)/(create)/lib/search-params";
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
 
 interface DesignSystemEnvironmentProps {
   children: ReactNode;

@@ -3,19 +3,19 @@
 import * as React from "react";
 import { useDesignSystemSearchParams } from "../lib/search-params";
 
-// import { CMD_K_FORWARD_TYPE } from "@/app/(www)/(create)/components/action-menu";
-// import { CreateDevtools } from "@/app/(www)/(create)/components/create-devtools";
-// import { DARK_MODE_FORWARD_TYPE } from "@/app/(www)/(create)/components/mode-switcher";
-// import { usePreviewOverrideValue } from "@/app/(www)/(create)/components/preview-override";
-// import { PreviewSwitcher } from "@/app/(www)/(create)/components/preview-switcher";
-// import { RANDOMIZE_FORWARD_TYPE } from "@/app/(www)/(create)/components/random-button";
-// import { sendToIframe } from "@/app/(www)/(create)/hooks/use-iframe-sync";
-// import { OPEN_PRESET_FORWARD_TYPE } from "@/app/(www)/(create)/hooks/use-open-preset";
-// import { RESET_FORWARD_TYPE } from "@/app/(www)/(create)/hooks/use-reset";
+// import { CMD_K_FORWARD_TYPE } from "@/app/(www)/customize/components/action-menu";
+// import { CreateDevtools } from "@/app/(www)/customize/components/create-devtools";
+// import { DARK_MODE_FORWARD_TYPE } from "@/app/(www)/customize/components/mode-switcher";
+// import { usePreviewOverrideValue } from "@/app/(www)/customize/components/preview-override";
+// import { PreviewSwitcher } from "@/app/(www)/customize/components/preview-switcher";
+// import { RANDOMIZE_FORWARD_TYPE } from "@/app/(www)/customize/components/random-button";
+// import { sendToIframe } from "@/app/(www)/customize/hooks/use-iframe-sync";
+// import { OPEN_PRESET_FORWARD_TYPE } from "@/app/(www)/customize/hooks/use-open-preset";
+// import { RESET_FORWARD_TYPE } from "@/app/(www)/customize/hooks/use-reset";
 // import {
 //   serializeDesignSystemSearchParams,
 //   useDesignSystemSearchParams,
-// } from "@/app/(www)/(create)/lib/search-params";
+// } from "@/app/(www)/customize/lib/search-params";
 
 // Hoisted — avoids recreating on every message event. (js-hoist-regexp)
 const MAC_REGEX = /Mac|iPhone|iPad|iPod/;

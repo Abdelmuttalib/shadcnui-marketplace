@@ -2,8 +2,8 @@
 
 import * as React from "react";
 
-import { FONTS } from "@/app/(www)/(create)/lib/fonts";
-import { useDesignSystemSearchParams } from "@/app/(www)/(create)/lib/search-params";
+import { FONTS } from "@/app/(www)/customize/lib/fonts";
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
 import { useDesignSystem } from "../../../components/design-system-provider";
 
 export function TypographySpecimen() {

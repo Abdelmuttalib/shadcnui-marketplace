@@ -17,7 +17,7 @@ import { pickRandomStyleNameAction } from "./random-preset-button";
 import {
   serializeDesignSystemSearchParams,
   useDesignSystemSearchParams,
-} from "@/app/(www)/(create)/lib/search-params";
+} from "@/app/(www)/customize/lib/search-params";
 import { StyleName } from "@/registry/styles";
 
 type Props = {

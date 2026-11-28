@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
 
-import { useDesignSystemSearchParams } from "@/app/(www)/(create)/lib/search-params";
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
 
 import { useDesignSystem } from "../../../components/design-system-provider";
 

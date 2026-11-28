@@ -33,7 +33,7 @@ import {
   type ThemeName,
 } from "@/registry/config";
 
-import { FONTS } from "@/app/(www)/(create)/lib/fonts";
+import { FONTS } from "@/app/(www)/customize/lib/fonts";
 
 import {
   PALETTES_KEYS,
@@ -301,7 +301,7 @@ export function useDesignSystemSearchParams(options: Options = {}) {
 //   type ThemeName,
 // } from "@/registry/config";
 
-// import { FONTS } from "@/app/(www)/(create)/lib/fonts";
+// import { FONTS } from "@/app/(www)/customize/lib/fonts";
 
 // import {
 //   DEFAULT_RADIUS,
@@ -587,9 +587,9 @@ export function useDesignSystemSearchParams(options: Options = {}) {
 //   type StyleName,
 //   type ThemeName,
 // } from "@/registry/config";
-// import { FONTS } from "@/app/(www)/(create)/lib/fonts";
-// import { getPresetCode } from "@/app/(www)/(create)/lib/preset-code";
-// import { resolvePresetOverrides } from "@/app/(www)/(create)/lib/preset-query";
+// import { FONTS } from "@/app/(www)/customize/lib/fonts";
+// import { getPresetCode } from "@/app/(www)/customize/lib/preset-code";
+// import { resolvePresetOverrides } from "@/app/(www)/customize/lib/preset-query";
 
 // const designSystemSearchParams = {
 //   preset: parseAsString.withDefault("b0"),

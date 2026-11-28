@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { useDesignSystemSearchParams } from "@/app/(www)/(create)/lib/search-params";
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
 
 import { useDesignSystem } from "../../../components/design-system-provider";
 import { getStyleByName } from "@/lib/services/presets";

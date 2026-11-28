@@ -18,7 +18,7 @@ import { copyTriggerAtom } from "@/lib/atoms/preset-ui";
 import { WallpaperIcon } from "lucide-react";
 import { useInstallCommand } from "@/hooks/use-install-command";
 import { ShareCustomizationButton } from "@/app/(www)/customize/components/share-customization-button";
-import { useDesignSystemSearchParams } from "@/app/(www)/(create)/lib/search-params";
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
 
 export function StyleActions() {
   const [params] = useDesignSystemSearchParams();

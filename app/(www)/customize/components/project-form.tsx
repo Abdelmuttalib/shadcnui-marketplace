@@ -48,14 +48,14 @@ import { usePresetCode } from "../hooks/use-design-system";
 // import {
 //   useDesignSystemSearchParams,
 //   type DesignSystemSearchParams,
-// } from "@/app/(app)/(create)/lib/search-params"
+// } from "@/app/(app)/customize/lib/search-params"
 import {
   getFramework,
   getTemplateValue,
   NO_MONOREPO_FRAMEWORKS,
   TEMPLATES,
 } from "../lib/templates";
-import { useDesignSystemSearchParams } from "../../(create)/lib/search-params";
+import { useDesignSystemSearchParams } from "../../customize/lib/search-params";
 import { CheckIcon } from "lucide-react";
 import { CodeBlockCommand } from "@/components/common/code-block-command";
 import { useInstallCommand } from "@/hooks/use-install-command";

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { IconPlaceholder } from "@/app/(www)/(create)/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import { Calendars } from "@/registry/bases/base/shared/blocks/sidebar-15/components/calendars";
 import { DatePicker } from "@/registry/bases/base/shared/blocks/sidebar-15/components/date-picker";
 import { NavUser } from "@/registry/bases/base/shared/blocks/sidebar-15/components/nav-user";

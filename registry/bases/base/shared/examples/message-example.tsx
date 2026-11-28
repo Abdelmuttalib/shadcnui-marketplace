@@ -1,6 +1,6 @@
 import type { UIMessage } from "ai";
 
-import { IconPlaceholder } from "@/app/(www)/(create)/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import { type MessagePartRenderProps } from "@/components/message-parts";
 import { createChat } from "@/lib/ai";
 import {

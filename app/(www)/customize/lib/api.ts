@@ -5,7 +5,7 @@ import { registryItemSchema } from "shadcn/schema";
 import {
   ALLOWED_ITEM_TYPES,
   EXCLUDED_ITEMS,
-} from "@/app/(www)/(create)/lib/constants";
+} from "@/app/(www)/customize/lib/constants";
 import { type BaseName, BASES, getThemesForBaseColor } from "@/registry/config";
 import { DEFAULT_STYLE, Style } from "@/registry/styles";
 

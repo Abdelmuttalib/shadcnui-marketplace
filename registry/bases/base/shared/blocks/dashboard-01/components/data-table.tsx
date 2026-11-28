@@ -42,7 +42,7 @@ import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
 import { toast } from "sonner";
 import { z } from "zod";
 
-import { IconPlaceholder } from "@/app/(www)/(create)/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import { useIsMobile } from "@/registry/bases/base/styles/default/hooks/use-mobile";
 import { Badge } from "@/registry/bases/base/styles/default/ui/badge";
 import { Button } from "@/registry/bases/base/styles/default/ui/button";

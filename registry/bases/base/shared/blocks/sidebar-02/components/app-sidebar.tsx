@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { IconPlaceholder } from "@/app/(www)/(create)/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import { SearchForm } from "@/registry/bases/base/shared/blocks/sidebar-02/components/search-form";
 import { VersionSwitcher } from "@/registry/bases/base/shared/blocks/sidebar-02/components/version-switcher";
 

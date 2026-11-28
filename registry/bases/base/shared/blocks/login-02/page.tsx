@@ -1,6 +1,6 @@
 "use client";
 
-import { IconPlaceholder } from "@/app/(www)/(create)/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import { LoginForm } from "@/registry/bases/base/shared/blocks/login-02/components/login-form";
 
 export default function LoginPage() {

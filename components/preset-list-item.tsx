@@ -4,7 +4,7 @@ import React, { memo, useCallback, useMemo, useState } from "react";
 
 import type { StyleWithColors } from "@/lib/services/presets";
 import { cn } from "@/lib/utils";
-import { useDesignSystemSearchParams } from "@/app/(www)/(create)/lib/search-params";
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
 
 type Props = {
   style: StyleWithColors;

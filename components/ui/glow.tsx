@@ -4,7 +4,7 @@ import React from "react";
 import { cn } from "@/lib/utils";
 import { getStyleByName } from "@/lib/services/presets";
 import { StyleName } from "@/registry/styles";
-import { useDesignSystemSearchParams } from "@/app/(www)/(create)/lib/search-params";
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
 
 const glowVariants = cva("absolute w-full", {
   variants: {

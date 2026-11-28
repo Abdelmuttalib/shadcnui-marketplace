@@ -11,7 +11,7 @@ import {
 
 import { getDefaultPaletteForStyle } from "@/registry/styles-palette";
 
-import { useDesignSystemSearchParams } from "@/app/(www)/(create)/lib/search-params";
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
 
 type ThemePaletteState = {
   activePalette: ThemePaletteName | null;

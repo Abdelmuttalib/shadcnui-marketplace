@@ -3,7 +3,7 @@
 import { useChat } from "@ai-sdk/react";
 import * as React from "react";
 
-import { IconPlaceholder } from "@/app/(www)/(create)/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import { createChat, getMessageText } from "@/lib/ai";
 import {
   Example,

@@ -1,6 +1,6 @@
 "use client";
 
-import { IconPlaceholder } from "@/app/(www)/(create)/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import { SearchForm } from "@/registry/bases/base/shared/blocks/sidebar-16/components/search-form";
 import { useDesignSystem } from "../../../components/design-system-provider";
 

@@ -9,7 +9,7 @@ import {
 } from "ai";
 import * as React from "react";
 
-import { IconPlaceholder } from "@/app/(www)/(create)/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import { createChat } from "@/lib/ai";
 import {
   Example,

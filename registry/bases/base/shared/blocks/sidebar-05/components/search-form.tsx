@@ -1,6 +1,6 @@
 "use client";
 
-import { IconPlaceholder } from "@/app/(www)/(create)/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import { Label } from "@/registry/bases/base/styles/default/ui/label";
 
 import { useDesignSystem } from "../../../components/design-system-provider";

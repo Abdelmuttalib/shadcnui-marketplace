@@ -82,7 +82,7 @@ export function ThemePaletteSelect() {
 
 import { PALETTES } from "@/registry/registry-palettes";
 
-import { useDesignSystemSearchParams } from "@/app/(www)/(create)/lib/search-params";
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
 import { getDefaultPaletteForStyle } from "@/registry/styles-palette";
 
 export function PaletteSelectorInline() {

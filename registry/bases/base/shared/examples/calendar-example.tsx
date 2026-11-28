@@ -5,7 +5,7 @@ import * as React from "react";
 import { type DateRange } from "react-day-picker";
 import { es } from "react-day-picker/locale";
 
-import { IconPlaceholder } from "@/app/(www)/(create)/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,

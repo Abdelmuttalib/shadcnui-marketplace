@@ -5,7 +5,7 @@ import { useTheme } from "next-themes";
 import { cn } from "cn";
 
 import { ExamplePreviewFrame } from "./example-preview-frame";
-import { useDesignSystemSearchParams } from "@/app/(www)/(create)/lib/search-params";
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
 
 import type { ExamplePreviewProps } from "./example-preview.types";
 import { DEFAULT_STYLE } from "@/registry/styles";

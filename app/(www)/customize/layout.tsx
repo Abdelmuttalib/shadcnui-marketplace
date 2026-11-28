@@ -4,8 +4,6 @@ import { PresetSidebar } from "@/components/preset-sidebar";
 // import { PreviewSurface } from "@/components/preview-surface";
 import { listStylesWithColors } from "@/lib/services/presets";
 import { PreviewSurface } from "@/components/preview-surface";
-import { CustomizeUrlSync } from "./components/customize-url-sync";
-import { InstallDialog } from "./components/install-dialog";
 
 export default async function CustomizeLayout({
   children,
@@ -16,10 +14,6 @@ export default async function CustomizeLayout({
 
   return (
     <>
-      <Suspense fallback={null}>
-        <CustomizeUrlSync />
-      </Suspense>
-
       <div className="flex h-full min-h-0 flex-1 flex-col">
         {/* mt-(--landing-topbar-height) */}
         <div className="mt-(--landing-topbar-height) flex min-h-0 flex-1 lg:mt-auto">

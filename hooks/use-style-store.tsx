@@ -9,7 +9,7 @@ import type { ExampleName } from "@/registry/bases/base/shared/example-renderer"
 
 import { DEFAULT_ACTIVE_EXAMPLE } from "@/registry/bases/base/shared/examples-config";
 
-import { useDesignSystemSearchParams } from "@/app/(www)/(create)/lib/search-params";
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
 import { EXAMPLES } from "@/registry/bases/base/shared/examples-registry";
 
 export type PageExampleType = ExampleName;

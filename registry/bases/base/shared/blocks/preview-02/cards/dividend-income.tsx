@@ -2,8 +2,8 @@
 
 import { Bar, BarChart, XAxis } from "recharts";
 
-import { useDesignSystemSearchParams } from "@/app/(www)/(create)/lib/search-params";
-import { IconPlaceholder } from "@/app/(www)/(create)/components/icon-placeholder";
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 
 import { useDesignSystem } from "../../../components/design-system-provider";
 

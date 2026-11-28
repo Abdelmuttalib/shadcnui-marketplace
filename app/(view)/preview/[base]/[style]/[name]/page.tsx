@@ -3,7 +3,7 @@ import { type Metadata } from "next";
 import { notFound } from "next/navigation";
 import * as React from "react";
 
-import { getBaseComponent, getBaseItem } from "@/app/(www)/(create)/lib/api";
+import { getBaseComponent, getBaseItem } from "@/app/(www)/customize/lib/api";
 import { TailwindIndicator } from "@/components/tailwind-indicator";
 import { siteConfig } from "@/lib/config";
 import { absoluteUrl } from "@/lib/utils";
