@@ -9,7 +9,7 @@ export const size = {
 
 export const contentType = "image/png";
 
-export default async function OgImage() {
+export default function OgImage() {
   return <div>style og image</div>;
   // return renderStyleOgImage(style, "default");
 }
