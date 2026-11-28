@@ -9,7 +9,6 @@ export function SignatureMark({ compact = false }: { compact?: boolean }) {
       {compact ? (
         <span className="text-[10px]">
           © {new Date().getFullYear()} {siteConfig.name}.
-          {/* Better Auth Inc. */}
         </span>
       ) : (
         <div className="flex items-center gap-3">

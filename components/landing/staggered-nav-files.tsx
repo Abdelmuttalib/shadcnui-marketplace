@@ -392,8 +392,8 @@ export function StaggeredNavFiles() {
           "fixed top-0 right-0 left-0 z-101",
           "flex h-(--landing-topbar-height) items-center justify-between",
           "border-border border-b",
-          "bg-background/95 backdrop-blur-2xl",
-          "shadow-foreground/[0.03] shadow-sm",
+          "bg-background/95 backdrop-blur-xl",
+          "shadow-foreground/3 shadow-sm",
           "lg:hidden"
         )}
       >
@@ -418,7 +418,7 @@ export function StaggeredNavFiles() {
               "[&_button]:text-muted-foreground"
             )}
           >
-            <ThemeToggle />
+            <ThemeToggle className="size-full" />
           </div>
 
           {/* Menu trigger */}
@@ -437,8 +437,8 @@ export function StaggeredNavFiles() {
             }}
             className={cn(
               "flex size-9 items-center justify-center",
+              "rounded-md",
               "text-foreground",
-              "shadow-sm transition-all duration-200",
               "hover:bg-accent hover:text-accent-foreground",
               "focus-visible:ring-ring focus-visible:ring-1 focus-visible:outline-none"
             )}

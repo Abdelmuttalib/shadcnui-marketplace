@@ -56,7 +56,6 @@ export default function StylesPageClient() {
             <div className="space-y-8 px-5 lg:p-8">
               {/* Mobile header */}
               <div className="border-foreground/6 relative -mx-5 mb-5 overflow-hidden border-b px-5 sm:-mx-6 sm:px-6 lg:hidden">
-                <HalftoneBackground />
                 <div className="relative space-y-2 py-16">
                   <h1 className="text-2xl leading-tight tracking-tight text-neutral-800 md:text-3xl xl:text-4xl dark:text-neutral-200">
                     Styles{" "}

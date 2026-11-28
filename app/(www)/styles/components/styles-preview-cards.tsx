@@ -47,7 +47,7 @@ export function StylesPreviews({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-6 xl:gap-y-20",
+        "grid grid-cols-1 gap-12 md:grid-cols-2 lg:gap-6 xl:gap-y-20",
         className
       )}
     >
@@ -78,7 +78,9 @@ export function StylesPreviews({ className }: { className?: string }) {
                       className="tracking-tight capitalize"
                     >
                       {style.name}{" "}
-                      <span className="text-2xl font-normal italic">Style</span>
+                      <span className="hidden text-base font-normal italic sm:inline md:text-lg xl:text-2xl">
+                        Style
+                      </span>
                     </Typography>{" "}
                     <Link
                       href={`/styles/${style.name}`}
@@ -96,7 +98,7 @@ export function StylesPreviews({ className }: { className?: string }) {
                     <div className="inline-flex items-center gap-2">
                       <StyleCssWrapper
                         key={style.name + index}
-                        className="inline-flex"
+                        className="hidden sm:inline-flex"
                       >
                         <RichBadge
                           variant="neutral"
@@ -110,7 +112,7 @@ export function StylesPreviews({ className }: { className?: string }) {
                         {mainPaletteColorsKeys.map((color, index) => (
                           <div
                             key={`light-${color}`}
-                            className={cn("size-6 xl:w-7", {
+                            className={cn("size-5 sm:size-6 xl:w-7", {
                               "rounded-l-none": index === 0,
                               "rounded-r-none":
                                 index === mainPaletteColorsKeys.length - 1,

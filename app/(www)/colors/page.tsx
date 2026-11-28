@@ -48,10 +48,6 @@ export default function ColorsPageClient() {
               {/* Mobile header */}
               <div className="border-foreground/6 relative -mx-5 mb-5 overflow-hidden border-b px-5 sm:-mx-6 sm:px-6 lg:hidden">
                 <div className="relative space-y-2 py-16">
-                  <div className="flex items-center gap-1.5">
-                    {/* <UsersIcon className="text-foreground/60 h-4 w-4" /> */}
-                    <span className="text-foreground/60 text-sm">Colors</span>
-                  </div>
                   <h1 className="text-2xl leading-tight tracking-tight text-neutral-800 md:text-3xl xl:text-4xl dark:text-neutral-200">
                     Colors{" "}
                     {/* <span className="text-foreground/50">& Design Systems</span> */}
