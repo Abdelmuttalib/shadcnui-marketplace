@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getStyleFontClassname } from "@/registry/styles-components";
 import { StyleWithColors } from "@/lib/services/presets";
-import { getStyleFontFamilies } from "../[style]/_og-fonts";
+import { getStyleFontFamilies } from "../_og-fonts";
 
 interface StylePreviewTemplateProps {
   title: string;

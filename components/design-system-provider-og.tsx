@@ -1,7 +1,7 @@
 import type * as React from "react";
 import type { PresetConfig } from "shadcn/preset";
 import type { BuiltTheme } from "@/lib/domain/preset-css";
-import { flattenHexVars } from "@/app/(www)/customize/[style]/_og-colors";
+import { flattenHexVars } from "@/app/(www)/customize/_og-colors";
 
 type Props = {
   preset: PresetConfig;

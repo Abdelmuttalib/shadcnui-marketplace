@@ -2,15 +2,15 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-import { OgGrain } from "@/app/(www)/customize/[style]/_og-components";
+import { OgGrain } from "@/app/(www)/customize/_og-components";
 import { ImageResponse } from "next/og";
 
 import { getStyleByName } from "@/lib/services/presets";
-import { getStylePalette } from "@/app/(www)/customize/[style]/_og-colors";
+import { getStylePalette } from "@/app/(www)/customize/_og-colors";
 import {
   getStyleFontFamilies,
   loadStyleFonts,
-} from "@/app/(www)/customize/[style]/_og-fonts";
+} from "@/app/(www)/customize/_og-fonts";
 import { siteConfig } from "@/config/site-config";
 import { getOptimizedScreenshot } from "./optimize-screenshot";
 

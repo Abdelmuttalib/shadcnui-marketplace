@@ -1,5 +1,3 @@
-import React from "react";
-
 interface OgGlowProps {
   color?: string;
   secondaryColor?: string;
