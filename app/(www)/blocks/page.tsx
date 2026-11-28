@@ -51,7 +51,7 @@ function CommunityHero() {
   );
 }
 
-export function BlocksPageClient() {
+function BlocksPageClient() {
   const [searchTerm, setSearchTerm] = useState("");
 
   const blocksData = Object.keys(blocksRegistry).map((block) => ({
