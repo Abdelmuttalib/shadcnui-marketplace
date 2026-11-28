@@ -1,5 +1,3 @@
-import { renderStyleOgImage } from "@/lib/og/render-style-og";
-
 export const runtime = "nodejs";
 
 export const alt = "Design system style preview";
@@ -11,14 +9,9 @@ export const size = {
 
 export const contentType = "image/png";
 
-export default async function OgImage({
-  params,
-}: {
-  params: Promise<{ style: string }>;
-}) {
-  const { style } = await params;
-
-  return renderStyleOgImage(style, "default");
+export default async function OgImage() {
+  return <div>style og image</div>;
+  // return renderStyleOgImage(style, "default");
 }
 
 // import { ImageResponse } from "next/og";
