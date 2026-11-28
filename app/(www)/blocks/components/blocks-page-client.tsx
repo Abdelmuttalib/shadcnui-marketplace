@@ -2,50 +2,14 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { useState } from "react";
-import Footer from "@/components/landing/footer";
-import { SignatureMark } from "@/components/landing/signature-mark";
 import { cn } from "@/lib/utils";
 import { blocksRegistry } from "@/config/blocks-registry";
 import { BlockCategory } from "@/registry/registry-blocks";
 import Image from "next/image";
 
-import { SearchIcon } from "lucide-react";
-
-import { Input } from "@/components/ui/input";
 import { LineFieldBackground } from "@/components/landing/line-field-bg";
 
-function CommunityHero() {
-  return (
-    <motion.div
-      initial={false}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className="relative flex w-full flex-col justify-center pt-6 pb-6 md:pt-10 lg:h-full lg:pb-0"
-    >
-      <div className="space-y-6">
-        <div className="space-y-2">
-          <div className="flex items-center gap-1.5">
-            {/* <UsersIcon className="text-foreground/60 h-4 w-4" /> */}
-            <span className="text-foreground/60 text-sm">Blocks</span>
-          </div>
-          <h1 className="text-2xl leading-tight tracking-tight text-neutral-800 md:text-3xl xl:text-4xl dark:text-neutral-200">
-            Block
-            <br />
-            <span className="text-foreground/50">Collection.</span>
-          </h1>
-          <p className="text-foreground/70 dark:text-foreground/50 max-w-[260px] text-sm leading-relaxed">
-            Explore a collection of beautifully crafted shadcn/ui blocks.
-          </p>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
 export function BlocksPageClient() {
-  const [searchTerm, setSearchTerm] = useState("");
-
   const blocksData = Object.keys(blocksRegistry).map((block) => ({
     name: block.replace("-", " "),
     href: `/blocks/${block}`,
@@ -53,9 +17,7 @@ export function BlocksPageClient() {
     count: blocksRegistry[block as BlockCategory].length,
   }));
 
-  const filteredBlocksData = blocksData.filter((block) =>
-    block.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filteredBlocksData = blocksData;
 
   return (
     <div className="relative min-h-dvh pt-14 lg:pt-0">
@@ -66,10 +28,30 @@ export function BlocksPageClient() {
             <div className="hidden lg:block">
               <LineFieldBackground />
             </div>
-            <CommunityHero />
-            <div className="absolute right-6 bottom-4 left-10 z-3">
-              <SignatureMark compact />
-            </div>
+            <motion.div
+              initial={false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+              className="relative flex w-full flex-col justify-center pt-6 pb-6 md:pt-10 lg:h-full lg:pb-0"
+            >
+              <div className="space-y-6">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-1.5">
+                    {/* <UsersIcon className="text-foreground/60 h-4 w-4" /> */}
+                    <span className="text-foreground/60 text-sm">Blocks</span>
+                  </div>
+                  <h1 className="text-2xl leading-tight tracking-tight text-neutral-800 md:text-3xl xl:text-4xl dark:text-neutral-200">
+                    Block
+                    <br />
+                    <span className="text-foreground/50">Collection.</span>
+                  </h1>
+                  <p className="text-foreground/70 dark:text-foreground/50 max-w-[260px] text-sm leading-relaxed">
+                    Explore a collection of beautifully crafted shadcn/ui
+                    blocks.
+                  </p>
+                </div>
+              </div>
+            </motion.div>
           </div>
 
           {/* Right side — Stats & platforms */}
@@ -97,59 +79,6 @@ export function BlocksPageClient() {
                 Blocks
                 <span className="bg-foreground/15 h-px flex-1" />
               </h2>
-
-              {/* Section: Statistics */}
-              {/* <motion.div
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: 0.05 }}
-              >
-                <p className="text-foreground/60 mb-5 font-mono text-[10px] tracking-widest uppercase">
-                  # In Numbers
-                </p>
-
-                <div className="grid grid-cols-2 gap-0">
-                  <StatCard
-                    icon={DownloadIcon}
-                    label="NPM Downloads"
-                    value={stats.npmDownloads}
-                    subtext="/ week"
-                    index={0}
-                  />
-                  <StatCard
-                    icon={StarIcon}
-                    label="GitHub Stars"
-                    value={stats.githubStars}
-                    subtext="stars"
-                    index={1}
-                  />
-                  <StatCard
-                    icon={UsersIcon}
-                    label="Contributors"
-                    value={stats.contributors}
-                    subtext="people"
-                    index={2}
-                  />
-                  <StatCard
-                    icon={DiscordIcon}
-                    label="Discord Members"
-                    value={stats.discordMembers}
-                    subtext="members"
-                    index={3}
-                  />
-                </div>
-              </motion.div> */}
-
-              <div className="relative w-full py-2 xl:max-w-md">
-                <SearchIcon className="text-muted-foreground absolute top-1/2 left-2.5 size-4 -translate-y-1/2 transform" />
-                <Input
-                  type="search"
-                  placeholder="Search block categories..."
-                  className="w-full py-2 pr-4 pl-8"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
-              </div>
 
               {filteredBlocksData.length > 0 ? (
                 <div className="border-foreground/8 relative mb-2 grid grid-cols-1 overflow-hidden border md:grid-cols-2 2xl:grid-cols-3">
@@ -249,9 +178,6 @@ export function BlocksPageClient() {
                   <p>0 Categories found</p>
                 </div>
               )}
-            </div>
-            <div className="lg:hidden">
-              <Footer />
             </div>
           </div>
         </div>
