@@ -1,17 +1,19 @@
 "use client";
 
 import { StylePageExamplePreview } from "@/components/views/styles/style-page-example-preview";
-import { pageExampleTypes, Style } from "@/hooks/use-style-store";
+import { pageExampleTypes } from "@/hooks/use-style-store";
+import { EXAMPLES } from "@/registry/bases/base/shared/examples-registry";
+import { StyleName } from "@/registry/styles";
 
-export function StylePageExamples({ style = "carbon" }: { style?: Style }) {
+export function StylePageExamples({ style = "carbon" }: { style?: StyleName }) {
   return (
     <>
-      {pageExampleTypes.map((pageExampleType) => (
+      {EXAMPLES.map((example) => (
         <StylePageExamplePreview
-          key={`carbon-style-page-example-type-${pageExampleType}`}
-          id="dashboard"
+          key={`${style}-style-page-example-type-${example}`}
+          id={example}
           styleProp={style}
-          pageExampleTypeProp={pageExampleType}
+          activeExample={example as any}
           hideBadge={true}
           // className="w-[70vw] max-w-[70vw]"
         />

@@ -4,7 +4,7 @@ import { Dialog, Transition } from "@headlessui/react";
 import type { ClassValue } from "clsx";
 import React, { Fragment } from "react";
 
-import { cn } from "@/utils/cn";
+import { cn } from "@/lib/utils";
 
 import { Button } from "./button";
 import { Typography } from "./typography";
@@ -105,7 +105,7 @@ const DialogTitle: React.FC<DialogTitleProps> = ({
 }) => (
   <Dialog.Title
     as={as}
-    className={cn("text-lg font-medium leading-6 text-foreground", className)}
+    className={cn("text-foreground text-lg leading-6 font-medium", className)}
     {...props}
   />
 );
@@ -122,7 +122,7 @@ const DialogContent = React.forwardRef<
   <Dialog.Panel
     ref={ref}
     className={cn(
-      "relative w-full max-w-md transform overflow-hidden rounded-lg bg-background p-6 text-left align-middle shadow-xl transition-all",
+      "bg-background relative w-full max-w-md transform overflow-hidden rounded-lg p-6 text-left align-middle shadow-xl transition-all",
       className
     )}
     {...props}
@@ -212,7 +212,7 @@ export default function CustomDialog({
             <Button
               size="icon-sm"
               variant="outline"
-              className="absolute right-2 top-2 h-7 w-7"
+              className="absolute top-2 right-2 h-7 w-7"
               onClick={onClose}
             >
               <svg

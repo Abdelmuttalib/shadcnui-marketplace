@@ -1,374 +1,116 @@
-import { PageContainer } from "@/components/common/page-container";
-import { PageExampleSelect } from "@/components/common/page-example-select";
-import { PageSubTitle, PageTitle } from "@/components/common/page-header";
-import { ShowcaseStylePageExamplePreview } from "@/components/common/showcase-style-page-example-preview";
-import { StringCode } from "@/components/common/string-code";
-import { StyleGradientBackgroundColorComponent } from "@/components/common/style-background-color-component";
-import { StyleHeroUI } from "@/components/common/style-hero-ui";
-import { StyleSelect } from "@/components/common/style-select";
-import {
-  ThemePaletteReset,
-  ThemePaletteSelect,
-} from "@/components/common/theme-palette-select";
-import { StyleFontWrapper } from "@/components/style-font-wrapper";
-import { StylePaletteCommand } from "@/components/style-palette-command";
-import { Typography } from "@/components/ui/typography";
-import { StylesPreview } from "@/components/views/home/styles-preview";
+import { HeroReadMe } from "@/components/landing/hero-readme";
+import { HeroTitle } from "@/components/landing/hero-title";
+import { SignatureMark } from "@/components/landing/signature-mark";
+import { siteConfig } from "@/config/site-config";
 import { cn } from "@/lib/utils";
 
-export default function Home() {
+export default async function HomePage() {
   return (
-    <>
-      <div className="flex min-h-screen flex-col">
-        <main>
-          <div
-            className={cn(
-              "relative min-h-screen w-full overflow-x-hidden pb-56"
-            )}
-          >
-            <StyleGradientBackgroundColorComponent className="absolute inset-0 w-full" />
+    <div id="hero" className="relative pt-[45px] lg:pt-0">
+      <div className="text-foreground relative isolate" data-v="1">
+        {/* <div className="pointer-events-none absolute inset-0 z-1 flex h-full min-h-screen w-full">
+          {[...Array.from({ length: 30 })].map((s, idx) => {
+            const d = idx;
+            return (
+              <div className="bg-background/7 h-full w-full border-s border-white/[0.07] backdrop-blur-3xl"></div>
+            );
+          })}
+        </div> */}
 
-            <PageContainer>
-              <div className="relative grid w-full grid-cols-1 pt-16 sm:pt-20 xl:pt-28">
-                <Typography
-                  as={"h1"}
-                  variant="6xl/semibold"
-                  className="z-10 col-start-1 row-start-1 font-[490] tracking-tighter xl:max-w-[36rem]"
-                >
-                  shadcn ui marketplace
-                </Typography>
+        {/* <div className="absolute inset-0 -z-10 h-full w-full items-center px-5 py-24 [background:radial-gradient(125%_125%_at_50%_10%,#000_40%,#63e_100%)]"></div> */}
 
-                <Typography
-                  as="p"
-                  variant="lg/normal"
-                  className="z-10 col-start-1 row-start-2 mt-4 max-w-xl text-muted-foreground"
-                >
-                  Discover the best shadcn ui kits and styles for modern web
-                  interfaces.
-                </Typography>
-                <div className="z-10 col-start-1 row-start-3 mt-6 flex w-fit flex-col gap-y-4 rounded-lg p-0.5 sm:gap-x-4 sm:gap-y-4">
-                  <StyleSelect />
-                  {/* <div className="flex flex-col gap-2 md:flex-row">
-                    <Button>Get Started</Button>
-                    <Button variant={"secondary"}>See Previews</Button>
-                  </div> */}
-                </div>
-                {/* pointer-events-none  */}
-                <StyleFontWrapper className="col-start-1 row-start-5 flex md:row-span-3 md:row-start-3 lg:row-span-4 lg:row-start-2 xl:row-span-5 xl:row-start-1 xl:justify-end">
-                  <StyleHeroUI />
-                </StyleFontWrapper>
-              </div>
-            </PageContainer>
+        <div className="z-2 mx-auto flex flex-col">
+          {/* Left side — Hero title */}
+          <div className="w-full px-5 sm:px-6">
+            <HeroTitle />
+            {/* <div className="absolute right-5 bottom-4 left-5 z-3 hidden lg:right-3 lg:left-7 lg:block">
+              <SignatureMark compact />
+            </div> */}
           </div>
 
-          {/* <LandingPageSection sectionId="features">
-            <FeaturesSection />
-          </LandingPageSection> */}
+          {/* Right side — Sign in */}
+          <div className="w-full">
+            <div className="flex items-start justify-center">
+              <HeroReadMe />
+            </div>
+          </div>
 
-          {/* <LandingPageSection
-            sectionId="shadcn-ui-styles"
-            className="flex flex-col gap-8"
-          >
-            <PageContainer>
-              <div className="space-y-4">
-                <PageTitle>
-                  <span className="lowercase">A Marketplace for shadcn ui</span>
-                  <br />
-                  <span className="flex w-fit gap-4 divide-x-2 rounded-lg border bg-accent/10">
-                    <span className="decoration p-4 capitalize italic text-foreground underline decoration-blue-500 underline-offset-4">
-                      Styles
-                    </span>{" "}
-                    <span className="decoration p-4 capitalize italic text-foreground underline decoration-orange-500 underline-offset-4">
-                      Palletes
-                    </span>{" "}
-                    <span className="decoration p-4 capitalize italic text-foreground underline decoration-emerald-500 underline-offset-4">
-                      Blocks
-                    </span>
-                  </span>
-                </PageTitle>
-              </div>
-            </PageContainer>
-          </LandingPageSection> */}
+          <div className="mt-10 pb-30">
+            {" "}
+            <div className="relative space-y-6">
+              <div className="flex items-center justify-center gap-2">
+                <a
+                  href={siteConfig.githubLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    "flex flex-row rounded-full p-2 sm:items-center sm:px-3",
+                    "border",
+                    "dark:border-white/50",
+                    "bg-white/35 backdrop-saturate-150 supports-backdrop-filter:backdrop-blur-xl",
+                    "shadow-[0_8px_30px_rgba(0,0,0,0.08)]",
+                    "dark:border-white/10 dark:bg-black/35",
+                    "max-w-[calc(100vw-24px)]",
 
-          <LandingPageSection
-            sectionId="shadcn-ui-styles"
-            className="flex min-h-screen flex-col gap-8"
-          >
-            <PageContainer>
-              <div className="space-y-4">
-                <PageTitle>
-                  <span className="lowercase">shadcn, </span>
-                  <span className="decoration lowercase italic text-foreground underline decoration-primary underline-offset-4">
-                    your way
-                  </span>
-                </PageTitle>
+                    "hover:bg-foreground/4 text-foreground/50 dark:text-foreground/50 flex items-center gap-1.5 px-3 transition-colors",
 
-                <Typography
-                  as="p"
-                  variant="lg/normal"
-                  className="text-muted-foreground"
+                    "before:pointer-events-none before:absolute",
+                    "before:inset-x-4 before:top-0 before:h-px",
+                    "before:bg-linear-to-r",
+                    "before:from-transparent before:via-white/20 before:to-transparent hover:before:via-white/40"
+
+                    // "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px",
+                    // "before:via-foreground/15 before:bg-linear-to-r before:from-transparent before:to-transparent",
+                    // "bg-white/55 backdrop-blur-xl backdrop-saturate-150"
+                  )}
                 >
-                  Discover the best shadcn ui kits and styles for modern web
-                  interfaces.
-                </Typography>
-              </div>
-            </PageContainer>
-            <PageContainer>
-              <div>
-                <div className="flex items-end justify-between gap-4 py-2">
-                  <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
-                    <div className="flex w-full flex-col gap-2 md:w-auto">
-                      <h2 className="w-fit rounded-md border border-input bg-accent/80 px-1.5 py-0.5 text-sm font-medium text-muted-foreground">
-                        Choose style
-                      </h2>
-                      <div className="w-full">
-                        <StyleSelect />
-                      </div>
-                    </div>
-                    <div className="flex w-full flex-col gap-2 md:w-auto">
-                      <h2 className="w-fit rounded-md border border-input bg-accent/80 px-1.5 py-0.5 text-sm font-medium text-muted-foreground">
-                        Choose example
-                      </h2>
-                      <PageExampleSelect />
-                    </div>
-                    <div className="flex w-full flex-col gap-2 md:w-auto">
-                      <div className="inline-flex justify-between">
-                        <div>
-                          <h2 className="w-fit rounded-md border border-input bg-accent/80 px-1.5 py-0.5 text-sm font-medium text-muted-foreground">
-                            Choose palette
-                          </h2>
-                        </div>
-                        <div>
-                          <ThemePaletteReset />
-                        </div>
-                      </div>
-                      <ThemePaletteSelect />
-                    </div>
-                  </div>
-                  {/* <div>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={onResetPalette}
-                    >
-                      <Undo2 />
-                      Reset Palette
-                    </Button>
-                  </div> */}
-                </div>
-              </div>
-            </PageContainer>
-            <PageContainer>
-              <div>
-                <StylePaletteCommand />
-                {/* <StringCode c="console.log" /> */}
-              </div>
-            </PageContainer>
-
-            <div className="relative flex h-full min-h-screen gap-8 py-2">
-              <PageContainer size="xl" className="relative">
-                <ShowcaseStylePageExamplePreview />
-              </PageContainer>
-            </div>
-          </LandingPageSection>
-
-          {/* <LandingPageSection sectionId="how-it-works">
-            <PageContainer>
-              <div>
-                <HowItWorksSection />
-              </div>
-            </PageContainer>
-          </LandingPageSection> */}
-
-          <LandingPageSection sectionId="styles">
-            <div>
-              <div className="grid grid-cols-1 gap-12">
-                <PageContainer>
-                  <div className="space-y-2">
-                    <PageTitle as={"h2"} className="">
-                      custom shadcn styles,
-                      <br /> inspired by popular design systems
-                    </PageTitle>
-                    <PageSubTitle className="max-w-2xl">
-                      <span className="text-muted-foreground">
-                        Discover custom shadcn styles and ui kits, inspired by
-                        popular design systems. Easily download all custom
-                        styled{" "}
-                        <span className="rounded bg-accent p-1 font-mono text-sm">
-                          /ui/*
-                        </span>{" "}
-                        components directly into your project.
-                      </span>
-                    </PageSubTitle>
-                  </div>
-                </PageContainer>
-                <PageContainer size={"full"}>
-                  <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-                    <StylesPreview />
-                    {/* {stylesDataList
-                      .filter((style) => style.name !== "default")
-                      .map((style) => (
-                        <StylePreviewCard
-                          key={style.name}
-                          title={style.title}
-                          style={style.name}
-                          href={`/styles/${style.name}`}
-                        />
-                      ))} */}
-                  </div>
-                </PageContainer>
-              </div>
-            </div>
-          </LandingPageSection>
-
-          {/* <section>
-            <div className="grid gap-6 py-20">
-              <div className="flex flex-col">
-                <PageContainer>
-                  <div className="flex flex-col gap-4">
-                    <PageTitle as={"h2"}>
-                      <span className="lowercase">shadcn, </span>
-                      <span className="decoration lowercase italic text-foreground underline decoration-primary underline-offset-4">
-                        your way
-                      </span>
-                    </PageTitle>
-
-                    <div className="sticky top-16 z-20 w-full space-y-2 bg-background/[0.7] py-2 backdrop-blur-sm">
-                      <div className="flex flex-col gap-1">
-                        <div>
-                          <RichBadge variant={"neutral"}>
-                            <span>choose style:</span>
-                          </RichBadge>
-                        </div>
-                        <StyleSelect />
-                      </div>
-                    </div>
-                  </div>
-                </PageContainer>
-              </div>
-              <div className="bg-accent py-4 dark:bg-background">
-                <PageContainer size="xl">
-                  <StyleShowcaseComponents />
-                </PageContainer>
-              </div>
-            </div>
-          </section> */}
-
-          {/* <section className="relative py-32">
-            <div className="absolute inset-0 h-32 w-full bg-gradient-to-b from-accent/40 to-background"></div>
-            <div className="grid gap-16">
-              <PageContainer>
-                <div className="">
-                  <div className="flex flex-col gap-8">
-                    <div className="flex flex-col gap-4">
-                      <div>
-                        <RichBadge variant="blue">Blocks</RichBadge>
-                      </div>
-                      <Typography
-                        as={"h2"}
-                        variant="5xl/semibold"
-                        className="font-[490] tracking-tighter"
-                      >
-                        Premium shadcn blocks
-                      </Typography>
-                    </div>
-                    <Typography
-                      as={"p"}
-                      variant="lg/medium"
-                      className="max-w-lg"
-                    >
-                      <span className="inline-block">
-                        Discover premium shadcn blocks, well crafted, tested,
-                        and developed with shadcn ui & tailwindcss.
-                        <span className="text-muted-foreground">
-                          {" "}
-                          Copy & Paste blocks directly to your project.
-                        </span>
-                      </span>
-                    </Typography>
-                    <div className="flex flex-col gap-4">
-                      <div>
-                        <Button>
-                          Browse all Blocks
-                          <ArrowRightIcon className="-rotate-45" />
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </PageContainer>
-              <div className="grid grid-cols-1 gap-4 px-2 md:grid-cols-2 md:px-4 lg:grid-cols-3 lg:gap-8 lg:px-6">
-                {blocksPreviewImagesData.map((blockPreviewImage, idx) => (
-                  <div
-                    key={blockPreviewImage.title + idx}
-                    className="group relative"
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="size-[11px] -translate-y-px"
                   >
-                    <BlockCategoryPreviewCardLink
-                      block={{
-                        name: blockPreviewImage.title,
-                        href: blockPreviewImage.href,
-                        image: blockPreviewImage.imageSrc,
-                        count: blockPreviewImage.blocksCount,
-                      }}
-                    />
-                  </div>
-                ))}
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                  <span className="font-mono text-xs">2 stars</span>
+                </a>
               </div>
-            </div>
-          </section> */}
 
-          {/* <LandingPageSection sectionId="faq">
-            <div>
-              <div className="flex flex-col gap-8">
-                <PageContainer>
-                  <div className="mb-16 space-y-4">
-                    <PageTitle as={"h2"}>Frequently Asked Questions</PageTitle>
-                    <p className="max-w-2xl text-lg text-muted-foreground">
-                      Have questions? We&apos;ve got answers. If you don&apos;t
-                      see what you&apos;re looking for, feel free to contact us.
-                    </p>
-                  </div>
-                </PageContainer>
-                <PageContainer>
-                  <div className="">
-                    <Accordion type="single" collapsible className="w-full">
-                      {siteConfig.frequentlyAskedQuestions.map((faq, index) => (
-                        <AccordionItem key={index} value={`item-${index}`}>
-                          <AccordionTrigger className="text-left">
-                            {faq.question}
-                          </AccordionTrigger>
-                          <AccordionContent className="text-base text-foreground/70">
-                            {faq.answer}
-                          </AccordionContent>
-                        </AccordionItem>
-                      ))}
-                    </Accordion>
-                  </div>
-                </PageContainer>
+              <div className="text-muted-foreground w-full px-1 text-center font-mono text-xs leading-loose sm:text-sm">
+                Built by{" "}
+                <a
+                  href={siteConfig.links.creator.twitter}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:decoration-foreground hover:text-foreground decoration-foreground/40 font-medium underline underline-offset-4"
+                >
+                  Abdelmuttalib
+                </a>{" "}
+                . The source code is available on{" "}
+                <a
+                  href={siteConfig.githubLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-foreground hover:decoration-foreground decoration-foreground/40 font-medium underline underline-offset-4"
+                >
+                  GitHub
+                </a>
+                .
               </div>
             </div>
-          </LandingPageSection> */}
-        </main>
+          </div>
+        </div>
       </div>
-    </>
+    </div>
   );
 }
 
-function LandingPageSection({
-  sectionId,
-  children,
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<"div"> & {
-  className?: string;
-  sectionId: string;
-}) {
-  return (
-    <section
-      id={sectionId}
-      className={cn("relative py-20 md:py-32", className)}
-    >
-      {children}
-    </section>
-  );
+{
+  /* <div data-variant="panel" className="color-tiles isolate overflow-hidden bg-background color-tiles-landing pointer-events-none absolute inset-x-0 top-0 h-full max-h-[1040px]" style="--tiles-l1: #a57f59; --tiles-l2: #9a826d; --tiles-r1: #a3805b; --tiles-r2: #9c8269;" aria-hidden="true"><div aria-hidden="true" className="color-tiles-glow pointer-events-none absolute inset-0 -z-10"></div><div aria-hidden="true" className="color-tiles-bars pointer-events-none absolute inset-0 -z-10 flex"><div data-side="left" className="flex flex-1"><div className="color-tiles-bar flex-1" style="opacity:1"></div><div className="color-tiles-bar flex-1" style="opacity:0.9"></div><div className="color-tiles-bar flex-1" style="opacity:0.8"></div><div className="color-tiles-bar flex-1" style="opacity:0.7000000000000001"></div><div className="color-tiles-bar flex-1" style="opacity:0.6000000000000001"></div><div className="color-tiles-bar flex-1" style="opacity:0.5"></div><div className="color-tiles-bar flex-1" style="opacity:0.40000000000000013"></div><div className="color-tiles-bar flex-1" style="opacity:0.30000000000000004"></div></div><div data-side="right" className="flex flex-1 flex-row-reverse"><div className="color-tiles-bar flex-1" style="opacity:1"></div><div className="color-tiles-bar flex-1" style="opacity:0.9"></div><div className="color-tiles-bar flex-1" style="opacity:0.8"></div><div className="color-tiles-bar flex-1" style="opacity:0.7000000000000001"></div><div className="color-tiles-bar flex-1" style="opacity:0.6000000000000001"></div><div className="color-tiles-bar flex-1" style="opacity:0.5"></div><div className="color-tiles-bar flex-1" style="opacity:0.40000000000000013"></div><div className="color-tiles-bar flex-1" style="opacity:0.30000000000000004"></div></div></div></div> */
 }

@@ -6,7 +6,7 @@ import React, { useState } from "react";
 // import ThemeSwitcher, { ThemeSelect } from "@/components/theme-switcher";
 import { Button } from "@/components/ui/button";
 import { Typography } from "@/components/ui/typography";
-import { cn } from "@/utils/cn";
+import { cn } from "@/lib/utils";
 
 import { SideBar } from "./sidebar";
 
@@ -19,7 +19,7 @@ const Header = ({ pageTitle }: { pageTitle: string }) => {
       {showSidebarMenu && (
         <SideBar mode="mobile" setShowSidebarMenu={setShowSidebarMenu} />
       )}
-      <header className="sticky top-0 z-40 flex-none bg-background/[0.5] py-4 backdrop-blur-md backdrop-filter dark:border-gray-800  dark:text-gray-200 lg:pl-0">
+      <header className="bg-background/[0.5] sticky top-0 z-40 flex-none py-4 backdrop-blur-md backdrop-filter lg:pl-0 dark:border-gray-800 dark:text-gray-200">
         <div className="flex h-10 items-center justify-between px-4 lg:px-6">
           <div className="flex items-center gap-3">
             <Button
@@ -51,7 +51,7 @@ const Header = ({ pageTitle }: { pageTitle: string }) => {
 // Footer
 const Footer = () => {
   return (
-    <footer className="mt-auto w-full border-t px-4 py-4 text-gray-700 dark:border-gray-800 dark:text-gray-300 lg:px-8">
+    <footer className="mt-auto w-full border-t px-4 py-4 text-gray-700 lg:px-8 dark:border-gray-800 dark:text-gray-300">
       <div className="w-full text-center md:text-left">
         <h5 className="label-sm mb-1">
           Dashboard
@@ -75,13 +75,13 @@ export function Layout({
   className?: string;
 }) {
   return (
-    <div className="fixed left-0 top-0 flex h-full min-h-[100svh] w-screen">
+    <div className="fixed top-0 left-0 flex h-full min-h-[100svh] w-screen">
       <aside>
         <SideBar mode="normal" />
       </aside>
       <div className="flex w-full flex-col overflow-auto">
         <Header pageTitle={pageTitle} />
-        <main className={cn("w-full px-4 pb-10 pt-6 lg:px-6", className)}>
+        <main className={cn("w-full px-4 pt-6 pb-10 lg:px-6", className)}>
           {children}
         </main>
         {/* <Footer /> */}
