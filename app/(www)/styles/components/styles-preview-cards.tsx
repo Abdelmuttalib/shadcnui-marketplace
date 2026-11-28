@@ -9,7 +9,7 @@ import { Typography } from "@/components/ui/typography";
 import { StylePageExamplePreview } from "@/components/views/styles/style-page-example-preview";
 import { stylesDataList, useStyleStore } from "@/hooks/use-style-store";
 import { cn } from "@/lib/utils";
-import { mainPaletteColorsKeys } from "@/registry/registry-palettes";
+import { mainPaletteColorsKeys } from "@/lib/palettes";
 import {
   getStyleRadius,
   getStyleVariablesPrefix,

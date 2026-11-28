@@ -10,7 +10,7 @@ import Footer from "@/components/landing/footer";
 import { SignatureMark } from "@/components/landing/signature-mark";
 
 import { LineFieldBackground } from "@/components/landing/line-field-bg";
-import { mainPaletteColorsKeys } from "@/registry/registry-palettes";
+import { mainPaletteColorsKeys } from "@/lib/palettes";
 
 function StyleHero({ style }: { style: StyleName }) {
   const s = `--${getStyleVariablesPrefix(style)}-primary`;

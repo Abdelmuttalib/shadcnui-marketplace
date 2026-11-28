@@ -10,7 +10,7 @@ import {
 
 import type { StyleName } from "@/registry/styles";
 import type { ExampleName } from "@/registry/bases/base/shared/example-renderer";
-import { ThemeMode } from "@/registry/registry-palettes";
+import { ThemeMode } from "@/lib/palettes";
 
 export interface PreviewConfig {
   style: StyleName;

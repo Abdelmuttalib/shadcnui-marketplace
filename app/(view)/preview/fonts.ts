@@ -27,6 +27,9 @@ import {
   Roboto_Slab,
   Source_Sans_3,
   Space_Grotesk,
+  Ubuntu,
+  Poppins,
+  Work_Sans,
 } from "next/font/google";
 
 // const geistSans = Geist({
@@ -177,6 +180,23 @@ const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
 });
 
+const ubuntu = Ubuntu({
+  subsets: ["latin"],
+  variable: "--font-ubuntu",
+  weight: ["300", "400", "500", "700"],
+});
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-poppins",
+});
+
+const workSans = Work_Sans({
+  subsets: ["latin"],
+  variable: "--font-work-sans",
+});
+
 export const previewFontVariables = cn(
   geistSans.variable,
   inter.variable,
@@ -203,5 +223,8 @@ export const previewFontVariables = cn(
   lora.variable,
   playfairDisplay.variable,
   ebGaramond.variable,
-  instrumentSerif.variable
+  instrumentSerif.variable,
+  ubuntu.variable,
+  poppins.variable,
+  workSans.variable
 );

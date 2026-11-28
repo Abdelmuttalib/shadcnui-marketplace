@@ -12,7 +12,7 @@ import { z } from "zod";
 
 import { registry } from "../registry";
 import { styles } from "../registry/registry-styles";
-import { themePalettes } from "../registry/registry-themes";
+import { themePalettes } from "../registry/registry-palettes";
 
 const REGISTRY_PATH = path.join(process.cwd(), "public/r");
 

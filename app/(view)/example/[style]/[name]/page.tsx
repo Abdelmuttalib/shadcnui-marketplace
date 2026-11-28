@@ -5,7 +5,7 @@ import {
   type ExampleName,
   type ExampleStyle,
 } from "@/registry/bases/base/shared/example-renderer";
-import { ThemeMode } from "@/registry/registry-palettes";
+import { ThemeMode } from "@/lib/palettes";
 
 const STYLES = [
   "default",

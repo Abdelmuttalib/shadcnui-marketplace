@@ -6,7 +6,7 @@ import {
   type ExampleName,
   type ExampleStyle,
 } from "@/registry/bases/base/shared/example-renderer";
-import { ThemePaletteName } from "./registry-palettes";
+import { ThemePaletteName } from "@/lib/palettes";
 
 export function getStyleBackgroundClassname(styleName: StyleName) {
   const style = getStyleByName(styleName);

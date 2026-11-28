@@ -4,7 +4,8 @@ import React, { ReactNode, useMemo } from "react";
 import { useTheme } from "next-themes";
 
 import { StyleName } from "@/registry/styles";
-import { ThemeMode, themePalettes } from "@/registry/registry-palettes";
+import { themePalettes } from "@/registry/registry-palettes";
+import { ThemeMode } from "@/lib/palettes";
 import { designSystemTokens } from "@/registry/bases/base/shared/design-system/design-system-tokens";
 import {
   getStyleFontClassname,

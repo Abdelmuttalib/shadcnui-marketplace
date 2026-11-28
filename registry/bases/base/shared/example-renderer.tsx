@@ -1,12 +1,8 @@
 "use client";
 
-import { DesignSystemTheme } from "@/components/common/design-system-theme";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  ThemeMode,
-  ThemePaletteName,
-  ThemeRadius,
-} from "@/registry/registry-palettes";
+import { ThemeMode, ThemePaletteName } from "@/lib/palettes";
+import { ThemeRadius } from "@/lib/radius";
 import { StyleName } from "@/registry/styles";
 import dynamic from "next/dynamic";
 import * as React from "react";

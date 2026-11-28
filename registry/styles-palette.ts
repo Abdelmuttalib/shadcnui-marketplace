@@ -1,5 +1,6 @@
 import { getStyleByName } from "@/lib/services/presets";
-import { ThemeMode, themePalettes } from "./registry-palettes";
+import { themePalettes } from "./registry-palettes";
+import { ThemeMode } from "@/lib/palettes";
 import { StyleName } from "./styles";
 import { getStyleVariablesPrefix } from "./styles-components";
 

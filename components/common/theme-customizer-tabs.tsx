@@ -14,7 +14,7 @@ import {
   ThemePaletteName,
   themePalettesListEntries,
   ThemePaletteVariableKey,
-} from "@/registry/registry-palettes";
+} from "@/lib/palettes";
 
 import { Button } from "../ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";

@@ -3,10 +3,8 @@
 import { ShuffleIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useRouter } from "next/navigation";
-import { useQueryStates } from "nuqs";
 import { useTransition } from "react";
 import { Button } from "@/components/ui/button";
-import { feedFilterParsers } from "@/lib/feed-filters";
 import { cn } from "@/lib/utils";
 import { getRandomStyleName } from "@/lib/services/presets";
 import { StyleName } from "@/registry/styles";
@@ -34,7 +32,6 @@ export function RandomPresetButton({
 }: Props) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const [filters] = useQueryStates(feedFilterParsers);
 
   const go = () => {
     startTransition(() => {

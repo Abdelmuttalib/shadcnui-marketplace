@@ -1,17 +1,11 @@
 "use client";
 
-import {
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
-  ShuffleIcon,
-} from "@hugeicons/core-free-icons";
+import { ShuffleIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useQueryStates } from "nuqs";
 import { useTransition } from "react";
 import { Button } from "@/components/ui/button";
-import { feedFilterParsers, serializeFeedFilters } from "@/lib/feed-filters";
+
 import { cn } from "@/lib/utils";
 import { pickRandomStyleNameAction } from "./random-preset-button";
 import {

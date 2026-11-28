@@ -11,6 +11,7 @@ import {
   Poppins,
   Roboto,
   Ubuntu,
+  Work_Sans,
 } from "next/font/google";
 
 import localFont from "next/font/local";
@@ -98,6 +99,11 @@ const outfit = Outfit({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
+const workSans = Work_Sans({
+  subsets: ["latin"],
+  variable: "--font-work-sans",
+});
+
 export const fontVariables = cn(
   GeistPixelSquare.variable,
 
@@ -113,5 +119,6 @@ export const fontVariables = cn(
   roboto.variable,
   ubuntu.variable,
   poppins.variable,
-  outfit.variable
+  outfit.variable,
+  workSans.variable
 );

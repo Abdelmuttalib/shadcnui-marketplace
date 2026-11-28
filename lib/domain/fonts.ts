@@ -1,7 +1,7 @@
 import { type RegistryItem } from "shadcn/schema";
 import { type PresetConfig } from "shadcn/preset";
 
-import { FONT_DEFINITIONS, type FontDefinition } from "@/lib/fonts-data";
+import { FONT_DEFINITIONS, type FontDefinition } from "@/lib/font-definitions";
 import { Style } from "@/registry/styles";
 
 function createFontItem(definition: FontDefinition, role: "body" | "heading") {

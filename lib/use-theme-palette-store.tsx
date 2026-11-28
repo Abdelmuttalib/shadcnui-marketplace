@@ -2,16 +2,13 @@
 
 import { useCallback, useMemo } from "react";
 
-import {
-  DEFAULT_RADIUS,
-  DEFAULT_THEME_PALETTE,
-  type ThemePaletteName,
-  type ThemeRadius,
-} from "@/registry/registry-palettes";
+import { DEFAULT_THEME_PALETTE, type ThemePaletteName } from "@/lib/palettes";
 
 import { getDefaultPaletteForStyle } from "@/registry/styles-palette";
 
 import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
+
+import { DEFAULT_RADIUS, ThemeRadius } from "@/lib/radius";
 
 type ThemePaletteState = {
   activePalette: ThemePaletteName | null;

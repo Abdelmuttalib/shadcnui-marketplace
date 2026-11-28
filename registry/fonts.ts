@@ -2,7 +2,10 @@ import { type RegistryItem } from "shadcn/schema";
 
 import { FONT_DEFINITIONS, type FontDefinition } from "@/lib/font-definitions";
 
-function createFontItem(definition: FontDefinition, role: "body" | "heading") {
+export function createFontItem(
+  definition: FontDefinition,
+  role: "body" | "heading"
+) {
   return {
     name:
       role === "body"

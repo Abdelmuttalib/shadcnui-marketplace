@@ -35,13 +35,9 @@ import {
 
 import { FONTS } from "@/app/(www)/customize/lib/fonts";
 
-import {
-  PALETTES_KEYS,
-  RADIIS,
-  type ThemePaletteName,
-  type ThemeRadius,
-} from "@/registry/registry-palettes";
+import { PALETTES_KEYS, type ThemePaletteName } from "@/lib/palettes";
 import { EXAMPLES } from "@/registry/bases/base/shared/examples-registry";
+import { RADIIS, ThemeRadius } from "@/lib/radius";
 
 // --------------------------------------------------
 // Search Params Configuration

@@ -7,7 +7,7 @@ import * as Components from "@/registry/bases/base/styles/spectrum/components";
 import { DesignSystemProvider } from "../components/design-system-provider";
 
 import { DesignSystemEnvironment } from "../design-system/design-system-environment";
-import { ThemeMode } from "@/registry/registry-palettes";
+import { ThemeMode } from "@/lib/palettes";
 
 const style = "spectrum";
 

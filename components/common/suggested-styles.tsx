@@ -9,7 +9,7 @@ import { RichBadge } from "@/components/ui/rich-badge";
 import { Typography } from "@/components/ui/typography";
 import { StylePageExamplePreview } from "@/components/views/styles/style-page-example-preview";
 import { cn } from "@/lib/utils";
-import { mainPaletteColorsKeys } from "@/registry/registry-palettes";
+import { mainPaletteColorsKeys } from "@/lib/palettes";
 import { getStyleVariablesPrefix } from "@/registry/styles-components";
 import { StyleName, STYLES } from "@/registry/styles";
 

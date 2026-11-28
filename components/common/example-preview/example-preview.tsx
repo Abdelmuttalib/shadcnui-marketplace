@@ -11,7 +11,7 @@ import type { ExamplePreviewProps } from "./example-preview.types";
 import { DEFAULT_STYLE } from "@/registry/styles";
 import { getStyleByName } from "@/lib/services/presets";
 import { getResolvedTheme } from "@/lib/registry";
-import { ThemeMode } from "@/registry/registry-palettes";
+import { ThemeMode } from "@/lib/palettes";
 
 export function ExamplePreview({
   style: styleProp,

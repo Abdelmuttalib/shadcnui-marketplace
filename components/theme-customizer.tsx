@@ -5,7 +5,8 @@ import React, { ReactNode } from "react";
 
 import { useStyleStore } from "@/hooks/use-style-store";
 import { useThemePaletteStore } from "@/lib/use-theme-palette-store";
-import { ThemeMode, themePalettes } from "@/registry/registry-palettes";
+import { themePalettes } from "@/registry/registry-palettes";
+import { ThemeMode } from "@/lib/palettes";
 import { getStyleVariablesPrefix } from "@/registry/styles-components";
 import { StyleName } from "@/registry/styles";
 

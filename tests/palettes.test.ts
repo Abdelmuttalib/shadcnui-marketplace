@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  DEFAULT_RADIUS,
-  DEFAULT_THEME_PALETTE,
-  themePalettes,
-} from "@/registry/registry-palettes";
+import { themePalettes } from "@/registry/registry-palettes";
+import { DEFAULT_THEME_PALETTE } from "@/lib/palettes";
+import { DEFAULT_RADIUS } from "@/lib/radius";
 
 // Keys every palette variant must define for the customizer effect
 // (components/theme-customizer.tsx) to theme a preview completely.

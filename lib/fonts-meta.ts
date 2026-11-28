@@ -27,17 +27,23 @@ import {
   Space_Grotesk,
   Ubuntu,
   Poppins,
+  Work_Sans,
 } from "next/font/google";
 
 import {
   FONT_DEFINITIONS,
   type FontDefinition,
   type FontName,
-} from "./fonts-data";
+} from "./font-definitions";
 
 export { FONT_DEFINITIONS, type FontDefinition, type FontName };
 
 type PreviewFont = ReturnType<typeof Inter>;
+
+const workSans = Work_Sans({
+  subsets: ["latin"],
+  variable: "--font-work-sans",
+});
 
 const geistSans = Geist({
   subsets: ["latin"],
@@ -211,6 +217,7 @@ const PREVIEW_FONTS = {
   "instrument-serif": instrumentSerif,
   ubuntu,
   poppins,
+  "work-sans": workSans,
 } satisfies Record<FontName, PreviewFont>;
 
 function createFontOption(name: FontName) {
@@ -255,6 +262,8 @@ export const FONTS = [
   createFontOption("playfair-display"),
   createFontOption("eb-garamond"),
   createFontOption("instrument-serif"),
+  createFontOption("ubuntu"),
+  createFontOption("poppins"),
 ] as const;
 
 export type Font = (typeof FONTS)[number];

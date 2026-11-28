@@ -1,232 +1,8 @@
-import { StyleName } from "./styles";
-
-export const MAIN_PALETTE_COLORS_KEYS: ThemePaletteVariableKey[] = [
-  "primary",
-  "secondary",
-  "background",
-  // "foreground",
-  "card",
-  // "border",
-  // "destructive-foreground",
-  "accent",
-];
-
-export const mainPaletteColorsKeys = MAIN_PALETTE_COLORS_KEYS;
-
-export type StyleThemePaletteName = `palette-${StyleName}`;
-
-export type ThemePaletteName =
-  | "palette-1"
-  | "palette-2"
-  | "palette-3"
-  | "palette-4"
-  | "palette-5"
-  | "palette-6"
-  | "palette-7"
-  | "palette-8"
-  | "palette-9"
-  | "palette-10"
-  | "palette-11"
-  | "palette-12"
-  | "palette-13"
-  | "palette-14"
-  | "palette-15"
-  | "palette-16"
-  | "palette-17"
-  | "palette-18"
-  | "palette-19"
-  | StyleThemePaletteName;
-
-export type ThemeRadius =
-  | "0rem"
-  | "0.1rem"
-  | "0.2rem"
-  | "0.3rem"
-  | "0.4rem"
-  | "0.5rem"
-  | "0.6rem"
-  | "0.7rem"
-  | "0.75rem"
-  | "0.8rem"
-  | "0.9rem"
-  | "1rem";
-
-export type ThemePaletteVariableKey =
-  | "background"
-  | "foreground"
-  | "card"
-  | "card-foreground"
-  | "popover"
-  | "popover-foreground"
-  | "primary"
-  | "primary-foreground"
-  | "secondary"
-  | "secondary-foreground"
-  | "destructive"
-  | "destructive-foreground"
-  | "muted"
-  | "muted-foreground"
-  | "accent"
-  | "accent-foreground"
-  | "border"
-  | "input"
-  | "ring"
-  | "chart-1"
-  | "chart-2"
-  | "chart-3"
-  | "chart-4"
-  | "chart-5"
-  | "sidebar-background"
-  | "sidebar-foreground"
-  | "sidebar-primary"
-  | "sidebar-primary-foreground"
-  | "sidebar-accent"
-  | "sidebar-accent-foreground"
-  | "sidebar-border"
-  | "sidebar-ring";
-
-export type ThemeMode = "light" | "dark";
-
-export type ThemePaletteColors = Record<ThemePaletteVariableKey, string>;
-
-export type ThemePaletteDefinition = Record<ThemeMode, ThemePaletteColors>;
-
-export type ThemePalette = Record<ThemePaletteName, ThemePaletteDefinition>;
-
-/*
-  #FFFCF2
-  #CCC5B9
-  #403D39
-  #252422
-  #EB5E28
-
-  __________
-
-
-  oklch(1 0 0) #FFFFFF
-  oklch(0 0 0) #000000
-  oklch(0.93 0.1703 128.84) #C6FF7D
-  oklch(0.85 0 0) #CDCDCD
-*/
-
-// /* CSS HEX */
-// --floral-white: #fffcf2ff;
-// --timberwolf: #ccc5b9ff;
-// --black-olive: #403d39ff;
-// --eerie-black: #252422ff;
-// --flame: #eb5e28ff;
-
-// /* CSS HSL */
-// --floral-white: hsla(46, 100%, 97%, 1);
-// --timberwolf: hsla(38, 16%, 76%, 1);
-// --black-olive: hsla(34, 6%, 24%, 1);
-// --eerie-black: hsla(40, 4%, 14%, 1);
-// --flame: hsla(17, 83%, 54%, 1);
-
-// /* SCSS HEX */
-// $floral-white: #fffcf2ff;
-// $timberwolf: #ccc5b9ff;
-// $black-olive: #403d39ff;
-// $eerie-black: #252422ff;
-// $flame: #eb5e28ff;
-
-// /* SCSS HSL */
-// $floral-white: hsla(46, 100%, 97%, 1);
-// $timberwolf: hsla(38, 16%, 76%, 1);
-// $black-olive: hsla(34, 6%, 24%, 1);
-// $eerie-black: hsla(40, 4%, 14%, 1);
-// $flame: hsla(17, 83%, 54%, 1);
-
-// /* SCSS RGB */
-// $floral-white: rgba(255, 252, 242, 1);
-// $timberwolf: rgba(204, 197, 185, 1);
-// $black-olive: rgba(64, 61, 57, 1);
-// $eerie-black: rgba(37, 36, 34, 1);
-// $flame: rgba(235, 94, 40, 1);
-
-// /* SCSS Gradient */
-// $gradient-top: linear-gradient(0deg, #fffcf2ff, #ccc5b9ff, #403d39ff, #252422ff, #eb5e28ff);
-// $gradient-right: linear-gradient(90deg, #fffcf2ff, #ccc5b9ff, #403d39ff, #252422ff, #eb5e28ff);
-// $gradient-bottom: linear-gradient(180deg, #fffcf2ff, #ccc5b9ff, #403d39ff, #252422ff, #eb5e28ff);
-// $gradient-left: linear-gradient(270deg, #fffcf2ff, #ccc5b9ff, #403d39ff, #252422ff, #eb5e28ff);
-// $gradient-top-right: linear-gradient(45deg, #fffcf2ff, #ccc5b9ff, #403d39ff, #252422ff, #eb5e28ff);
-// $gradient-bottom-right: linear-gradient(135deg, #fffcf2ff, #ccc5b9ff, #403d39ff, #252422ff, #eb5e28ff);
-// $gradient-top-left: linear-gradient(225deg, #fffcf2ff, #ccc5b9ff, #403d39ff, #252422ff, #eb5e28ff);
-// $gradient-bottom-left: linear-gradient(315deg, #fffcf2ff, #ccc5b9ff, #403d39ff, #252422ff, #eb5e28ff);
-// $gradient-radial: radial-gradient(#fffcf2ff, #ccc5b9ff, #403d39ff, #252422ff, #eb5e28ff);
-
-// /* CSS HEX */
-// --oxford-blue: #001427ff;
-// --hookers-green: #708d81ff;
-// --jasmine: #f4d58dff;
-// --engineering-orange: #bf0603ff;
-// --dark-red: #8d0801ff;
-
-// /* CSS HSL */
-// --oxford-blue: hsla(209, 100%, 8%, 1);
-// --hookers-green: hsla(155, 11%, 50%, 1);
-// --jasmine: hsla(42, 82%, 75%, 1);
-// --engineering-orange: hsla(1, 97%, 38%, 1);
-// --dark-red: hsla(3, 99%, 28%, 1);
-
-// /* SCSS HEX */
-// $oxford-blue: #001427ff;
-// $hookers-green: #708d81ff;
-// $jasmine: #f4d58dff;
-// $engineering-orange: #bf0603ff;
-// $dark-red: #8d0801ff;
-
-// /* SCSS HSL */
-// $oxford-blue: hsla(209, 100%, 8%, 1);
-// $hookers-green: hsla(155, 11%, 50%, 1);
-// $jasmine: hsla(42, 82%, 75%, 1);
-// $engineering-orange: hsla(1, 97%, 38%, 1);
-// $dark-red: hsla(3, 99%, 28%, 1);
-
-// /* SCSS RGB */
-// $oxford-blue: rgba(0, 20, 39, 1);
-// $hookers-green: rgba(112, 141, 129, 1);
-// $jasmine: rgba(244, 213, 141, 1);
-// $engineering-orange: rgba(191, 6, 3, 1);
-// $dark-red: rgba(141, 8, 1, 1);
-
-// /* SCSS Gradient */
-// $gradient-top: linear-gradient(0deg, #001427ff, #708d81ff, #f4d58dff, #bf0603ff, #8d0801ff);
-// $gradient-right: linear-gradient(90deg, #001427ff, #708d81ff, #f4d58dff, #bf0603ff, #8d0801ff);
-// $gradient-bottom: linear-gradient(180deg, #001427ff, #708d81ff, #f4d58dff, #bf0603ff, #8d0801ff);
-// $gradient-left: linear-gradient(270deg, #001427ff, #708d81ff, #f4d58dff, #bf0603ff, #8d0801ff);
-// $gradient-top-right: linear-gradient(45deg, #001427ff, #708d81ff, #f4d58dff, #bf0603ff, #8d0801ff);
-// $gradient-bottom-right: linear-gradient(135deg, #001427ff, #708d81ff, #f4d58dff, #bf0603ff, #8d0801ff);
-// $gradient-top-left: linear-gradient(225deg, #001427ff, #708d81ff, #f4d58dff, #bf0603ff, #8d0801ff);
-// $gradient-bottom-left: linear-gradient(315deg, #001427ff, #708d81ff, #f4d58dff, #bf0603ff, #8d0801ff);
-// $gradient-radial: radial-gradient(#001427ff, #708d81ff, #f4d58dff, #bf0603ff, #8d0801ff);
-
-// "color-gray-50": "0.985 0 250" /* oklch(0.985 0 250) */,
-// "color-gray-100": "0.96 0.002 250" /* oklch(0.96 0.002 250) */,
-// "color-gray-200": "0.91 0.005 250" /* oklch(0.91 0.005 250) */,
-// "color-gray-300": "0.86 0.008 250" /* oklch(0.86 0.008 250) */,
-// "color-gray-400": "0.7 0.018 250" /* oklch(0.70 0.018 250) */,
-// "color-gray-500": "0.55 0.019 250" /* oklch(0.55 0.019 250) */,
-// "color-gray-600": "0.44 0.02 250" /* oklch(0.44 0.020 250) */,
-// "color-gray-700": "0.36 0.015 250" /* oklch(0.36 0.015 250) */,
-// "color-gray-800": "0.26 0.007 250" /* oklch(0.26 0.007 250) */,
-// "color-gray-900": "0.19 0.007 250" /* oklch(0.19 0.007 250) */,
-// "color-gray-950": "0.12 0.005 250" /* oklch(0.12 0.005 250) */,
+import { ThemePalette } from "@/lib/palettes";
 
 export const themePalettes = {
   "palette-1": {
     light: {
-      primary: "0.56 0.007 250" /* oklch(0.56 0.007 250) */,
-      "primary-foreground": "100% 0 250" /* oklch(100% 0 250) */,
-      destructive: "56% 0.22 20" /* oklch(56% 0.22 20) */,
-      "destructive-foreground": "1 0 0" /* oklch(1 0 0) */,
-
-      "chart-1": "0.55 0.22 260" /* oklch(0.55 0.22 260) */,
-      "chart-2": "0.63 0.1 190" /* oklch(0.63 0.1 190) */,
-      "chart-3": "0.67 0.18 360" /* oklch(0.67 0.18 360) */,
-      "chart-4": "0.64 0.15 245" /* oklch(0.64 0.15 245) */,
-      "chart-5": "0.66 0.2 25" /* oklch(0.66 0.2 25) */,
-
       background: "1 0 0" /* oklch(1 0 0) */,
       foreground: "0.12 0.005 250" /* oklch(0.12 0.005 250) */,
       card: "1 0 0" /* oklch(1 0 0) */,
@@ -242,6 +18,17 @@ export const themePalettes = {
       border: "0.91 0.005 250" /* oklch(0.91 0.005 250) */,
       input: "0.91 0.005 250" /* oklch(0.91 0.005 250) */,
       ring: "0.623 0.214 259.815" /* oklch(.623 .214 259.815) */,
+
+      primary: "0.56 0.007 250" /* oklch(0.56 0.007 250) */,
+      "primary-foreground": "100% 0 250" /* oklch(100% 0 250) */,
+      destructive: "56% 0.22 20" /* oklch(56% 0.22 20) */,
+      "destructive-foreground": "1 0 0" /* oklch(1 0 0) */,
+
+      "chart-1": "0.55 0.22 260" /* oklch(0.55 0.22 260) */,
+      "chart-2": "0.63 0.1 190" /* oklch(0.63 0.1 190) */,
+      "chart-3": "0.67 0.18 360" /* oklch(0.67 0.18 360) */,
+      "chart-4": "0.64 0.15 245" /* oklch(0.64 0.15 245) */,
+      "chart-5": "0.66 0.2 25" /* oklch(0.66 0.2 25) */,
 
       "sidebar-background": "1 0 0" /* oklch(1 0 0) */,
       "sidebar-foreground": "0.26 0.007 250" /* oklch(0.26 0.007 250) */,
@@ -2903,26 +2690,125 @@ export const themePalettes = {
   },
 } satisfies ThemePalette;
 
-export const themePalettesListEntries = Object.entries(themePalettes);
-export const PALETTES_KEYS = Object.keys(themePalettes) as ThemePaletteName[];
-export const PALETTES = Object.entries(themePalettes);
-export const RADIIS: ThemeRadius[] = [
-  "0rem",
-  "0.1rem",
-  "0.2rem",
-  "0.3rem",
-  "0.4rem",
-  "0.5rem",
-  "0.6rem",
-  "0.7rem",
-  "0.75rem",
-  "0.8rem",
-  "0.9rem",
-  "1rem",
-];
+/*
+  #FFFCF2
+  #CCC5B9
+  #403D39
+  #252422
+  #EB5E28
 
-export const DEFAULT_THEME_PALETTE = null;
-export const DEFAULT_RADIUS = null;
+  __________
+
+
+  oklch(1 0 0) #FFFFFF
+  oklch(0 0 0) #000000
+  oklch(0.93 0.1703 128.84) #C6FF7D
+  oklch(0.85 0 0) #CDCDCD
+*/
+
+// /* CSS HEX */
+// --floral-white: #fffcf2ff;
+// --timberwolf: #ccc5b9ff;
+// --black-olive: #403d39ff;
+// --eerie-black: #252422ff;
+// --flame: #eb5e28ff;
+
+// /* CSS HSL */
+// --floral-white: hsla(46, 100%, 97%, 1);
+// --timberwolf: hsla(38, 16%, 76%, 1);
+// --black-olive: hsla(34, 6%, 24%, 1);
+// --eerie-black: hsla(40, 4%, 14%, 1);
+// --flame: hsla(17, 83%, 54%, 1);
+
+// /* SCSS HEX */
+// $floral-white: #fffcf2ff;
+// $timberwolf: #ccc5b9ff;
+// $black-olive: #403d39ff;
+// $eerie-black: #252422ff;
+// $flame: #eb5e28ff;
+
+// /* SCSS HSL */
+// $floral-white: hsla(46, 100%, 97%, 1);
+// $timberwolf: hsla(38, 16%, 76%, 1);
+// $black-olive: hsla(34, 6%, 24%, 1);
+// $eerie-black: hsla(40, 4%, 14%, 1);
+// $flame: hsla(17, 83%, 54%, 1);
+
+// /* SCSS RGB */
+// $floral-white: rgba(255, 252, 242, 1);
+// $timberwolf: rgba(204, 197, 185, 1);
+// $black-olive: rgba(64, 61, 57, 1);
+// $eerie-black: rgba(37, 36, 34, 1);
+// $flame: rgba(235, 94, 40, 1);
+
+// /* SCSS Gradient */
+// $gradient-top: linear-gradient(0deg, #fffcf2ff, #ccc5b9ff, #403d39ff, #252422ff, #eb5e28ff);
+// $gradient-right: linear-gradient(90deg, #fffcf2ff, #ccc5b9ff, #403d39ff, #252422ff, #eb5e28ff);
+// $gradient-bottom: linear-gradient(180deg, #fffcf2ff, #ccc5b9ff, #403d39ff, #252422ff, #eb5e28ff);
+// $gradient-left: linear-gradient(270deg, #fffcf2ff, #ccc5b9ff, #403d39ff, #252422ff, #eb5e28ff);
+// $gradient-top-right: linear-gradient(45deg, #fffcf2ff, #ccc5b9ff, #403d39ff, #252422ff, #eb5e28ff);
+// $gradient-bottom-right: linear-gradient(135deg, #fffcf2ff, #ccc5b9ff, #403d39ff, #252422ff, #eb5e28ff);
+// $gradient-top-left: linear-gradient(225deg, #fffcf2ff, #ccc5b9ff, #403d39ff, #252422ff, #eb5e28ff);
+// $gradient-bottom-left: linear-gradient(315deg, #fffcf2ff, #ccc5b9ff, #403d39ff, #252422ff, #eb5e28ff);
+// $gradient-radial: radial-gradient(#fffcf2ff, #ccc5b9ff, #403d39ff, #252422ff, #eb5e28ff);
+
+// /* CSS HEX */
+// --oxford-blue: #001427ff;
+// --hookers-green: #708d81ff;
+// --jasmine: #f4d58dff;
+// --engineering-orange: #bf0603ff;
+// --dark-red: #8d0801ff;
+
+// /* CSS HSL */
+// --oxford-blue: hsla(209, 100%, 8%, 1);
+// --hookers-green: hsla(155, 11%, 50%, 1);
+// --jasmine: hsla(42, 82%, 75%, 1);
+// --engineering-orange: hsla(1, 97%, 38%, 1);
+// --dark-red: hsla(3, 99%, 28%, 1);
+
+// /* SCSS HEX */
+// $oxford-blue: #001427ff;
+// $hookers-green: #708d81ff;
+// $jasmine: #f4d58dff;
+// $engineering-orange: #bf0603ff;
+// $dark-red: #8d0801ff;
+
+// /* SCSS HSL */
+// $oxford-blue: hsla(209, 100%, 8%, 1);
+// $hookers-green: hsla(155, 11%, 50%, 1);
+// $jasmine: hsla(42, 82%, 75%, 1);
+// $engineering-orange: hsla(1, 97%, 38%, 1);
+// $dark-red: hsla(3, 99%, 28%, 1);
+
+// /* SCSS RGB */
+// $oxford-blue: rgba(0, 20, 39, 1);
+// $hookers-green: rgba(112, 141, 129, 1);
+// $jasmine: rgba(244, 213, 141, 1);
+// $engineering-orange: rgba(191, 6, 3, 1);
+// $dark-red: rgba(141, 8, 1, 1);
+
+// /* SCSS Gradient */
+// $gradient-top: linear-gradient(0deg, #001427ff, #708d81ff, #f4d58dff, #bf0603ff, #8d0801ff);
+// $gradient-right: linear-gradient(90deg, #001427ff, #708d81ff, #f4d58dff, #bf0603ff, #8d0801ff);
+// $gradient-bottom: linear-gradient(180deg, #001427ff, #708d81ff, #f4d58dff, #bf0603ff, #8d0801ff);
+// $gradient-left: linear-gradient(270deg, #001427ff, #708d81ff, #f4d58dff, #bf0603ff, #8d0801ff);
+// $gradient-top-right: linear-gradient(45deg, #001427ff, #708d81ff, #f4d58dff, #bf0603ff, #8d0801ff);
+// $gradient-bottom-right: linear-gradient(135deg, #001427ff, #708d81ff, #f4d58dff, #bf0603ff, #8d0801ff);
+// $gradient-top-left: linear-gradient(225deg, #001427ff, #708d81ff, #f4d58dff, #bf0603ff, #8d0801ff);
+// $gradient-bottom-left: linear-gradient(315deg, #001427ff, #708d81ff, #f4d58dff, #bf0603ff, #8d0801ff);
+// $gradient-radial: radial-gradient(#001427ff, #708d81ff, #f4d58dff, #bf0603ff, #8d0801ff);
+
+// "color-gray-50": "0.985 0 250" /* oklch(0.985 0 250) */,
+// "color-gray-100": "0.96 0.002 250" /* oklch(0.96 0.002 250) */,
+// "color-gray-200": "0.91 0.005 250" /* oklch(0.91 0.005 250) */,
+// "color-gray-300": "0.86 0.008 250" /* oklch(0.86 0.008 250) */,
+// "color-gray-400": "0.7 0.018 250" /* oklch(0.70 0.018 250) */,
+// "color-gray-500": "0.55 0.019 250" /* oklch(0.55 0.019 250) */,
+// "color-gray-600": "0.44 0.02 250" /* oklch(0.44 0.020 250) */,
+// "color-gray-700": "0.36 0.015 250" /* oklch(0.36 0.015 250) */,
+// "color-gray-800": "0.26 0.007 250" /* oklch(0.26 0.007 250) */,
+// "color-gray-900": "0.19 0.007 250" /* oklch(0.19 0.007 250) */,
+// "color-gray-950": "0.12 0.005 250" /* oklch(0.12 0.005 250) */,
 
 /* gray */
 // --color-gray: 211.2 10% 49.2%; /* hsl(211.2, 10%, 49.2%) */

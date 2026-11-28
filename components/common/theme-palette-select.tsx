@@ -17,7 +17,7 @@ import {
   mainPaletteColorsKeys,
   ThemePaletteName,
   themePalettesListEntries,
-} from "@/registry/registry-palettes";
+} from "@/lib/palettes";
 import { formatCssValueColor, getResolvedTheme } from "@/lib/registry";
 
 export function ThemePaletteSelect() {
@@ -80,7 +80,7 @@ export function ThemePaletteSelect() {
   );
 }
 
-import { PALETTES } from "@/registry/registry-palettes";
+import { PALETTES } from "@/lib/palettes";
 
 import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
 import { getDefaultPaletteForStyle } from "@/registry/styles-palette";

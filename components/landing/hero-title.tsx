@@ -8,7 +8,7 @@ export function HeroTitle() {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="pointer-events-none relative z-2 flex h-full w-full flex-col justify-center pt-16 pb-6"
+      className="pointer-events-none relative z-2 flex h-full w-full flex-col justify-center pt-12 pb-6"
     >
       <div>
         <h1 className="text-foreground text-2xl leading-tight tracking-tight text-balance md:text-3xl lg:text-4xl xl:text-5xl">

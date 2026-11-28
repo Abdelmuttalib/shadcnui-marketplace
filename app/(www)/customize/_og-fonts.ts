@@ -1,5 +1,5 @@
 import type { Style } from "@/registry/styles";
-import { FONT_DEFINITIONS, type FontName } from "@/lib/fonts-data";
+import { FONT_DEFINITIONS, type FontName } from "@/lib/font-definitions";
 
 export type OgFont = {
   name: string;
@@ -207,7 +207,7 @@ export function getStyleFontFamilies(style: Style): {
 }
 
 // import type { PresetConfig } from "shadcn/preset";
-// import { FONT_DEFINITIONS, type FontName } from "@/lib/fonts-data";
+// import { FONT_DEFINITIONS, type FontName } from "@/lib/font-definitions";
 
 // export type OgFont = {
 //   name: string;

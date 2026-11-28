@@ -3,7 +3,7 @@ import path from "node:path";
 import postcss from "postcss";
 
 import { styles } from "../registry/styles";
-import { ThemeMode } from "@/registry/registry-palettes";
+import { ThemeMode } from "@/lib/palettes";
 
 const CSS_PATH = path.resolve("app/globals.css");
 

@@ -3,10 +3,10 @@ import { cn } from "@/lib/utils";
 
 import { PageBreadcrumb } from "./page-breadcrumb";
 
-export function PageTitle({ className, ...props }: TypographyProps) {
+export function PageTitle({ className, as, ...props }: TypographyProps) {
   return (
     <Typography
-      as="h1"
+      as={as ?? "h1"}
       variant="5xl/medium"
       className={cn("text-foreground font-[490] tracking-tighter", className)}
       {...props}

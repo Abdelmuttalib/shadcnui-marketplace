@@ -1,4 +1,5 @@
-import { ThemeMode, themePalettes } from "@/registry/registry-palettes";
+import { themePalettes } from "@/registry/registry-palettes";
+import { ThemeMode } from "@/lib/palettes";
 import { getStyleVariablesPrefix } from "@/registry/styles-components";
 
 import { designSystemTokens } from "./design-system-tokens";

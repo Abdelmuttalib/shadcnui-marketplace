@@ -1,4 +1,4 @@
-import { ThemeMode } from "@/registry/registry-palettes";
+import { ThemeMode } from "@/lib/palettes";
 
 export function formatCssValueColor(
   value: string,

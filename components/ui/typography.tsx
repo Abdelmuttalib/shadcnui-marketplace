@@ -82,7 +82,8 @@ const typographyVariants = cva("font-normal text-foreground", {
 });
 
 type TypographyProps<T extends React.ElementType = "p"> = {
-  as?: T;
+  // as?: T;
+  as?: React.ElementType;
   variant?: TypographyVariant;
 } & Omit<React.ComponentPropsWithoutRef<T>, "as" | "className"> & {
     className?: string;

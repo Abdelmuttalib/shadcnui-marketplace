@@ -32,7 +32,7 @@ export function HeroReadMe() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4, delay: 0.3 }}
-            className="fade-bottom no-scrollbar flex flex-col gap-4 pt-6 pb-0"
+            className="fade-bottom no-scrollbar flex flex-col gap-4 pt-2 pb-0"
           >
             {/* <div className="flex flex-col justify-between gap-6 px-px py-2 md:flex-row md:items-center">
               <div className="flex flex-wrap items-center gap-1 backdrop-blur-2xl md:inline-flex md:flex-row">

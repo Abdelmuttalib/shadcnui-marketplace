@@ -13,7 +13,7 @@ import { type Style, STYLES } from "@/registry/styles";
 import { type Theme, THEMES } from "@/registry/themes";
 import { EXAMPLES } from "./bases/base/shared/examples-registry";
 import { ExampleName } from "./bases/base/shared/example-renderer";
-import { DEFAULT_RADIUS, RADIIS } from "./registry-palettes";
+import { DEFAULT_RADIUS, RADIIS } from "@/lib/radius";
 
 const SHADCN_VERSION = "latest";
 const DEFAULT_RADIUS_VALUE = "0.625rem";

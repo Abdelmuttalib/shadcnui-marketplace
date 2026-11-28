@@ -71,9 +71,9 @@ const glassIsland = cn(
   "before:bg-gradient-to-r before:from-transparent before:via-foreground/15 before:to-transparent",
   "dark:before:via-foreground/20",
 
-  "border-b",
-  "border-border/50 dark:border-white/50",
-  "dark:border-white/[0.10]",
+  // "border-b",
+  // "border-border/50 dark:border-white/50",
+  // "dark:border-white/[0.10]",
 
   "bg-white/35 backdrop-saturate-150 supports-backdrop-filter:backdrop-blur-xl",
   // "shadow-[0_8px_30px_rgba(0,0,0,0.08)]",
@@ -87,18 +87,22 @@ const glassButton = cn(
   "group relative flex items-center justify-center",
   "px-4",
   // "rounded-full",
-  "text-sm font-medium capitalize",
+  "text-sm capitalize",
   "text-muted-foreground",
   "transition-all duration-200",
-  "hover:bg-accent hover:text-accent-foreground",
+  "hover:bg-accent/40 hover:text-accent-foreground",
   "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
   "active:bg-accent/80"
 );
 
 const activeGlassButton = cn(
-  "border-b border-foreground/20",
-  "bg-foreground/8 text-foreground",
-  "dark:border-foreground/25"
+  "text-foreground font-medium",
+
+  "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-1",
+  "before:bg-gradient-to-r before:from-transparent before:via-foreground/15 before:to-transparent"
+
+  // "border-b border-foreground/20",
+  // "dark:border-foreground/25"
 
   // "border-primary/20 bg-primary/[0.08] text-foreground dark:border-primary/25"
 );

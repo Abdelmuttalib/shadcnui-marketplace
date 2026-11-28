@@ -13,7 +13,7 @@ import { z } from "zod";
 
 import { registry } from "../registry/registry-core";
 import { styles } from "../registry/registry-styles";
-import { themePalettes } from "../registry/registry-themes";
+import { themePalettes } from "../registry/registry-palettes";
 import { registryCategories } from "@/registry/registry-categories";
 import { BASE_SITE_URL } from "@/config/site-config";
 import { STYLES } from "@/registry/styles";
