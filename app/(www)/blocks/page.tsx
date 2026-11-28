@@ -2,9 +2,8 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Footer from "@/components/landing/footer";
-import { HalftoneBackground } from "@/components/landing/halftone-bg";
 import { SignatureMark } from "@/components/landing/signature-mark";
 import { cn } from "@/lib/utils";
 import { blocksRegistry } from "@/config/blocks-registry";
@@ -15,6 +14,14 @@ import { SearchIcon } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 import { LineFieldBackground } from "@/components/landing/line-field-bg";
+
+export default function BlocksPage() {
+  return (
+    <Suspense fallback={<div className="min-h-dvh" />}>
+      <BlocksPageClient />
+    </Suspense>
+  );
+}
 
 function CommunityHero() {
   return (
@@ -44,7 +51,7 @@ function CommunityHero() {
   );
 }
 
-export default function BlocksPageClient() {
+export function BlocksPageClient() {
   const [searchTerm, setSearchTerm] = useState("");
 
   const blocksData = Object.keys(blocksRegistry).map((block) => ({
