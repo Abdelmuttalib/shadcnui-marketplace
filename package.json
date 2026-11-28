@@ -7,8 +7,8 @@
   "scripts": {
     "dev": "next dev --webpack",
     "tdev": "next dev --turbo",
-    "build": "next build  --webpack",
-    "tbuild": "next build",
+    "build": "next build --webpack",
+    "tbuild": "next build --turbopack",
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",

@@ -2,20 +2,12 @@
 
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { blocksRegistry } from "@/config/blocks-registry";
-import { BlockCategory } from "@/registry/registry-blocks";
 import Image from "next/image";
 
 import { LineFieldBackground } from "@/components/landing/line-field-bg";
+import { blocksData } from "./data";
 
 export function BlocksPageClient() {
-  const blocksData = Object.keys(blocksRegistry).map((block) => ({
-    name: block.replace("-", " "),
-    href: `/blocks/${block}`,
-    image: `/images/blocks/${block}-preview`,
-    count: blocksRegistry[block as BlockCategory].length,
-  }));
-
   return (
     <div className="relative min-h-dvh pt-14 lg:pt-0">
       <div className="text-foreground relative">
