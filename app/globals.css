@@ -477,6 +477,8 @@
 
   --color-primary: oklch(0.6535 0.234792 34.037);
 
+  /* #000000 #6a6a6a #a8a8a8 #06fca7 #c9c9c9 #ffffff #005331 */
+
   --color-white: oklch(1 0 0);
   --color-black: oklch(0% 0 0);
   --color-background: oklch(1 0 0);
