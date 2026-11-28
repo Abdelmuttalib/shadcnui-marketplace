@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 
 import { AppProviders } from "./app-providers";
 import { StaggeredNavFiles } from "@/components/landing/staggered-nav-files";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: {
@@ -66,7 +67,9 @@ export default function RootLayout({
       <body suppressHydrationWarning>
         <NuqsAdapter>
           <AppProviders>
-            <div className="relative min-h-dvh">{children}</div>
+            <div className="relative min-h-dvh">
+              <Suspense>{children}</Suspense>
+            </div>
           </AppProviders>
         </NuqsAdapter>
         <Analytics />

@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import { ExamplePreview } from "../common/example-preview";
-import Glow, { StyleGlow } from "../ui/glow";
+import { StyleGlow } from "../ui/glow";
+import { Suspense } from "react";
 
 export function HeroReadMe() {
   return (
@@ -58,10 +59,12 @@ export function HeroReadMe() {
             <div className="relative overflow-hidden">
               <div className="overflow-hidden" suppressHydrationWarning>
                 <div className="glass-4 z-20 rounded-xl p-2">
-                  <ExamplePreview
-                    aspectRatio="2528 / 1440"
-                    className="min-h-[85svh] md:min-h-0"
-                  />
+                  <Suspense fallback={null}>
+                    <ExamplePreview
+                      aspectRatio="2528 / 1440"
+                      className="min-h-[85svh] md:min-h-0"
+                    />
+                  </Suspense>
                 </div>
               </div>
             </div>
