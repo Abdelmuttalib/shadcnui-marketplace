@@ -5,16 +5,16 @@ import { CheckIcon, CopyIcon } from "lucide-react";
 import React from "react";
 
 import { useStyleStore } from "@/hooks/use-style-store";
-import { useThemePaletteStore } from "@/lib/use-theme-palette-store";
-import { themePalettes } from "@/registry/registry-palettes";
+import { registryThemes as themes } from "@/registry/registry-themes";
 
 import { Button } from "@/components/ui/button";
 import { StyleName, stylesData } from "@/registry/styles";
+import { useThemePaletteStore } from "@/lib/use-theme-palette-store";
 
 export function ThemeCSSGenerator() {
   const { style } = useStyleStore();
   const { activePalette, activeRadius } = useThemePaletteStore();
-  const palette = themePalettes[activePalette as keyof typeof themePalettes];
+  const theme = themes[activePalette as keyof typeof themes];
 
   const [copied, setCopied] = React.useState(false);
 
@@ -30,9 +30,9 @@ export function ThemeCSSGenerator() {
   }
 
   function generateCSS() {
-    if (!palette) return "";
+    if (!theme) return "";
 
-    const lightVars = Object.entries(palette.light)
+    const lightVars = Object.entries(theme.light)
       .map(([key, value]) => {
         // Skip radius as it's handled separately
         if (key === "radius") return "";
@@ -41,7 +41,7 @@ export function ThemeCSSGenerator() {
       .filter(Boolean)
       .join("\n");
 
-    const darkVars = Object.entries(palette.dark)
+    const darkVars = Object.entries(theme.dark)
       .map(([key, value]) => {
         // Skip radius as it's handled separately
         if (key === "radius") return "";

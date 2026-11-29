@@ -1,7 +1,7 @@
 "use client";
 
 import { Skeleton } from "@/components/ui/skeleton";
-import { ThemeMode, ThemePaletteName } from "@/lib/palettes";
+import { ThemeMode, ThemeName } from "@/lib/themes";
 import { ThemeRadius } from "@/lib/radius";
 import { StyleName } from "@/registry/styles";
 import dynamic from "next/dynamic";
@@ -95,9 +95,9 @@ export type ExampleName = keyof typeof examples;
 interface ExampleRendererProps {
   style: ExampleStyle;
   name: ExampleName;
-  palette?: string;
+  theme?: string;
   radius?: string;
-  theme?: ThemeMode;
+  themeMode?: ThemeMode;
 }
 
 function ExampleReadyMarker() {
@@ -115,7 +115,7 @@ function ExampleReadyMarker() {
 // export function ExampleRenderer({
 //   style,
 //   name,
-//   palette,
+//   theme,
 // }: ExampleRendererProps) {
 //   const Adapter = adapters[style];
 //   const Example = examples[name];
@@ -126,7 +126,7 @@ function ExampleReadyMarker() {
 //         <Skeleton className="isolate min-h-[151px] w-full self-start rounded-2xl md:h-full md:max-h-full md:min-h-0 md:w-(--customizer-width)" />
 //       }
 //     >
-//       <Adapter palette={palette}>
+//       <Adapter theme={theme}>
 //         <>
 //           <ExampleReadyMarker />
 //           <Example />
@@ -139,17 +139,17 @@ function ExampleReadyMarker() {
 export function ExampleRenderer({
   style: initialStyle,
   name: initialName,
-  palette: initialPalette,
-  radius: initialRadius,
   theme: initialTheme,
+  radius: initialRadius,
+  themeMode: initialThemeMode,
 }: ExampleRendererProps) {
   // ONE source of truth for the entire iframe configuration.
   const [config, setConfig] = React.useState({
     style: initialStyle,
     name: initialName,
-    palette: initialPalette,
-    radius: initialRadius,
     theme: initialTheme,
+    radius: initialRadius,
+    themeMode: initialThemeMode,
   });
 
   React.useEffect(() => {
@@ -181,13 +181,13 @@ export function ExampleRenderer({
 
         // Preserve the current value if a property
         // wasn't included in the incoming message.
-        palette: Object.hasOwn(next, "palette")
-          ? next.palette
-          : current.palette,
+        theme: Object.hasOwn(next, "theme") ? next.theme : current.theme,
 
         radius: Object.hasOwn(next, "radius") ? next.radius : current.radius,
 
-        theme: Object.hasOwn(next, "theme") ? next.theme : current.theme,
+        themeMode: Object.hasOwn(next, "themeMode")
+          ? next.themeMode
+          : current.themeMode,
       }));
     }
 
@@ -209,9 +209,9 @@ export function ExampleRenderer({
     >
       <Adapter
         key={config.style}
-        palette={config.palette}
-        radius={config.radius}
         theme={config.theme}
+        radius={config.radius}
+        themeMode={config.themeMode}
       >
         <>
           <ExampleReadyMarker />
@@ -226,7 +226,7 @@ export function ExampleRenderer({
 // interface ExampleRendererProps {
 //   style: ExampleStyle;
 //   name: ExampleName;
-//   palette?: string;
+//   theme?: string;
 //   radius?: string;
 //   theme?: ThemeMode;
 // }
@@ -234,25 +234,29 @@ export function ExampleRenderer({
 export function ItemRenderer({
   style,
   name,
-  palette,
+  theme,
   name: initialName,
-  palette: initialPalette,
-  radius: initialRadius,
   theme: initialTheme,
+  radius: initialRadius,
+  themeMode: initialThemeMode,
   children,
 }: {
   style: StyleName;
   name?: string;
-  palette?: ThemePaletteName;
+  theme?: ThemeName;
   radius?: ThemeRadius;
-  theme?: ThemeMode;
+  themeMode?: ThemeMode;
   children: React.ReactNode;
 }) {
   const Adapter = adapters[style];
 
   return (
     <React.Suspense fallback={null}>
-      <Adapter palette={palette} radius={initialRadius} theme={initialTheme}>
+      <Adapter
+        theme={theme}
+        radius={initialRadius}
+        themeMode={initialThemeMode}
+      >
         {children}
       </Adapter>
     </React.Suspense>

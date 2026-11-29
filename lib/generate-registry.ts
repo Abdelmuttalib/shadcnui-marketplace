@@ -12,7 +12,7 @@ import { z } from "zod";
 
 import { registry } from "../registry";
 import { styles } from "../registry/registry-styles";
-import { themePalettes } from "../registry/registry-palettes";
+import { themes } from "../registry/registry-palettes";
 
 const REGISTRY_PATH = path.join(process.cwd(), "public/r");
 
@@ -326,7 +326,7 @@ async function generateBlockRegistry() {
 
 // generateBlockRegistry();
 
-// take theme palettes and generate the registry, for each theme palette, make a file with the name of the theme palette, in json format, ex "palette-1.json" under the theme folder in the public folder directory, and the file would be in this example format:
+// take theme palettes and generate the registry, for each theme theme, make a file with the name of the theme theme, in json format, ex "theme-1.json" under the theme folder in the public folder directory, and the file would be in this example format:
 // {
 //   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
 //   "name": "custom-theme",
@@ -354,7 +354,7 @@ async function generateBlockRegistry() {
 //     }
 //   }
 // }
-//  so we will put the values from the theme palettes into cssVars, light and dark, and name the registry type with palette-1 for example, so the file name will be "palette-1.json",
+//  so we will put the values from the theme palettes into cssVars, light and dark, and name the registry type with theme-1 for example, so the file name will be "theme-1.json",
 
 enum RegistryItemType {
   block = "block",
@@ -374,9 +374,9 @@ function getRegistryItemType(registryItemType: RegistryItemType) {
 }
 
 function generatePalettesRegistry() {
-  // console.log(themePalettes);
+  // console.log(themes);
 
-  const themePalettesEntriesData = Object.entries(themePalettes);
+  const themePalettesEntriesData = Object.entries(themes);
 
   themePalettesEntriesData.forEach(([k, v]) => {
     const writeFilePath = path.join(
@@ -388,7 +388,7 @@ function generatePalettesRegistry() {
     );
 
     // if (fs.existsSync(writeFilePath)) {
-    //   console.log(`Skipping ${k} theme palette, already exists.`);
+    //   console.log(`Skipping ${k} theme theme, already exists.`);
     //   return;
     // }
 

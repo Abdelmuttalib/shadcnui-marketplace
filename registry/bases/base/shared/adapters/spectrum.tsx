@@ -7,27 +7,27 @@ import * as Components from "@/registry/bases/base/styles/spectrum/components";
 import { DesignSystemProvider } from "../components/design-system-provider";
 
 import { DesignSystemEnvironment } from "../design-system/design-system-environment";
-import { ThemeMode } from "@/lib/palettes";
+import { ThemeMode } from "@/lib/themes";
 
 const style = "spectrum";
 
 export function SpectrumAdapter({
   children,
-  palette,
-  radius,
   theme,
+  radius,
+  themeMode,
 }: {
   children: React.ReactNode;
-  palette?: string;
+  theme?: string;
   radius?: string;
-  theme?: ThemeMode;
+  themeMode?: ThemeMode;
 }) {
   return (
     <DesignSystemEnvironment
       style={style}
-      palette={palette as any}
+      theme={theme as any}
       radius={radius}
-      theme={theme}
+      themeMode={themeMode}
     >
       <DesignSystemProvider components={Components} style={style}>
         <div className="spectrum-style" data-design-system="spectrum">

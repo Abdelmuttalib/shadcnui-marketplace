@@ -1,10 +1,23 @@
-import { ThemeMode } from "@/lib/palettes";
+import { ThemeMode } from "@/lib/themes";
+
+// export function formatCssValueColor(
+//   value: string,
+//   format: "oklch" | "hsl" | "rgb" = "oklch"
+// ): string {
+//   return value.includes(`${format}(`) ? value : `${format}(${value})`;
+// }
 
 export function formatCssValueColor(
   value: string,
   format: "oklch" | "hsl" | "rgb" = "oklch"
 ): string {
-  return value.includes(`${format}(`) ? value : `${format}(${value})`;
+  const normalized = value.trim();
+
+  if (normalized.toLowerCase().startsWith(`${format}(`)) {
+    return normalized;
+  }
+
+  return `${format}(${normalized})`;
 }
 
 export function getResolvedTheme(resolvedTheme?: string): ThemeMode {

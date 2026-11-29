@@ -14,8 +14,8 @@
 What it actually does:
 
 - Showcases **12 full shadcn/ui style kits** (`default`, `carbon`, `catalyst`, `linear`, `material`, `spectrum`, `wedges`, `moon`, `lucid`, `snow`, `neon`, `libelle`) — each a complete fork of ~48 ui primitives + page examples under `registry/<style>/`.
-- Lets visitors **switch style → switch page-example (mail/dashboard/cards/tasks/…) → switch color palette (palette-1…19) → switch light/dark** and see a live same-process preview on the homepage (`app/(www)/page.tsx`).
-- Distributes styles/palettes through the **official `shadcn` CLI registry protocol**: `pnpm dlx shadcn add "<site>/r/styles/<style>/index.json"` and `.../r/themes/<palette>.json`. JSON is pre-generated at build time by `scripts/generate-registry.mts` into `public/r/`.
+- Lets visitors **switch style → switch page-example (mail/dashboard/cards/tasks/…) → switch color theme (theme-1…19) → switch light/dark** and see a live same-process preview on the homepage (`app/(www)/page.tsx`).
+- Distributes styles/palettes through the **official `shadcn` CLI registry protocol**: `pnpm dlx shadcn add "<site>/r/styles/<style>/index.json"` and `.../r/themes/<theme>.json`. JSON is pre-generated at build time by `scripts/generate-registry.mts` into `public/r/`.
 - Showcases **copy-paste marketing blocks** (hero/pricing/features/blog/footer/portfolio/landing-page) under `app/(www)/blocks` and `app/(preview)/block/*`, with source display but metadata-only gating (`free|basic|pro` is display data, not enforced).
 - Has one real backend endpoint: `pages/api/subscribe.ts` — newsletter `waitlist` insert via Supabase. Auth UI (`components/login-page.tsx`, `components/common/user-menu.tsx`, `app/(www)/account/*`) is scaffolded but commented out / hardcoded demo.
 
@@ -30,7 +30,7 @@ Stack: **Next.js 14.2.5 (App Router) + React 18 + TypeScript + Tailwind 3.4 + Ra
 | Primary purpose                | Sell/distribute drop-in visual replacements for default shadcn/ui styling ("shadcn, your way"). FAQ in `config/site-config.tsx` promises premium style variations, dark-mode support, docs, updates, 14-day refunds — but **no purchase flow exists in code**. |
 | Target users                   | (a) Developers already using shadcn/ui who want a different look without rewriting components; (b) evaluators browsing previews; (c) consumers of free copy-paste blocks.                                                                                      |
 | Problems solved                | Default/New-York shadcn looks samey; theming from scratch is expensive; blocks speed up landing/marketing pages.                                                                                                                                               |
-| Core features                  | Style gallery, live style×example×palette×mode preview, CLI install command, palette/radius customization + CSS export, blocks gallery, per-style detail pages, colors/typography reference pages.                                                             |
+| Core features                  | Style gallery, live style×example×theme×mode preview, CLI install command, theme/radius customization + CSS export, blocks gallery, per-style detail pages, colors/typography reference pages.                                                                 |
 | Secondary features             | Waitlist subscribe, isolated dashboard demos per style (`/dashboard/<style>`), external full-app demos via iframes (`https://shadcn-<style>.vercel.app`), sitemap/robots/OG metadata, static account/billing mock.                                             |
 | Non-features (verified absent) | Cart, checkout, Stripe/Paddle, licenses enforcement, user accounts/sessions, CMS, search backend, comments/reviews, API for styles. `payment\|checkout\|stripe` hits are mock strings in `components/demo/*` and `components/showcase.tsx`.                    |
 
@@ -47,26 +47,26 @@ flowchart TD
     A[User opens / - app/-www-/page.tsx Home] --> B[StyleSelect - components/common/style-select.tsx]
     B -->|onValueChange -> setStyle| C[useStyleStore - hooks/use-style-store.tsx Zustand]
     D[PageExampleSelect] -->|setPageExampleType| C
-    E[ThemePaletteSelect - theme-palette-select.tsx] -->|setActivePalette| F[useThemePaletteStore - lib/use-theme-palette-store.tsx]
+    E[ThemePaletteSelect - theme-theme-select.tsx] -->|setActivePalette| F[useThemePaletteStore - lib/use-theme-theme-store.tsx]
     C --> G[ShowcaseStylePageExamplePreview - showcase-style-page-example-preview.tsx]
     F --> H[ThemeCustomizerWrapper - components/theme-customizer.tsx useEffect]
     H -->|html.style.setProperty --prefix-var| G
     G --> I[StylePageExamplePreview - views/styles/style-page-example-preview.tsx]
     I -->|renderStylePageExample style,page| J[registry/styles.tsx switch -> registry per-style page-examples]
-    K[StylePaletteCommand - style-palette-command.tsx] -->|reads style+activePalette| L[ClientStringCode shows pnpm dlx shadcn add ...]
-    L --> M[User runs CLI -> fetches public/r/styles/style/index.json + public/r/themes/palette.json]
+    K[StylePaletteCommand - style-theme-command.tsx] -->|reads style+activePalette| L[ClientStringCode shows pnpm dlx shadcn add ...]
+    L --> M[User runs CLI -> fetches public/r/styles/style/index.json + public/r/themes/theme.json]
 ```
 
 Step-by-step with symbols:
 
 1. `Home()` renders hero (`StyleHeroUI`, `StyleSelect`, `StyleGradientBackgroundColorComponent`) + `shadcn, your way` section (Style/PageExample/Palette selects + `StylePaletteCommand` + `ShowcaseStylePageExamplePreview`) + `StylesPreview` grid.
 2. `StyleSelect`: Radix `Select`, `defaultValue={style}`, `onValueChange={e => setStyle(e)}` over `stylesDataList` (from `STYLES_DATA`). No URL change, no persistence (Zustand without persist).
-3. `PageExampleSelect` / `ThemePaletteSelect`: same pattern; palette swatches render `oklch(palette[resolvedTheme][key])` for `mainPaletteColorsKeys = [primary, secondary, background, card, accent]`.
+3. `PageExampleSelect` / `ThemePaletteSelect`: same pattern; theme swatches render `oklch(theme[resolvedTheme][key])` for `mainThemeColorsKeys = [primary, secondary, background, card, accent]`.
 4. `ShowcaseStylePageExamplePreview` reads `{style, pageExampleType}` and renders `StylePageExamplePreview` with `key={style}` (forces remount on style change) + a blurred `oklch(var(--<prefix>-primary))` glow div.
 5. `StylePageExamplePreview({styleProp, activeExample})` applies `getStyleFontClassname(styleProp)` + `getStyleBackgroundClassname(styleProp)` (e.g. `font-ibm-plex-sans bg-cb-background`) and calls `renderStylePageExample(styleProp, activeExample || pageExampleType)` — a large if/else switch in `registry/styles.tsx` returning e.g. `<CarbonMailPage/>`, `<DefaultCardsPage/>`.
-6. Palette/mode effect: `ThemeCustomizerWrapper` (mounted once in `app/layout.tsx` **outside `<body>`**, wrapping it) has `useEffect[theme, style, activePalette, activeRadius, resolvedTheme]`: clears all inline `--*` on `<html>`, then writes `--<prefix>-<var>` for every key in `themePalettes[activePalette][light|dark]` + `--<prefix>-radius`. System theme resolves via `next-themes` `resolvedTheme`. Because each style uses its own CSS-variable namespace, switching style changes which prefixed variables components read — **no class swap needed for style, only for light/dark**.
-7. `StylePaletteCommand` composes `pnpm dlx shadcn add "<registryUrl>/r/styles/<style>/index.json" --overwrite [&& pnpm dlx shadcn add "<registryUrl>/r/themes/<palette>.json"]` where `getRegistryUrl()` returns `BASE_SITE_URL (https://shadcnmarketplace.com)` in production else `http://localhost:3000`. Rendered via `ClientStringCode` (shiki-highlighted, copy button).
-8. Failure modes: no error boundaries on this path except generic `ComponentWrapper/ErrorBoundary` in some previews; invalid style falls back to `Default*` in `renderStylePageExample`; empty `activePalette` (`DEFAULT_THEME_PALETTE = ""`) means step 6 writes nothing and static `globals.css` tokens apply; CLI 404 if `public/r` wasn't generated (build script `pnpm generate:registry-prod` runs before `next build`).
+6. Palette/mode effect: `ThemeCustomizerWrapper` (mounted once in `app/layout.tsx` **outside `<body>`**, wrapping it) has `useEffect[theme, style, activePalette, activeRadius, resolvedTheme]`: clears all inline `--*` on `<html>`, then writes `--<prefix>-<var>` for every key in `themes[activePalette][light|dark]` + `--<prefix>-radius`. System theme resolves via `next-themes` `resolvedTheme`. Because each style uses its own CSS-variable namespace, switching style changes which prefixed variables components read — **no class swap needed for style, only for light/dark**.
+7. `StylePaletteCommand` composes `pnpm dlx shadcn add "<registryUrl>/r/styles/<style>/index.json" --overwrite [&& pnpm dlx shadcn add "<registryUrl>/r/themes/<theme>.json"]` where `getRegistryUrl()` returns `BASE_SITE_URL (https://shadcnmarketplace.com)` in production else `http://localhost:3000`. Rendered via `ClientStringCode` (shiki-highlighted, copy button).
+8. Failure modes: no error boundaries on this path except generic `ComponentWrapper/ErrorBoundary` in some previews; invalid style falls back to `Default*` in `renderStylePageExample`; empty `activePalette` (`DEFAULT_THEME = ""`) means step 6 writes nothing and static `globals.css` tokens apply; CLI 404 if `public/r` wasn't generated (build script `pnpm generate:registry-prod` runs before `next build`).
 
 ### 3.2 Style detail — `/styles`, `/styles/<style>`
 
@@ -107,7 +107,7 @@ Step-by-step with symbols:
 | shadcn/ui pattern + Radix                                                        | `components.json {style:default, rsc:false, baseColor:gray}`, ~30 `@radix-ui/*`, `cva`, `clsx`+`tailwind-merge` (`lib/utils.ts:cn`, `utils/cn.ts`) | Accessible primitives; every `registry/<style>/ui/*.tsx` follows `buttonVariants = cva(...)` pattern | Central        |
 | shadcn CLI registry protocol                                                     | `shadcn@2.4.0-canary.20`, `scripts/generate-registry.mts`, `public/r/`                                                                             | Distribution (`registry:ui                                                                           | style          | theme | block | ...` JSON) | Central |
 | next-themes                                                                      | `^0.2.1` (`components/next-themes-provider.tsx`: `attribute="class"`, `themes=[light,dark]`, `enableSystem`)                                       | Light/dark                                                                                           | Central        |
-| Zustand                                                                          | `^5.0.3` (`hooks/use-style-store.tsx:useStyleStore`, `lib/use-theme-palette-store.tsx`)                                                            | Style/example + palette/radius global UI state (no persist)                                          | Central        |
+| Zustand                                                                          | `^5.0.3` (`hooks/use-style-store.tsx:useStyleStore`, `lib/use-theme-theme-store.tsx`)                                                              | Style/example + theme/radius global UI state (no persist)                                            | Central        |
 | Jotai                                                                            | `^2.9.2` (`hooks/use-config.ts:configAtom atomWithStorage`, `hooks/use-theme-color.ts`, per-example `use-mail.ts`)                                 | Legacy config + per-demo local state                                                                 | Limited/legacy |
 | Supabase JS                                                                      | `^2.45.4` (only `pages/api/subscribe.ts`); `@supabase/ssr ^0.5.2` installed **never imported**                                                     | Waitlist insert only                                                                                 | Marginal       |
 | Vercel Analytics                                                                 | `^1.3.1` (`app/layout.tsx:<Analytics/>`)                                                                                                           | Page analytics                                                                                       | Marginal       |
@@ -115,7 +115,7 @@ Step-by-step with symbols:
 | TanStack Query                                                                   | `^4.28.0` in deps, **0 imports**                                                                                                                   | Unused                                                                                               | Dead dep       |
 | react-hook-form + zod + @hookform/resolvers                                      | deps                                                                                                                                               | Demo forms                                                                                           | Demo-only      |
 | shiki + hast-util-to-jsx-runtime                                                 | (`lib/highlight-code.tsx:codeToHast tsx/dark-plus`)                                                                                                | Code highlighting for `ClientStringCode`/`StringCode`                                                | Supporting     |
-| copy-to-clipboard, cmdk, sonner, vaul, embla, recharts, date-fns, lucide         | deps                                                                                                                                               | Copy buttons, command palette, toasts, carousels, charts                                             | Supporting     |
+| copy-to-clipboard, cmdk, sonner, vaul, embla, recharts, date-fns, lucide         | deps                                                                                                                                               | Copy buttons, command theme, toasts, carousels, charts                                               | Supporting     |
 | next-sitemap                                                                     | (`next-sitemap.config.js`, `postbuild`) + `app/sitemap.ts`, `app/robots.ts`                                                                        | SEO                                                                                                  | Supporting     |
 | ts-morph, tsx, rimraf                                                            | devDeps + scripts                                                                                                                                  | Registry generation                                                                                  | Build-only     |
 | pnpm workspaces                                                                  | `pnpm-lock.yaml`, `pnpm-workspace.yaml`                                                                                                            | Package management                                                                                   | Tooling        |
@@ -187,19 +187,19 @@ registry/
   styles.tsx            # resolver switches (prefix/bg/font/render*Page/Hero)
   registry-categories.ts / registry-blocks.tsx / registry-examples.ts / ...
 components/
-  common/               # style-select, page-example-select, theme-palette-select, style-preview-card, string-code, theme-css-generator, ...
+  common/               # style-select, page-example-select, theme-theme-select, style-preview-card, string-code, theme-css-generator, ...
   views/home|styles/    # StylesPreview, StylePageExamplePreview
   ui/                   # default-site chrome primitives (separate from registry forks)
   layout/navbar|footer  # www chrome
   theme-customizer.tsx  # html-variable writer; theme-customizer-tabs, ui-customizer, theme-select/button
-  style-palette-command.tsx / style-font-wrapper.tsx / component-preview-b.tsx / ...
+  style-theme-command.tsx / style-font-wrapper.tsx / component-preview-b.tsx / ...
 config/  site-config.tsx (BASE_SITE_URL, nav, FAQ) / blocks-registry.ts (generated-ish) / index.ts / types.ts
 hooks/   use-style-store.tsx (STYLES_DATA, PROD_STYLES_PATH) / use-config.ts / use-theme-color.ts / use-load-component.tsx / ...
-lib/     fonts.ts (next/font vars) / utils.ts+utils/cn.ts (cn) / use-theme-palette-store.tsx / registry.ts (runtime accessor) / highlight-code.tsx / copy.ts / ...
+lib/     fonts.ts (next/font vars) / utils.ts+utils/cn.ts (cn) / use-theme-theme-store.tsx / registry.ts (runtime accessor) / highlight-code.tsx / copy.ts / ...
 utils/   cn.ts / theme-colors.ts / color.js / date.ts
 scripts/ generate-registry.mts (active) / build-registry.mts (legacy) / capture/fix-import
 code/examples/  display source for blocks
-public/r/  index.json + styles/<style>/*.json + styles/<style>/index.json + themes/<palette>.json
+public/r/  index.json + styles/<style>/*.json + styles/<style>/index.json + themes/<theme>.json
 pages/api/subscribe.ts  # sole backend endpoint (Pages Router)
 components.json / tailwind.config.ts / next.config.mjs / tsconfig.json / next-sitemap.config.js
 __registry__/index.tsx  # autogenerated lazy map (stale relative to scripts)
@@ -213,24 +213,24 @@ Counts: `tailwind.config.ts` 875 lines (11 namespaced palettes + base); `registr
 
 ## 7. Important files and their responsibilities
 
-| File                                   | Responsibility                                                                                                                                                                             | Caution                                                        |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
-| `app/layout.tsx`                       | Root composition: css imports, `NextThemesProvider > ThemeCustomizerWrapper + body(DevTools, Toaster, Analytics, children)`, SEO metadata                                                  | High impact; wrapper sits outside `<body>`                     |
-| `app/globals.css`                      | Static design tokens: `:root` + `--<prefix>-*` for all styles, gray scale, radius                                                                                                          | High impact; editing shifts every preview                      |
-| `tailwind.config.ts`                   | Maps `oklch(var(--<prefix>-*))` to `bg-<prefix>-*` etc., per-style radius, fonts                                                                                                           | High impact                                                    |
-| `hooks/use-style-store.tsx`            | `STYLES`, `STYLES_DATA` (prefix/radius/hero/showcase per style), `useStyleStore{style,setStyle,pageExampleType,setPageExampleType}`, `PROD_STYLES_PATH`, `getStylesPath2`                  | High impact                                                    |
-| `lib/use-theme-palette-store.tsx`      | `useThemePaletteStore{activePalette,setActivePalette,activeRadius,setActiveRadius,onReset*}`                                                                                               | High impact                                                    |
-| `registry/styles.tsx`                  | `getStyleVariablesPrefix`, `getStyleBackground/Foreground/FontClassname`, `renderStylePageExample/Hero/ShowcaseComponents/CardShowcase`                                                    | High impact; giant switch must stay in sync when adding styles |
-| `registry/registry-styles.ts`          | Canonical 12-style list + `defaultRadius` consumed by generator                                                                                                                            | High impact                                                    |
-| `registry/registry-palettes.tsx`       | 19 palettes, `DEFAULT_THEME_PALETTE=""`, `DEFAULT_RADIUS=""`, key types                                                                                                                    | High impact                                                    |
-| `components/theme-customizer.tsx`      | `ThemeCustomizerWrapper` effect writing inline vars to `<html>`                                                                                                                            | High impact                                                    |
-| `scripts/generate-registry.mts`        | `buildRegistry` (`__registry__/index.tsx` + `public/r/index.json`), `buildStyles` (per-component JSON with import rewrite), `buildStylesIndex` (style index), `buildThemes` (palette JSON) | Build-critical                                                 |
-| `config/site-config.tsx`               | `BASE_SITE_URL`, nav, FAQ                                                                                                                                                                  | Medium                                                         |
-| `lib/fonts.ts`                         | `next/font/google` vars (`--font-inter/carbon/roboto/spectrum/poppins/outfit/...`) → `fontVariables`                                                                                       | Medium                                                         |
-| `lib/registry.ts`                      | Runtime `getRegistryComponent/Item`, `fixImport`, ts-morph file-tree (mostly used by legacy/dynamic loaders)                                                                               | Medium                                                         |
-| `components/style-palette-command.tsx` | CLI command composer                                                                                                                                                                       | Medium                                                         |
-| `pages/api/subscribe.ts`               | Waitlist endpoint                                                                                                                                                                          | Low but only backend                                           |
-| `components.json`                      | shadcn config (`style:default`, `rsc:false`, `baseColor:gray`) — note `css` points to non-existent `src/styles/globals.css` (stale)                                                        | Stale; don't trust path                                        |
+| File                                 | Responsibility                                                                                                                                                                           | Caution                                                        |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `app/layout.tsx`                     | Root composition: css imports, `NextThemesProvider > ThemeCustomizerWrapper + body(DevTools, Toaster, Analytics, children)`, SEO metadata                                                | High impact; wrapper sits outside `<body>`                     |
+| `app/globals.css`                    | Static design tokens: `:root` + `--<prefix>-*` for all styles, gray scale, radius                                                                                                        | High impact; editing shifts every preview                      |
+| `tailwind.config.ts`                 | Maps `oklch(var(--<prefix>-*))` to `bg-<prefix>-*` etc., per-style radius, fonts                                                                                                         | High impact                                                    |
+| `hooks/use-style-store.tsx`          | `STYLES`, `STYLES_DATA` (prefix/radius/hero/showcase per style), `useStyleStore{style,setStyle,pageExampleType,setPageExampleType}`, `PROD_STYLES_PATH`, `getStylesPath2`                | High impact                                                    |
+| `lib/use-theme-theme-store.tsx`      | `useThemePaletteStore{activePalette,setActivePalette,activeRadius,setActiveRadius,onReset*}`                                                                                             | High impact                                                    |
+| `registry/styles.tsx`                | `getStyleVariablesPrefix`, `getStyleBackground/Foreground/FontClassname`, `renderStylePageExample/Hero/ShowcaseComponents/CardShowcase`                                                  | High impact; giant switch must stay in sync when adding styles |
+| `registry/registry-styles.ts`        | Canonical 12-style list + `defaultRadius` consumed by generator                                                                                                                          | High impact                                                    |
+| `registry/registry-palettes.tsx`     | 19 palettes, `DEFAULT_THEME=""`, `DEFAULT_RADIUS=""`, key types                                                                                                                          | High impact                                                    |
+| `components/theme-customizer.tsx`    | `ThemeCustomizerWrapper` effect writing inline vars to `<html>`                                                                                                                          | High impact                                                    |
+| `scripts/generate-registry.mts`      | `buildRegistry` (`__registry__/index.tsx` + `public/r/index.json`), `buildStyles` (per-component JSON with import rewrite), `buildStylesIndex` (style index), `buildThemes` (theme JSON) | Build-critical                                                 |
+| `config/site-config.tsx`             | `BASE_SITE_URL`, nav, FAQ                                                                                                                                                                | Medium                                                         |
+| `lib/fonts.ts`                       | `next/font/google` vars (`--font-inter/carbon/roboto/spectrum/poppins/outfit/...`) → `fontVariables`                                                                                     | Medium                                                         |
+| `lib/registry.ts`                    | Runtime `getRegistryComponent/Item`, `fixImport`, ts-morph file-tree (mostly used by legacy/dynamic loaders)                                                                             | Medium                                                         |
+| `components/style-theme-command.tsx` | CLI command composer                                                                                                                                                                     | Medium                                                         |
+| `pages/api/subscribe.ts`             | Waitlist endpoint                                                                                                                                                                        | Low but only backend                                           |
+| `components.json`                    | shadcn config (`style:default`, `rsc:false`, `baseColor:gray`) — note `css` points to non-existent `src/styles/globals.css` (stale)                                                      | Stale; don't trust path                                        |
 
 ---
 
@@ -248,11 +248,11 @@ Counts: `tailwind.config.ts` 875 lines (11 namespaced palettes + base); `registr
 
 Three layers:
 
-1. **Static tokens** — `app/globals.css` `:root{--background … --radius, --cb-*, --dft-*, --material-*, …}` all in **OKLCH** (e.g. `--cb-primary:55.65% 0.24 261.95`). `themes.css` adds `.theme-*-palette*` overrides.
+1. **Static tokens** — `app/globals.css` `:root{--background … --radius, --cb-*, --dft-*, --material-*, …}` all in **OKLCH** (e.g. `--cb-primary:55.65% 0.24 261.95`). `themes.css` adds `.theme-*-theme*` overrides.
 2. **Tailwind mapping** — `tailwind.config.ts` exposes `colors.{dft,cb,catalyst,linear,material,spctm,wedges,moon,lucid,snow,neon,libelle,gray,background…}` as `oklch(var(--<prefix>-<token>) / <alpha-value>)`, `borderRadius` per prefix (`--cb-radius`, `--dft-radius`, …), `fontFamily` per `var(--font-*)`. `darkMode: ["class"]`.
-3. **Runtime override** — `ThemeCustomizerWrapper` clears inline `--*` on `<html>` then sets `--<prefix>-<key> = themePalettes[activePalette][mode][key]` + radius. Because components reference `bg-<prefix>-primary` → `var(--<prefix>-primary)`, palette changes propagate without re-render; style changes switch which prefix components use.
+3. **Runtime override** — `ThemeCustomizerWrapper` clears inline `--*` on `<html>` then sets `--<prefix>-<key> = themes[activePalette][mode][key]` + radius. Because components reference `bg-<prefix>-primary` → `var(--<prefix>-primary)`, theme changes propagate without re-render; style changes switch which prefix components use.
 
-Mode handling: `next-themes` toggles `.dark` on `<html>`; palette writer respects `theme === "system" ? resolvedTheme : theme`. Default `activePalette = ""` and `activeRadius = ""` mean **no override until user picks** — static CSS wins initially. `ThemePaletteReset` restores `""`.
+Mode handling: `next-themes` toggles `.dark` on `<html>`; theme writer respects `theme === "system" ? resolvedTheme : theme`. Default `activePalette = ""` and `activeRadius = ""` mean **no override until user picks** — static CSS wins initially. `ThemeResetButton` restores `""`.
 
 Per-style fonts: `getStyleFontClassname` maps carbon→`font-ibm-plex-sans`, material→`font-roboto`, spectrum→`font-ubuntu`, neon→`font-poppins`, libelle→`font-outfit`, rest→`font-sans`.
 
@@ -276,19 +276,19 @@ Two mechanisms:
 
 **B. Isolated iframe (style detail + dashboard links)** — `StylePreview` / `views/styles/style-preview.tsx` render `<iframe src={getStylesPath2(style)/example/<page>}>` pointing at **external Vercel deployments** (`PROD_STYLES_PATH`: `https://shadcn-<style>.vercel.app`). Breakpoint buttons (`sm|md|lg`) resize the frame. Note `getStylesPath2`/`getStyles` currently return `PROD_*` regardless of env (dead `NODE_ENV` branch — likely leftover).
 
-**Customization inputs:** `StyleSelect` (style) → Zustand; `PageExampleSelect` (example) → Zustand; `ThemePaletteSelect` + `ThemePaletteReset` (palette) → Zustand; `ThemeModeSelect/Radio`, `ThemeSwitcher` (`components/theme-select.tsx`) → next-themes; radius via `ThemeCustomizerTabs`/`UICustomizer`. Outputs: live preview (A), iframe (B), `ThemeCSSGenerator` (`generateCSS()` → `:root{--key:value}+.dark{…}+--radius` + copy button), `ThemeCustomizerTabs` Export JSON/CSS buttons (config-code generator is a stub), `StylePaletteCommand` CLI string.
+**Customization inputs:** `StyleSelect` (style) → Zustand; `PageExampleSelect` (example) → Zustand; `ThemePaletteSelect` + `ThemeResetButton` (theme) → Zustand; `ThemeModeSelect/Radio`, `ThemeSwitcher` (`components/theme-select.tsx`) → next-themes; radius via `ThemeCustomizerTabs`/`UICustomizer`. Outputs: live preview (A), iframe (B), `ThemeCSSGenerator` (`generateCSS()` → `:root{--key:value}+.dark{…}+--radius` + copy button), `ThemeCustomizerTabs` Export JSON/CSS buttons (config-code generator is a stub), `StylePaletteCommand` CLI string.
 
-Switching styles does **not** reset palette/radius (stores are independent) — a palette picked for carbon applies its raw values under the new style's prefix, which can look surprising. This is current behavior, not a bug fix request.
+Switching styles does **not** reset theme/radius (stores are independent) — a theme picked for carbon applies its raw values under the new style's prefix, which can look surprising. This is current behavior, not a bug fix request.
 
 ---
 
 ## 12. State management and data flow
 
-- **Zustand (primary):** `useStyleStore{style /* default STYLES[7] = "moon" */, setStyle, pageExampleType /* default "cards" */, setPageExampleType}`; `useThemePaletteStore{activePalette /* "" */, activeRadius /* "" */, setters, onReset*}`. No persist, no URL sync — refresh resets to moon/cards/no-palette.
+- **Zustand (primary):** `useStyleStore{style /* default STYLES[7] = "moon" */, setStyle, pageExampleType /* default "cards" */, setPageExampleType}`; `useThemePaletteStore{activePalette /* "" */, activeRadius /* "" */, setters, onReset*}`. No persist, no URL sync — refresh resets to moon/cards/no-theme.
 - **Jotai (legacy/secondary):** `configAtom atomWithStorage("config", {style:"default", theme:"zinc", radius:0.5})` (`hooks/use-config.ts`), `themeColorAtom` (`hooks/use-theme-color.ts`) — `zinc` theme names belong to upstream shadcn and are **unused by the style system**; per-demo `use-mail.ts` atoms are local.
 - **next-themes:** `theme/resolvedTheme/setTheme` for light/dark/system.
 - **No server state:** TanStack Query installed but unused; no fetch/SWR; TanStack Table is presentational over hardcoded `payments/invoices` in `components/demo/*`.
-- Derived state: glow color `oklch(var(--<prefix>-primary))`, palette swatches `oklch(palette[mode][key])`, CLI string, generated CSS — all computed during render, no memoization issues at this scale.
+- Derived state: glow color `oklch(var(--<prefix>-primary))`, theme swatches `oklch(theme[mode][key])`, CLI string, generated CSS — all computed during render, no memoization issues at this scale.
 
 ---
 
@@ -315,7 +315,7 @@ flowchart LR
     SRC[registry slash style slash ui+examples<br/>+ registry-palettes] --> GEN[scripts/generate-registry.mts<br/>ts-morph strip + import rewrite]
     GEN --> C[public/r/styles/style/name.json<br/>content with -prefix stripped<br/>@/registry/x/ui -> @/components/ui]
     GEN --> SI[public/r/styles/style/index.json<br/>registry:style + registryDependencies URLs]
-    GEN --> T[public/r/themes/palette.json<br/>cssVars light/dark]
+    GEN --> T[public/r/themes/theme.json<br/>cssVars light/dark]
     GEN --> IDX[public/r/index.json + __registry__/index.tsx]
     C & SI & T --> CLI[pnpm dlx shadcn add URL<br/>from StylePaletteCommand]
 ```
@@ -325,7 +325,7 @@ Details:
 - Trigger: `pnpm generate:registry-prod` (runs as `prebuild` via `build` script) or `:local` for dev. Validates with `registrySchema`/`registryItemSchema` (from `shadcn/registry`) + zod.
 - `buildStyles`: reads `registry/<style>/<file.path>`, strips `iframeHeight/containerClassName/description` vars, rewrites `/-(dft|cb|catalyst|…)\b/g → ""` and `@/registry/<style>/ui → @/components/ui` so output is portable, writes per-component JSON.
 - `buildStylesIndex`: writes `registry:style` index with `registryDependencies: [utils, ...<absolute URLs to each component JSON>]` using `BASE_SITE_URL` (prod) or localhost (dev).
-- `buildThemes`: writes one JSON per palette (`registry:theme`, `cssVars{light,dark}`).
+- `buildThemes`: writes one JSON per theme (`registry:theme`, `cssVars{light,dark}`).
 - Consumer: pastes `StylePaletteCommand` output; `shadcn add` fetches JSON and installs files. Copy path: `lib/copy.ts:onCopy` / `CopyButton` / `ThemeCSSGenerator onCopy` + `sonner` toast; highlight via `lib/highlight-code.tsx` (shiki `dark-plus`).
 - Errors: generator `process.exit(1)` on invalid categories/schema; runtime copy failures surface as no-op (no catch in `onCopy`); stale `__registry__/index.tsx` / `registry.json` are **not** consumed by this flow — do not treat them as live.
 
@@ -339,7 +339,7 @@ Details:
 
 ### P2. Palette + mode apply (traced)
 
-`ThemePaletteSelect.onValueChange → setActivePalette → ThemeCustomizerWrapper.useEffect → html.style.setProperty(--<prefix>-<k>, v) (+radius) → CSS var cascade repaints preview`. `ThemeModeSelect → next-themes setTheme → .dark class + resolvedTheme → effect re-runs picking other palette side`.
+`ThemePaletteSelect.onValueChange → setActivePalette → ThemeCustomizerWrapper.useEffect → html.style.setProperty(--<prefix>-<k>, v) (+radius) → CSS var cascade repaints preview`. `ThemeModeSelect → next-themes setTheme → .dark class + resolvedTheme → effect re-runs picking other theme side`.
 
 ### P3. Install (traced)
 
@@ -359,7 +359,7 @@ Details:
 
 - Changing `app/globals.css` tokens or `tailwind.config.ts` mappings affects **every** preview, dashboard, block, and generated-site appearance (highest blast radius).
 - Changing `registry/styles.tsx` resolvers or `hooks/use-style-store.tsx:STYLES_DATA` affects homepage, style pages, showcase, and iframe URL helpers.
-- Changing `registry/registry-palettes.tsx` affects palette selects, `ThemeCustomizerWrapper`, CSS generator, theme JSON output, and all `public/r/themes/*`.
+- Changing `registry/registry-palettes.tsx` affects theme selects, `ThemeCustomizerWrapper`, CSS generator, theme JSON output, and all `public/r/themes/*`.
 - Changing one `registry/<style>/ui/*` affects only that style's previews + its generated JSON (isolated by prefix).
 - Changing `config/site-config.tsx:BASE_SITE_URL` changes CLI commands and generated `registryDependencies` URLs.
 - Changing `lib/fonts.ts` affects all layouts (font vars) and per-style font mapping.
@@ -402,8 +402,8 @@ ESLint (`eslint-config-next`), Prettier + `prettier-plugin-tailwindcss`, `eslint
 2. **Auth dead scaffold**: `login-page.tsx`, `user-menu.tsx`, `user-card.tsx` commented out; `@supabase/ssr` unused; no callback route. `account` page is hardcoded demo.
 3. **Only 4 of 12 styles have `/styles/<style>` detail pages** (carbon/moon/neon/wedges). Others are reachable via `/`, `/dashboard/*`, iframes only.
 4. **`getStylesPath2`/`getStyles` ignore env** (both branches return `PROD_STYLES_PATH`) — dev iframe still hits production Vercels.
-5. **Default store is `STYLES[7]` ("moon")** with `pageExampleType "cards"` and empty palette — surprising default; homepage never shows `default` style first.
-6. **Stale files**: root `registry.json` (demo only), `__registry__/index.tsx` (regenerated on build, currently stale), `components.json:css → src/styles/globals.css` (path doesn't exist), `themes-old.css/catalyst-old.css/simple.css`, `registry-themes.ts` (legacy palette-1…12 duplicate of `registry-palettes.tsx` 1…19), `lib/themes.ts`/`lib/styles.ts` (upstream zinc/slate… unused), `component-preview.tsx` (commented stub), `ThemeCustomizerTabs` config-code stub.
+5. **Default store is `STYLES[7]` ("moon")** with `pageExampleType "cards"` and empty theme — surprising default; homepage never shows `default` style first.
+6. **Stale files**: root `registry.json` (demo only), `__registry__/index.tsx` (regenerated on build, currently stale), `components.json:css → src/styles/globals.css` (path doesn't exist), `themes-old.css/catalyst-old.css/simple.css`, `registry-themes.ts` (legacy theme-1…12 duplicate of `registry-palettes.tsx` 1…19), `lib/themes.ts`/`lib/styles.ts` (upstream zinc/slate… unused), `component-preview.tsx` (commented stub), `ThemeCustomizerTabs` config-code stub.
 7. **Duplicated `cn`/`color` utils** (`lib/utils.ts` vs `utils/cn.ts`, `lib/color.js` vs `utils/color.js`, `lib/cssVarsToJs.js` vs `utils/css.txt`) — import from either works today but invites drift.
 8. **Metadata domain inconsistency**: `app/layout.tsx` uses `shadcnmarketplace.com`, `(www)/layout.tsx` + `sitemap.ts` use `shadcn-ui-marketplace.com`, OG image yet another host. Canonicalize before SEO work.
 9. **No tests, no error boundaries on key flows**, copy helpers lack error handling, `blocksRegistry.code` uses async `getCode` without await discipline (logs promise).
@@ -424,18 +424,18 @@ ESLint (`eslint-config-next`), Prettier + `prettier-plugin-tailwindcss`, `eslint
 
 ## 21. Glossary of project-specific concepts
 
-| Term                       | Meaning                                                                                                                                  |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Style / Style kit          | One of 12 named forks (`default…libelle`), each with own CSS-var prefix, radius, font, full `ui/` + page examples.                       |
-| Prefix                     | Short token namespace per style (`dft`, `cb`, `spctm`, …) via `getStyleVariablesPrefix`.                                                 |
-| Palette                    | One of 19 `palette-N` color sets (`registry-palettes.tsx`), each with `light`+`dark` OKLCH maps applied under the active style's prefix. |
-| Page example               | Full demo app page (`mail                                                                                                                | dashboard | cards | tasks | playground | forms | music | authentication[+charts | board]`) rendered per style. |
-| Block                      | Marketing copy-paste section (`hero-sections`, `pricings`, `features`, `blog-sections`, `footers`, `portfolios`, `landing-pages`).       |
-| Plan (`free\|basic\|pro`)  | Display-only block metadata; not enforced.                                                                                               |
-| Registry JSON              | shadcn-CLI-compatible artifacts under `public/r/` (`styles/<style>/*.json`, `themes/*.json`).                                            |
-| `StylePaletteCommand`      | Rendered CLI string installing current style + palette.                                                                                  |
-| `ThemeCustomizerWrapper`   | Mount-once effect writing palette/radius vars onto `<html>`.                                                                             |
-| `(www)/(styles)/(preview)` | Route groups: public chrome / isolated dashboards / chromeless block demos (groups don't affect URLs).                                   |
+| Term                       | Meaning                                                                                                                                |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Style / Style kit          | One of 12 named forks (`default…libelle`), each with own CSS-var prefix, radius, font, full `ui/` + page examples.                     |
+| Prefix                     | Short token namespace per style (`dft`, `cb`, `spctm`, …) via `getStyleVariablesPrefix`.                                               |
+| Palette                    | One of 19 `theme-N` color sets (`registry-palettes.tsx`), each with `light`+`dark` OKLCH maps applied under the active style's prefix. |
+| Page example               | Full demo app page (`mail                                                                                                              | dashboard | cards | tasks | playground | forms | music | authentication[+charts | board]`) rendered per style. |
+| Block                      | Marketing copy-paste section (`hero-sections`, `pricings`, `features`, `blog-sections`, `footers`, `portfolios`, `landing-pages`).     |
+| Plan (`free\|basic\|pro`)  | Display-only block metadata; not enforced.                                                                                             |
+| Registry JSON              | shadcn-CLI-compatible artifacts under `public/r/` (`styles/<style>/*.json`, `themes/*.json`).                                          |
+| `StylePaletteCommand`      | Rendered CLI string installing current style + theme.                                                                                  |
+| `ThemeCustomizerWrapper`   | Mount-once effect writing theme/radius vars onto `<html>`.                                                                             |
+| `(www)/(styles)/(preview)` | Route groups: public chrome / isolated dashboards / chromeless block demos (groups don't affect URLs).                                 |
 
 ---
 
@@ -447,13 +447,13 @@ ESLint (`eslint-config-next`), Prettier + `prettier-plugin-tailwindcss`, `eslint
 | Add a reusable site component  | `components/common/*` (shared) or `components/ui/*` (chrome primitives)                                                                                                                                                         | Never import from `registry/<style>/` into chrome except via resolvers.                              |
 | Modify the design system       | `app/globals.css` (tokens) + `tailwind.config.ts` (mappings)                                                                                                                                                                    | Highest blast radius; verify all 12 prefixes.                                                        |
 | Add/modify a theme (style)     | `registry/registry-styles.ts` + `registry/<style>/` fork + `hooks/use-style-store.tsx:STYLES_DATA` + `registry/styles.tsx` switches + `tailwind.config.ts` + `globals.css` + generator regex in `scripts/generate-registry.mts` | Keep all seven in sync.                                                                              |
-| Add/modify a palette           | `registry/registry-palettes.tsx` (`themePalettes`, types)                                                                                                                                                                       | Regenerate registry to refresh `public/r/themes/*`.                                                  |
+| Add/modify a theme             | `registry/registry-palettes.tsx` (`themes`, types)                                                                                                                                                                              | Regenerate registry to refresh `public/r/themes/*`.                                                  |
 | Modify preview behavior        | Same-process: `components/views/styles/style-page-example-preview.tsx`, `components/common/showcase-*.tsx`; iframe: `components/common/style-preview.tsx`, `app/(www)/styles/components/*`                                      | Preserve `key={style}` remount + namespaced classes.                                                 |
-| Modify state/data flow         | `hooks/use-style-store.tsx`, `lib/use-theme-palette-store.tsx`, `components/theme-customizer.tsx`                                                                                                                               | Stores are ephemeral; add persist/URL sync deliberately.                                             |
+| Modify state/data flow         | `hooks/use-style-store.tsx`, `lib/use-theme-theme-store.tsx`, `components/theme-customizer.tsx`                                                                                                                                 | Stores are ephemeral; add persist/URL sync deliberately.                                             |
 | Integrate new API/backend      | Prefer `app/api/*` (App Router) for new endpoints; existing `pages/api/subscribe.ts` is legacy Pages Router                                                                                                                     | Add env names to this doc; never commit secrets.                                                     |
-| Modify export/distribution     | `scripts/generate-registry.mts` + `components/style-palette-command.tsx` + `components/common/theme-css-generator.tsx`                                                                                                          | Run `pnpm generate:registry-local`, diff `public/r`, then build.                                     |
+| Modify export/distribution     | `scripts/generate-registry.mts` + `components/style-theme-command.tsx` + `components/common/theme-css-generator.tsx`                                                                                                            | Run `pnpm generate:registry-local`, diff `public/r`, then build.                                     |
 | Shared files requiring caution | `app/globals.css`, `tailwind.config.ts`, `registry/styles.tsx`, `hooks/use-style-store.tsx`, `registry/registry-palettes.tsx`, `components/theme-customizer.tsx`, `config/site-config.tsx`                                      | See §16 blast radius.                                                                                |
-| Validate changes               | `npx tsc --noEmit` (clean at baseline) + `pnpm lint` + `pnpm generate:registry-local` + `pnpm build`                                                                                                                            | No unit-test suite exists; add manual preview checks per style × palette × mode.                     |
+| Validate changes               | `npx tsc --noEmit` (clean at baseline) + `pnpm lint` + `pnpm generate:registry-local` + `pnpm build`                                                                                                                            | No unit-test suite exists; add manual preview checks per style × theme × mode.                       |
 
 ---
 

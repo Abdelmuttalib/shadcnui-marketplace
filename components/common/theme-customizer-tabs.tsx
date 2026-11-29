@@ -6,15 +6,15 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { stylesDataList, useStyleStore } from "@/hooks/use-style-store";
-import { useThemePaletteStore } from "@/lib/use-theme-palette-store";
+import { useThemePaletteStore } from "@/lib/use-theme-theme-store";
 import { cn } from "@/lib/utils";
 import {
-  mainPaletteColorsKeys,
+  mainThemeColorsKeys,
   ThemeMode,
-  ThemePaletteName,
-  themePalettesListEntries,
-  ThemePaletteVariableKey,
-} from "@/lib/palettes";
+  ThemeName,
+  themeEntries,
+  ThemeVariableKey,
+} from "@/lib/themes";
 
 import { Button } from "../ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
@@ -191,7 +191,7 @@ module.exports = {
           <div className="space-y-4">
             <h3 className="text-sm font-medium">Color Palette</h3>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-2">
-              {themePalettesListEntries.map(([key, palette]) => (
+              {themeEntries.map(([key, theme]) => (
                 <button
                   key={key}
                   className={cn(
@@ -200,19 +200,19 @@ module.exports = {
                       ? "border-primary bg-accent/80"
                       : "border-input"
                   )}
-                  onClick={() => setActivePalette(key as ThemePaletteName)}
+                  onClick={() => setActivePalette(key as ThemeName)}
                 >
                   <span className="flex overflow-hidden rounded-md">
-                    {mainPaletteColorsKeys.map((colorKey, colorIndex) => (
+                    {mainThemeColorsKeys.map((colorKey, colorIndex) => (
                       <span
-                        key={`theme-palette-${key}-${colorKey}`}
+                        key={`theme-theme-${key}-${colorKey}`}
                         className={cn(
                           "border-border h-10 w-12",
                           {
                             "border-primary bg-accent/80": key === colorKey,
                             "rounded-l-md": colorIndex === 0,
                             "rounded-r-md":
-                              colorIndex === mainPaletteColorsKeys.length - 1,
+                              colorIndex === mainThemeColorsKeys.length - 1,
                           }
                           // key === colorKey
                           //   ? "border-primary bg-accent/80"
@@ -220,11 +220,11 @@ module.exports = {
                         )}
                         style={{
                           backgroundColor: `oklch(${
-                            palette[
+                            theme[
                               resolvedTheme === "system"
                                 ? "light"
                                 : (resolvedTheme as ThemeMode)
-                            ][colorKey as ThemePaletteVariableKey]
+                            ][colorKey as ThemeVariableKey]
                           })`,
                         }}
                         title={`${colorKey}`}
@@ -234,15 +234,15 @@ module.exports = {
                   {/* <div className="mb-2 flex h-8 w-full overflow-hidden rounded-md">
                       <div
                         className="h-full w-1/3"
-                        style={{ backgroundColor: palette.primary }}
+                        style={{ backgroundColor: theme.primary }}
                       ></div>
                       <div
                         className="h-full w-1/3"
-                        style={{ backgroundColor: palette.secondary }}
+                        style={{ backgroundColor: theme.secondary }}
                       ></div>
                       <div
                         className="h-full w-1/3"
-                        style={{ backgroundColor: palette.accent }}
+                        style={{ backgroundColor: theme.accent }}
                       ></div>
                     </div>
                     <span className="text-xs font-medium capitalize">
@@ -256,7 +256,7 @@ module.exports = {
           {/* <div>
               <h3 className="mb-3 text-sm font-medium">Color Palette</h3>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-                {Object.entries(COLOR_PALETTES).map(([key, palette]) => (
+                {Object.entries(COLOR_PALETTES).map(([key, theme]) => (
                   <div
                     key={key}
                     className={cn(
@@ -270,15 +270,15 @@ module.exports = {
                     <div className="mb-2 flex h-8 w-full overflow-hidden rounded-md">
                       <div
                         className="h-full w-1/3"
-                        style={{ backgroundColor: palette.primary }}
+                        style={{ backgroundColor: theme.primary }}
                       ></div>
                       <div
                         className="h-full w-1/3"
-                        style={{ backgroundColor: palette.secondary }}
+                        style={{ backgroundColor: theme.secondary }}
                       ></div>
                       <div
                         className="h-full w-1/3"
-                        style={{ backgroundColor: palette.accent }}
+                        style={{ backgroundColor: theme.accent }}
                       ></div>
                     </div>
                     <span className="text-xs font-medium capitalize">

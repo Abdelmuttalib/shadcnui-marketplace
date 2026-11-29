@@ -13,7 +13,7 @@ import { z } from "zod";
 
 import { registry } from "../registry/registry-core";
 import { styles } from "../registry/registry-styles";
-import { themePalettes } from "../registry/registry-palettes";
+import { themes } from "../registry/registry-palettes";
 import { registryCategories } from "@/registry/registry-categories";
 import { BASE_SITE_URL } from "@/config/site-config";
 import { STYLES } from "@/registry/styles";
@@ -361,8 +361,8 @@ function getRegistryItemType(registryItemType: RegistryItemType) {
 }
 
 async function buildThemes() {
-  // console.log(themePalettes);
-  const themePalettesEntriesData = Object.entries(themePalettes);
+  // console.log(themes);
+  const themePalettesEntriesData = Object.entries(themes);
 
   themePalettesEntriesData.forEach(([k, v]) => {
     const writeFilePath = path.join(
@@ -374,7 +374,7 @@ async function buildThemes() {
     );
 
     // if (fs.existsSync(writeFilePath)) {
-    //   console.log(`Skipping ${k} theme palette, already exists.`);
+    //   console.log(`Skipping ${k} theme theme, already exists.`);
     //   return;
     // }
 

@@ -26,7 +26,7 @@ export const styles = [
     cssPrefix: "dft",
     font: "inter",
     fontHeading: "inherit",
-    defaultPalette: "palette-default",
+    defaultPalette: "theme-default",
     styleSitePath: stylesPath + `/default`,
   },
   {
@@ -40,7 +40,7 @@ export const styles = [
     cssPrefix: "cb",
     font: "ibm-plex-sans",
     fontHeading: "inherit",
-    defaultPalette: "palette-carbon",
+    defaultPalette: "theme-carbon",
     styleSitePath: stylesPath + `/carbon`,
   },
   {
@@ -54,7 +54,7 @@ export const styles = [
     cssPrefix: "linear",
     font: "inter",
     fontHeading: "inherit",
-    defaultPalette: "palette-linear",
+    defaultPalette: "theme-linear",
     styleSitePath: stylesPath + `/linear`,
   },
   {
@@ -68,7 +68,7 @@ export const styles = [
     cssPrefix: "catalyst",
     font: "inter",
     fontHeading: "inherit",
-    defaultPalette: "palette-catalyst",
+    defaultPalette: "theme-catalyst",
     styleSitePath: stylesPath + `/catalyst`,
   },
   {
@@ -82,7 +82,7 @@ export const styles = [
     cssPrefix: "material",
     font: "roboto",
     fontHeading: "inherit",
-    defaultPalette: "palette-material",
+    defaultPalette: "theme-material",
     styleSitePath: stylesPath + `/material`,
   },
   {
@@ -96,7 +96,7 @@ export const styles = [
     cssPrefix: "spctm",
     font: "ubuntu",
     fontHeading: "inherit",
-    defaultPalette: "palette-spectrum",
+    defaultPalette: "theme-spectrum",
     styleSitePath: stylesPath + `/spectrum`,
   },
   {
@@ -110,7 +110,7 @@ export const styles = [
     cssPrefix: "wedges",
     font: "inter",
     fontHeading: "inherit",
-    defaultPalette: "palette-wedges",
+    defaultPalette: "theme-wedges",
     styleSitePath: stylesPath + `/wedges`,
   },
   {
@@ -124,7 +124,7 @@ export const styles = [
     cssPrefix: "moon",
     font: "inter",
     fontHeading: "inherit",
-    defaultPalette: "palette-moon",
+    defaultPalette: "theme-moon",
     styleSitePath: stylesPath + `/moon`,
   },
   {
@@ -138,7 +138,7 @@ export const styles = [
     cssPrefix: "lucid",
     font: "inter",
     fontHeading: "inherit",
-    defaultPalette: "palette-lucid",
+    defaultPalette: "theme-lucid",
     styleSitePath: stylesPath + `/lucid`,
   },
   {
@@ -152,7 +152,7 @@ export const styles = [
     cssPrefix: "snow",
     font: "inter",
     fontHeading: "inherit",
-    defaultPalette: "palette-snow",
+    defaultPalette: "theme-snow",
     styleSitePath: stylesPath + `/snow`,
   },
   {
@@ -166,7 +166,7 @@ export const styles = [
     cssPrefix: "neon",
     font: "poppins",
     fontHeading: "inherit",
-    defaultPalette: "palette-neon",
+    defaultPalette: "theme-neon",
     styleSitePath: stylesPath + `/neon`,
   },
   {
@@ -180,7 +180,7 @@ export const styles = [
     cssPrefix: "libelle",
     font: "outfit",
     fontHeading: "inherit",
-    defaultPalette: "palette-libelle",
+    defaultPalette: "theme-libelle",
     styleSitePath: stylesPath + `/libelle`,
   },
 ] as const;

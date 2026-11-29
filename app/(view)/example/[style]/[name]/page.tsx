@@ -5,7 +5,7 @@ import {
   type ExampleName,
   type ExampleStyle,
 } from "@/registry/bases/base/shared/example-renderer";
-import { ThemeMode } from "@/lib/palettes";
+import { ThemeMode, ThemeName } from "@/lib/themes";
 
 const STYLES = [
   "default",
@@ -73,14 +73,14 @@ interface PageProps {
   }>;
 
   searchParams: Promise<{
-    palette?: string;
+    theme?: ThemeName;
     radius?: string;
-    theme?: ThemeMode;
+    themeMode?: ThemeMode;
   }>;
 }
 
 export default async function ExamplePage({ params, searchParams }: PageProps) {
-  const [{ style, name }, { palette, radius, theme }] = await Promise.all([
+  const [{ style, name }, { theme, radius, themeMode }] = await Promise.all([
     params,
     searchParams,
   ]);
@@ -96,9 +96,9 @@ export default async function ExamplePage({ params, searchParams }: PageProps) {
     <ExampleRenderer
       style={style as ExampleStyle}
       name={name as ExampleName}
-      palette={palette}
-      radius={radius}
       theme={theme}
+      radius={radius}
+      themeMode={themeMode}
     />
   );
 }

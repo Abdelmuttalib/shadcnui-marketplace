@@ -2,7 +2,7 @@
 // Do not edit manually.
 
 export const stylePalettes = {
-  "palette-default": {
+  "theme-default": {
     light: {
       background: "oklch(1 0 0)",
       foreground: "oklch(0.13 0.028 261.692)",
@@ -72,7 +72,7 @@ export const stylePalettes = {
       "sidebar-ring": "oklch(0.511 0.262 276.966)",
     },
   },
-  "palette-carbon": {
+  "theme-carbon": {
     light: {
       background: "oklch(1 0 0)",
       foreground: "oklch(0.2002 0.01 250)",
@@ -142,7 +142,7 @@ export const stylePalettes = {
       "sidebar-ring": "oklch(0.9672 0.01 250)",
     },
   },
-  "palette-linear": {
+  "theme-linear": {
     light: {
       background: "oklch(1 0 0)",
       foreground: "oklch(0.17 0.0078 269.97)",
@@ -212,7 +212,7 @@ export const stylePalettes = {
       "sidebar-ring": "oklch(0.5593 0.158 274.41)",
     },
   },
-  "palette-catalyst": {
+  "theme-catalyst": {
     light: {
       background: "oklch(1 0 0)",
       foreground: "oklch(0.141 0.005 285.823)",
@@ -282,7 +282,7 @@ export const stylePalettes = {
       "sidebar-ring": "oklch(0.623 0.214 259.815)",
     },
   },
-  "palette-material": {
+  "theme-material": {
     light: {
       background: "oklch(1 0 0)",
       foreground: "oklch(0.145 0 0)",
@@ -352,7 +352,7 @@ export const stylePalettes = {
       "sidebar-ring": "oklch(0.72 0.1723 260.6)",
     },
   },
-  "palette-spectrum": {
+  "theme-spectrum": {
     light: {
       background: "oklch(1 0 0)",
       foreground: "oklch(0.1738 0 0)",
@@ -422,7 +422,7 @@ export const stylePalettes = {
       "sidebar-ring": "oklch(0.5812 0.2247 267.09)",
     },
   },
-  "palette-wedges": {
+  "theme-wedges": {
     light: {
       background: "oklch(1 0 0)",
       foreground: "oklch(0 0 0)",
@@ -492,7 +492,7 @@ export const stylePalettes = {
       "sidebar-ring": "oklch(0.5433 0.2313 287.51)",
     },
   },
-  "palette-moon": {
+  "theme-moon": {
     light: {
       background: "oklch(1 0 0)",
       foreground: "oklch(0% 0 0)",
@@ -562,7 +562,7 @@ export const stylePalettes = {
       "sidebar-ring": "oklch(0.24 0.07 283.76)",
     },
   },
-  "palette-lucid": {
+  "theme-lucid": {
     light: {
       background: "oklch(1 0 0)",
       foreground: "oklch(0.235 0 0)",
@@ -632,7 +632,7 @@ export const stylePalettes = {
       "sidebar-ring": "oklch(0.9702 0 0)",
     },
   },
-  "palette-snow": {
+  "theme-snow": {
     light: {
       background: "oklch(1 0 0)",
       foreground: "oklch(0% 0 0)",
@@ -677,7 +677,7 @@ export const stylePalettes = {
       primary: "oklch(0.7381 0.0602 258.65)",
       "primary-foreground": "oklch(0% 0.0099 269.97)",
       secondary: "oklch(0.284 0.0099 269.97)",
-      "secondary-foreground": "oklch(0.1 0.0099 269.97)",
+      "secondary-foreground": "oklch(1 0.0099 269.97)",
       destructive: "oklch(0.83 0.2804 25.5)",
       "destructive-foreground": "oklch(0% 0.0099 269.97)",
       muted: "oklch(0.274 0.006 286.033)",
@@ -702,7 +702,7 @@ export const stylePalettes = {
       "sidebar-ring": "oklch(0.89 0.0602 258.65)",
     },
   },
-  "palette-neon": {
+  "theme-neon": {
     light: {
       background: "oklch(1 0 0)",
       foreground: "oklch(0.1808 0.0139 258.36)",
@@ -772,7 +772,7 @@ export const stylePalettes = {
       "sidebar-ring": "oklch(0.89 0.0602 258.65)",
     },
   },
-  "palette-libelle": {
+  "theme-libelle": {
     light: {
       background: "oklch(1 0 0)",
       foreground: "oklch(0.2 0 0)",

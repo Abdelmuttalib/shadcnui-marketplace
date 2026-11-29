@@ -2,17 +2,16 @@
 
 import { useCallback, useMemo } from "react";
 
-import { DEFAULT_THEME_PALETTE, type ThemePaletteName } from "@/lib/palettes";
-
-import { getDefaultPaletteForStyle } from "@/registry/styles-palette";
+import { DEFAULT_THEME, type ThemeName } from "@/lib/themes";
 
 import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
 
 import { DEFAULT_RADIUS, ThemeRadius } from "@/lib/radius";
+import { getDefaultStyleTheme } from "./styles-palette";
 
 type ThemePaletteState = {
-  activePalette: ThemePaletteName | null;
-  setActivePalette: (value: ThemePaletteName | null) => void;
+  activePalette: ThemeName | null;
+  setActivePalette: (value: ThemeName | null) => void;
 
   activeRadius: ThemeRadius | null;
   setActiveRadius: (value: ThemeRadius | null) => void;
@@ -35,23 +34,20 @@ export function useThemePaletteStore<T>(
   /**
    * Palette
    *
-   * Explicit URL palette takes precedence.
-   * Otherwise, use the selected style's default palette.
+   * Explicit URL theme takes precedence.
+   * Otherwise, use the selected style's default theme.
    */
   const activePalette = useMemo(
-    () =>
-      params.palette ??
-      getDefaultPaletteForStyle(params.style) ??
-      DEFAULT_THEME_PALETTE,
-    [params.palette, params.style]
+    () => params.theme ?? getDefaultStyleTheme(params.style) ?? DEFAULT_THEME,
+    [params.theme, params.style]
   );
 
   const setActivePalette = useCallback(
-    (value: ThemePaletteName | null) => {
-      const styleDefaultPalette = getDefaultPaletteForStyle(params.style);
+    (value: ThemeName | null) => {
+      const styleDefaultPalette = getDefaultStyleTheme(params.style);
 
       void setParams({
-        palette: !value || value === styleDefaultPalette ? null : value,
+        theme: !value || value === styleDefaultPalette ? null : value,
       });
     },
     [params.style, setParams]
@@ -81,7 +77,7 @@ export function useThemePaletteStore<T>(
    */
   const onResetPalette = useCallback(() => {
     void setParams({
-      palette: null,
+      theme: null,
     });
   }, [setParams]);
 
@@ -115,19 +111,19 @@ export function useThemePaletteStore<T>(
   return selector ? selector(state) : state;
 }
 
-// // theme-palette-store.ts
+// // theme-theme-store.ts
 // import { create } from "zustand";
 
 // import {
 //   DEFAULT_RADIUS,
-//   DEFAULT_THEME_PALETTE,
-//   ThemePaletteName,
+//   DEFAULT_THEME,
+//   ThemeName,
 //   ThemeRadius,
 // } from "@/registry/registry-palettes";
 
 // type ThemePaletteState = {
-//   activePalette: ThemePaletteName | undefined;
-//   setActivePalette: (value: ThemePaletteName | undefined) => void;
+//   activePalette: ThemeName | undefined;
+//   setActivePalette: (value: ThemeName | undefined) => void;
 //   activeRadius: ThemeRadius | undefined;
 //   setActiveRadius: (value: ThemeRadius) => void;
 //   onResetPalette: () => void;
@@ -135,12 +131,12 @@ export function useThemePaletteStore<T>(
 // };
 
 // export const useThemePaletteStore = create<ThemePaletteState>((set) => ({
-//   activePalette: DEFAULT_THEME_PALETTE,
+//   activePalette: DEFAULT_THEME,
 //   setActivePalette: (value) => set({ activePalette: value }),
 
 //   activeRadius: DEFAULT_RADIUS,
 //   setActiveRadius: (value) => set({ activeRadius: value }),
 
-//   onResetPalette: () => set({ activePalette: DEFAULT_THEME_PALETTE }),
+//   onResetPalette: () => set({ activePalette: DEFAULT_THEME }),
 //   onResetRadius: () => set({ activeRadius: DEFAULT_RADIUS }),
 // }));

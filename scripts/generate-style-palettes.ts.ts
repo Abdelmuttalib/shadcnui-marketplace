@@ -3,11 +3,11 @@ import path from "node:path";
 import postcss from "postcss";
 
 import { styles } from "../registry/styles";
-import { ThemeMode } from "@/lib/palettes";
+import { ThemeMode } from "@/lib/themes";
 
 const CSS_PATH = path.resolve("app/globals.css");
 
-const OUTPUT_PATH = path.resolve("registry/generated-style-palettes.ts");
+const OUTPUT_PATH = path.resolve("registry/generated-style-themes.ts");
 
 const THEME_VARIABLE_KEYS = [
   "background",
@@ -100,7 +100,7 @@ function isThemeSelector(selector: string, mode: ColorMode): boolean {
  *
  * Both variables are extracted for resolution.
  *
- * They will NOT both appear in the generated palette.
+ * They will NOT both appear in the generated theme.
  */
 function extractAllVariables(
   root: postcss.Root,
@@ -233,10 +233,10 @@ function resolveVariables(variables: VariableMap): VariableMap {
  * --material-color-primary-500
  * --material-color-primary2-500
  *
- * are never included in the generated palette.
+ * are never included in the generated theme.
  */
 function createPalette(variables: VariableMap, prefix: string): Palette {
-  const palette: Palette = {};
+  const theme: Palette = {};
 
   for (const key of THEME_VARIABLE_KEYS) {
     const variableName = `--${prefix}-${key}`;
@@ -247,14 +247,14 @@ function createPalette(variables: VariableMap, prefix: string): Palette {
       continue;
     }
 
-    palette[key] = normalizeColor(value);
+    theme[key] = normalizeColor(value);
   }
 
-  return palette;
+  return theme;
 }
 
 /**
- * Generate a resolved palette for a specific theme.
+ * Generate a resolved theme for a specific theme.
  */
 function generatePalette(
   root: postcss.Root,
@@ -291,9 +291,9 @@ function main() {
     from: CSS_PATH,
   });
 
-  const palettes: StylePalettes = {};
+  const themes: StylePalettes = {};
 
-  console.log("\nGenerating style palettes...\n");
+  console.log("\nGenerating style themes...\n");
 
   for (const style of styles) {
     const prefix = style.cssPrefix;
@@ -303,17 +303,17 @@ function main() {
 
       const dark = generatePalette(root, prefix, "dark");
 
-      palettes[`palette-${style.name}`] = {
+      themes[`theme-${style.name}`] = {
         light,
         dark,
       };
 
       console.log(
-        `[palette-${style.name}] light: ${Object.keys(light).length}, dark: ${Object.keys(dark).length}`
+        `[theme-${style.name}] light: ${Object.keys(light).length}, dark: ${Object.keys(dark).length}`
       );
     } catch (error) {
       throw new Error(
-        `Failed to generate palette for "palette-${style.name}": ${
+        `Failed to generate theme for "theme-${style.name}": ${
           error instanceof Error ? error.message : String(error)
         }`
       );
@@ -323,7 +323,7 @@ function main() {
   const output = `// This file is auto-generated.
 // Do not edit manually.
 
-export const stylePalettes = ${JSON.stringify(palettes, null, 2)} as const;
+export const stylePalettes = ${JSON.stringify(themes, null, 2)} as const;
 
 export type StylePalettes = typeof stylePalettes;
 

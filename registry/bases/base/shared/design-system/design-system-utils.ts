@@ -1,5 +1,5 @@
-import { themePalettes } from "@/registry/registry-palettes";
-import { ThemeMode } from "@/lib/palettes";
+import { registryThemes as themes } from "@/registry/registry-themes";
+import { ThemeMode } from "@/lib/themes";
 import { getStyleVariablesPrefix } from "@/registry/styles-components";
 
 import { designSystemTokens } from "./design-system-tokens";
@@ -8,18 +8,18 @@ import { getDefaultStyle, getStyleByName } from "@/lib/services/presets";
 
 export type DesignSystemThemeMode = ThemeMode;
 
-export type DesignSystemPalette = keyof typeof themePalettes;
+export type DesignSystemTheme = keyof typeof themes;
 
 export function getDesignSystemVariables({
   style,
-  palette,
-  radius,
   theme,
+  radius,
+  themeMode,
 }: {
   style: StyleName;
-  palette?: DesignSystemPalette | null;
+  theme?: DesignSystemTheme | null;
   radius?: string | null;
-  theme: DesignSystemThemeMode;
+  themeMode: DesignSystemThemeMode;
 }): Record<string, string> {
   const prefix = getStyleVariablesPrefix(style);
 
@@ -33,9 +33,11 @@ export function getDesignSystemVariables({
   // Map generic radius to the selected style's radius.
   variables["--radius"] = `var(--${prefix}-radius)`;
 
-  // Apply palette overrides.
-  if (palette) {
-    const paletteVariables = themePalettes[palette][theme];
+  // Apply theme overrides.
+  if (theme) {
+    console.log("THEME", theme, themeMode);
+    // return;
+    const paletteVariables = themes[theme][themeMode];
 
     Object.entries(paletteVariables).forEach(([key, value]) => {
       variables[`--${prefix}-${key}`] = value.includes("oklch")

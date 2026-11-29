@@ -9,7 +9,7 @@ import { RichBadge } from "@/components/ui/rich-badge";
 import { Typography } from "@/components/ui/typography";
 import { StylePageExamplePreview } from "@/components/views/styles/style-page-example-preview";
 import { cn } from "@/lib/utils";
-import { mainPaletteColorsKeys } from "@/lib/palettes";
+import { mainThemeColorsKeys } from "@/lib/themes";
 import { getStyleVariablesPrefix } from "@/registry/styles-components";
 import { StyleName, STYLES } from "@/registry/styles";
 
@@ -61,16 +61,16 @@ export function SuggestedStyles({
                           Palette
                         </RichBadge>
                         <div className="flex rounded-sm border">
-                          {mainPaletteColorsKeys.map((color, index) => (
+                          {mainThemeColorsKeys.map((color, index) => (
                             <div
                               key={`light-${color}`}
                               className={cn("size-6", {
                                 "rounded-l-sm": index === 0,
                                 "rounded-r-sm":
-                                  index === mainPaletteColorsKeys.length - 1,
+                                  index === mainThemeColorsKeys.length - 1,
                               })}
                               style={{
-                                // backgroundColor: `oklch(${palette.light[color]})`,
+                                // backgroundColor: `oklch(${theme.light[color]})`,
                                 backgroundColor: `oklch(var(${c}-${color}))`,
                               }}
                               title={`Light ${color}`}

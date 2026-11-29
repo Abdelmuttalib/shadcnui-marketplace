@@ -9,7 +9,7 @@ import { Typography } from "@/components/ui/typography";
 import { StylePageExamplePreview } from "@/components/views/styles/style-page-example-preview";
 import { stylesDataList, useStyleStore } from "@/hooks/use-style-store";
 import { cn } from "@/lib/utils";
-import { mainPaletteColorsKeys } from "@/lib/palettes";
+import { mainThemeColorsKeys } from "@/lib/themes";
 import {
   getStyleRadius,
   getStyleVariablesPrefix,
@@ -109,16 +109,16 @@ export function StylesPreviews({ className }: { className?: string }) {
                       </StyleCssWrapper>
 
                       <div className="flex border">
-                        {mainPaletteColorsKeys.map((color, index) => (
+                        {mainThemeColorsKeys.map((color, index) => (
                           <div
                             key={`light-${color}`}
                             className={cn("size-5 sm:size-6 xl:w-7", {
                               "rounded-l-none": index === 0,
                               "rounded-r-none":
-                                index === mainPaletteColorsKeys.length - 1,
+                                index === mainThemeColorsKeys.length - 1,
                             })}
                             style={{
-                              // backgroundColor: `oklch(${palette.light[color]})`,
+                              // backgroundColor: `oklch(${theme.light[color]})`,
                               backgroundColor: `var(${c}-${color})`,
                             }}
                             title={`Light ${color}`}
@@ -203,16 +203,16 @@ export function StylesPreviewCards({ className }: { className?: string }) {
                         </StyleCssWrapper>
 
                         <div className="flex border">
-                          {mainPaletteColorsKeys.map((color, index) => (
+                          {mainThemeColorsKeys.map((color, index) => (
                             <div
                               key={`light-${color}`}
                               className={cn("size-6 xl:w-7", {
                                 "rounded-l-none": index === 0,
                                 "rounded-r-none":
-                                  index === mainPaletteColorsKeys.length - 1,
+                                  index === mainThemeColorsKeys.length - 1,
                               })}
                               style={{
-                                // backgroundColor: `oklch(${palette.light[color]})`,
+                                // backgroundColor: `oklch(${theme.light[color]})`,
                                 backgroundColor: `var(${c}-${color})`,
                               }}
                               title={`Light ${color}`}
@@ -289,16 +289,16 @@ export function StylePreviewCard({ style }: { style: StyleName }) {
                 </StyleCssWrapper>
 
                 <div className="flex rounded-sm border">
-                  {mainPaletteColorsKeys.map((color, index) => (
+                  {mainThemeColorsKeys.map((color, index) => (
                     <div
                       key={`light-${color}`}
                       className={cn("size-6 xl:w-7", {
                         "rounded-l-sm": index === 0,
                         "rounded-r-sm":
-                          index === mainPaletteColorsKeys.length - 1,
+                          index === mainThemeColorsKeys.length - 1,
                       })}
                       style={{
-                        // backgroundColor: `oklch(${palette.light[color]})`,
+                        // backgroundColor: `oklch(${theme.light[color]})`,
                         backgroundColor: `var(${c}-${color})`,
                       }}
                       title={`Light ${color}`}
@@ -367,17 +367,16 @@ export function StylesPagesExamplesPreviews() {
                               Default {styleData.title} Palette
                             </p>
                             <div className="flex w-fit border">
-                              {mainPaletteColorsKeys.map((color, index) => (
+                              {mainThemeColorsKeys.map((color, index) => (
                                 <div
                                   key={`light-${color}`}
                                   className={cn("size-7", {
                                     "rounded-l-none": index === 0,
                                     "rounded-r-none":
-                                      index ===
-                                      mainPaletteColorsKeys.length - 1,
+                                      index === mainThemeColorsKeys.length - 1,
                                   })}
                                   style={{
-                                    // backgroundColor: `oklch(${palette.light[color]})`,
+                                    // backgroundColor: `oklch(${theme.light[color]})`,
                                     backgroundColor: `var(${c}-${color})`,
                                   }}
                                   title={`${color}`}

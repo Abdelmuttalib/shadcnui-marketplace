@@ -10,7 +10,7 @@ import Footer from "@/components/landing/footer";
 import { SignatureMark } from "@/components/landing/signature-mark";
 
 import { LineFieldBackground } from "@/components/landing/line-field-bg";
-import { mainPaletteColorsKeys } from "@/lib/palettes";
+import { mainThemeColorsKeys } from "@/lib/themes";
 
 function StyleHero({ style }: { style: StyleName }) {
   const s = `--${getStyleVariablesPrefix(style)}-primary`;
@@ -32,12 +32,12 @@ function StyleHero({ style }: { style: StyleName }) {
           </p> */}
           <div className="relative flex w-full flex-col gap-4 py-2">
             <div className="flex w-fit border">
-              {mainPaletteColorsKeys.map((color, index) => (
+              {mainThemeColorsKeys.map((color, index) => (
                 <div
                   key={`light-${color}`}
                   className={"size-6 xl:w-7"}
                   style={{
-                    // backgroundColor: `oklch(${palette.light[color]})`,
+                    // backgroundColor: `oklch(${theme.light[color]})`,
                     backgroundColor: `var(${c}-${color})`,
                   }}
                   title={`Light ${color}`}

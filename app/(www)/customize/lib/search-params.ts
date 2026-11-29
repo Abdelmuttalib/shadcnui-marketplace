@@ -23,19 +23,17 @@ import {
   iconLibraries,
   STYLES,
   THEMES,
-  type BaseColorName,
   type BaseName,
-  type ChartColorName,
   type FontHeadingValue,
   type FontValue,
   type IconLibraryName,
   type StyleName,
-  type ThemeName,
+  // type ThemeName,
 } from "@/registry/config";
 
 import { FONTS } from "@/app/(www)/customize/lib/fonts";
 
-import { PALETTES_KEYS, type ThemePaletteName } from "@/lib/palettes";
+import { THEME_KEYS, type ThemeName } from "@/lib/themes";
 import { EXAMPLES } from "@/registry/bases/base/shared/examples-registry";
 import { RADIIS, ThemeRadius } from "@/lib/radius";
 
@@ -60,8 +58,8 @@ export const designSystemSearchParams = {
     STYLES.map((style) => style.name)
   ).withDefault(DEFAULT_CONFIG.style),
 
-  // Optional: overrides the default palette of the selected style.
-  palette: parseAsStringLiteral<ThemePaletteName>(PALETTES_KEYS),
+  // Optional: overrides the default theme of the selected style.
+  theme: parseAsStringLiteral<ThemeName>(THEME_KEYS),
 
   // Example displayed in the customizer.
   // example: parseAsString.withDefault("preview-02"),
@@ -74,7 +72,9 @@ export const designSystemSearchParams = {
   // Appearance
   // ------------------------------------------------
 
-  theme: parseAsStringLiteral(["light", "dark"] as const).withDefault("light"),
+  themeMode: parseAsStringLiteral(["light", "dark"] as const).withDefault(
+    "light"
+  ),
 
   // ------------------------------------------------
   // Shadcn configuration
@@ -301,8 +301,8 @@ export function useDesignSystemSearchParams(options: Options = {}) {
 
 // import {
 //   DEFAULT_RADIUS,
-//   DEFAULT_THEME_PALETTE,
-//   type ThemePaletteName,
+//   DEFAULT_THEME,
+//   type ThemeName,
 //   type ThemeRadius,
 // } from "@/registry/registry-palettes";
 
@@ -321,7 +321,7 @@ export function useDesignSystemSearchParams(options: Options = {}) {
 //     DEFAULT_CONFIG.style
 //   ),
 
-//   palette: parseAsString.withDefault(DEFAULT_THEME_PALETTE),
+//   theme: parseAsString.withDefault(DEFAULT_THEME),
 
 //   example: parseAsString.withDefault("preview-02"),
 

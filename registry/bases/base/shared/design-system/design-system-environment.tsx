@@ -16,28 +16,27 @@ import { getDesignSystemClasses } from "./design-system-utils";
 import { cn } from "cn";
 
 import {
-  DesignSystemPalette,
+  DesignSystemTheme,
   DesignSystemThemeMode as ThemeMode,
   getDesignSystemVariables,
 } from "./design-system-utils";
 
 import { DesignSystemPortalContext } from "./design-system-context";
-import { getStylePaletteCss } from "@/registry/styles-palette";
 import { StyleName } from "@/registry/styles";
 import { getResolvedTheme } from "@/lib/registry";
-import { useThemePaletteStore } from "@/lib/use-theme-palette-store";
 import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
+import { getStyleThemeCss } from "@/lib/styles-palette";
 
 interface DesignSystemEnvironmentProps {
   children: ReactNode;
 
   style: StyleName;
 
-  palette?: DesignSystemPalette;
+  theme?: DesignSystemTheme;
 
   radius?: string;
 
-  theme?: ThemeMode;
+  themeMode?: ThemeMode;
 
   className?: string;
 }
@@ -45,14 +44,14 @@ interface DesignSystemEnvironmentProps {
 function applyEnvironmentAttributes(
   element: HTMLElement,
   style: StyleName,
-  theme: ThemeMode,
+  themeMode: ThemeMode,
   variables: Record<string, string>
 ) {
   element.dataset.designSystem = style;
-  element.dataset.theme = theme;
+  element.dataset.theme = themeMode;
 
-  element.classList.toggle("dark", theme === "dark");
-  element.classList.toggle("light", theme === "light");
+  element.classList.toggle("dark", themeMode === "dark");
+  element.classList.toggle("light", themeMode === "light");
 
   // Remove previously applied environment variables.
   const previousVariables =
@@ -73,9 +72,9 @@ function applyEnvironmentAttributes(
 export function DesignSystemEnvironment({
   children,
   style,
-  palette,
+  theme,
   radius,
-  theme: themeProp,
+  themeMode: themeProp,
   className,
 }: DesignSystemEnvironmentProps) {
   const { resolvedTheme } = useTheme();
@@ -96,48 +95,37 @@ export function DesignSystemEnvironment({
 
   const [params] = useDesignSystemSearchParams();
 
-  const activePalette = params.palette;
+  const activeTheme = params.theme;
 
   const activeRadius = params.radius;
 
   // Props from ExampleRenderer are authoritative.
-  const selectedPalette = palette ?? activePalette;
+  const selectedTheme = theme ?? activeTheme;
   const selectedRadius = radius ?? activeRadius;
 
-  const theme: ThemeMode = themeProp ?? getResolvedTheme(resolvedTheme);
+  const themeMode: ThemeMode = themeProp ?? getResolvedTheme(resolvedTheme);
 
   // Regular design system variables.
   // const variables = useMemo(
   //   () =>
   //     getDesignSystemVariables({
   //       style,
-  //       palette: selectedPalette,
+  //       theme: selectedTheme,
   //       radius: selectedRadius,
   //       theme: theme,
   //     }),
-  //   [style, selectedRadius, theme, resolvedTheme, selectedPalette]
+  //   [style, selectedRadius, theme, resolvedTheme, selectedTheme]
   // );
   const variables = useMemo(
     () =>
       getDesignSystemVariables({
         style,
-        palette: selectedPalette,
+        theme: selectedTheme,
         radius: selectedRadius,
-        theme,
+        themeMode,
       }),
-    [style, selectedPalette, selectedRadius, theme]
+    [style, selectedTheme, selectedRadius, themeMode]
   );
-
-  // const variables = useMemo(
-  //   () =>
-  //     getDesignSystemVariables({
-  //       style,
-  //       palette,
-  //       radius,
-  //       theme,
-  //     }),
-  //   [style, palette, radius, theme]
-  // );
 
   // Create a dedicated portal root for this environment.
   useEffect(() => {
@@ -193,53 +181,48 @@ export function DesignSystemEnvironment({
   //     ...variables,
   //     ...getStylePaletteVariables({
   //       style,
-  //       palette: palette ?? activePalette,
+  //       theme: theme ?? activeTheme,
   //       theme,
   //       radius: radius ?? activeRadius ?? undefined,
   //     }),
   //   };
-  // }, [variables, style, palette, activePalette, theme, radius, activeRadius]);
+  // }, [variables, style, theme, activeTheme, theme, radius, activeRadius]);
 
   // const paletteVariables = useMemo(() => {
-  //   if (!selectedPalette) return {};
+  //   if (!selectedTheme) return {};
 
   //   return getStylePaletteVariables({
   //     style,
-  //     palette: selectedPalette,
+  //     theme: selectedTheme,
   //     theme,
   //     radius: selectedRadius,
   //   });
-  // }, [style, selectedPalette, theme, selectedRadius]);
+  // }, [style, selectedTheme, theme, selectedRadius]);
 
-  // const paletteCss = useMemo(() => {
-  //   if (!selectedPalette) return "";
+  // const themeCss = useMemo(() => {
+  //   if (!selectedTheme) return "";
 
-  //   console.log("selectedPalette", selectedPalette);
+  //   console.log("selectedTheme", selectedTheme);
 
-  //   return getStylePaletteCss({
+  //   return getStyleThemeCss({
   //     style,
-  //     palette: selectedPalette,
+  //     theme: selectedTheme,
   //     selector: ".design-system-environment",
   //   });
-  // }, [style, selectedPalette]);
+  // }, [style, selectedTheme]);
 
-  const paletteCss = useMemo(() => {
-    if (!selectedPalette) return "";
+  const themeCss = useMemo(() => {
+    if (!selectedTheme) return "";
 
-    const paletteCss = getStylePaletteCss({
+    const themeCss = getStyleThemeCss({
       style,
-      palette: selectedPalette,
+      theme: selectedTheme,
       selector: ".design-system-environment",
     });
-    console.log(
-      "paletteVariables",
-      paletteCss,
-      "selectedPalette",
-      selectedPalette
-    );
+    console.log("paletteVariables", themeCss, "selectedTheme", selectedTheme);
 
-    return paletteCss;
-  }, [style, selectedPalette]);
+    return themeCss;
+  }, [style, selectedTheme]);
 
   const environmentVariables = variables;
 
@@ -256,9 +239,9 @@ export function DesignSystemEnvironment({
 
   //     if (event.data?.type !== "THEME_UPDATE") return;
 
-  //     const { palette, radius } = event.data;
+  //     const { theme, radius } = event.data;
 
-  //     // Update your palette store here.
+  //     // Update your theme store here.
   //     // Or directly update the environment CSS variables.
   //   }
 
@@ -275,10 +258,10 @@ export function DesignSystemEnvironment({
 
   //     if (event.data?.type !== "THEME_UPDATE") return;
 
-  //     const { palette, radius, theme } = event.data;
+  //     const { theme, radius, theme } = event.data;
 
-  //     if (palette !== undefined) {
-  //       setPreviewPalette(palette);
+  //     if (theme !== undefined) {
+  //       setPreviewPalette(theme);
   //     }
 
   //     if (radius !== undefined) {
@@ -304,10 +287,10 @@ export function DesignSystemEnvironment({
 
   //     if (event.data?.type !== "THEME_UPDATE") return;
 
-  //     const { palette, radius, theme } = event.data;
+  //     const { theme, radius, theme } = event.data;
 
-  //     if (palette !== undefined) {
-  //       setPreviewPalette(palette);
+  //     if (theme !== undefined) {
+  //       setPreviewPalette(theme);
   //     }
 
   //     if (radius !== undefined) {
@@ -338,10 +321,10 @@ export function DesignSystemEnvironment({
 
   //     if (!config || typeof config !== "object") return;
 
-  //     const { palette, radius, theme } = config;
+  //     const { theme, radius, theme } = config;
 
-  //     if (palette !== undefined) {
-  //       setPreviewPalette(palette);
+  //     if (theme !== undefined) {
+  //       setPreviewPalette(theme);
   //     }
 
   //     if (radius !== undefined) {
@@ -366,10 +349,10 @@ export function DesignSystemEnvironment({
 
     if (!element) return;
 
-    applyEnvironmentAttributes(element, style, theme, environmentVariables);
+    applyEnvironmentAttributes(element, style, themeMode, environmentVariables);
 
-    element.style.colorScheme = theme;
-  }, [style, theme, environmentVariables]);
+    element.style.colorScheme = themeMode;
+  }, [style, themeMode, environmentVariables]);
 
   // const environmentStyle = {
   //   ...environmentVariables,
@@ -381,25 +364,23 @@ export function DesignSystemEnvironment({
       <div
         data-design-system={style}
         data-theme={theme}
+        data-theme-mode={themeMode}
         className={cn(
           "design-system-environment",
           "design-system-portal-root",
           getDesignSystemClasses(style),
-          theme === "dark" && "dark",
-          theme === "light" && "light",
+          themeMode,
           className
         )}
         style={
           {
             ...environmentVariables,
-            colorScheme: theme,
+            colorScheme: themeMode,
           } as CSSProperties
         }
         // style={environmentStyle}
       >
-        {paletteCss && (
-          <style dangerouslySetInnerHTML={{ __html: paletteCss }} />
-        )}
+        {themeCss && <style dangerouslySetInnerHTML={{ __html: themeCss }} />}
 
         <DesignSystemPortalContext.Provider value={portalContainer}>
           {children}

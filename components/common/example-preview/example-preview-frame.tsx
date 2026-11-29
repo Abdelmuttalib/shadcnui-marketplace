@@ -10,14 +10,14 @@ import {
 
 import type { StyleName } from "@/registry/styles";
 import type { ExampleName } from "@/registry/bases/base/shared/example-renderer";
-import { ThemeMode } from "@/lib/palettes";
+import { ThemeMode } from "@/lib/themes";
 
 export interface PreviewConfig {
   style: StyleName;
   example: ExampleName;
-  palette?: string;
+  theme?: string;
   radius?: string;
-  theme?: ThemeMode;
+  themeMode?: ThemeMode;
 }
 
 export interface ExamplePreviewFrameHandle {
@@ -64,16 +64,16 @@ export const ExamplePreviewFrame = forwardRef<
 
     const initialConfig = configRef.current;
 
-    if (initialConfig.palette) {
-      url.searchParams.set("palette", initialConfig.palette);
+    if (initialConfig.theme) {
+      url.searchParams.set("theme", initialConfig.theme);
     }
 
     if (initialConfig.radius) {
       url.searchParams.set("radius", initialConfig.radius);
     }
 
-    if (initialConfig.theme) {
-      url.searchParams.set("theme", initialConfig.theme);
+    if (initialConfig.themeMode) {
+      url.searchParams.set("themeMode", initialConfig.themeMode);
     }
 
     initialSrcRef.current = `${url.pathname}${url.search}`;
@@ -135,9 +135,9 @@ export const ExamplePreviewFrame = forwardRef<
   }, [
     config.style,
     config.example,
-    config.palette,
-    config.radius,
     config.theme,
+    config.radius,
+    config.themeMode,
     sendConfig,
   ]);
 
@@ -175,7 +175,7 @@ ExamplePreviewFrame.displayName = "ExamplePreviewFrame";
 // "use client";
 
 // import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
-// import { ThemePaletteName } from "@/registry/registry-palettes";
+// import { ThemeName } from "@/registry/registry-palettes";
 // import {
 //   forwardRef,
 //   useCallback,
@@ -192,7 +192,7 @@ ExamplePreviewFrame.displayName = "ExamplePreviewFrame";
 
 // interface ExamplePreviewFrameProps {
 //   src: string;
-//   palette?: ThemePaletteName;
+//   theme?: ThemeName;
 //   radius?: string;
 //   theme?: string;
 //   className?: string;
@@ -204,7 +204,7 @@ ExamplePreviewFrame.displayName = "ExamplePreviewFrame";
 //   ExamplePreviewFrameHandle,
 //   ExamplePreviewFrameProps
 // >(function ExamplePreviewFrame(
-//   { src, palette, radius, theme, className, style, onLoad },
+//   { src, theme, radius, theme, className, style, onLoad },
 //   forwardedRef
 // ) {
 //   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -214,8 +214,8 @@ ExamplePreviewFrame.displayName = "ExamplePreviewFrame";
 //   // const isLoadedRef = useRef(false);
 
 //   // Always keep the latest configuration available.
-//   const configRef = useRef({ palette, radius, theme });
-//   configRef.current = { palette, radius, theme };
+//   const configRef = useRef({ theme, radius, theme });
+//   configRef.current = { theme, radius, theme };
 
 //   const onLoadRef = useRef(onLoad);
 //   onLoadRef.current = onLoad;
@@ -224,10 +224,10 @@ ExamplePreviewFrame.displayName = "ExamplePreviewFrame";
 //   // const buildSrc = useCallback((url: string) => {
 //   //   // const result = new URL(url, window.location.origin);
 
-//   //   // const { palette, radius, theme } = configRef.current;
+//   //   // const { theme, radius, theme } = configRef.current;
 
-//   //   // if (typeof palette === "string") {
-//   //   //   result.searchParams.set("palette", palette);
+//   //   // if (typeof theme === "string") {
+//   //   //   result.searchParams.set("theme", theme);
 //   //   // }
 
 //   //   // if (radius) {
@@ -241,9 +241,9 @@ ExamplePreviewFrame.displayName = "ExamplePreviewFrame";
 //   //   // return result.toString();
 //   //   const params = new URLSearchParams();
 
-//   //   const { palette, radius, theme } = configRef.current;
+//   //   const { theme, radius, theme } = configRef.current;
 
-//   //   if (palette) params.set("palette", palette);
+//   //   if (theme) params.set("theme", theme);
 //   //   if (radius) params.set("radius", radius);
 //   //   if (theme) params.set("theme", theme);
 
@@ -256,9 +256,9 @@ ExamplePreviewFrame.displayName = "ExamplePreviewFrame";
 //     const result = new URL(url, window.location.origin);
 //     const [params, setParams] = useDesignSystemSearchParams();
 
-//     const { palette, radius, theme } = configRef.current;
+//     const { theme, radius, theme } = configRef.current;
 
-//     if (palette) result.searchParams.set("palette", palette);
+//     if (theme) result.searchParams.set("theme", theme);
 //     if (radius) result.searchParams.set("radius", radius);
 //     if (theme) result.searchParams.set("theme", theme);
 
@@ -275,13 +275,13 @@ ExamplePreviewFrame.displayName = "ExamplePreviewFrame";
 //     iframe?.contentWindow?.postMessage(
 //       {
 //         type: "THEME_UPDATE",
-//         palette,
+//         theme,
 //         radius,
 //         theme,
 //       },
 //       window.location.origin
 //     );
-//   }, [palette, radius, theme]);
+//   }, [theme, radius, theme]);
 
 //   // useImperativeHandle(
 //   //   forwardedRef,
@@ -335,7 +335,7 @@ ExamplePreviewFrame.displayName = "ExamplePreviewFrame";
 //   //   iframe.src = buildSrc(src);
 //   // }, [src, buildSrc]);
 
-//   // Synchronize theme and palette without reloading.
+//   // Synchronize theme and theme without reloading.
 //   useEffect(() => {
 //     sendTheme();
 //   }, [sendTheme]);

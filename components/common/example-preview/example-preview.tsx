@@ -11,7 +11,7 @@ import type { ExamplePreviewProps } from "./example-preview.types";
 import { DEFAULT_STYLE } from "@/registry/styles";
 import { getStyleByName } from "@/lib/services/presets";
 import { getResolvedTheme } from "@/lib/registry";
-import { ThemeMode } from "@/lib/palettes";
+import { ThemeMode } from "@/lib/themes";
 
 export function ExamplePreview({
   style: styleProp,
@@ -28,15 +28,15 @@ export function ExamplePreview({
   const {
     style: activeStyle,
     example: activeExample,
-    palette: activePalette,
+    theme: activePalette,
     radius: activeRadius,
   } = params;
 
   const style = styleProp ?? activeStyle ?? DEFAULT_STYLE.name;
   const name = nameProp ?? activeExample;
   const radius = activeRadius ?? undefined;
-  const palette = activePalette ?? undefined;
-  const theme = getResolvedTheme(resolvedTheme);
+  const theme = activePalette ?? undefined;
+  const themeMode = getResolvedTheme(resolvedTheme);
 
   const src = `/example/${style}/${name}`;
 
@@ -45,9 +45,9 @@ export function ExamplePreview({
   const config = {
     style,
     example: name,
-    palette,
+    theme,
     radius,
-    theme: theme as ThemeMode,
+    themeMode: themeMode as ThemeMode,
   };
 
   return (

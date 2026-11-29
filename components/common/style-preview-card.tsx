@@ -6,7 +6,7 @@ import { Typography } from "@/components/ui/typography";
 import { StylePageExamplePreview } from "@/components/views/styles/style-page-example-preview";
 import { useStyleStore } from "@/hooks/use-style-store";
 import { cn } from "@/lib/utils";
-import { mainPaletteColorsKeys } from "@/lib/palettes";
+import { mainThemeColorsKeys } from "@/lib/themes";
 import { getStyleVariablesPrefix } from "@/registry/styles-components";
 import { StyleName } from "@/registry/styles";
 
@@ -59,15 +59,15 @@ export function StylePreviewCard({
               Palette
             </RichBadge>
             <div className="flex rounded-sm border">
-              {mainPaletteColorsKeys.map((color, index) => (
+              {mainThemeColorsKeys.map((color, index) => (
                 <div
                   key={`light-${color}`}
                   className={cn("size-6", {
                     "rounded-l-sm": index === 0,
-                    "rounded-r-sm": index === mainPaletteColorsKeys.length - 1,
+                    "rounded-r-sm": index === mainThemeColorsKeys.length - 1,
                   })}
                   style={{
-                    // backgroundColor: `oklch(${palette.light[color]})`,
+                    // backgroundColor: `oklch(${theme.light[color]})`,
                     backgroundColor: `var(${styleCssVariableWithPrefix}-${color})`,
                   }}
                   title={`${title}-${style}-${color}`}

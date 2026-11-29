@@ -10,7 +10,12 @@ import { BASE_COLORS, type BaseColor } from "@/registry/base-colors";
 import { type Base, BASES } from "@/registry/bases";
 import { bodyFonts, fonts, headingFonts } from "@/registry/fonts";
 import { type Style, STYLES } from "@/registry/styles";
-import { type Theme, THEMES } from "@/registry/themes";
+import {
+  type RegistryTheme,
+  RegistryThemeName,
+} from "@/registry/registry-themes";
+
+import { THEMES } from "@/registry/themes";
 import { EXAMPLES } from "./bases/base/shared/examples-registry";
 import { ExampleName } from "./bases/base/shared/example-renderer";
 import { DEFAULT_RADIUS, RADIIS } from "@/lib/radius";
@@ -20,16 +25,14 @@ const DEFAULT_RADIUS_VALUE = "0.625rem";
 
 export { type Base, BASES };
 export { type Style, STYLES };
-export { type Theme, THEMES };
+export { type RegistryTheme as Theme, THEMES };
 export { BASE_COLORS, type BaseColor };
 export { bodyFonts, fonts, headingFonts };
 export { iconLibraries, type IconLibrary, type IconLibraryName };
 
 export type BaseName = Base["name"];
 export type StyleName = Style["name"];
-export type ThemeName = Theme["name"];
-export type BaseColorName = BaseColor["name"];
-export type ChartColorName = Theme["name"];
+export type ThemeName = RegistryThemeName;
 export const REGISTRY_BASE_PARTS = ["theme", "font"] as const;
 export type RegistryBasePart = (typeof REGISTRY_BASE_PARTS)[number];
 export const POINTER_CURSOR_SELECTOR =
@@ -71,7 +74,9 @@ export const designSystemConfigSchema = z.object({
   iconLibrary: z.enum(
     Object.keys(iconLibraries) as [IconLibraryName, ...IconLibraryName[]]
   ),
-  theme: z.enum(THEMES.map((t) => t.name) as [ThemeName, ...ThemeName[]]),
+  theme: z
+    .enum(THEMES.map((t) => t.name) as [ThemeName, ...ThemeName[]])
+    .nullable(),
   font: z.enum(fontValues).default("inter"),
   fontHeading: z.enum(fontHeadingValues).default("inherit"),
   item: z.string().optional(),
@@ -106,7 +111,7 @@ export type DesignSystemConfig = z.infer<typeof designSystemConfigSchema>;
 export const DEFAULT_CONFIG: DesignSystemConfig = {
   base: "base",
   style: "libelle",
-  theme: "neutral",
+  theme: null,
   iconLibrary: "lucide",
   font: "inter",
   fontHeading: "inherit",
@@ -137,7 +142,7 @@ const BASES_STYLES: BaseStyle[] = BASES.flatMap((base) =>
     description: `${style.title} / ${style.iconLibrary} / ${style.font}`,
     base: base.name,
     style: style.name,
-    theme: "neutral",
+    theme: style.defaultPalette,
     example: "preview",
     iconLibrary: style.iconLibrary,
     font: style.font,
@@ -169,10 +174,6 @@ export function getStyle(name: StyleName) {
 
 export function getTheme(name: ThemeName) {
   return THEMES.find((theme) => theme.name === name);
-}
-
-export function getBaseColor(name: BaseColorName) {
-  return BASE_COLORS.find((color) => color.name === name);
 }
 
 export function getIconLibrary(name: IconLibraryName) {
@@ -213,10 +214,10 @@ export function parseRegistryBaseParts(value: string | null) {
 // Builds a registry:theme item from a design system config.
 export function buildRegistryTheme(config: DesignSystemConfig) {
   // const baseColor = getBaseColor(config.baseColor);
-  const baseColor = getBaseColor("neutral");
-  const theme = getTheme(config.theme);
+  // const baseColor = getBaseColor("neutral");
+  const theme = getTheme(config.theme ?? `theme-${config.style}`);
 
-  if (!baseColor || !theme) {
+  if (!theme) {
     throw new Error(
       `Base color "${"neutral"}" or theme "${config.theme}" not found`
     );
@@ -224,11 +225,11 @@ export function buildRegistryTheme(config: DesignSystemConfig) {
 
   // Merge base color and theme CSS vars.
   const lightVars: Record<string, string> = {
-    ...(baseColor.cssVars?.light as Record<string, string>),
+    // ...(baseColor.cssVars?.light as Record<string, string>),
     ...(theme.cssVars?.light as Record<string, string>),
   };
   const darkVars: Record<string, string> = {
-    ...(baseColor.cssVars?.dark as Record<string, string>),
+    // ...(baseColor.cssVars?.dark as Record<string, string>),
     ...(theme.cssVars?.dark as Record<string, string>),
   };
   const themeVars: Record<string, string> = {};

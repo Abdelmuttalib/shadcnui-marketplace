@@ -4,8 +4,8 @@ import React, { ReactNode, useMemo } from "react";
 import { useTheme } from "next-themes";
 
 import { StyleName } from "@/registry/styles";
-import { themePalettes } from "@/registry/registry-palettes";
-import { ThemeMode } from "@/lib/palettes";
+import { registryThemes as themes } from "@/registry/registry-themes";
+import { ThemeMode } from "@/lib/themes";
 import { designSystemTokens } from "@/registry/bases/base/shared/design-system/design-system-tokens";
 import {
   getStyleFontClassname,
@@ -16,23 +16,23 @@ import { cn } from "@/lib/utils";
 interface DesignSystemThemeProps {
   children: ReactNode;
   style: StyleName;
-  palette?: keyof typeof themePalettes;
+  theme?: keyof typeof themes;
   radius?: string;
-  theme?: ThemeMode;
+  themeMode?: ThemeMode;
   className?: string;
 }
 
 export function DesignSystemTheme({
   children,
   style,
-  palette,
+  theme,
   radius,
-  theme: themeProp,
+  themeMode: themeProp,
   className,
 }: DesignSystemThemeProps) {
   const { theme: nextTheme, resolvedTheme } = useTheme();
 
-  const theme =
+  const themeMode =
     themeProp ??
     (nextTheme === "system" ? resolvedTheme : nextTheme) ??
     "light";
@@ -42,9 +42,9 @@ export function DesignSystemTheme({
 
     const vars: Record<string, string> = {};
 
-    // Apply palette variables using the style-specific prefix
-    if (palette) {
-      const paletteVars = themePalettes[palette][theme as ThemeMode];
+    // Apply theme variables using the style-specific prefix
+    if (theme) {
+      const paletteVars = themes[theme][theme as ThemeMode];
 
       Object.entries(paletteVars).forEach(([key, value]) => {
         vars[`--${prefix}-${key}`] = `oklch(${value})`;
@@ -63,7 +63,7 @@ export function DesignSystemTheme({
     }
 
     return vars;
-  }, [style, palette, radius, theme]);
+  }, [style, theme, radius, theme]);
 
   const styleFontClass = getStyleFontClassname(style);
 

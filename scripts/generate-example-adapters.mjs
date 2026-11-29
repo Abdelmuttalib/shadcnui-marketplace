@@ -6,9 +6,9 @@ const ROOT = "registry/bases/base";
 const styles = [
   "default",
   "carbon",
-  "neon",
   "linear",
   "catalyst",
+  "neon",
   "material",
   "spectrum",
   "wedges",
@@ -118,14 +118,14 @@ import { DesignSystemProvider } from "../components/design-system-provider";
 
 import { DesignSystemEnvironment } from "../design-system/design-system-environment";
 
-import { ThemeMode } from "@/lib/palettes";
+import { ThemeMode } from "@/lib/themes";
 
 const style = "${style}";
 
-export function ${styleCapitalized}Adapter({ children, palette, radius, theme }: { children: React.ReactNode; palette?: string; radius?: string; theme?: ThemeMode; }) {
+export function ${styleCapitalized}Adapter({ children, theme, radius, themeMode }: { children: React.ReactNode; theme?: string; radius?: string; themeMode?: ThemeMode; }) {
   return (
-    <DesignSystemEnvironment style={style} palette={palette as any} radius={radius}
-      theme={theme}>
+    <DesignSystemEnvironment style={style} theme={theme as any} radius={radius}
+      themeMode={themeMode}>
       <DesignSystemProvider components={Components} style={style}>
         <div className="${style}-style" data-design-system="${style}">
           {children}

@@ -1,22 +1,20 @@
 import { getStyleByName } from "@/lib/services/presets";
-import { themePalettes } from "./registry-palettes";
-import { ThemeMode } from "@/lib/palettes";
-import { StyleName } from "./styles";
-import { getStyleVariablesPrefix } from "./styles-components";
-
-export type StylePalette = keyof typeof themePalettes;
-
-export type PaletteTheme = ThemeMode;
-
-export type PaletteVariables = Record<string, string>;
+import {
+  RegistryThemeColors,
+  RegistryThemeName,
+  registryThemes as themes,
+} from "../registry/registry-themes";
+import { ThemeMode } from "@/lib/themes";
+import { StyleName } from "../registry/styles";
+import { getStyleVariablesPrefix } from "../registry/styles-components";
 
 /**
- * Converts a palette into CSS custom properties for a specific style.
+ * Converts a theme into CSS custom properties for a specific style.
  *
  * Example:
  *
  * style = "moon"
- * palette = "blue"
+ * theme = "blue"
  * theme = "light"
  *
  * Returns:
@@ -30,22 +28,22 @@ export type PaletteVariables = Record<string, string>;
  */
 export function getStylePaletteVariables({
   style,
-  palette,
   theme,
+  themeMode,
   radius,
 }: {
   style: StyleName;
-  palette: StylePalette;
-  theme: PaletteTheme;
+  theme: RegistryThemeName;
+  themeMode: ThemeMode;
   radius: string;
-}): PaletteVariables {
-  const paletteDefinition = themePalettes[palette];
+}): Partial<RegistryThemeColors> {
+  const paletteDefinition = themes[theme];
 
   if (!paletteDefinition) {
     return {};
   }
 
-  const themePalette = paletteDefinition[theme];
+  const themePalette = paletteDefinition[themeMode];
 
   if (!themePalette) {
     return {};
@@ -61,14 +59,14 @@ export function getStylePaletteVariables({
   );
 }
 
-// export function getStylePaletteCss({
+// export function getStyleThemeCss({
 //   style,
-//   palette,
+//   theme,
 // }: {
 //   style: string;
-//   palette: StylePalette;
+//   theme: StylePalette;
 // }) {
-//   const paletteDefinition = themePalettes[palette];
+//   const paletteDefinition = themes[theme];
 
 //   if (!paletteDefinition) return "";
 
@@ -96,18 +94,18 @@ export function getStylePaletteVariables({
 //   `;
 // }
 
-export function getStylePaletteCss({
+export function getStyleThemeCss({
   style,
-  palette,
+  theme,
   selector,
 }: {
   style: StyleName;
-  palette: StylePalette;
+  theme: RegistryThemeName;
   selector: string;
 }) {
-  const paletteDefinition = themePalettes[palette];
+  const themeDefinition = themes[theme];
 
-  if (!paletteDefinition) return "";
+  if (!themeDefinition) return "";
 
   const prefix = getStyleVariablesPrefix(style);
 
@@ -119,17 +117,17 @@ export function getStylePaletteCss({
 
   return `
     ${selector} {
-      ${buildDeclarations(paletteDefinition.light)}
+      ${buildDeclarations(themeDefinition.light)}
     }
 
     .dark ${selector},
     ${selector}.dark {
-      ${buildDeclarations(paletteDefinition.dark)}
+      ${buildDeclarations(themeDefinition.dark)}
     }
   `;
 }
 
-export function getDefaultPaletteForStyle(styleName: StyleName) {
+export function getDefaultStyleTheme(styleName: StyleName) {
   const style = getStyleByName(styleName);
 
   if (!style) return null;

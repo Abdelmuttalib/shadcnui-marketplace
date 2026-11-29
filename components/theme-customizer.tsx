@@ -4,11 +4,11 @@ import { useTheme } from "next-themes";
 import React, { ReactNode } from "react";
 
 import { useStyleStore } from "@/hooks/use-style-store";
-import { useThemePaletteStore } from "@/lib/use-theme-palette-store";
-import { themePalettes } from "@/registry/registry-palettes";
-import { ThemeMode } from "@/lib/palettes";
+import { registryThemes as themes } from "@/registry/registry-themes";
+import { ThemeMode } from "@/lib/themes";
 import { getStyleVariablesPrefix } from "@/registry/styles-components";
 import { StyleName } from "@/registry/styles";
+import { useThemePaletteStore } from "@/lib/use-theme-palette-store";
 
 // Theme Wrapper Component
 type ThemeWrapperProps = React.ComponentPropsWithoutRef<"div"> & {
@@ -41,7 +41,7 @@ export function ThemeCustomizerWrapper({ children }: ThemeWrapperProps) {
     if (!vars) return;
 
     const cssVars = Object.entries(vars);
-    // const cssVars = Object.entries(themePalettes["palette-9"]["dark"]);
+    // const cssVars = Object.entries(themes["theme-9"]["dark"]);
 
     if (!cssVars || cssVars.length === 0) return;
 
@@ -79,16 +79,16 @@ export function ThemeCustomizerWrapper({ children }: ThemeWrapperProps) {
       // }
 
       if (activePalette) {
-        // const themePaletteVars = themePalettes[selectedPalette][theme];
+        // const themePaletteVars = themes[selectedPalette][theme];
         // incase the theme is "system", we need to check if the html element has the "dark" class
-        // if it does, we need to add the dark theme palette vars
-        // if it doesn't, we need to add the light theme palette vars
+        // if it does, we need to add the dark theme theme vars
+        // if it doesn't, we need to add the light theme theme vars
 
         if (theme === "system") {
           if (!resolvedTheme) return;
 
           onAddInlineStylesToHtmlElement(
-            themePalettes[activePalette][
+            themes[activePalette][
               resolvedTheme === "system"
                 ? "light"
                 : (resolvedTheme as "dark" | "light")
@@ -98,7 +98,7 @@ export function ThemeCustomizerWrapper({ children }: ThemeWrapperProps) {
           );
         } else {
           onAddInlineStylesToHtmlElement(
-            themePalettes[activePalette][
+            themes[activePalette][
               (theme ? (theme as ThemeMode) : "light") || "light"
             ],
             style,
