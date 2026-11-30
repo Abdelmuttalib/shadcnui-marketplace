@@ -11,7 +11,7 @@ import {
 } from "react-aria-components"
 
 import { IconPlaceholder } from "@/components/icon-placeholder"
-import { useIsMobile } from "@/registry/bases/aria/hooks/use-mobile"
+import { useIsMobile } from "@/registry/bases/aria/styles/_headless/hooks/use-mobile"
 import { Button } from "@/registry/bases/aria/styles/_headless/ui/button"
 import { Input } from "@/registry/bases/aria/styles/_headless/ui/input"
 import { Separator } from "@/registry/bases/aria/styles/_headless/ui/separator"

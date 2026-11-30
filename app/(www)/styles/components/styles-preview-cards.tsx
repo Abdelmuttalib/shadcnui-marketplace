@@ -5,7 +5,6 @@ import { ArrowRightIcon } from "lucide-react"
 
 import { mainThemeColorsKeys } from "@/lib/themes"
 import { cn } from "@/lib/utils"
-import { stylesDataList, useStyleStore } from "@/hooks/use-style-store"
 import { RichBadge } from "@/components/ui/rich-badge"
 import { Typography } from "@/components/ui/typography"
 import {
@@ -13,11 +12,13 @@ import {
   StyleFontWrapper,
 } from "@/components/style-font-wrapper"
 import { StylePageExamplePreview } from "@/components/views/styles/style-page-example-preview"
-import { StyleName, STYLES } from "@/registry/styles"
+import { StyleName, styles, STYLES } from "@/registry/styles"
 import {
   getStyleRadius,
   getStyleVariablesPrefix,
 } from "@/registry/styles-components"
+
+import { useDesignSystemSearchParams } from "../../customize/lib/search-params"
 
 export function StylePreview({
   className,
@@ -27,7 +28,8 @@ export function StylePreview({
   className?: string
   s: StyleName
 }) {
-  const { activeExample } = useStyleStore()
+  const [params] = useDesignSystemSearchParams()
+  const { example: activeExample } = params
 
   return (
     <StylePageExamplePreview
@@ -43,7 +45,8 @@ export function StylePreview({
 }
 
 export function StylesPreviews({ className }: { className?: string }) {
-  const { activeExample } = useStyleStore()
+  const [params] = useDesignSystemSearchParams()
+  const { example: activeExample } = params
 
   return (
     <div
@@ -149,7 +152,8 @@ export function StylesPreviews({ className }: { className?: string }) {
 }
 
 export function StylesPreviewCards({ className }: { className?: string }) {
-  const { activeExample } = useStyleStore()
+  const [params] = useDesignSystemSearchParams()
+  const { example: activeExample } = params
 
   return (
     <div
@@ -249,7 +253,8 @@ export function StylesPreviewCards({ className }: { className?: string }) {
 }
 
 export function StylePreviewCard({ style }: { style: StyleName }) {
-  const { activeExample } = useStyleStore()
+  const [params] = useDesignSystemSearchParams()
+  const { example: activeExample } = params
 
   const s = `--${getStyleVariablesPrefix(style)}-primary`
   const c = `--${getStyleVariablesPrefix(style)}`
@@ -331,11 +336,12 @@ export function StylePreviewCard({ style }: { style: StyleName }) {
 }
 
 export function StylesPagesExamplesPreviews() {
-  const { activeExample } = useStyleStore()
+  const [params] = useDesignSystemSearchParams()
+  const { example: activeExample } = params
 
   return (
     <div className="grid gap-10">
-      {stylesDataList
+      {styles
         .filter((styleData) => styleData.name !== "default")
         .map((styleData, index) => {
           const s = `--${getStyleVariablesPrefix(styleData.name)}-primary`
@@ -410,11 +416,12 @@ export function StylesPagesExamplesPreviews() {
 }
 
 export function StylesExamples() {
-  const { activeExample } = useStyleStore()
+  const [params] = useDesignSystemSearchParams()
+  const { example: activeExample } = params
 
   return (
     <>
-      {stylesDataList
+      {styles
         .filter((_styleData) => _styleData.name !== "default")
         .map((styleData, index) => {
           return (

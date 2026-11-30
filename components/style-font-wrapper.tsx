@@ -1,12 +1,12 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import { useStyleStore } from "@/hooks/use-style-store"
 import { StyleName } from "@/registry/styles"
 import {
   getStyleBackgroundClassname,
   getStyleFontClassname,
 } from "@/registry/styles-components"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
 type StyleFontWrapperProps = React.ComponentPropsWithoutRef<"div"> & {
   sStyle?: StyleName
@@ -18,7 +18,8 @@ export function StyleFontWrapper({
   sStyle,
   ...props
 }: StyleFontWrapperProps) {
-  const { style } = useStyleStore()
+  const [params, setParams] = useDesignSystemSearchParams()
+  const { style } = params
 
   return (
     <div
@@ -39,7 +40,8 @@ export function StyleCssWrapper({
   className?: string
   style?: StyleName
 }>) {
-  const { style: _style } = useStyleStore()
+  const [params, setParams] = useDesignSystemSearchParams()
+  const { style: _style } = params
 
   return (
     <div

@@ -4,16 +4,16 @@ import React from "react"
 import copy from "copy-to-clipboard"
 import { CheckIcon, CopyIcon } from "lucide-react"
 
-import { useThemePaletteStore } from "@/lib/use-theme-palette-store"
-import { useStyleStore } from "@/hooks/use-style-store"
 import { Button } from "@/components/ui/button"
 import { registryThemes as themes } from "@/registry/registry-themes"
 import { StyleName, stylesData } from "@/registry/styles"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
 export function ThemeCSSGenerator() {
-  const { style } = useStyleStore()
-  const { activePalette, activeRadius } = useThemePaletteStore()
-  const theme = themes[activePalette as keyof typeof themes]
+  const [params] = useDesignSystemSearchParams()
+  const { theme: activeTheme, style, radius: activeRadius } = params
+
+  const theme = themes[activeTheme as keyof typeof themes]
 
   const [copied, setCopied] = React.useState(false)
 

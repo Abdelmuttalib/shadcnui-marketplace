@@ -4,7 +4,6 @@ import React from "react"
 
 import { getStyleByName } from "@/lib/services/presets"
 import { cn } from "@/lib/utils"
-import { useStyleStore } from "@/hooks/use-style-store"
 import { RichBadge } from "@/components/ui/rich-badge"
 import { ExampleName } from "@/registry/bases/base/shared/example-renderer"
 import { StyleName } from "@/registry/styles"
@@ -14,6 +13,7 @@ import {
   getStyleRadius,
   renderStylePageExample,
 } from "@/registry/styles-components"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
 export function StylePageExamplePreview({
   id,
@@ -33,7 +33,8 @@ export function StylePageExamplePreview({
   hideBadge?: boolean
   screenWidth?: boolean
 }) {
-  const { activeExample: activeExampleStore } = useStyleStore()
+  const [params] = useDesignSystemSearchParams()
+  const { example: activeExampleStore } = params
 
   const s = getStyleByName(styleProp)
 

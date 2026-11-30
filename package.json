@@ -12,6 +12,7 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
+    "ts:check": "pnpm exec tsc --noEmit",
     "format:write": "prettier --write .",
     "format:check": "prettier --check .",
     "sort-imports": "eslint --fix '**/*.{js,jsx,ts,tsx}'",

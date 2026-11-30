@@ -1,7 +1,6 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import { useStyleStore } from "@/hooks/use-style-store"
 import {
   Select,
   SelectContent,
@@ -11,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
 const EXAMPLES = [
   "authentication",
@@ -54,13 +54,16 @@ const EXAMPLES = [
 ] as const
 
 export function ExampleSelector() {
-  const { activeExample, setActiveExample } = useStyleStore()
+  const [params, setParams] = useDesignSystemSearchParams()
+  const { example: activeExample } = params
 
   return (
     <Select
       value={activeExample}
       onValueChange={(value) =>
-        setActiveExample(value as (typeof EXAMPLES)[number])
+        setParams({
+          example: value as (typeof EXAMPLES)[number],
+        })
       }
     >
       <SelectTrigger className="w-[180px]">
@@ -83,13 +86,16 @@ export function ExampleSelector() {
 }
 
 export function ExampleSelectorInline() {
-  const { activeExample, setActiveExample } = useStyleStore()
+  const [params, setParams] = useDesignSystemSearchParams()
+  const { example: activeExample } = params
 
   return (
     <Select
       value={activeExample}
       onValueChange={(value) =>
-        setActiveExample(value as (typeof EXAMPLES)[number])
+        setParams({
+          example: value as (typeof EXAMPLES)[number],
+        })
       }
     >
       <SelectTrigger

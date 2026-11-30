@@ -1,16 +1,17 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import { useStyleStore } from "@/hooks/use-style-store"
 import { getPageExamples } from "@/registry/bases/base/shared/page-examples"
 import {
   getStyleBackgroundClassname,
   getStyleFontClassname,
   getStyleForegroundClassname,
 } from "@/registry/styles-components"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
 export function PageExamples() {
-  const { style } = useStyleStore()
+  const [params, setParams] = useDesignSystemSearchParams()
+  const { style } = params
 
   const sPagesExample = getPageExamples(style)
 

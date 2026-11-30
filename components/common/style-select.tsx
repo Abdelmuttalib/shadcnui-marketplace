@@ -1,7 +1,6 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import { stylesDataList, useStyleStore } from "@/hooks/use-style-store"
 import {
   Select,
   SelectContent,
@@ -11,8 +10,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { StyleName, STYLES } from "@/registry/styles"
+import { StyleName, styles, STYLES } from "@/registry/styles"
 import { getStyleVariablesPrefix } from "@/registry/styles-components"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
 export function StyleSelect({
   defaultStyle,
@@ -21,10 +21,13 @@ export function StyleSelect({
   defaultStyle?: any
   triggerClassName?: string
 }) {
-  const { style, setStyle } = useStyleStore()
+  const [params, setParams] = useDesignSystemSearchParams()
+  const { style } = params
 
   function onStyleChange(e: any) {
-    setStyle(e)
+    setParams({
+      style: e,
+    })
   }
 
   return (
@@ -45,7 +48,7 @@ export function StyleSelect({
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          {stylesDataList.map((style) => {
+          {styles.map((style) => {
             const hoverBgColor = `hover:bg-${getStyleVariablesPrefix(
               style.name
             )}-primary`
@@ -70,12 +73,13 @@ export function StyleSelect({
 }
 
 export function StyleSelectorInline() {
-  const { style, setStyle } = useStyleStore()
+  const [params, setParams] = useDesignSystemSearchParams()
+  const { style } = params
 
   return (
     <Select
       value={style}
-      onValueChange={(value) => setStyle(value as StyleName)}
+      onValueChange={(value) => setParams({ style: value as StyleName })}
     >
       <SelectTrigger
         aria-label="Select style"

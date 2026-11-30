@@ -4,8 +4,6 @@ import { useMemo } from "react"
 
 import { getRegistryUrl } from "@/config/registry"
 import { usePackageManagerConfig } from "@/lib/config/package-manager-config"
-import { useThemePaletteStore } from "@/lib/use-theme-palette-store"
-import { useStyleStore } from "@/hooks/use-style-store"
 import type { BaseName } from "@/registry/bases"
 import {
   getPackageManagerCommand,
@@ -15,6 +13,7 @@ import {
 } from "@/registry/package-managers"
 import { getRegistryStylePath } from "@/registry/registry-utils"
 import type { StyleName } from "@/registry/styles"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
 type UseInstallCommandOptions = {
   base?: BaseName
@@ -35,10 +34,8 @@ export function useInstallCommand({
   packageManager: packageManagerProp,
   local = false,
 }: UseInstallCommandOptions = {}) {
-  const { base: storeBase } = useStyleStore()
-  const { style: storeStyle } = useStyleStore()
-
-  const activePalette = useThemePaletteStore((state) => state.activePalette)
+  const [params] = useDesignSystemSearchParams()
+  const { theme: activeTheme, base: storeBase, style: storeStyle } = params
 
   const [config] = usePackageManagerConfig()
 
@@ -53,8 +50,8 @@ export function useInstallCommand({
     const styleUrl = `${registryUrl}${getRegistryStylePath(base, style)}`
 
     const paletteUrl =
-      includePalette && activePalette
-        ? `${registryUrl}/r/themes/${activePalette}.json`
+      includePalette && activeTheme
+        ? `${registryUrl}/r/themes/${activeTheme}.json`
         : undefined
 
     const overwriteFlag = overwrite ? "--overwrite" : ""
@@ -85,7 +82,7 @@ export function useInstallCommand({
         return [manager, command]
       })
     ) as InstallCommands
-  }, [base, style, activePalette, includePalette, overwrite, local])
+  }, [base, style, activeTheme, includePalette, overwrite, local])
 
   return {
     command: commands[packageManager],

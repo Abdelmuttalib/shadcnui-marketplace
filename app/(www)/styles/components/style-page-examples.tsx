@@ -1,6 +1,5 @@
 "use client"
 
-import { pageExampleTypes } from "@/hooks/use-style-store"
 import { StylePageExamplePreview } from "@/components/views/styles/style-page-example-preview"
 import { EXAMPLES } from "@/registry/bases/base/shared/examples-registry"
 import { StyleName } from "@/registry/styles"

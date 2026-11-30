@@ -3,12 +3,12 @@ import { ArrowRightIcon } from "lucide-react"
 
 import { mainThemeColorsKeys } from "@/lib/themes"
 import { cn } from "@/lib/utils"
-import { useStyleStore } from "@/hooks/use-style-store"
 import { RichBadge } from "@/components/ui/rich-badge"
 import { Typography } from "@/components/ui/typography"
 import { StylePageExamplePreview } from "@/components/views/styles/style-page-example-preview"
 import { StyleName } from "@/registry/styles"
 import { getStyleVariablesPrefix } from "@/registry/styles-components"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
 export function StylePreviewCard({
   title,
@@ -22,7 +22,8 @@ export function StylePreviewCard({
     newTab?: boolean
   }
 }) {
-  const { activeExample } = useStyleStore()
+  const [params, setParams] = useDesignSystemSearchParams()
+  const { example: activeExample } = params
 
   const stylePrimaryColorCssVariableName = `--${getStyleVariablesPrefix(
     style

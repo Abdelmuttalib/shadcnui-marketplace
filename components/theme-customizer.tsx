@@ -4,11 +4,10 @@ import React, { ReactNode } from "react"
 import { useTheme } from "next-themes"
 
 import { ThemeMode } from "@/lib/themes"
-import { useThemePaletteStore } from "@/lib/use-theme-palette-store"
-import { useStyleStore } from "@/hooks/use-style-store"
 import { registryThemes as themes } from "@/registry/registry-themes"
 import { StyleName } from "@/registry/styles"
 import { getStyleVariablesPrefix } from "@/registry/styles-components"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
 // Theme Wrapper Component
 type ThemeWrapperProps = React.ComponentPropsWithoutRef<"div"> & {
@@ -21,7 +20,6 @@ type ThemeWrapperProps = React.ComponentPropsWithoutRef<"div"> & {
 
 export function ThemeCustomizerWrapper({ children }: ThemeWrapperProps) {
   const { theme, resolvedTheme } = useTheme()
-  const { style } = useStyleStore()
 
   const appliedVariablesRef = React.useRef<string[]>([])
 
@@ -54,8 +52,9 @@ export function ThemeCustomizerWrapper({ children }: ThemeWrapperProps) {
     })
   }
 
-  const { activePalette, activeRadius, setActivePalette, setActiveRadius } =
-    useThemePaletteStore()
+  const [params] = useDesignSystemSearchParams()
+
+  const { style, theme: activePalette, radius: activeRadius } = params
 
   React.useEffect(() => {
     if (typeof document !== "undefined") {

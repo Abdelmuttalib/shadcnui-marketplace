@@ -6,7 +6,7 @@ import { cn } from "cn"
 import { Slot } from "radix-ui"
 
 import { IconPlaceholder } from "@/components/icon-placeholder"
-import { useIsMobile } from "@/registry/bases/radix/hooks/use-mobile"
+import { useIsMobile } from "@/registry/bases/radix/styles/_headless/hooks/use-mobile"
 import { Button } from "@/registry/bases/radix/styles/_headless/ui/button"
 import { Input } from "@/registry/bases/radix/styles/_headless/ui/input"
 import { Separator } from "@/registry/bases/radix/styles/_headless/ui/separator"

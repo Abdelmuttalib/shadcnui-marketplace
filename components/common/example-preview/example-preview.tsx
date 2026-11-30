@@ -23,7 +23,6 @@ export function ExamplePreview({
   const [params] = useDesignSystemSearchParams()
   const { resolvedTheme } = useTheme()
 
-  // const activeStyle = useStyleStore((state) => state.style);
   const {
     style: activeStyle,
     example: activeExample,

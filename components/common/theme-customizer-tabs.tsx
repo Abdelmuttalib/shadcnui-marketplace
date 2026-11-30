@@ -12,9 +12,9 @@ import {
   ThemeName,
   ThemeVariableKey,
 } from "@/lib/themes"
-import { useThemePaletteStore } from "@/lib/use-theme-palette-store"
 import { cn } from "@/lib/utils"
-import { stylesDataList, useStyleStore } from "@/hooks/use-style-store"
+import { styles } from "@/registry/styles"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
 import { Button } from "../ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs"
@@ -25,15 +25,8 @@ export function ThemeCustomizerTabs() {
 
   const { resolvedTheme } = useTheme()
 
-  const { activePalette, setActivePalette, onResetPalette, onResetRadius } =
-    useThemePaletteStore()
-
-  const { style: activeStyle, setStyle: setActiveStyle } = useStyleStore()
-
-  function onResetAll() {
-    onResetPalette()
-    onResetRadius()
-  }
+  const [params, setParams] = useDesignSystemSearchParams()
+  const { theme: activeTheme, style: activeStyle } = params
 
   const generateConfigCode = () => {
     return `// tailwind.config.js
@@ -151,7 +144,7 @@ module.exports = {
           <div>
             <h3 className="mb-3 text-sm font-medium">UI Style</h3>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-2">
-              {stylesDataList.map((style) => (
+              {styles.map((style) => (
                 <div
                   key={`theme-style-${style.name}-${style.cssPrefix}`}
                   className={cn(
@@ -160,7 +153,11 @@ module.exports = {
                       ? "border-primary bg-accent/80 italic"
                       : "border-border"
                   )}
-                  onClick={() => setActiveStyle(style.name)}
+                  onClick={() =>
+                    setParams({
+                      style: style.name,
+                    })
+                  }
                   // onClick={() => applyStyle(key)}
                 >
                   <div
@@ -196,11 +193,15 @@ module.exports = {
                   key={key}
                   className={cn(
                     "relative flex cursor-pointer items-center rounded-md border p-3 transition-all outline-none hover:border-primary/50 hover:bg-accent/50",
-                    activePalette === key
+                    activeTheme === key
                       ? "border-primary bg-accent/80"
                       : "border-input"
                   )}
-                  onClick={() => setActivePalette(key as ThemeName)}
+                  onClick={() =>
+                    setParams({
+                      theme: key as ThemeName,
+                    })
+                  }
                 >
                   <span className="flex overflow-hidden rounded-md">
                     {mainThemeColorsKeys.map((colorKey, colorIndex) => (
