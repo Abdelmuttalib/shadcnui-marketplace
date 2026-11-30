@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
   Bubble,
   BubbleContent,
-} from "@/registry/bases/base/styles/default/ui/bubble";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+} from "@/registry/bases/base/styles/default/ui/bubble"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardContent,
@@ -14,11 +14,11 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   Message,
   MessageContent,
-} from "@/registry/bases/base/styles/default/ui/message";
+} from "@/registry/bases/base/styles/default/ui/message"
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -27,12 +27,12 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
   useMessageScroller,
-} from "@/registry/bases/base/styles/default/ui/message-scroller";
+} from "@/registry/bases/base/styles/default/ui/message-scroller"
 import {
   Tabs,
   TabsList,
   TabsTrigger,
-} from "@/registry/bases/base/styles/default/ui/tabs";
+} from "@/registry/bases/base/styles/default/ui/tabs"
 
 const messages = [
   {
@@ -56,25 +56,25 @@ const messages = [
     text: "Start with the invite step. Teams are creating workspaces but waiting to add collaborators.\n\nRecommended follow-up:\n\n1. Compare invite drop-off by account size.\n2. Check whether users who skip invites still return within 24 hours.\n3. Review the empty-state copy on the first project screen.\n4. Segment activation by template, since template users may not need invites right away.\n\nIf that pattern holds, the next experiment should make collaboration useful earlier instead of prompting for invites harder.",
   },
 ] satisfies Array<{
-  id: string;
-  role: "user" | "assistant";
-  text: string;
-}>;
+  id: string
+  role: "user" | "assistant"
+  text: string
+}>
 
 const positions = [
   { value: "start", label: "start" },
   { value: "end", label: "end" },
   { value: "last-anchor", label: "last-anchor" },
 ] satisfies Array<{
-  value: "start" | "end" | "last-anchor";
-  label: string;
-}>;
+  value: "start" | "end" | "last-anchor"
+  label: string
+}>
 
 export function MessageScrollerOpeningPosition() {
-  const [positionKey, setPositionKey] = React.useState(0);
+  const [positionKey, setPositionKey] = React.useState(0)
   const [position, setPosition] = React.useState<
     "start" | "end" | "last-anchor"
-  >("last-anchor");
+  >("last-anchor")
 
   return (
     <div className="relative flex flex-col gap-4">
@@ -102,8 +102,8 @@ export function MessageScrollerOpeningPosition() {
                 value === "end" ||
                 value === "last-anchor"
               ) {
-                setPosition(value);
-                setPositionKey((key) => key + 1);
+                setPosition(value)
+                setPositionKey((key) => key + 1)
               }
             }}
             className="w-full"
@@ -118,53 +118,53 @@ export function MessageScrollerOpeningPosition() {
           </Tabs>
         </CardFooter>
       </Card>
-      <div className="text-muted-foreground mx-auto max-w-sm px-0.5 text-center text-xs">
+      <div className="mx-auto max-w-sm px-0.5 text-center text-xs text-muted-foreground">
         Toggle the defaultScrollPosition to see where the transcript starts when
         you open the thread
       </div>
     </div>
-  );
+  )
 }
 
 function OpeningPositionScroller({
   position,
   positionKey,
 }: {
-  position: "start" | "end" | "last-anchor";
-  positionKey: number;
+  position: "start" | "end" | "last-anchor"
+  positionKey: number
 }) {
-  const { scrollToEnd, scrollToMessage, scrollToStart } = useMessageScroller();
+  const { scrollToEnd, scrollToMessage, scrollToStart } = useMessageScroller()
 
   React.useLayoutEffect(() => {
     const frame = requestAnimationFrame(() => {
       if (position === "start") {
-        scrollToStart({ behavior: "auto" });
-        return;
+        scrollToStart({ behavior: "auto" })
+        return
       }
 
       if (position === "end") {
-        scrollToEnd({ behavior: "auto" });
-        return;
+        scrollToEnd({ behavior: "auto" })
+        return
       }
 
       scrollToMessage("open-3", {
         align: "start",
         behavior: "auto",
         scrollMargin: 64,
-      });
-    });
+      })
+    })
 
     return () => {
-      cancelAnimationFrame(frame);
-    };
-  }, [position, positionKey, scrollToEnd, scrollToMessage, scrollToStart]);
+      cancelAnimationFrame(frame)
+    }
+  }, [position, positionKey, scrollToEnd, scrollToMessage, scrollToStart])
 
   return (
     <MessageScroller>
       <MessageScrollerViewport>
         <MessageScrollerContent className="p-(--card-spacing)">
           {messages.map((message) => {
-            const isUserMessage = message.role === "user";
+            const isUserMessage = message.role === "user"
 
             return (
               <MessageScrollerItem
@@ -190,11 +190,11 @@ function OpeningPositionScroller({
                   </MessageContent>
                 </Message>
               </MessageScrollerItem>
-            );
+            )
           })}
         </MessageScrollerContent>
       </MessageScrollerViewport>
       <MessageScrollerButton />
     </MessageScroller>
-  );
+  )
 }

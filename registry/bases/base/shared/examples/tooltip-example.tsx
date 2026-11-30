@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function TooltipExample() {
   return (
@@ -20,11 +20,11 @@ export default function TooltipExample() {
       <TooltipOnLink />
       <TooltipFormatted />
     </ExampleWrapper>
-  );
+  )
 }
 
 function TooltipBasic() {
-  const { Button, Tooltip, TooltipContent, TooltipTrigger } = useDesignSystem();
+  const { Button, Tooltip, TooltipContent, TooltipTrigger } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -37,11 +37,11 @@ function TooltipBasic() {
         </TooltipContent>
       </Tooltip>
     </Example>
-  );
+  )
 }
 
 function TooltipSides() {
-  const { Button, Tooltip, TooltipContent, TooltipTrigger } = useDesignSystem();
+  const { Button, Tooltip, TooltipContent, TooltipTrigger } = useDesignSystem()
 
   return (
     <Example title="Sides">
@@ -69,11 +69,11 @@ function TooltipSides() {
         ))}
       </div>
     </Example>
-  );
+  )
 }
 
 function TooltipWithIcon() {
-  const { Button, Tooltip, TooltipContent, TooltipTrigger } = useDesignSystem();
+  const { Button, Tooltip, TooltipContent, TooltipTrigger } = useDesignSystem()
 
   return (
     <Example title="With Icon">
@@ -93,11 +93,11 @@ function TooltipWithIcon() {
         </TooltipContent>
       </Tooltip>
     </Example>
-  );
+  )
 }
 
 function TooltipLongContent() {
-  const { Button, Tooltip, TooltipContent, TooltipTrigger } = useDesignSystem();
+  const { Button, Tooltip, TooltipContent, TooltipTrigger } = useDesignSystem()
 
   return (
     <Example title="Long Content">
@@ -111,11 +111,11 @@ function TooltipLongContent() {
         </TooltipContent>
       </Tooltip>
     </Example>
-  );
+  )
 }
 
 function TooltipDisabled() {
-  const { Button, Tooltip, TooltipContent, TooltipTrigger } = useDesignSystem();
+  const { Button, Tooltip, TooltipContent, TooltipTrigger } = useDesignSystem()
 
   return (
     <Example title="Disabled">
@@ -130,12 +130,12 @@ function TooltipDisabled() {
         </TooltipContent>
       </Tooltip>
     </Example>
-  );
+  )
 }
 
 function TooltipWithKeyboard() {
   const { Button, Kbd, Tooltip, TooltipContent, TooltipTrigger } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="With Keyboard Shortcut">
@@ -154,11 +154,11 @@ function TooltipWithKeyboard() {
         </TooltipContent>
       </Tooltip>
     </Example>
-  );
+  )
 }
 
 function TooltipOnLink() {
-  const { Tooltip, TooltipContent, TooltipTrigger } = useDesignSystem();
+  const { Tooltip, TooltipContent, TooltipTrigger } = useDesignSystem()
 
   return (
     <Example title="On Link">
@@ -167,7 +167,7 @@ function TooltipOnLink() {
           render={
             <a
               href="#"
-              className="text-primary w-fit text-sm underline-offset-4 hover:underline"
+              className="w-fit text-sm text-primary underline-offset-4 hover:underline"
               onClick={(e) => e.preventDefault()}
             />
           }
@@ -179,11 +179,11 @@ function TooltipOnLink() {
         </TooltipContent>
       </Tooltip>
     </Example>
-  );
+  )
 }
 
 function TooltipFormatted() {
-  const { Button, Tooltip, TooltipContent, TooltipTrigger } = useDesignSystem();
+  const { Button, Tooltip, TooltipContent, TooltipTrigger } = useDesignSystem()
 
   return (
     <Example title="Formatted Content">
@@ -199,5 +199,5 @@ function TooltipFormatted() {
         </TooltipContent>
       </Tooltip>
     </Example>
-  );
+  )
 }

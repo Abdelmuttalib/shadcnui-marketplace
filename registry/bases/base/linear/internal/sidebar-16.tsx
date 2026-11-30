@@ -1,5 +1,7 @@
-"use client";
+"use client"
 
+import * as React from "react"
+import Link from "next/link"
 import {
   BadgeCheck,
   Bell,
@@ -22,17 +24,15 @@ import {
   Sparkles,
   SquareTerminal,
   Trash2,
-} from "lucide-react";
-import Link from "next/link";
-import * as React from "react";
+} from "lucide-react"
 
-import { Icons } from "@/components/icons";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
+import { Icons } from "@/components/icons"
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/bases/base/linear/ui/avatar";
+} from "@/registry/bases/base/linear/ui/avatar"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -40,13 +40,13 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/registry/bases/base/linear/ui/breadcrumb";
-import { Button } from "@/registry/bases/base/linear/ui/button";
+} from "@/registry/bases/base/linear/ui/breadcrumb"
+import { Button } from "@/registry/bases/base/linear/ui/button"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/registry/bases/base/linear/ui/collapsible";
+} from "@/registry/bases/base/linear/ui/collapsible"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -55,7 +55,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/linear/ui/dropdown-menu";
+} from "@/registry/bases/base/linear/ui/dropdown-menu"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -64,8 +64,8 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
-} from "@/registry/bases/base/linear/ui/navigation-menu";
-import { Separator } from "@/registry/bases/base/linear/ui/separator";
+} from "@/registry/bases/base/linear/ui/navigation-menu"
+import { Separator } from "@/registry/bases/base/linear/ui/separator"
 import {
   Sidebar,
   SidebarContent,
@@ -85,13 +85,13 @@ import {
   SidebarProvider,
   SidebarTrigger,
   useSidebar,
-} from "@/registry/bases/base/linear/ui/sidebar";
+} from "@/registry/bases/base/linear/ui/sidebar"
 
-export const iframeHeight = "800px";
+export const iframeHeight = "800px"
 
-export const description = "An inset sidebar with site header navigation.";
+export const description = "An inset sidebar with site header navigation."
 
-const HEADER_HEIGHT = "4rem";
+const HEADER_HEIGHT = "4rem"
 
 const data = {
   user: {
@@ -215,7 +215,7 @@ const data = {
       icon: Map,
     },
   ],
-};
+}
 
 const components: { title: string; href: string; description: string }[] = [
   {
@@ -253,11 +253,11 @@ const components: { title: string; href: string; description: string }[] = [
     description:
       "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
   },
-];
+]
 
 export default function Page() {
-  const [open, setOpen] = React.useState(true);
-  const { isMobile } = useSidebar();
+  const [open, setOpen] = React.useState(true)
+  const { isMobile } = useSidebar()
 
   return (
     <div
@@ -267,7 +267,7 @@ export default function Page() {
         } as React.CSSProperties
       }
     >
-      <header className="bg-linear-sidebar sticky top-0 isolate z-20 flex h-[--header-height] shrink-0 items-center gap-2 border-b px-4">
+      <header className="sticky top-0 isolate z-20 flex h-[--header-height] shrink-0 items-center gap-2 border-b bg-linear-sidebar px-4">
         <div className="flex w-full items-center gap-2">
           <Button
             className="hidden md:flex"
@@ -279,7 +279,7 @@ export default function Page() {
           </Button>
 
           <div className="mx-auto flex items-center gap-2">
-            <div className="bg-linear-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
+            <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-linear-sidebar-primary text-sidebar-primary-foreground">
               <Command className="size-4" />
             </div>
             <Separator orientation="vertical" className="ml-4 h-4" />
@@ -294,14 +294,14 @@ export default function Page() {
                       <li className="row-span-3">
                         <NavigationMenuLink asChild>
                           <a
-                            className="rounded-linear-md from-muted/50 to-muted flex h-full w-full flex-col justify-end bg-linear-to-b p-6 no-underline outline-none select-none focus:shadow-md"
+                            className="flex h-full w-full flex-col justify-end rounded-linear-md bg-linear-to-b from-muted/50 to-muted p-6 no-underline outline-none select-none focus:shadow-md"
                             href="/"
                           >
                             <Icons.logo className="h-6 w-6" />
                             <div className="mt-4 mb-2 text-lg font-medium">
                               shadcn/ui
                             </div>
-                            <p className="text-linear-muted-foreground text-sm leading-tight">
+                            <p className="text-sm leading-tight text-linear-muted-foreground">
                               Beautifully designed components built with Radix
                               UI and Tailwind CSS.
                             </p>
@@ -311,11 +311,11 @@ export default function Page() {
 
                       <li>
                         <NavigationMenuLink asChild>
-                          <a className="rounded-linear-md hover:bg-linear-accent hover:text-linear-accent-foreground focus:bg-linear-accent focus:text-linear-accent-foreground block space-y-1 p-3 leading-none no-underline transition-colors outline-none select-none">
+                          <a className="block space-y-1 rounded-linear-md p-3 leading-none no-underline transition-colors outline-none select-none hover:bg-linear-accent hover:text-linear-accent-foreground focus:bg-linear-accent focus:text-linear-accent-foreground">
                             <div className="text-sm leading-none font-medium">
                               Introduction
                             </div>
-                            <p className="text-linear-muted-foreground line-clamp-2 text-sm leading-snug">
+                            <p className="line-clamp-2 text-sm leading-snug text-linear-muted-foreground">
                               Re-usable components built using Radix UI and
                               Tailwind CSS.
                             </p>
@@ -325,11 +325,11 @@ export default function Page() {
 
                       <li>
                         <NavigationMenuLink asChild>
-                          <a className="rounded-linear-md hover:bg-linear-accent hover:text-linear-accent-foreground focus:bg-linear-accent focus:text-linear-accent-foreground block space-y-1 p-3 leading-none no-underline transition-colors outline-none select-none">
+                          <a className="block space-y-1 rounded-linear-md p-3 leading-none no-underline transition-colors outline-none select-none hover:bg-linear-accent hover:text-linear-accent-foreground focus:bg-linear-accent focus:text-linear-accent-foreground">
                             <div className="text-sm leading-none font-medium">
                               Installation
                             </div>
-                            <p className="text-linear-muted-foreground line-clamp-2 text-sm leading-snug">
+                            <p className="line-clamp-2 text-sm leading-snug text-linear-muted-foreground">
                               How to install dependencies and structure your
                               app.
                             </p>
@@ -339,11 +339,11 @@ export default function Page() {
 
                       <li>
                         <NavigationMenuLink asChild>
-                          <a className="rounded-linear-md hover:bg-linear-accent hover:text-linear-accent-foreground focus:bg-linear-accent focus:text-linear-accent-foreground block space-y-1 p-3 leading-none no-underline transition-colors outline-none select-none">
+                          <a className="block space-y-1 rounded-linear-md p-3 leading-none no-underline transition-colors outline-none select-none hover:bg-linear-accent hover:text-linear-accent-foreground focus:bg-linear-accent focus:text-linear-accent-foreground">
                             <div className="text-sm leading-none font-medium">
                               Typography
                             </div>
-                            <p className="text-linear-muted-foreground line-clamp-2 text-sm leading-snug">
+                            <p className="line-clamp-2 text-sm leading-snug text-linear-muted-foreground">
                               Styles for headings, paragraphs, lists...etc
                             </p>
                           </a>
@@ -361,11 +361,11 @@ export default function Page() {
                       {components.map((component) => (
                         <li>
                           <NavigationMenuLink key={component.title} asChild>
-                            <a className="rounded-linear-md hover:bg-linear-accent hover:text-linear-accent-foreground focus:bg-linear-accent focus:text-linear-accent-foreground block space-y-1 p-3 leading-none no-underline transition-colors outline-none select-none">
+                            <a className="block space-y-1 rounded-linear-md p-3 leading-none no-underline transition-colors outline-none select-none hover:bg-linear-accent hover:text-linear-accent-foreground focus:bg-linear-accent focus:text-linear-accent-foreground">
                               <div className="text-sm leading-none font-medium">
                                 {component.title}
                               </div>
-                              <p className="text-linear-muted-foreground line-clamp-2 text-sm leading-snug">
+                              <p className="line-clamp-2 text-sm leading-snug text-linear-muted-foreground">
                                 {component.description}
                               </p>
                             </a>
@@ -402,7 +402,7 @@ export default function Page() {
               <SidebarMenuItem>
                 <SidebarMenuButton size="lg" asChild>
                   <a href="#">
-                    <div className="bg-linear-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
+                    <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-linear-sidebar-primary text-sidebar-primary-foreground">
                       <Command className="size-4" />
                     </div>
                     <div className="grid flex-1 text-left text-sm leading-tight">
@@ -638,14 +638,14 @@ export default function Page() {
           </header>
           <div className="flex flex-1 flex-col gap-4 p-4">
             <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-              <div className="bg-linear-muted/50 aspect-video rounded-xl" />
-              <div className="bg-linear-muted/50 aspect-video rounded-xl" />
-              <div className="bg-linear-muted/50 aspect-video rounded-xl" />
+              <div className="aspect-video rounded-xl bg-linear-muted/50" />
+              <div className="aspect-video rounded-xl bg-linear-muted/50" />
+              <div className="aspect-video rounded-xl bg-linear-muted/50" />
             </div>
-            <div className="bg-linear-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+            <div className="min-h-[100vh] flex-1 rounded-xl bg-linear-muted/50 md:min-h-min" />
           </div>
         </SidebarInset>
       </SidebarProvider>
     </div>
-  );
+  )
 }

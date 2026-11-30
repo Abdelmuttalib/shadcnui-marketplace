@@ -1,17 +1,18 @@
-import "./globals.css";
+import "./globals.css"
+
+import { Suspense } from "react"
+import type { Metadata } from "next"
 // import "./style.css";
 
-import { Analytics } from "@vercel/analytics/react";
-import type { Metadata } from "next";
-import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { Analytics } from "@vercel/analytics/react"
+import { NuqsAdapter } from "nuqs/adapters/next/app"
 
-import { DevTools } from "@/components/dev-tools";
-import { fontVariables } from "@/lib/fonts";
-import { cn } from "@/lib/utils";
+import { fontVariables } from "@/lib/fonts"
+import { cn } from "@/lib/utils"
+import { DevTools } from "@/components/dev-tools"
+import { StaggeredNavFiles } from "@/components/landing/staggered-nav-files"
 
-import { AppProviders } from "./app-providers";
-import { StaggeredNavFiles } from "@/components/landing/staggered-nav-files";
-import { Suspense } from "react";
+import { AppProviders } from "./app-providers"
 
 export const metadata: Metadata = {
   title: {
@@ -37,12 +38,12 @@ export const metadata: Metadata = {
   description:
     "shadcn ui marketplace, a marketplace for shadcn ui styles, blocks, palettes, components, and styles kits. Create beautiful and consistent web applications with a Design System that provides a collection of components, styles, blocks, and palettes. .",
   metadataBase: new URL("https://shadcnmarketplace.com"),
-};
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
     <html
@@ -75,5 +76,5 @@ export default function RootLayout({
         <Analytics />
       </body>
     </html>
-  );
+  )
 }

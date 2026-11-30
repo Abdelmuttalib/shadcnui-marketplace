@@ -1,29 +1,29 @@
-"use client";
+"use client"
 
-import { Clock2Icon } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { Clock2Icon } from "lucide-react"
 
-import { Calendar } from "@/registry/bases/base/styles/default/ui/calendar";
+import { Calendar } from "@/registry/bases/base/styles/default/ui/calendar"
 import {
   Card,
   CardContent,
   CardFooter,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   Field,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/registry/bases/base/styles/default/ui/input-group";
+} from "@/registry/bases/base/styles/default/ui/input-group"
 
 export function CalendarWithTime() {
   const [date, setDate] = React.useState<Date | undefined>(
     new Date(new Date().getFullYear(), new Date().getMonth(), 12)
-  );
+  )
 
   return (
     <Card size="sm" className="mx-auto w-fit">
@@ -35,7 +35,7 @@ export function CalendarWithTime() {
           className="p-0"
         />
       </CardContent>
-      <CardFooter className="bg-card border-t">
+      <CardFooter className="border-t bg-card">
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="time-from">Start Time</FieldLabel>
@@ -70,5 +70,5 @@ export function CalendarWithTime() {
         </FieldGroup>
       </CardFooter>
     </Card>
-  );
+  )
 }

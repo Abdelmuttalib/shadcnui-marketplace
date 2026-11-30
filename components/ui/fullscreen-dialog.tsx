@@ -1,18 +1,18 @@
-"use client";
+"use client"
 
-import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import * as DialogPrimitive from "@radix-ui/react-dialog"
+import { X } from "lucide-react"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
-const FullScreenDialog = DialogPrimitive.Root;
+const FullScreenDialog = DialogPrimitive.Root
 
-const FullScreenDialogTrigger = DialogPrimitive.Trigger;
+const FullScreenDialogTrigger = DialogPrimitive.Trigger
 
-const FullScreenDialogPortal = DialogPrimitive.Portal;
+const FullScreenDialogPortal = DialogPrimitive.Portal
 
-const FullScreenDialogClose = DialogPrimitive.Close;
+const FullScreenDialogClose = DialogPrimitive.Close
 
 const FullScreenDialogOverlay = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Overlay>,
@@ -21,13 +21,13 @@ const FullScreenDialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50",
+      "fixed inset-0 z-50 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
       className
     )}
     {...props}
   />
-));
-FullScreenDialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
+))
+FullScreenDialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 
 const FullScreenDialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
@@ -37,20 +37,20 @@ const FullScreenDialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "hide-scrollbar bg-card/[0.5] fixed right-0 bottom-0 left-0 z-50 grid w-full gap-4 overflow-y-auto rounded-t-lg border p-6 shadow-lg backdrop-blur-xl md:top-0 md:right-0 md:bottom-0 md:left-auto md:my-auto md:mr-2 md:h-screen md:max-h-[97%] md:max-w-lg md:rounded-lg",
+        "fixed right-0 bottom-0 left-0 z-50 hide-scrollbar grid w-full gap-4 overflow-y-auto rounded-t-lg border bg-card/[0.5] p-6 shadow-lg backdrop-blur-xl md:top-0 md:right-0 md:bottom-0 md:left-auto md:my-auto md:mr-2 md:h-screen md:max-h-[97%] md:max-w-lg md:rounded-lg",
         className
       )}
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:pointer-events-none">
+      <DialogPrimitive.Close className="absolute top-4 right-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
         <X className="h-4 w-4" />
         <span className="sr-only">Close</span>
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>
   </FullScreenDialogPortal>
-));
-FullScreenDialogContent.displayName = DialogPrimitive.Content.displayName;
+))
+FullScreenDialogContent.displayName = DialogPrimitive.Content.displayName
 
 const FullScreenDialogHeader = ({
   className,
@@ -63,8 +63,8 @@ const FullScreenDialogHeader = ({
     )}
     {...props}
   />
-);
-FullScreenDialogHeader.displayName = "DialogHeader";
+)
+FullScreenDialogHeader.displayName = "DialogHeader"
 
 const FullScreenDialogFooter = ({
   className,
@@ -77,8 +77,8 @@ const FullScreenDialogFooter = ({
     )}
     {...props}
   />
-);
-FullScreenDialogFooter.displayName = "DialogFooter";
+)
+FullScreenDialogFooter.displayName = "DialogFooter"
 
 const FullScreenDialogTitle = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Title>,
@@ -92,8 +92,8 @@ const FullScreenDialogTitle = React.forwardRef<
     )}
     {...props}
   />
-));
-FullScreenDialogTitle.displayName = DialogPrimitive.Title.displayName;
+))
+FullScreenDialogTitle.displayName = DialogPrimitive.Title.displayName
 
 const FullScreenDialogDescription = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Description>,
@@ -101,12 +101,12 @@ const FullScreenDialogDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn("text-muted-foreground text-sm", className)}
+    className={cn("text-sm text-muted-foreground", className)}
     {...props}
   />
-));
+))
 FullScreenDialogDescription.displayName =
-  DialogPrimitive.Description.displayName;
+  DialogPrimitive.Description.displayName
 
 export {
   FullScreenDialog,
@@ -119,4 +119,4 @@ export {
   FullScreenDialogPortal,
   FullScreenDialogTitle,
   FullScreenDialogTrigger,
-};
+}

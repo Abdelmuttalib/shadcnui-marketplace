@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import { Check, MessageSquare, Sparkles, Users } from "lucide-react";
+import { Check, MessageSquare, Sparkles, Users } from "lucide-react"
 
-import { cn } from "@/lib/utils";
-import { Button } from "@/registry/bases/base/linear/ui/button";
+import { cn } from "@/lib/utils"
+import { Button } from "@/registry/bases/base/linear/ui/button"
 import {
   Card,
   CardContent,
   CardHeader,
-} from "@/registry/bases/base/linear/ui/card";
-import { Typography } from "@/registry/bases/base/linear/ui/typography";
+} from "@/registry/bases/base/linear/ui/card"
+import { Typography } from "@/registry/bases/base/linear/ui/typography"
 
 const pricingTiers = [
   {
@@ -59,14 +59,14 @@ const pricingTiers = [
       { text: "1-month minimum commitment", included: true },
     ],
   },
-];
+]
 
 export default function PricingPage() {
   return (
     <div className="relative">
       {/* Background Pattern */}
-      <div className="bg-wedges-background absolute inset-0 -z-10 h-full w-full">
-        <div className="opacity-15 absolute h-full w-full bg-[radial-gradient(oklch(var(--foreground))_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+      <div className="absolute inset-0 -z-10 h-full w-full bg-wedges-background">
+        <div className="absolute h-full w-full bg-[radial-gradient(oklch(var(--foreground))_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)] [background-size:16px_16px] opacity-15" />
       </div>
 
       <div className="mx-auto max-w-7xl px-4 py-24">
@@ -74,7 +74,7 @@ export default function PricingPage() {
           <Typography
             as="h1"
             variant="5xl/bold"
-            className="text-wedges-foreground tracking-tight"
+            className="tracking-tight text-wedges-foreground"
           >
             Start growing today
           </Typography>
@@ -82,7 +82,7 @@ export default function PricingPage() {
           <Typography
             as="p"
             variant="lg/normal"
-            className="text-wedges-muted-foreground mt-6 leading-8"
+            className="mt-6 leading-8 text-wedges-muted-foreground"
           >
             Choose a plan that fits your needs. Get access to our team of
             designers and developers ready to help you grow.
@@ -107,22 +107,22 @@ export default function PricingPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 interface PricingFeature {
-  text: string;
-  included: boolean;
+  text: string
+  included: boolean
 }
 
 interface PricingTierProps {
-  name: string;
-  price: string;
-  description: string;
-  features: PricingFeature[];
-  teamMembers: string;
-  highlighted?: boolean;
-  popular?: boolean;
+  name: string
+  price: string
+  description: string
+  features: PricingFeature[]
+  teamMembers: string
+  highlighted?: boolean
+  popular?: boolean
 }
 
 function PricingCard({
@@ -137,10 +137,10 @@ function PricingCard({
     <div className="h-full transition-transform duration-300 hover:-translate-y-3">
       <Card
         className={cn("relative h-full overflow-hidden", {
-          "border-primary border-2 shadow-2xl": highlighted,
+          "border-2 border-primary shadow-2xl": highlighted,
         })}
       >
-        <CardHeader className="space-y-2 pb-8 pt-6">
+        <CardHeader className="space-y-2 pt-6 pb-8">
           <div className="space-y-1.5">
             <Typography
               as="h3"
@@ -162,7 +162,7 @@ function PricingCard({
               </Typography>
             </div>
           </div>
-          <p className="text-wedges-muted-foreground text-sm">{description}</p>
+          <p className="text-sm text-wedges-muted-foreground">{description}</p>
         </CardHeader>
         <CardContent className="grid gap-6">
           <Button
@@ -175,11 +175,11 @@ function PricingCard({
 
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-sm">
-              <MessageSquare className="text-wedges-muted-foreground h-4 w-4" />
+              <MessageSquare className="h-4 w-4 text-wedges-muted-foreground" />
               <span>Slack communication</span>
             </div>
             <div className="flex items-center gap-2 text-sm">
-              <Users className="text-wedges-muted-foreground h-4 w-4" />
+              <Users className="h-4 w-4 text-wedges-muted-foreground" />
               <span>{teamMembers}</span>
             </div>
           </div>
@@ -206,5 +206,5 @@ function PricingCard({
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }

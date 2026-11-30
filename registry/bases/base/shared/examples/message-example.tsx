@@ -1,43 +1,43 @@
-import type { UIMessage } from "ai";
+import type { UIMessage } from "ai"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { type MessagePartRenderProps } from "@/components/message-parts";
-import { createChat } from "@/lib/ai";
+import { createChat } from "@/lib/ai"
+import { type MessagePartRenderProps } from "@/components/message-parts"
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 type MessagePartsData = {
   deployment: {
-    status: "healthy" | "degraded";
-    region: string;
-    latency: number;
-  };
-};
+    status: "healthy" | "degraded"
+    region: string
+    latency: number
+  }
+}
 
 type MessagePartsTools = {
   getDeploymentHealth: {
     input: {
-      project: string;
-      region: string;
-    };
+      project: string
+      region: string
+    }
     output: {
-      status: "healthy" | "degraded";
-      p95: number;
-      errors: number;
-      recommendation: string;
-    };
-  };
-};
+      status: "healthy" | "degraded"
+      p95: number
+      errors: number
+      recommendation: string
+    }
+  }
+}
 
 type MessagePartsMessage = UIMessage<
   unknown,
   MessagePartsData,
   MessagePartsTools
->;
+>
 
 const messagePartsChat = createChat<MessagePartsMessage>()
   .user("Can you review this screenshot and check the deployment?", {
@@ -52,7 +52,7 @@ const messagePartsChat = createChat<MessagePartsMessage>()
   .assistant(({ writer }) => {
     writer.reasoning(
       "The user included an image and asked for deployment status, so I should inspect the screenshot context and call the deployment health tool before answering."
-    );
+    )
 
     const deployment = writer.tool("getDeploymentHealth", {
       title: "Checking deployment health",
@@ -60,14 +60,14 @@ const messagePartsChat = createChat<MessagePartsMessage>()
         project: "checkout",
         region: "iad1",
       },
-    });
+    })
 
     deployment.output({
       status: "healthy",
       p95: 186,
       errors: 2,
       recommendation: "Keep the deployment live and monitor error rate.",
-    });
+    })
 
     writer.data({
       type: "data-deployment",
@@ -77,26 +77,26 @@ const messagePartsChat = createChat<MessagePartsMessage>()
         region: "iad1",
         latency: 186,
       },
-    });
+    })
     writer.text(
       "The deployment looks healthy. P95 latency is **186ms** with **2 recent errors**, so I would keep it live and monitor error rate for the next 15 minutes."
-    );
+    )
     writer.sourceUrl({
       sourceId: "source-deployment-docs",
       title: "Deployment health checks",
       url: "https://vercel.com/docs/deployments",
-    });
+    })
     writer.sourceDocument({
       sourceId: "source-runbook",
       title: "Checkout release runbook",
       filename: "checkout-release-runbook.md",
       mediaType: "text/markdown",
-    });
-  });
+    })
+  })
 
-const messagePartsMessages = messagePartsChat.get();
+const messagePartsMessages = messagePartsChat.get()
 
-type MessagePartsPart = MessagePartsMessage["parts"][number];
+type MessagePartsPart = MessagePartsMessage["parts"][number]
 
 export default function MessageExample() {
   return (
@@ -110,17 +110,17 @@ export default function MessageExample() {
       <MessageAttachment />
       <MessageAttachmentGroup />
     </ExampleWrapper>
-  );
+  )
 }
 
 function MessageTextPart({
   part,
   message,
 }: MessagePartRenderProps<MessagePartsPart, MessagePartsMessage>) {
-  const { Bubble, BubbleContent } = useDesignSystem();
+  const { Bubble, BubbleContent } = useDesignSystem()
 
   if (part.type !== "text") {
-    return null;
+    return null
   }
 
   return (
@@ -132,12 +132,12 @@ function MessageTextPart({
         <span className="whitespace-pre-wrap">{part.text}</span>
       </BubbleContent>
     </Bubble>
-  );
+  )
 }
 
 function MessageDefault() {
   const { Bubble, BubbleContent, BubbleGroup, Message, MessageContent } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Message">
@@ -180,7 +180,7 @@ function MessageDefault() {
         </Message>
       </div>
     </Example>
-  );
+  )
 }
 
 function MessageWithAvatar() {
@@ -193,7 +193,7 @@ function MessageWithAvatar() {
     Message,
     MessageAvatar,
     MessageContent,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Avatar">
@@ -286,7 +286,7 @@ function MessageWithAvatar() {
         </Message>
       </div>
     </Example>
-  );
+  )
 }
 
 function MessageGroupExample() {
@@ -300,7 +300,7 @@ function MessageGroupExample() {
     MessageAvatar,
     MessageContent,
     MessageGroup,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Group">
@@ -399,7 +399,7 @@ function MessageGroupExample() {
         </MessageGroup>
       </div>
     </Example>
-  );
+  )
 }
 
 function MessageGroupChat() {
@@ -418,7 +418,7 @@ function MessageGroupChat() {
     MessageGroup,
     MessageHeader,
     Spinner,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Group Chat">
@@ -496,7 +496,7 @@ Can you check if the users are being created?`}
         </Message>
       </div>
     </Example>
-  );
+  )
 }
 
 function MessageHeaderFooter() {
@@ -509,7 +509,7 @@ function MessageHeaderFooter() {
     MessageContent,
     MessageFooter,
     MessageHeader,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Header and Footer">
@@ -611,7 +611,7 @@ function MessageHeaderFooter() {
         </Message>
       </div>
     </Example>
-  );
+  )
 }
 
 function MessageAttachment() {
@@ -627,7 +627,7 @@ function MessageAttachment() {
     BubbleContent,
     Message,
     MessageContent,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Attachment">
@@ -701,7 +701,7 @@ function MessageAttachment() {
         </Message>
       </div>
     </Example>
-  );
+  )
 }
 
 function MessageAttachmentGroup() {
@@ -718,7 +718,7 @@ function MessageAttachmentGroup() {
     BubbleContent,
     Message,
     MessageContent,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Attachment Group">
@@ -867,7 +867,7 @@ function MessageAttachmentGroup() {
         </Message>
       </div>
     </Example>
-  );
+  )
 }
 
 function MessageActions() {
@@ -882,7 +882,7 @@ function MessageActions() {
     MessageAvatar,
     MessageContent,
     MessageFooter,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Actions">
@@ -997,7 +997,7 @@ function MessageActions() {
               </BubbleContent>
             </Bubble>
             <MessageFooter className="gap-2">
-              <span className="text-destructive font-normal">
+              <span className="font-normal text-destructive">
                 Failed to send
               </span>
               <Button variant="secondary" size="xs">
@@ -1008,5 +1008,5 @@ function MessageActions() {
         </Message>
       </div>
     </Example>
-  );
+  )
 }

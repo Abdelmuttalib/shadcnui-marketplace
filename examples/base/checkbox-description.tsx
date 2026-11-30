@@ -1,11 +1,11 @@
-import { Checkbox } from "@/registry/bases/base/styles/default/ui/checkbox";
+import { Checkbox } from "@/registry/bases/base/styles/default/ui/checkbox"
 import {
   Field,
   FieldContent,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 
 export function CheckboxDescription() {
   return (
@@ -26,5 +26,5 @@ export function CheckboxDescription() {
         </FieldContent>
       </Field>
     </FieldGroup>
-  );
+  )
 }

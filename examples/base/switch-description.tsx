@@ -3,8 +3,8 @@ import {
   FieldContent,
   FieldDescription,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Switch } from "@/registry/bases/base/styles/default/ui/switch";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Switch } from "@/registry/bases/base/styles/default/ui/switch"
 
 export function SwitchDescription() {
   return (
@@ -19,5 +19,5 @@ export function SwitchDescription() {
       </FieldContent>
       <Switch id="switch-focus-mode" />
     </Field>
-  );
+  )
 }

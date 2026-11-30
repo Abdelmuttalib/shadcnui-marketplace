@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { toast } from "sonner";
-import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+import { toast } from "sonner"
+import { z } from "zod"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const items = [
   {
@@ -32,31 +32,31 @@ const items = [
     id: "documents",
     label: "Documents",
   },
-] as const;
+] as const
 
 const displayFormSchema = z.object({
   items: z.array(z.string()).refine((value) => value.some((item) => item), {
     message: "You have to select at least one item.",
   }),
-});
+})
 
-type DisplayFormValues = z.infer<typeof displayFormSchema>;
+type DisplayFormValues = z.infer<typeof displayFormSchema>
 
 // This can come from your database or API.
 const defaultValues: Partial<DisplayFormValues> = {
   items: ["recents", "home"],
-};
+}
 
 export function DisplayForm() {
   const form = useForm<DisplayFormValues>({
     resolver: zodResolver(displayFormSchema),
     defaultValues,
-  });
+  })
 
   function onSubmit(data: DisplayFormValues) {
     toast.message("You submitted the following values:", {
       description: JSON.stringify(data, null, 2),
-    });
+    })
   }
 
   const {
@@ -69,7 +69,7 @@ export function DisplayForm() {
     FormItem,
     FormLabel,
     FormMessage,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Form {...form}>
@@ -106,7 +106,7 @@ export function DisplayForm() {
                                     field.value?.filter(
                                       (value: any) => value !== item.id
                                     )
-                                  );
+                                  )
                             }}
                           />
                         </FormControl>
@@ -114,7 +114,7 @@ export function DisplayForm() {
                           {item.label}
                         </FormLabel>
                       </FormItem>
-                    );
+                    )
                   }}
                 />
               ))}
@@ -125,5 +125,5 @@ export function DisplayForm() {
         <Button type="submit">Update display</Button>
       </form>
     </Form>
-  );
+  )
 }

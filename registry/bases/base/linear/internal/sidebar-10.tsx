@@ -1,5 +1,6 @@
-"use client";
+"use client"
 
+import * as React from "react"
 import {
   ArrowDown,
   ArrowUp,
@@ -20,7 +21,6 @@ import {
   Inbox,
   LineChart,
   Link,
-  type LucideIcon,
   MessageCircleQuestion,
   MoreHorizontal,
   Plus,
@@ -31,21 +31,21 @@ import {
   StarOff,
   Trash,
   Trash2,
-} from "lucide-react";
-import * as React from "react";
+  type LucideIcon,
+} from "lucide-react"
 
 import {
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbList,
   BreadcrumbPage,
-} from "@/registry/bases/base/linear/ui/breadcrumb";
-import { Button } from "@/registry/bases/base/linear/ui/button";
+} from "@/registry/bases/base/linear/ui/breadcrumb"
+import { Button } from "@/registry/bases/base/linear/ui/button"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/registry/bases/base/linear/ui/collapsible";
+} from "@/registry/bases/base/linear/ui/collapsible"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -54,13 +54,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/linear/ui/dropdown-menu";
+} from "@/registry/bases/base/linear/ui/dropdown-menu"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/registry/bases/base/linear/ui/popover";
-import { Separator } from "@/registry/bases/base/linear/ui/separator";
+} from "@/registry/bases/base/linear/ui/popover"
+import { Separator } from "@/registry/bases/base/linear/ui/separator"
 import {
   Sidebar,
   SidebarContent,
@@ -81,11 +81,11 @@ import {
   SidebarRail,
   SidebarTrigger,
   useSidebar,
-} from "@/registry/bases/base/linear/ui/sidebar";
+} from "@/registry/bases/base/linear/ui/sidebar"
 
-export const iframeHeight = "800px";
+export const iframeHeight = "800px"
 
-export const description = "A sidebar in a popover.";
+export const description = "A sidebar in a popover."
 
 // This is sample data.
 const data = {
@@ -378,7 +378,7 @@ const data = {
       },
     ],
   ],
-};
+}
 
 export default function Page() {
   return (
@@ -404,12 +404,12 @@ export default function Page() {
           </div>
         </header>
         <div className="flex flex-1 flex-col gap-4 px-4 py-10">
-          <div className="bg-linear-muted/50 mx-auto h-24 w-full max-w-3xl rounded-xl" />
-          <div className="bg-linear-muted/50 mx-auto h-full w-full max-w-3xl rounded-xl" />
+          <div className="mx-auto h-24 w-full max-w-3xl rounded-xl bg-linear-muted/50" />
+          <div className="mx-auto h-full w-full max-w-3xl rounded-xl bg-linear-muted/50" />
         </div>
       </SidebarInset>
     </SidebarProvider>
-  );
+  )
 }
 
 function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
@@ -426,26 +426,26 @@ function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarContent>
       <SidebarRail />
     </Sidebar>
-  );
+  )
 }
 
 function NavActions({
   actions,
 }: {
   actions: {
-    label: string;
-    icon: LucideIcon;
-  }[][];
+    label: string
+    icon: LucideIcon
+  }[][]
 }) {
-  const [isOpen, setIsOpen] = React.useState(false);
+  const [isOpen, setIsOpen] = React.useState(false)
 
   React.useEffect(() => {
-    setIsOpen(true);
-  }, []);
+    setIsOpen(true)
+  }, [])
 
   return (
     <div className="flex items-center gap-2 text-sm">
-      <div className="text-linear-muted-foreground hidden font-medium md:inline-block">
+      <div className="hidden font-medium text-linear-muted-foreground md:inline-block">
         Edit Oct 08
       </div>
       <Button variant="ghost" size="icon" className="h-7 w-7">
@@ -456,7 +456,7 @@ function NavActions({
           <Button
             variant="ghost"
             size="icon"
-            className="data-[state=open]:bg-linear-accent h-7 w-7"
+            className="h-7 w-7 data-[state=open]:bg-linear-accent"
           >
             <MoreHorizontal />
           </Button>
@@ -487,19 +487,19 @@ function NavActions({
         </PopoverContent>
       </Popover>
     </div>
-  );
+  )
 }
 
 function NavFavorites({
   favorites,
 }: {
   favorites: {
-    name: string;
-    url: string;
-    emoji: string;
-  }[];
+    name: string
+    url: string
+    emoji: string
+  }[]
 }) {
-  const { isMobile } = useSidebar();
+  const { isMobile } = useSidebar()
 
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
@@ -555,18 +555,18 @@ function NavFavorites({
         </SidebarMenuItem>
       </SidebarMenu>
     </SidebarGroup>
-  );
+  )
 }
 
 function NavMain({
   items,
 }: {
   items: {
-    title: string;
-    url: string;
-    icon: LucideIcon;
-    isActive?: boolean;
-  }[];
+    title: string
+    url: string
+    icon: LucideIcon
+    isActive?: boolean
+  }[]
 }) {
   return (
     <SidebarMenu>
@@ -581,7 +581,7 @@ function NavMain({
         </SidebarMenuItem>
       ))}
     </SidebarMenu>
-  );
+  )
 }
 
 function NavSecondary({
@@ -589,11 +589,11 @@ function NavSecondary({
   ...props
 }: {
   items: {
-    title: string;
-    url: string;
-    icon: LucideIcon;
-    badge?: React.ReactNode;
-  }[];
+    title: string
+    url: string
+    icon: LucideIcon
+    badge?: React.ReactNode
+  }[]
 } & React.ComponentPropsWithoutRef<typeof SidebarGroup>) {
   return (
     <SidebarGroup {...props}>
@@ -613,20 +613,20 @@ function NavSecondary({
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>
-  );
+  )
 }
 
 function NavWorkspaces({
   workspaces,
 }: {
   workspaces: {
-    name: string;
-    emoji: React.ReactNode;
+    name: string
+    emoji: React.ReactNode
     pages: {
-      name: string;
-      emoji: React.ReactNode;
-    }[];
-  }[];
+      name: string
+      emoji: React.ReactNode
+    }[]
+  }[]
 }) {
   return (
     <SidebarGroup>
@@ -644,7 +644,7 @@ function NavWorkspaces({
                 </SidebarMenuButton>
                 <CollapsibleTrigger asChild>
                   <SidebarMenuAction
-                    className="bg-linear-sidebar-accent text-sidebar-accent-foreground left-2 data-[state=open]:rotate-90"
+                    className="left-2 bg-linear-sidebar-accent text-sidebar-accent-foreground data-[state=open]:rotate-90"
                     showOnHover
                   >
                     <ChevronRight />
@@ -679,22 +679,22 @@ function NavWorkspaces({
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>
-  );
+  )
 }
 
 function TeamSwitcher({
   teams,
 }: {
   teams: {
-    name: string;
-    logo: React.ElementType;
-    plan: string;
-  }[];
+    name: string
+    logo: React.ElementType
+    plan: string
+  }[]
 }) {
-  const [activeTeam, setActiveTeam] = React.useState(teams[0]);
+  const [activeTeam, setActiveTeam] = React.useState(teams[0])
 
   if (!activeTeam) {
-    return null;
+    return null
   }
 
   return (
@@ -703,7 +703,7 @@ function TeamSwitcher({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton className="w-fit px-1.5">
-              <div className="size-5 rounded-linear-md bg-linear-sidebar-primary text-sidebar-primary-foreground flex aspect-square items-center justify-center">
+              <div className="flex aspect-square size-5 items-center justify-center rounded-linear-md bg-linear-sidebar-primary text-sidebar-primary-foreground">
                 <activeTeam.logo className="size-3" />
               </div>
               <span className="truncate font-semibold">{activeTeam.name}</span>
@@ -716,7 +716,7 @@ function TeamSwitcher({
             side="bottom"
             sideOffset={4}
           >
-            <DropdownMenuLabel className="text-linear-muted-foreground text-xs">
+            <DropdownMenuLabel className="text-xs text-linear-muted-foreground">
               Teams
             </DropdownMenuLabel>
             {teams.map((team, index) => (
@@ -725,7 +725,7 @@ function TeamSwitcher({
                 onClick={() => setActiveTeam(team)}
                 className="gap-2 p-2"
               >
-                <div className="size-6 rounded-linear-sm flex items-center justify-center border">
+                <div className="flex size-6 items-center justify-center rounded-linear-sm border">
                   <team.logo className="size-4 shrink-0" />
                 </div>
                 {team.name}
@@ -734,10 +734,10 @@ function TeamSwitcher({
             ))}
             <DropdownMenuSeparator />
             <DropdownMenuItem className="gap-2 p-2">
-              <div className="size-6 rounded-linear-md bg-linear-background flex items-center justify-center border">
+              <div className="flex size-6 items-center justify-center rounded-linear-md border bg-linear-background">
                 <Plus className="size-4" />
               </div>
-              <div className="text-linear-muted-foreground font-medium">
+              <div className="font-medium text-linear-muted-foreground">
                 Add team
               </div>
             </DropdownMenuItem>
@@ -745,5 +745,5 @@ function TeamSwitcher({
         </DropdownMenu>
       </SidebarMenuItem>
     </SidebarMenu>
-  );
+  )
 }

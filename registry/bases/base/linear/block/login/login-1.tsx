@@ -1,7 +1,7 @@
-import { ArrowRightIcon, LockIcon } from "lucide-react";
-import Image from "next/image";
+import Image from "next/image"
+import { ArrowRightIcon, LockIcon } from "lucide-react"
 
-import { Button } from "@/registry/bases/base/linear/ui/button";
+import { Button } from "@/registry/bases/base/linear/ui/button"
 import {
   Card,
   CardContent,
@@ -9,15 +9,15 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/linear/ui/card";
-import { Checkbox } from "@/registry/bases/base/linear/ui/checkbox";
-import { Input } from "@/registry/bases/base/linear/ui/input";
+} from "@/registry/bases/base/linear/ui/card"
+import { Checkbox } from "@/registry/bases/base/linear/ui/checkbox"
+import { Input } from "@/registry/bases/base/linear/ui/input"
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@/registry/bases/base/linear/ui/tabs";
+} from "@/registry/bases/base/linear/ui/tabs"
 
 const LoginForm = ({ className = "", variant = "default" }) => (
   <div className={`space-y-4 ${className}`}>
@@ -50,7 +50,7 @@ const LoginForm = ({ className = "", variant = "default" }) => (
       />
       <label
         htmlFor="remember"
-        className={`text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 ${
+        className={`text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 ${
           variant === "glass" ? "text-white" : ""
         }`}
       >
@@ -80,11 +80,11 @@ const LoginForm = ({ className = "", variant = "default" }) => (
       </a>
     </div>
   </div>
-);
+)
 
 const ModernSplitScreenLogin = () => (
   <div className="flex min-h-screen flex-col md:flex-row">
-    <div className="bg-linear-to-br flex flex-1 items-center justify-center from-purple-700 to-blue-500 p-10">
+    <div className="flex flex-1 items-center justify-center bg-linear-to-br from-purple-700 to-blue-500 p-10">
       <div className="w-full max-w-md space-y-8">
         <div>
           <h2 className="mt-6 text-4xl font-extrabold text-white">
@@ -115,7 +115,7 @@ const ModernSplitScreenLogin = () => (
       </div>
     </div>
   </div>
-);
+)
 
 const GlassmorphismLogin = () => (
   <div
@@ -125,7 +125,7 @@ const GlassmorphismLogin = () => (
         "url('/placeholder.svg?height=1080&width=1920&text=Blurred+Background')",
     }}
   >
-    <div className="bg-linear-to-br absolute inset-0 from-blue-500/30 to-purple-600/30 backdrop-blur-xl"></div>
+    <div className="absolute inset-0 bg-linear-to-br from-blue-500/30 to-purple-600/30 backdrop-blur-xl"></div>
     <Card className="w-full max-w-md border border-white/20 bg-white/10 shadow-2xl backdrop-blur-lg">
       <CardHeader>
         <CardTitle className="text-center text-3xl font-bold text-white">
@@ -140,14 +140,14 @@ const GlassmorphismLogin = () => (
       </CardContent>
     </Card>
   </div>
-);
+)
 
 const CorporateLogin = () => (
   <div className="flex min-h-screen items-center justify-center bg-gray-100">
     <div className="bg-grid-gray-200/50 absolute inset-0"></div>
     <Card className="w-full max-w-lg shadow-xl">
       <CardHeader className="flex flex-col items-center space-y-1">
-        <div className="bg-primary mb-4 flex h-16 w-16 items-center justify-center rounded-full">
+        <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary">
           <LockIcon className="h-8 w-8 text-white" />
         </div>
         <CardTitle className="text-3xl font-bold">Enterprise Portal</CardTitle>
@@ -159,7 +159,7 @@ const CorporateLogin = () => (
         <div className="space-y-2">
           <label
             htmlFor="email"
-            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+            className="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
           >
             Email
           </label>
@@ -168,7 +168,7 @@ const CorporateLogin = () => (
         <div className="space-y-2">
           <label
             htmlFor="password"
-            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+            className="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
           >
             Password
           </label>
@@ -178,7 +178,7 @@ const CorporateLogin = () => (
           <Checkbox id="remember" />
           <label
             htmlFor="remember"
-            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+            className="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
           >
             Remember this device
           </label>
@@ -198,7 +198,7 @@ const CorporateLogin = () => (
       </CardFooter>
     </Card>
   </div>
-);
+)
 
 export default function LoginPageVariants() {
   return (
@@ -218,5 +218,5 @@ export default function LoginPageVariants() {
         <CorporateLogin />
       </TabsContent>
     </Tabs>
-  );
+  )
 }

@@ -1,11 +1,12 @@
-import Image from "next/image";
+import Image from "next/image"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function ItemExample() {
   return (
@@ -35,7 +36,7 @@ export default function ItemExample() {
       <OutlineVariantItemsWithImageExtraSmall />
       <MutedVariantItemsWithImage />
     </ExampleWrapper>
-  );
+  )
 }
 
 function DefaultVariantItems() {
@@ -47,7 +48,7 @@ function DefaultVariantItems() {
     ItemDescription,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Default">
@@ -167,7 +168,7 @@ function DefaultVariantItems() {
         </ItemActions>
       </Item>
     </Example>
-  );
+  )
 }
 
 function OutlineVariantItems() {
@@ -179,7 +180,7 @@ function OutlineVariantItems() {
     ItemDescription,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Outline">
@@ -299,7 +300,7 @@ function OutlineVariantItems() {
         </ItemActions>
       </Item>
     </Example>
-  );
+  )
 }
 
 function MutedVariantItems() {
@@ -311,7 +312,7 @@ function MutedVariantItems() {
     ItemDescription,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Muted">
@@ -431,7 +432,7 @@ function MutedVariantItems() {
         </ItemActions>
       </Item>
     </Example>
-  );
+  )
 }
 
 function DefaultVariantItemsSmall() {
@@ -443,7 +444,7 @@ function DefaultVariantItemsSmall() {
     ItemDescription,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="Small">
       <Item size="sm">
@@ -566,7 +567,7 @@ function DefaultVariantItemsSmall() {
         </ItemActions>
       </Item>
     </Example>
-  );
+  )
 }
 
 function OutlineVariantItemsSmall() {
@@ -578,7 +579,7 @@ function OutlineVariantItemsSmall() {
     ItemDescription,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="Outline - Small">
       <Item variant="outline" size="sm">
@@ -701,7 +702,7 @@ function OutlineVariantItemsSmall() {
         </ItemActions>
       </Item>
     </Example>
-  );
+  )
 }
 
 function MutedVariantItemsSmall() {
@@ -713,7 +714,7 @@ function MutedVariantItemsSmall() {
     ItemDescription,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="Muted - Small">
       <Item variant="muted" size="sm">
@@ -836,7 +837,7 @@ function MutedVariantItemsSmall() {
         </ItemActions>
       </Item>
     </Example>
-  );
+  )
 }
 
 function DefaultVariantItemsExtraSmall() {
@@ -848,7 +849,7 @@ function DefaultVariantItemsExtraSmall() {
     ItemDescription,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="Extra Small">
       <Item size="xs">
@@ -971,7 +972,7 @@ function DefaultVariantItemsExtraSmall() {
         </ItemActions>
       </Item>
     </Example>
-  );
+  )
 }
 
 function OutlineVariantItemsExtraSmall() {
@@ -983,7 +984,7 @@ function OutlineVariantItemsExtraSmall() {
     ItemDescription,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="Outline - Extra Small">
       <Item variant="outline" size="xs">
@@ -1106,7 +1107,7 @@ function OutlineVariantItemsExtraSmall() {
         </ItemActions>
       </Item>
     </Example>
-  );
+  )
 }
 
 function MutedVariantItemsExtraSmall() {
@@ -1118,7 +1119,7 @@ function MutedVariantItemsExtraSmall() {
     ItemDescription,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="Muted - Extra Small">
       <Item variant="muted" size="xs">
@@ -1241,7 +1242,7 @@ function MutedVariantItemsExtraSmall() {
         </ItemActions>
       </Item>
     </Example>
-  );
+  )
 }
 
 function DefaultLinkItems() {
@@ -1254,7 +1255,7 @@ function DefaultLinkItems() {
     ItemGroup,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="asChild">
       <ItemGroup>
@@ -1317,7 +1318,7 @@ function DefaultLinkItems() {
         </Item>
       </ItemGroup>
     </Example>
-  );
+  )
 }
 
 function OutlineLinkItems() {
@@ -1330,7 +1331,7 @@ function OutlineLinkItems() {
     ItemGroup,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="Outline - asChild">
       <ItemGroup>
@@ -1393,7 +1394,7 @@ function OutlineLinkItems() {
         </Item>
       </ItemGroup>
     </Example>
-  );
+  )
 }
 
 function MutedLinkItems() {
@@ -1406,7 +1407,7 @@ function MutedLinkItems() {
     ItemGroup,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="Muted - asChild">
       <ItemGroup>
@@ -1469,12 +1470,12 @@ function MutedLinkItems() {
         </Item>
       </ItemGroup>
     </Example>
-  );
+  )
 }
 
 function DefaultItemGroup() {
   const { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } =
-    useDesignSystem();
+    useDesignSystem()
   return (
     <Example title="ItemGroup">
       <ItemGroup>
@@ -1498,7 +1499,7 @@ function DefaultItemGroup() {
         </Item>
       </ItemGroup>
     </Example>
-  );
+  )
 }
 
 function OutlineItemGroup() {
@@ -1509,7 +1510,7 @@ function OutlineItemGroup() {
     ItemGroup,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="Outline - ItemGroup">
       <ItemGroup>
@@ -1560,7 +1561,7 @@ function OutlineItemGroup() {
         </Item>
       </ItemGroup>
     </Example>
-  );
+  )
 }
 
 function MutedItemGroup() {
@@ -1572,7 +1573,7 @@ function MutedItemGroup() {
     ItemDescription,
     ItemGroup,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="Muted - ItemGroup">
       <ItemGroup>
@@ -1611,7 +1612,7 @@ function MutedItemGroup() {
         </Item>
       </ItemGroup>
     </Example>
-  );
+  )
 }
 
 function ItemSeparatorExample() {
@@ -1623,7 +1624,7 @@ function ItemSeparatorExample() {
     ItemMedia,
     ItemSeparator,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="ItemSeparator">
       <ItemGroup>
@@ -1692,12 +1693,12 @@ function ItemSeparatorExample() {
         </Item>
       </ItemGroup>
     </Example>
-  );
+  )
 }
 
 function ItemHeaderExamples() {
   const { Item, ItemContent, ItemDescription, ItemHeader, ItemTitle } =
-    useDesignSystem();
+    useDesignSystem()
   return (
     <Example title="ItemHeader">
       <Item>
@@ -1737,12 +1738,12 @@ function ItemHeaderExamples() {
         </ItemContent>
       </Item>
     </Example>
-  );
+  )
 }
 
 function ItemFooterExamples() {
   const { Item, ItemContent, ItemDescription, ItemFooter, ItemTitle } =
-    useDesignSystem();
+    useDesignSystem()
   return (
     <Example title="ItemFooter">
       <Item>
@@ -1754,7 +1755,7 @@ function ItemFooterExamples() {
           </ItemDescription>
         </ItemContent>
         <ItemFooter>
-          <span className="text-muted-foreground text-sm">
+          <span className="text-sm text-muted-foreground">
             Last updated 2 hours ago
           </span>
         </ItemFooter>
@@ -1768,7 +1769,7 @@ function ItemFooterExamples() {
           </ItemDescription>
         </ItemContent>
         <ItemFooter>
-          <span className="text-muted-foreground text-sm">
+          <span className="text-sm text-muted-foreground">
             Created by Sarah Chen
           </span>
         </ItemFooter>
@@ -1782,11 +1783,11 @@ function ItemFooterExamples() {
           </ItemDescription>
         </ItemContent>
         <ItemFooter>
-          <span className="text-muted-foreground text-sm">12 comments</span>
+          <span className="text-sm text-muted-foreground">12 comments</span>
         </ItemFooter>
       </Item>
     </Example>
-  );
+  )
 }
 
 function ItemHeaderAndFooterExamples() {
@@ -1797,7 +1798,7 @@ function ItemHeaderAndFooterExamples() {
     ItemFooter,
     ItemHeader,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="ItemHeader + ItemFooter">
       <Item>
@@ -1812,7 +1813,7 @@ function ItemHeaderAndFooterExamples() {
           </ItemDescription>
         </ItemContent>
         <ItemFooter>
-          <span className="text-muted-foreground text-sm">
+          <span className="text-sm text-muted-foreground">
             Updated 5 minutes ago
           </span>
         </ItemFooter>
@@ -1829,7 +1830,7 @@ function ItemHeaderAndFooterExamples() {
           </ItemDescription>
         </ItemContent>
         <ItemFooter>
-          <span className="text-muted-foreground text-sm">
+          <span className="text-sm text-muted-foreground">
             Status: In Progress
           </span>
         </ItemFooter>
@@ -1846,13 +1847,13 @@ function ItemHeaderAndFooterExamples() {
           </ItemDescription>
         </ItemContent>
         <ItemFooter>
-          <span className="text-muted-foreground text-sm">
+          <span className="text-sm text-muted-foreground">
             Category: Technical • 3 attachments
           </span>
         </ItemFooter>
       </Item>
     </Example>
-  );
+  )
 }
 
 function DefaultVariantItemsWithImage() {
@@ -1864,7 +1865,7 @@ function DefaultVariantItemsWithImage() {
     ItemDescription,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="Default - ItemMedia image">
       <Item>
@@ -1925,7 +1926,7 @@ function DefaultVariantItemsWithImage() {
         </ItemActions>
       </Item>
     </Example>
-  );
+  )
 }
 
 function OutlineVariantItemsWithImage() {
@@ -1937,7 +1938,7 @@ function OutlineVariantItemsWithImage() {
     ItemDescription,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="Outline - ItemMedia image">
       <Item variant="outline">
@@ -1998,7 +1999,7 @@ function OutlineVariantItemsWithImage() {
         </ItemActions>
       </Item>
     </Example>
-  );
+  )
 }
 
 function OutlineVariantItemsWithImageSmall() {
@@ -2010,7 +2011,7 @@ function OutlineVariantItemsWithImageSmall() {
     ItemDescription,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="Outline - ItemMedia image - Small">
       <Item variant="outline" size="sm">
@@ -2071,12 +2072,12 @@ function OutlineVariantItemsWithImageSmall() {
         </ItemActions>
       </Item>
     </Example>
-  );
+  )
 }
 
 function OutlineVariantItemsWithImageExtraSmall() {
   const { Button, Item, ItemActions, ItemContent, ItemMedia, ItemTitle } =
-    useDesignSystem();
+    useDesignSystem()
   return (
     <Example title="Outline - ItemMedia image - Extra Small">
       <Item variant="outline" size="xs">
@@ -2130,7 +2131,7 @@ function OutlineVariantItemsWithImageExtraSmall() {
         </ItemActions>
       </Item>
     </Example>
-  );
+  )
 }
 
 function MutedVariantItemsWithImage() {
@@ -2142,7 +2143,7 @@ function MutedVariantItemsWithImage() {
     ItemDescription,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="Muted - ItemMedia image">
       <Item variant="muted">
@@ -2203,5 +2204,5 @@ function MutedVariantItemsWithImage() {
         </ItemActions>
       </Item>
     </Example>
-  );
+  )
 }

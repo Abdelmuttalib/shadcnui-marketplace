@@ -1,4 +1,4 @@
-import type { Variants } from "motion/react";
+import type { Variants } from "motion/react"
 
 const ANIMATIONS = [
   {
@@ -114,21 +114,24 @@ const ANIMATIONS = [
     },
   },
 ] as const satisfies {
-  id: string;
-  name: string;
-  variants: Variants;
-}[];
+  id: string
+  name: string
+  variants: Variants
+}[]
 
-type MessageAnimationPreset = (typeof ANIMATIONS)[number];
-type MessageAnimationId = MessageAnimationPreset["id"];
+type MessageAnimationPreset = (typeof ANIMATIONS)[number]
+type MessageAnimationId = MessageAnimationPreset["id"]
 
-const MESSAGE_ANIMATIONS = ANIMATIONS.reduce((acc, preset) => {
-  acc[preset.id] = preset;
-  return acc;
-}, {} as Record<MessageAnimationId, MessageAnimationPreset>);
+const MESSAGE_ANIMATIONS = ANIMATIONS.reduce(
+  (acc, preset) => {
+    acc[preset.id] = preset
+    return acc
+  },
+  {} as Record<MessageAnimationId, MessageAnimationPreset>
+)
 
 export {
   MESSAGE_ANIMATIONS,
   type MessageAnimationId,
   type MessageAnimationPreset,
-};
+}

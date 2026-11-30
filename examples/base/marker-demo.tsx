@@ -1,11 +1,11 @@
-import { GitBranchIcon, SearchIcon } from "lucide-react";
+import { GitBranchIcon, SearchIcon } from "lucide-react"
 
 import {
   Marker,
   MarkerContent,
   MarkerIcon,
-} from "@/registry/bases/base/styles/default/ui/marker";
-import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner";
+} from "@/registry/bases/base/styles/default/ui/marker"
+import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner"
 
 export function MarkerDemo() {
   return (
@@ -32,5 +32,5 @@ export function MarkerDemo() {
         <MarkerContent>Explored 4 files</MarkerContent>
       </Marker>
     </div>
-  );
+  )
 }

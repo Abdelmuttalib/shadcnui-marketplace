@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import { ChevronDown, LifeBuoy, Send } from "lucide-react";
+import { ChevronDown, LifeBuoy, Send } from "lucide-react"
 
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/registry/bases/base/linear/ui/collapsible";
+} from "@/registry/bases/base/linear/ui/collapsible"
 import {
   Sidebar,
   SidebarContent,
@@ -17,7 +17,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
-} from "@/registry/bases/base/linear/ui/sidebar";
+} from "@/registry/bases/base/linear/ui/sidebar"
 
 export default function AppSidebar() {
   return (
@@ -28,7 +28,7 @@ export default function AppSidebar() {
             <SidebarGroup>
               <SidebarGroupLabel
                 asChild
-                className="hover:bg-linear-sidebar-accent hover:text-sidebar-accent-foreground text-sm"
+                className="text-sm hover:bg-linear-sidebar-accent hover:text-sidebar-accent-foreground"
               >
                 <CollapsibleTrigger>
                   Help
@@ -58,5 +58,5 @@ export default function AppSidebar() {
         </SidebarContent>
       </Sidebar>
     </SidebarProvider>
-  );
+  )
 }

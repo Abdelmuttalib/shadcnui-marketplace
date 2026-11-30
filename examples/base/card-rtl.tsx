@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
-  type Translations,
   useTranslation,
-} from "@/components/language-selector";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+  type Translations,
+} from "@/components/language-selector"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardAction,
@@ -15,9 +15,9 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
-import { Label } from "@/registry/bases/base/styles/default/ui/label";
+} from "@/registry/bases/base/styles/default/ui/card"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
+import { Label } from "@/registry/bases/base/styles/default/ui/label"
 
 const translations: Translations = {
   en: {
@@ -62,10 +62,10 @@ const translations: Translations = {
       loginWithGoogle: "התחבר עם Google",
     },
   },
-};
+}
 
 export function CardRtl() {
-  const { dir, t } = useTranslation(translations, "ar");
+  const { dir, t } = useTranslation(translations, "ar")
 
   return (
     <Card className="w-full max-w-sm" dir={dir}>
@@ -112,5 +112,5 @@ export function CardRtl() {
         </Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

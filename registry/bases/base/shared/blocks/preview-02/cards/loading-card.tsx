@@ -1,7 +1,7 @@
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function LoadingCard() {
-  const { Card, CardContent, CardHeader, Skeleton } = useDesignSystem();
+  const { Card, CardContent, CardHeader, Skeleton } = useDesignSystem()
 
   return (
     <Card>
@@ -22,5 +22,5 @@ export function LoadingCard() {
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }

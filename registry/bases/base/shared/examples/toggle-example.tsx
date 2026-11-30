@@ -1,10 +1,10 @@
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function ToggleExample() {
   return (
@@ -18,11 +18,11 @@ export default function ToggleExample() {
       <ToggleDisabled />
       <ToggleWithIcon />
     </ExampleWrapper>
-  );
+  )
 }
 
 function ToggleBasic() {
-  const { Toggle } = useDesignSystem();
+  const { Toggle } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -56,11 +56,11 @@ function ToggleBasic() {
         </Toggle>
       </div>
     </Example>
-  );
+  )
 }
 
 function ToggleOutline() {
-  const { Button, Toggle } = useDesignSystem();
+  const { Button, Toggle } = useDesignSystem()
 
   return (
     <Example title="Outline">
@@ -87,11 +87,11 @@ function ToggleOutline() {
         </Toggle>
       </div>
     </Example>
-  );
+  )
 }
 
 function ToggleSizes() {
-  const { Toggle } = useDesignSystem();
+  const { Toggle } = useDesignSystem()
 
   return (
     <Example title="Sizes">
@@ -107,11 +107,11 @@ function ToggleSizes() {
         </Toggle>
       </div>
     </Example>
-  );
+  )
 }
 
 function ToggleWithButtonText() {
-  const { Button, Toggle } = useDesignSystem();
+  const { Button, Toggle } = useDesignSystem()
 
   return (
     <Example title="With Button Text">
@@ -142,11 +142,11 @@ function ToggleWithButtonText() {
         </div>
       </div>
     </Example>
-  );
+  )
 }
 
 function ToggleWithButtonIcon() {
-  const { Button, Toggle } = useDesignSystem();
+  const { Button, Toggle } = useDesignSystem()
 
   return (
     <Example title="With Button Icon">
@@ -217,11 +217,11 @@ function ToggleWithButtonIcon() {
         </div>
       </div>
     </Example>
-  );
+  )
 }
 
 function ToggleWithButtonIconText() {
-  const { Button, Toggle } = useDesignSystem();
+  const { Button, Toggle } = useDesignSystem()
 
   return (
     <Example title="With Button Icon + Text">
@@ -301,11 +301,11 @@ function ToggleWithButtonIconText() {
         </div>
       </div>
     </Example>
-  );
+  )
 }
 
 function ToggleDisabled() {
-  const { Toggle } = useDesignSystem();
+  const { Toggle } = useDesignSystem()
 
   return (
     <Example title="Disabled">
@@ -318,11 +318,11 @@ function ToggleDisabled() {
         </Toggle>
       </div>
     </Example>
-  );
+  )
 }
 
 function ToggleWithIcon() {
-  const { Toggle } = useDesignSystem();
+  const { Toggle } = useDesignSystem()
 
   return (
     <Example title="With Icon">
@@ -350,5 +350,5 @@ function ToggleWithIcon() {
         </Toggle>
       </div>
     </Example>
-  );
+  )
 }

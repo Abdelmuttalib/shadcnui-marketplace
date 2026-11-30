@@ -1,9 +1,9 @@
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function SkeletonExample() {
   return (
@@ -14,11 +14,11 @@ export default function SkeletonExample() {
       <SkeletonForm />
       <SkeletonTable />
     </ExampleWrapper>
-  );
+  )
 }
 
 function SkeletonAvatar() {
-  const { Skeleton } = useDesignSystem();
+  const { Skeleton } = useDesignSystem()
 
   return (
     <Example title="Avatar">
@@ -30,11 +30,11 @@ function SkeletonAvatar() {
         </div>
       </div>
     </Example>
-  );
+  )
 }
 
 function SkeletonCard() {
-  const { Card, CardContent, CardHeader, Skeleton } = useDesignSystem();
+  const { Card, CardContent, CardHeader, Skeleton } = useDesignSystem()
 
   return (
     <Example title="Card">
@@ -48,11 +48,11 @@ function SkeletonCard() {
         </CardContent>
       </Card>
     </Example>
-  );
+  )
 }
 
 function SkeletonText() {
-  const { Skeleton } = useDesignSystem();
+  const { Skeleton } = useDesignSystem()
 
   return (
     <Example title="Text">
@@ -62,11 +62,11 @@ function SkeletonText() {
         <Skeleton className="h-4 w-3/4" />
       </div>
     </Example>
-  );
+  )
 }
 
 function SkeletonForm() {
-  const { Skeleton } = useDesignSystem();
+  const { Skeleton } = useDesignSystem()
 
   return (
     <Example title="Form">
@@ -82,11 +82,11 @@ function SkeletonForm() {
         <Skeleton className="h-9 w-24" />
       </div>
     </Example>
-  );
+  )
 }
 
 function SkeletonTable() {
-  const { Skeleton } = useDesignSystem();
+  const { Skeleton } = useDesignSystem()
 
   return (
     <Example title="Table">
@@ -108,5 +108,5 @@ function SkeletonTable() {
         </div>
       </div>
     </Example>
-  );
+  )
 }

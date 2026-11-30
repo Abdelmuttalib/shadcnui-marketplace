@@ -5,7 +5,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/registry/bases/base/styles/default/ui/breadcrumb";
+} from "@/registry/bases/base/styles/default/ui/breadcrumb"
 
 export function BreadcrumbBasic() {
   return (
@@ -24,5 +24,5 @@ export function BreadcrumbBasic() {
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
-  );
+  )
 }

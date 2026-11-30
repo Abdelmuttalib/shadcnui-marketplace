@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
-import React from "react";
+import React from "react"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 
-import { Badge } from "@/registry/bases/base/linear/ui/badge";
-import { Card, CardContent } from "@/registry/bases/base/linear/ui/card";
-import { Typography } from "@/registry/bases/base/linear/ui/typography";
+import { Badge } from "@/registry/bases/base/linear/ui/badge"
+import { Card, CardContent } from "@/registry/bases/base/linear/ui/card"
+import { Typography } from "@/registry/bases/base/linear/ui/typography"
 
 const blogPosts = [
   {
@@ -51,15 +51,15 @@ const blogPosts = [
     imageUrl: "/placeholder.svg?height=600&width=800",
     slug: "essence-minimalist-design-modern-web-development",
   },
-];
+]
 
 function formatDate(dateString: string): string {
   const options: Intl.DateTimeFormatOptions = {
     year: "numeric",
     month: "long",
     day: "numeric",
-  };
-  return new Date(dateString).toLocaleDateString("en-US", options);
+  }
+  return new Date(dateString).toLocaleDateString("en-US", options)
 }
 
 export default function BlogSectionPage() {
@@ -75,7 +75,7 @@ export default function BlogSectionPage() {
             >
               Latest Articles
             </Typography>
-            <div className="bg-wedges-primary mx-auto h-1 w-24" />
+            <div className="mx-auto h-1 w-24 bg-wedges-primary" />
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {blogPosts.map((post) => (
@@ -85,22 +85,22 @@ export default function BlogSectionPage() {
         </div>
       </section>
     </main>
-  );
+  )
 }
 
 interface BlogCardProps {
-  title: string;
-  date: string;
-  category: string;
-  imageUrl: string;
-  slug: string;
+  title: string
+  date: string
+  category: string
+  imageUrl: string
+  slug: string
 }
 
 function BlogCard({ title, date, category, imageUrl, slug }: BlogCardProps) {
   return (
     <Card className="group overflow-hidden transition-all duration-300 hover:shadow-md">
       <Link href={`/blog/${slug}`} className="block">
-        <div className="bg-wedges-accent relative aspect-[16/9] w-full overflow-hidden">
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-wedges-accent">
           {/* <Image
             src={imageUrl || "/placeholder.svg"}
             alt={title}
@@ -115,7 +115,7 @@ function BlogCard({ title, date, category, imageUrl, slug }: BlogCardProps) {
           </Typography>
           <div className="flex items-center justify-between text-sm text-gray-500">
             <time dateTime={date}>{formatDate(date)}</time>
-            <div className="text-wedges-primary flex items-center">
+            <div className="flex items-center text-wedges-primary">
               <Typography
                 as="span"
                 variant="sm/medium"
@@ -129,5 +129,5 @@ function BlogCard({ title, date, category, imageUrl, slug }: BlogCardProps) {
         </CardContent>
       </Link>
     </Card>
-  );
+  )
 }

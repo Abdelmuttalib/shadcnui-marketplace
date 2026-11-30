@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { ChevronDownIcon, MoreHorizontal } from "lucide-react";
+import { ChevronDownIcon, MoreHorizontal } from "lucide-react"
 
 import {
   DropdownMenu,
@@ -8,13 +8,13 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/dropdown-menu";
+} from "@/registry/bases/base/styles/default/ui/dropdown-menu"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@/registry/bases/base/styles/default/ui/input-group";
+} from "@/registry/bases/base/styles/default/ui/input-group"
 
 export function InputGroupDropdown() {
   return (
@@ -66,5 +66,5 @@ export function InputGroupDropdown() {
         </InputGroupAddon>
       </InputGroup>
     </div>
-  );
+  )
 }

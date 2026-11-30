@@ -1,10 +1,11 @@
-import { useAtomValue } from "jotai";
-import { currentPresetAtom } from "@/lib/atoms/current-preset";
+import { useAtomValue } from "jotai"
+
+import { currentPresetAtom } from "@/lib/atoms/current-preset"
 
 export const useCurrentPreset = () => {
-  const preset = useAtomValue(currentPresetAtom);
+  const preset = useAtomValue(currentPresetAtom)
 
-  if (!preset) return null;
+  if (!preset) return null
 
-  return preset.styleName;
-};
+  return preset.styleName
+}

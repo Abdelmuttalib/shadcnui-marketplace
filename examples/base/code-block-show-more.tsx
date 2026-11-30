@@ -1,10 +1,10 @@
-"use client";
+"use client"
 
-import { ChevronDownIcon } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { ChevronDownIcon } from "lucide-react"
 
-import { useHighlightedCode } from "@/registry/bases/base/styles/default/hooks/use-highlighted-code";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { useHighlightedCode } from "@/registry/bases/base/styles/default/hooks/use-highlighted-code"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   CodeBlock,
   CodeBlockActions,
@@ -14,7 +14,7 @@ import {
   CodeBlockHeader,
   CodeBlockLine,
   CodeBlockTitle,
-} from "@/registry/bases/base/styles/default/ui/code-block";
+} from "@/registry/bases/base/styles/default/ui/code-block"
 
 const code = `"use client"
 
@@ -49,12 +49,12 @@ export function Chat() {
       </form>
     </div>
   )
-}`;
+}`
 
 export function CodeBlockShowMore() {
-  const [expanded, setExpanded] = React.useState(false);
-  const lines = useHighlightedCode(code, "tsx");
-  const id = React.useId();
+  const [expanded, setExpanded] = React.useState(false)
+  const lines = useHighlightedCode(code, "tsx")
+  const id = React.useId()
 
   return (
     <div className="w-full max-w-md">
@@ -69,7 +69,7 @@ export function CodeBlockShowMore() {
           id={id}
           lineNumbers
           className={
-            expanded ? undefined : "scroll-fade-y max-h-64 overflow-y-hidden"
+            expanded ? undefined : "max-h-64 scroll-fade-y overflow-y-hidden"
           }
         >
           {lines.map((line, index) => (
@@ -90,5 +90,5 @@ export function CodeBlockShowMore() {
         </CodeBlockFooter>
       </CodeBlock>
     </div>
-  );
+  )
 }

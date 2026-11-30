@@ -4,7 +4,7 @@ import {
   ContextMenuContent,
   ContextMenuGroup,
   ContextMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/context-menu";
+} from "@/registry/bases/base/styles/default/ui/context-menu"
 
 export function ContextMenuCheckboxes() {
   return (
@@ -29,5 +29,5 @@ export function ContextMenuCheckboxes() {
         </ContextMenuGroup>
       </ContextMenuContent>
     </ContextMenu>
-  );
+  )
 }

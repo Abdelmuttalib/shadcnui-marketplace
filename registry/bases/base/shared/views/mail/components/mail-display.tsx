@@ -1,7 +1,7 @@
-import { addDays } from "date-fns/addDays";
-import { addHours } from "date-fns/addHours";
-import { format } from "date-fns/format";
-import { nextSaturday } from "date-fns/nextSaturday";
+import { addDays } from "date-fns/addDays"
+import { addHours } from "date-fns/addHours"
+import { format } from "date-fns/format"
+import { nextSaturday } from "date-fns/nextSaturday"
 import {
   Archive,
   ArchiveX,
@@ -11,17 +11,17 @@ import {
   Reply,
   ReplyAll,
   Trash2,
-} from "lucide-react";
+} from "lucide-react"
 
-import { Mail } from "../data";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
+import { Mail } from "../data"
 
 interface MailDisplayProps {
-  mail: Mail | null;
+  mail: Mail | null
 }
 
 export function MailDisplay({ mail }: MailDisplayProps) {
-  const today = new Date();
+  const today = new Date()
 
   const {
     Avatar,
@@ -43,7 +43,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
     Tooltip,
     TooltipContent,
     TooltipTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <div className="flex h-full flex-col">
@@ -88,7 +88,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
                 </TooltipTrigger>
               </PopoverTrigger>
               <PopoverContent className="flex w-[535px] p-0">
-                <div className="border-r-border flex flex-col gap-2 border-r px-2 py-4">
+                <div className="flex flex-col gap-2 border-r border-r-border px-2 py-4">
                   <div className="px-4 text-sm font-medium">Snooze until</div>
                   <div className="grid min-w-[250px] gap-1">
                     <Button
@@ -96,7 +96,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
                       className="justify-start font-normal"
                     >
                       Later today{" "}
-                      <span className="text-muted-foreground ml-auto">
+                      <span className="ml-auto text-muted-foreground">
                         {format(addHours(today, 4), "E, h:m b")}
                       </span>
                     </Button>
@@ -105,7 +105,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
                       className="justify-start font-normal"
                     >
                       Tomorrow
-                      <span className="text-muted-foreground ml-auto">
+                      <span className="ml-auto text-muted-foreground">
                         {format(addDays(today, 1), "E, h:m b")}
                       </span>
                     </Button>
@@ -114,7 +114,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
                       className="justify-start font-normal"
                     >
                       This weekend
-                      <span className="text-muted-foreground ml-auto">
+                      <span className="ml-auto text-muted-foreground">
                         {format(nextSaturday(today), "E, h:m b")}
                       </span>
                     </Button>
@@ -123,7 +123,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
                       className="justify-start font-normal"
                     >
                       Next week
-                      <span className="text-muted-foreground ml-auto">
+                      <span className="ml-auto text-muted-foreground">
                         {format(addDays(today, 7), "E, h:m b")}
                       </span>
                     </Button>
@@ -205,7 +205,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
               </div>
             </div>
             {mail.date && (
-              <div className="text-muted-foreground ml-auto text-xs">
+              <div className="ml-auto text-xs text-muted-foreground">
                 {format(new Date(mail.date), "PPpp")}
               </div>
             )}
@@ -243,10 +243,10 @@ export function MailDisplay({ mail }: MailDisplayProps) {
           </div>
         </div>
       ) : (
-        <div className="text-muted-foreground p-8 text-center">
+        <div className="p-8 text-center text-muted-foreground">
           No message selected
         </div>
       )}
     </div>
-  );
+  )
 }

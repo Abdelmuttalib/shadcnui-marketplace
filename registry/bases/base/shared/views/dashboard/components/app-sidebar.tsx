@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import Link from "next/link";
+import * as React from "react"
+import Link from "next/link"
 import {
   IconCamera,
   IconChartBar,
@@ -18,13 +18,13 @@ import {
   IconSearch,
   IconSettings,
   IconUsers,
-} from "@tabler/icons-react";
+} from "@tabler/icons-react"
 
-import { NavDocuments } from "./nav-documents";
-import { NavMain } from "./nav-main";
-import { NavSecondary } from "./nav-secondary";
-import { NavUser } from "./nav-user";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
+import { NavDocuments } from "./nav-documents"
+import { NavMain } from "./nav-main"
+import { NavSecondary } from "./nav-secondary"
+import { NavUser } from "./nav-user"
 
 const data = {
   user: {
@@ -141,7 +141,7 @@ const data = {
       icon: IconFileWord,
     },
   ],
-};
+}
 
 export function AppSidebar({ ...props }: React.ComponentProps<any>) {
   const {
@@ -152,7 +152,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Sidebar collapsible="none" className="h-auto border-r" {...props}>
@@ -180,5 +180,5 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
         <NavUser user={data.user} />
       </SidebarFooter>
     </Sidebar>
-  );
+  )
 }

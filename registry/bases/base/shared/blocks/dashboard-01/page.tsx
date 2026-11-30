@@ -1,14 +1,14 @@
-import { AppSidebar } from "@/registry/bases/base/shared/blocks/dashboard-01/components/app-sidebar";
-import { ChartAreaInteractive } from "@/registry/bases/base/shared/blocks/dashboard-01/components/chart-area-interactive";
-import { DataTable } from "@/registry/bases/base/shared/blocks/dashboard-01/components/data-table";
-import { SectionCards } from "@/registry/bases/base/shared/blocks/dashboard-01/components/section-cards";
-import { SiteHeader } from "@/registry/bases/base/shared/blocks/dashboard-01/components/site-header";
+import { AppSidebar } from "@/registry/bases/base/shared/blocks/dashboard-01/components/app-sidebar"
+import { ChartAreaInteractive } from "@/registry/bases/base/shared/blocks/dashboard-01/components/chart-area-interactive"
+import { DataTable } from "@/registry/bases/base/shared/blocks/dashboard-01/components/data-table"
+import { SectionCards } from "@/registry/bases/base/shared/blocks/dashboard-01/components/section-cards"
+import { SiteHeader } from "@/registry/bases/base/shared/blocks/dashboard-01/components/site-header"
 
-import data from "./data.json";
-import { useDesignSystem } from "../../components/design-system-provider";
+import { useDesignSystem } from "../../components/design-system-provider"
+import data from "./data.json"
 
 export default function Page() {
-  const { SidebarInset, SidebarProvider } = useDesignSystem();
+  const { SidebarInset, SidebarProvider } = useDesignSystem()
 
   return (
     <SidebarProvider
@@ -35,5 +35,5 @@ export default function Page() {
         </div>
       </SidebarInset>
     </SidebarProvider>
-  );
+  )
 }

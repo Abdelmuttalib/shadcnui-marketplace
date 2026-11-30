@@ -1,10 +1,10 @@
-import { IconPlus } from "@tabler/icons-react";
+import { IconPlus } from "@tabler/icons-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   ButtonGroup,
   ButtonGroupSeparator,
-} from "@/registry/bases/base/styles/default/ui/button-group";
+} from "@/registry/bases/base/styles/default/ui/button-group"
 
 export default function ButtonGroupSplit() {
   return (
@@ -15,5 +15,5 @@ export default function ButtonGroupSplit() {
         <IconPlus />
       </Button>
     </ButtonGroup>
-  );
+  )
 }

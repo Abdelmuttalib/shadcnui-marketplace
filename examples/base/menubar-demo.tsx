@@ -13,7 +13,7 @@ import {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger,
-} from "@/registry/bases/base/styles/default/ui/menubar";
+} from "@/registry/bases/base/styles/default/ui/menubar"
 
 export default function MenubarDemo() {
   return (
@@ -132,5 +132,5 @@ export default function MenubarDemo() {
         </MenubarContent>
       </MenubarMenu>
     </Menubar>
-  );
+  )
 }

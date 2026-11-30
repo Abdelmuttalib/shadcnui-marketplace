@@ -3,18 +3,18 @@ import {
   RefreshCcwIcon,
   ThumbsDownIcon,
   ThumbsUpIcon,
-} from "lucide-react";
+} from "lucide-react"
 
 import {
   Bubble,
   BubbleContent,
-} from "@/registry/bases/base/styles/default/ui/bubble";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+} from "@/registry/bases/base/styles/default/ui/bubble"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Message,
   MessageContent,
   MessageFooter,
-} from "@/registry/bases/base/styles/default/ui/message";
+} from "@/registry/bases/base/styles/default/ui/message"
 
 export function MessageActionsDemo() {
   return (
@@ -50,7 +50,7 @@ export function MessageActionsDemo() {
             <BubbleContent>Okay drop me a link. Taking a look...</BubbleContent>
           </Bubble>
           <MessageFooter className="gap-2">
-            <span className="text-destructive font-normal">Failed to send</span>
+            <span className="font-normal text-destructive">Failed to send</span>
             <Button
               variant="ghost"
               size="icon-xs"
@@ -63,5 +63,5 @@ export function MessageActionsDemo() {
         </MessageContent>
       </Message>
     </div>
-  );
+  )
 }

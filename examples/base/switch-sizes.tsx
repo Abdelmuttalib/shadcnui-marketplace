@@ -2,8 +2,8 @@ import {
   Field,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Switch } from "@/registry/bases/base/styles/default/ui/switch";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Switch } from "@/registry/bases/base/styles/default/ui/switch"
 
 export function SwitchSizes() {
   return (
@@ -17,5 +17,5 @@ export function SwitchSizes() {
         <FieldLabel htmlFor="switch-size-default">Default</FieldLabel>
       </Field>
     </FieldGroup>
-  );
+  )
 }

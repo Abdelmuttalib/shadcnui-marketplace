@@ -1,29 +1,30 @@
 // app/(view)/preview/[base]/[style]/[name]/page.tsx
-import { type Metadata } from "next";
-import { notFound } from "next/navigation";
-import * as React from "react";
+import * as React from "react"
+import { type Metadata } from "next"
+import { notFound } from "next/navigation"
 
-import { getBaseComponent, getBaseItem } from "@/app/(www)/customize/lib/api";
-import { TailwindIndicator } from "@/components/tailwind-indicator";
-import { siteConfig } from "@/lib/config";
-import { absoluteUrl } from "@/lib/utils";
+import { siteConfig } from "@/lib/config"
+import { absoluteUrl } from "@/lib/utils"
+import { TailwindIndicator } from "@/components/tailwind-indicator"
+import { ItemRenderer } from "@/registry/bases/base/shared/example-renderer"
 // import { Toaster as BaseToaster } from "@/registry/bases/base/ui/toast";
-import { type Base, BASES } from "@/registry/config";
-import { Style, StyleName, STYLES, styles } from "@/registry/styles";
+import { BASES, type Base } from "@/registry/config"
+import { Style, StyleName, STYLES, styles } from "@/registry/styles"
 import {
   getStyleFontClassname,
   getStyleVariablesPrefix,
-} from "@/registry/styles-components";
-import { ItemRenderer } from "@/registry/bases/base/shared/example-renderer";
+} from "@/registry/styles-components"
+import { getBaseComponent, getBaseItem } from "@/app/(www)/customize/lib/api"
 
-import "@/app/style-registry.css";
+import "@/app/style-registry.css"
+
 // import "streamdown/styles.css";
 
-export const revalidate = false;
-export const dynamic = "force-static";
-export const dynamicParams = true;
+export const revalidate = false
+export const dynamic = "force-static"
+export const dynamicParams = true
 
-const STATIC_PREVIEW_ITEMS = ["preview", "preview-02"] as const;
+const STATIC_PREVIEW_ITEMS = ["preview", "preview-02"] as const
 
 function PreventScrollOnFocusScript() {
   return (
@@ -32,45 +33,45 @@ function PreventScrollOnFocusScript() {
         __html: `(function(){var f=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(o){f.call(this,Object.assign({},o,{preventScroll:true}))};})();`,
       }}
     />
-  );
+  )
 }
 
 const getCacheRegistryItem = React.cache(
   async (name: string, base: Base["name"], style: Style["name"]) => {
-    return await getBaseItem(name, base, style);
+    return await getBaseItem(name, base, style)
   }
-);
+)
 
 const getCachedRegistryComponent = React.cache(
   async (name: string, base: Base["name"], style: Style["name"]) => {
-    return await getBaseComponent(name, base, style);
+    return await getBaseComponent(name, base, style)
   }
-);
+)
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{
-    base: string;
-    style: string;
-    name: string;
-  }>;
+    base: string
+    style: string
+    name: string
+  }>
 }): Promise<Metadata> {
-  const paramBag = await params;
-  const base = BASES.find((l) => l.name === paramBag.base);
-  const style = STYLES.find((s) => s.name === paramBag.style);
+  const paramBag = await params
+  const base = BASES.find((l) => l.name === paramBag.base)
+  const style = STYLES.find((s) => s.name === paramBag.style)
 
   if (!base || !style) {
-    return {};
+    return {}
   }
-  const item = await getBaseItem(paramBag.name, base.name, style.name);
+  const item = await getBaseItem(paramBag.name, base.name, style.name)
 
   if (!item) {
-    return {};
+    return {}
   }
 
-  const title = item.name;
-  const description = item.description;
+  const title = item.name
+  const description = item.description
 
   return {
     title: item.name,
@@ -96,7 +97,7 @@ export async function generateMetadata({
       images: [siteConfig.ogImage],
       creator: "@shadcn",
     },
-  };
+  }
 }
 
 // export async function generateStaticParams() {
@@ -117,39 +118,39 @@ export async function generateStaticParams() {
         name,
       }))
     )
-  );
+  )
 }
 
 export default async function BlockPage({
   params,
 }: {
   params: Promise<{
-    base: string;
-    style: StyleName;
-    name: string;
-  }>;
+    base: string
+    style: StyleName
+    name: string
+  }>
 }) {
-  const paramBag = await params;
-  const base = BASES.find((l) => l.name === paramBag.base);
-  const style = STYLES.find((s) => s.name === paramBag.style);
+  const paramBag = await params
+  const base = BASES.find((l) => l.name === paramBag.base)
+  const style = STYLES.find((s) => s.name === paramBag.style)
 
   if (!base || !style) {
-    return notFound();
+    return notFound()
   }
 
   const [item, Component] = await Promise.all([
     getCacheRegistryItem(paramBag.name, base.name, style.name),
     getCachedRegistryComponent(paramBag.name, base.name, style.name),
-  ]);
+  ])
 
   if (!item || !Component) {
-    return notFound();
+    return notFound()
   }
 
-  const styleFont = getStyleFontClassname(style.name as any);
+  const styleFont = getStyleFontClassname(style.name as any)
 
   return (
-    <div className={`bg-background relative ${styleFont}`}>
+    <div className={`relative bg-background ${styleFont}`}>
       <ItemRenderer style={style.name}>
         <Component />
       </ItemRenderer>
@@ -159,5 +160,5 @@ export default async function BlockPage({
       {/* {base.name === "base" && <BaseToaster />} */}
       <TailwindIndicator forceMount />
     </div>
-  );
+  )
 }

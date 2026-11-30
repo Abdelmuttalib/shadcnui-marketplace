@@ -1,21 +1,21 @@
-"use client";
+"use client"
 
-import { Bar, BarChart, XAxis } from "recharts";
+import { Bar, BarChart, XAxis } from "recharts"
 
-import { Badge } from "@/registry/bases/base/styles/default/ui/badge";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Badge } from "@/registry/bases/base/styles/default/ui/badge"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/registry/bases/base/styles/default/ui/chart";
+} from "@/registry/bases/base/styles/default/ui/chart"
 
 const activityData = [
   { month: "Jan", amount: 40 },
@@ -30,14 +30,14 @@ const activityData = [
   { month: "Oct", amount: 70 },
   { month: "Nov", amount: 45 },
   { month: "Dec", amount: 80 },
-];
+]
 
 const chartConfig = {
   amount: {
     label: "Activity",
     color: "var(--chart-2)",
   },
-} satisfies ChartConfig;
+} satisfies ChartConfig
 
 export function CardOverview() {
   return (
@@ -95,5 +95,5 @@ export function CardOverview() {
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }

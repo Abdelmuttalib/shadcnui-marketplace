@@ -1,17 +1,16 @@
-"use client";
+"use client"
 
-import { useTheme } from "next-themes";
+import { cn } from "cn"
+import { useTheme } from "next-themes"
 
-import { cn } from "cn";
+import { getResolvedTheme } from "@/lib/registry"
+import { getStyleByName } from "@/lib/services/presets"
+import { ThemeMode } from "@/lib/themes"
+import { DEFAULT_STYLE } from "@/registry/styles"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
-import { ExamplePreviewFrame } from "./example-preview-frame";
-import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
-
-import type { ExamplePreviewProps } from "./example-preview.types";
-import { DEFAULT_STYLE } from "@/registry/styles";
-import { getStyleByName } from "@/lib/services/presets";
-import { getResolvedTheme } from "@/lib/registry";
-import { ThemeMode } from "@/lib/themes";
+import { ExamplePreviewFrame } from "./example-preview-frame"
+import type { ExamplePreviewProps } from "./example-preview.types"
 
 export function ExamplePreview({
   style: styleProp,
@@ -21,8 +20,8 @@ export function ExamplePreview({
   onLoad,
   rounded = true,
 }: ExamplePreviewProps) {
-  const [params] = useDesignSystemSearchParams();
-  const { resolvedTheme } = useTheme();
+  const [params] = useDesignSystemSearchParams()
+  const { resolvedTheme } = useTheme()
 
   // const activeStyle = useStyleStore((state) => state.style);
   const {
@@ -30,17 +29,17 @@ export function ExamplePreview({
     example: activeExample,
     theme: activePalette,
     radius: activeRadius,
-  } = params;
+  } = params
 
-  const style = styleProp ?? activeStyle ?? DEFAULT_STYLE.name;
-  const name = nameProp ?? activeExample;
-  const radius = activeRadius ?? undefined;
-  const theme = activePalette ?? undefined;
-  const themeMode = getResolvedTheme(resolvedTheme);
+  const style = styleProp ?? activeStyle ?? DEFAULT_STYLE.name
+  const name = nameProp ?? activeExample
+  const radius = activeRadius ?? undefined
+  const theme = activePalette ?? undefined
+  const themeMode = getResolvedTheme(resolvedTheme)
 
-  const src = `/example/${style}/${name}`;
+  const src = `/example/${style}/${name}`
 
-  const styleData = getStyleByName(style);
+  const styleData = getStyleByName(style)
 
   const config = {
     style,
@@ -48,12 +47,12 @@ export function ExamplePreview({
     theme,
     radius,
     themeMode: themeMode as ThemeMode,
-  };
+  }
 
   return (
     <div
       className={cn(
-        "border-border bg-background relative w-full overflow-hidden",
+        "relative w-full overflow-hidden border-border bg-background",
         className
       )}
       style={{
@@ -77,5 +76,5 @@ export function ExamplePreview({
         }
       `}</style> */}
     </div>
-  );
+  )
 }

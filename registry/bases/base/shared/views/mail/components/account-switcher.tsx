@@ -1,17 +1,17 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { cn } from "@/lib/utils";
-import { useDesignSystem } from "@/registry/bases/base/shared/components/design-system-provider";
+import { cn } from "@/lib/utils"
+import { useDesignSystem } from "@/registry/bases/base/shared/components/design-system-provider"
 
 interface AccountSwitcherProps {
-  isCollapsed: boolean;
+  isCollapsed: boolean
   accounts: {
-    label: string;
-    email: string;
-    icon: React.ReactNode;
-  }[];
+    label: string
+    email: string
+    icon: React.ReactNode
+  }[]
 }
 
 export function AccountSwitcher({
@@ -20,10 +20,10 @@ export function AccountSwitcher({
 }: AccountSwitcherProps) {
   const [selectedAccount, setSelectedAccount] = React.useState<string>(
     accounts[0].email
-  );
+  )
 
   const { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Select defaultValue={selectedAccount} onValueChange={setSelectedAccount}>
@@ -48,7 +48,7 @@ export function AccountSwitcher({
       <SelectContent className="bg-popover">
         {accounts.map((account) => (
           <SelectItem key={account.email} value={account.email}>
-            <div className="[&_svg]:text-foreground flex items-center gap-3 [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0">
+            <div className="flex items-center gap-3 [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0 [&_svg]:text-foreground">
               {account.icon}
               {account.email}
             </div>
@@ -56,5 +56,5 @@ export function AccountSwitcher({
         ))}
       </SelectContent>
     </Select>
-  );
+  )
 }

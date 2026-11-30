@@ -1,10 +1,10 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 // Users available for assignment.
 const users = [
@@ -15,7 +15,7 @@ const users = [
   "jorgezreik",
   "shuding",
   "rauchg",
-];
+]
 
 export function AssignIssue() {
   const {
@@ -42,11 +42,11 @@ export function AssignIssue() {
     Tooltip,
     TooltipContent,
     TooltipTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   // @ts-expect-error: dynamic module export
-  const { isMobile } = useSidebar();
-  const anchor = useComboboxAnchor();
+  const { isMobile } = useSidebar()
+  const anchor = useComboboxAnchor()
 
   return (
     <Card className="w-full max-w-sm" size="sm">
@@ -124,5 +124,5 @@ export function AssignIssue() {
         </Combobox>
       </CardContent>
     </Card>
-  );
+  )
 }

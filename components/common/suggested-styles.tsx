@@ -1,27 +1,27 @@
-import { ArrowRightIcon } from "lucide-react";
-import Link from "next/link";
+import Link from "next/link"
+import { ArrowRightIcon } from "lucide-react"
 
+import { mainThemeColorsKeys } from "@/lib/themes"
+import { cn } from "@/lib/utils"
+import { RichBadge } from "@/components/ui/rich-badge"
+import { Typography } from "@/components/ui/typography"
 import {
   StyleCssWrapper,
   StyleFontWrapper,
-} from "@/components/style-font-wrapper";
-import { RichBadge } from "@/components/ui/rich-badge";
-import { Typography } from "@/components/ui/typography";
-import { StylePageExamplePreview } from "@/components/views/styles/style-page-example-preview";
-import { cn } from "@/lib/utils";
-import { mainThemeColorsKeys } from "@/lib/themes";
-import { getStyleVariablesPrefix } from "@/registry/styles-components";
-import { StyleName, STYLES } from "@/registry/styles";
+} from "@/components/style-font-wrapper"
+import { StylePageExamplePreview } from "@/components/views/styles/style-page-example-preview"
+import { StyleName, STYLES } from "@/registry/styles"
+import { getStyleVariablesPrefix } from "@/registry/styles-components"
 
 export function SuggestedStyles({
   excludedStyle,
 }: {
-  excludedStyle: StyleName;
+  excludedStyle: StyleName
 }) {
   const suggestedStyles = STYLES.filter(
     (s) =>
       s.name !== excludedStyle && s.name !== "default" && s.name !== "material"
-  );
+  )
 
   return (
     <div className="grid gap-6">
@@ -32,13 +32,13 @@ export function SuggestedStyles({
       </div>
       <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-2">
         {suggestedStyles.map((style, index) => {
-          const s = `--${getStyleVariablesPrefix(style.name)}-primary`;
-          const c = `--${getStyleVariablesPrefix(style.name)}`;
+          const s = `--${getStyleVariablesPrefix(style.name)}-primary`
+          const c = `--${getStyleVariablesPrefix(style.name)}`
           return (
             <StyleCssWrapper key={style.name + index}>
               <StyleFontWrapper sStyle={style.name}>
                 {/* <StyleShowcaseCardLink style={style} /> */}
-                <div className="to-accent group relative flex max-h-[30rem] min-h-[30rem] w-full flex-col gap-2 overflow-hidden rounded-md border bg-linear-to-r from-transparent p-6">
+                <div className="group relative flex max-h-[30rem] min-h-[30rem] w-full flex-col gap-2 overflow-hidden rounded-md border bg-linear-to-r from-transparent to-accent p-6">
                   {/* <div className="absolute inset-0 z-50 flex items-center justify-center bg-linear-to-br from-transparent to-accent"></div> */}
                   <div className="flex w-full items-center justify-between">
                     <Link href={`/styles/${style}`} className="">
@@ -48,7 +48,7 @@ export function SuggestedStyles({
                         className="group inline-flex items-center gap-2 tracking-tight capitalize"
                       >
                         {style.name}{" "}
-                        <ArrowRightIcon className="group-hover:text-primary size-5 -rotate-45 text-transparent" />
+                        <ArrowRightIcon className="size-5 -rotate-45 text-transparent group-hover:text-primary" />
                       </Typography>
                     </Link>
 
@@ -98,7 +98,7 @@ export function SuggestedStyles({
                 </div>
               </StyleFontWrapper>
             </StyleCssWrapper>
-          );
+          )
         })}
         {/* {STYLES.filter((s) => s !== excludedStyle && s !== "default").map(
           (s) => (
@@ -107,5 +107,5 @@ export function SuggestedStyles({
         )} */}
       </div>
     </div>
-  );
+  )
 }

@@ -1,25 +1,25 @@
-import { Bars3Icon } from "@heroicons/react/20/solid";
-import React, { useState } from "react";
+import React, { useState } from "react"
+import { Bars3Icon } from "@heroicons/react/20/solid"
 
+import { cn } from "@/lib/utils"
 // import { useTranslation } from "react-i18next";
 // import NotificationsDialog from "@/components/notifications/NotificationsDialog";
 // import ThemeSwitcher, { ThemeSelect } from "@/components/theme-switcher";
-import { Button } from "@/components/ui/button";
-import { Typography } from "@/components/ui/typography";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button"
+import { Typography } from "@/components/ui/typography"
 
-import { SideBar } from "./sidebar";
+import { SideBar } from "./sidebar"
 
 // Header
 const Header = ({ pageTitle }: { pageTitle: string }) => {
-  const [showSidebarMenu, setShowSidebarMenu] = useState(false);
+  const [showSidebarMenu, setShowSidebarMenu] = useState(false)
 
   return (
     <>
       {showSidebarMenu && (
         <SideBar mode="mobile" setShowSidebarMenu={setShowSidebarMenu} />
       )}
-      <header className="bg-background/[0.5] sticky top-0 z-40 flex-none py-4 backdrop-blur-md backdrop-filter lg:pl-0 dark:border-gray-800 dark:text-gray-200">
+      <header className="sticky top-0 z-40 flex-none bg-background/[0.5] py-4 backdrop-blur-md backdrop-filter lg:pl-0 dark:border-gray-800 dark:text-gray-200">
         <div className="flex h-10 items-center justify-between px-4 lg:px-6">
           <div className="flex items-center gap-3">
             <Button
@@ -45,8 +45,8 @@ const Header = ({ pageTitle }: { pageTitle: string }) => {
         </div>
       </header>
     </>
-  );
-};
+  )
+}
 
 // Footer
 const Footer = () => {
@@ -62,17 +62,17 @@ const Footer = () => {
         </p>
       </div>
     </footer>
-  );
-};
+  )
+}
 
 export function Layout({
   pageTitle,
   children,
   className,
 }: {
-  pageTitle: string;
-  children: React.ReactNode;
-  className?: string;
+  pageTitle: string
+  children: React.ReactNode
+  className?: string
 }) {
   return (
     <div className="fixed top-0 left-0 flex h-full min-h-[100svh] w-screen">
@@ -87,5 +87,5 @@ export function Layout({
         {/* <Footer /> */}
       </div>
     </div>
-  );
+  )
 }

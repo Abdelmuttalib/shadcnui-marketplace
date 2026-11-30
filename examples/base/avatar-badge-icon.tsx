@@ -1,11 +1,11 @@
-import { PlusIcon } from "lucide-react";
+import { PlusIcon } from "lucide-react"
 
 import {
   Avatar,
   AvatarBadge,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/bases/base/styles/default/ui/avatar";
+} from "@/registry/bases/base/styles/default/ui/avatar"
 
 export function AvatarBadgeIconExample() {
   return (
@@ -16,5 +16,5 @@ export function AvatarBadgeIconExample() {
         <PlusIcon />
       </AvatarBadge>
     </Avatar>
-  );
+  )
 }

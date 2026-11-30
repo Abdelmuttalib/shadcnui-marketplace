@@ -1,20 +1,20 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const CURRENCIES = [
   { label: "USD — United States Dollar", value: "usd" },
   { label: "EUR — Euro", value: "eur" },
   { label: "GBP — British Pound", value: "gbp" },
   { label: "JPY — Japanese Yen", value: "jpy" },
-];
+]
 
 export function PayoutThreshold() {
-  const [amount, setAmount] = React.useState([2500]);
+  const [amount, setAmount] = React.useState([2500])
 
   const {
     Card,
@@ -38,7 +38,7 @@ export function PayoutThreshold() {
     SelectValue,
     Slider,
     Textarea,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -118,5 +118,5 @@ export function PayoutThreshold() {
         <Button className="w-full">Save Threshold</Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

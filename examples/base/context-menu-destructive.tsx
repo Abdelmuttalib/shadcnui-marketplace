@@ -1,4 +1,4 @@
-import { ArchiveIcon, PencilIcon, ShareIcon, TrashIcon } from "lucide-react";
+import { ArchiveIcon, PencilIcon, ShareIcon, TrashIcon } from "lucide-react"
 
 import {
   ContextMenu,
@@ -7,7 +7,7 @@ import {
   ContextMenuItem,
   ContextMenuSeparator,
   ContextMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/context-menu";
+} from "@/registry/bases/base/styles/default/ui/context-menu"
 
 export function ContextMenuDestructive() {
   return (
@@ -40,5 +40,5 @@ export function ContextMenuDestructive() {
         </ContextMenuGroup>
       </ContextMenuContent>
     </ContextMenu>
-  );
+  )
 }

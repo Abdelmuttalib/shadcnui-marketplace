@@ -1,8 +1,8 @@
-import path from "path";
-import { fileURLToPath } from "url";
-import { defineConfig } from "vitest/config";
+import path from "path"
+import { fileURLToPath } from "url"
+import { defineConfig } from "vitest/config"
 
-const rootDir = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.dirname(fileURLToPath(import.meta.url))
 
 export default defineConfig({
   esbuild: {
@@ -17,4 +17,4 @@ export default defineConfig({
     environment: "node",
     include: ["tests/**/*.test.{ts,tsx}"],
   },
-});
+})

@@ -1,6 +1,6 @@
-import { AppSidebar } from "@/registry/bases/base/shared/blocks/sidebar-09/components/app-sidebar";
+import { AppSidebar } from "@/registry/bases/base/shared/blocks/sidebar-09/components/app-sidebar"
 
-import { useDesignSystem } from "../../components/design-system-provider";
+import { useDesignSystem } from "../../components/design-system-provider"
 
 export default function Page() {
   const {
@@ -14,7 +14,7 @@ export default function Page() {
     BreadcrumbList,
     BreadcrumbPage,
     BreadcrumbSeparator,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <SidebarProvider
@@ -26,7 +26,7 @@ export default function Page() {
     >
       <AppSidebar />
       <SidebarInset>
-        <header className="bg-background sticky top-0 flex shrink-0 items-center gap-2 border-b p-4">
+        <header className="sticky top-0 flex shrink-0 items-center gap-2 border-b bg-background p-4">
           <SidebarTrigger className="-ml-1" />
           <Separator
             orientation="vertical"
@@ -48,11 +48,11 @@ export default function Page() {
           {Array.from({ length: 24 }).map((_, index) => (
             <div
               key={index}
-              className="bg-muted/50 aspect-video h-12 w-full rounded-lg"
+              className="aspect-video h-12 w-full rounded-lg bg-muted/50"
             />
           ))}
         </div>
       </SidebarInset>
     </SidebarProvider>
-  );
+  )
 }

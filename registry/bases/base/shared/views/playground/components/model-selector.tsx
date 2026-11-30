@@ -1,27 +1,26 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cn } from "cn";
-import { Check, ChevronsUpDown } from "lucide-react";
-import type { Popover as PopoverPrimitive } from "radix-ui";
+import * as React from "react"
+import { cn } from "cn"
+import { Check, ChevronsUpDown } from "lucide-react"
+import type { Popover as PopoverPrimitive } from "radix-ui"
 
-import { useMutationObserver } from "@/hooks/use-mutation-observer";
+import { useMutationObserver } from "@/hooks/use-mutation-observer"
+import { useDesignSystem } from "@/registry/bases/base/shared/components/design-system-provider"
 
-import { type Model, type ModelType } from "../data/models";
-
-import { useDesignSystem } from "@/registry/bases/base/shared/components/design-system-provider";
+import { type Model, type ModelType } from "../data/models"
 
 interface ModelSelectorProps extends React.ComponentProps<
   typeof PopoverPrimitive.Root
 > {
-  types: readonly ModelType[];
-  models: Model[];
+  types: readonly ModelType[]
+  models: Model[]
 }
 
 export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
-  const [open, setOpen] = React.useState(false);
-  const [selectedModel, setSelectedModel] = React.useState<Model>(models[0]);
-  const [peekedModel, setPeekedModel] = React.useState<Model>(models[0]);
+  const [open, setOpen] = React.useState(false)
+  const [selectedModel, setSelectedModel] = React.useState<Model>(models[0])
+  const [peekedModel, setPeekedModel] = React.useState<Model>(models[0])
 
   const {
     Button,
@@ -38,7 +37,7 @@ export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
     PopoverContent,
     PopoverTrigger,
     Label,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <div className="grid gap-3">
@@ -78,7 +77,7 @@ export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
             >
               <div className="grid gap-2">
                 <h4 className="leading-none font-medium">{peekedModel.name}</h4>
-                <div className="text-muted-foreground text-sm">
+                <div className="text-sm text-muted-foreground">
                   {peekedModel.description}
                 </div>
                 {peekedModel.strengths ? (
@@ -86,7 +85,7 @@ export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
                     <h5 className="text-sm leading-none font-medium">
                       Strengths
                     </h5>
-                    <ul className="text-muted-foreground text-sm">
+                    <ul className="text-sm text-muted-foreground">
                       {peekedModel.strengths}
                     </ul>
                   </div>
@@ -109,8 +108,8 @@ export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
                           isSelected={selectedModel?.id === model.id}
                           onPeek={(model) => setPeekedModel(model)}
                           onSelect={() => {
-                            setSelectedModel(model);
-                            setOpen(false);
+                            setSelectedModel(model)
+                            setOpen(false)
                           }}
                         />
                       ))}
@@ -122,18 +121,18 @@ export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
         </PopoverContent>
       </Popover>
     </div>
-  );
+  )
 }
 
 interface ModelItemProps {
-  model: Model;
-  isSelected: boolean;
-  onSelect: () => void;
-  onPeek: (model: Model) => void;
+  model: Model
+  isSelected: boolean
+  onSelect: () => void
+  onPeek: (model: Model) => void
 }
 
 function ModelItem({ model, isSelected, onSelect, onPeek }: ModelItemProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
+  const ref = React.useRef<HTMLDivElement>(null)
 
   useMutationObserver(ref, (mutations) => {
     mutations.forEach((mutation) => {
@@ -142,12 +141,12 @@ function ModelItem({ model, isSelected, onSelect, onPeek }: ModelItemProps) {
         mutation.attributeName === "aria-selected" &&
         ref.current?.getAttribute("aria-selected") === "true"
       ) {
-        onPeek(model);
+        onPeek(model)
       }
-    });
-  });
+    })
+  })
 
-  const { CommandItem } = useDesignSystem();
+  const { CommandItem } = useDesignSystem()
 
   return (
     <CommandItem
@@ -161,5 +160,5 @@ function ModelItem({ model, isSelected, onSelect, onPeek }: ModelItemProps) {
         className={cn("ml-auto", isSelected ? "opacity-100" : "opacity-0")}
       />
     </CommandItem>
-  );
+  )
 }

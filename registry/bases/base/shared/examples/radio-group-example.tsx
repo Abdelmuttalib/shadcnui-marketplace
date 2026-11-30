@@ -1,9 +1,9 @@
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function RadioGroupExample() {
   return (
@@ -15,11 +15,11 @@ export default function RadioGroupExample() {
       <RadioGroupDisabled />
       <RadioGroupInvalid />
     </ExampleWrapper>
-  );
+  )
 }
 
 function RadioGroupBasic() {
-  const { Field, FieldLabel, RadioGroup, RadioGroupItem } = useDesignSystem();
+  const { Field, FieldLabel, RadioGroup, RadioGroupItem } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -44,7 +44,7 @@ function RadioGroupBasic() {
         </Field>
       </RadioGroup>
     </Example>
-  );
+  )
 }
 
 function RadioGroupWithDescriptions() {
@@ -55,7 +55,7 @@ function RadioGroupWithDescriptions() {
     RadioGroupItem,
     FieldContent,
     FieldDescription,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Descriptions">
@@ -93,7 +93,7 @@ function RadioGroupWithDescriptions() {
         </FieldLabel>
       </RadioGroup>
     </Example>
-  );
+  )
 }
 
 function RadioGroupWithFieldSet() {
@@ -105,7 +105,7 @@ function RadioGroupWithFieldSet() {
     RadioGroup,
     RadioGroupItem,
     FieldDescription,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With FieldSet">
@@ -136,11 +136,11 @@ function RadioGroupWithFieldSet() {
         </RadioGroup>
       </FieldSet>
     </Example>
-  );
+  )
 }
 
 function RadioGroupGrid() {
-  const { Field, FieldLabel, RadioGroup, RadioGroupItem } = useDesignSystem();
+  const { Field, FieldLabel, RadioGroup, RadioGroupItem } = useDesignSystem()
 
   return (
     <Example title="Grid Layout">
@@ -171,11 +171,11 @@ function RadioGroupGrid() {
         </FieldLabel>
       </RadioGroup>
     </Example>
-  );
+  )
 }
 
 function RadioGroupDisabled() {
-  const { Field, FieldLabel, RadioGroup, RadioGroupItem } = useDesignSystem();
+  const { Field, FieldLabel, RadioGroup, RadioGroupItem } = useDesignSystem()
 
   return (
     <Example title="Disabled">
@@ -200,7 +200,7 @@ function RadioGroupDisabled() {
         </Field>
       </RadioGroup>
     </Example>
-  );
+  )
 }
 
 function RadioGroupInvalid() {
@@ -212,7 +212,7 @@ function RadioGroupInvalid() {
     RadioGroup,
     RadioGroupItem,
     FieldDescription,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Invalid">
@@ -243,5 +243,5 @@ function RadioGroupInvalid() {
         </RadioGroup>
       </FieldSet>
     </Example>
-  );
+  )
 }

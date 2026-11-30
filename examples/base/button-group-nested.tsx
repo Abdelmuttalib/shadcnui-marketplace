@@ -1,18 +1,18 @@
-import { AudioLinesIcon, PlusIcon } from "lucide-react";
+import { AudioLinesIcon, PlusIcon } from "lucide-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import { ButtonGroup } from "@/registry/bases/base/styles/default/ui/button-group";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { ButtonGroup } from "@/registry/bases/base/styles/default/ui/button-group"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/registry/bases/base/styles/default/ui/input-group";
+} from "@/registry/bases/base/styles/default/ui/input-group"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/bases/base/styles/default/ui/tooltip";
+} from "@/registry/bases/base/styles/default/ui/tooltip"
 
 export function ButtonGroupNested() {
   return (
@@ -34,5 +34,5 @@ export function ButtonGroupNested() {
         </InputGroup>
       </ButtonGroup>
     </ButtonGroup>
-  );
+  )
 }

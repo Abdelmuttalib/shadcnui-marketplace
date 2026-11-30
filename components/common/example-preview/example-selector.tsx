@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import { useStyleStore } from "@/hooks/use-style-store";
-
+import { cn } from "@/lib/utils"
+import { useStyleStore } from "@/hooks/use-style-store"
 import {
   Select,
   SelectContent,
@@ -10,8 +10,7 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { cn } from "@/lib/utils";
+} from "@/components/ui/select"
 
 const EXAMPLES = [
   "authentication",
@@ -52,10 +51,10 @@ const EXAMPLES = [
   "signup-03",
   "signup-04",
   "signup-05",
-] as const;
+] as const
 
 export function ExampleSelector() {
-  const { activeExample, setActiveExample } = useStyleStore();
+  const { activeExample, setActiveExample } = useStyleStore()
 
   return (
     <Select
@@ -80,11 +79,11 @@ export function ExampleSelector() {
         </SelectGroup>
       </SelectContent>
     </Select>
-  );
+  )
 }
 
 export function ExampleSelectorInline() {
-  const { activeExample, setActiveExample } = useStyleStore();
+  const { activeExample, setActiveExample } = useStyleStore()
 
   return (
     <Select
@@ -97,15 +96,15 @@ export function ExampleSelectorInline() {
         aria-label="Select example"
         className={cn(
           "group relative min-w-[112px] rounded-full px-4 data-[size=default]:h-10",
-          "border-border/60 border",
+          "border border-border/60",
           "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px",
-          "before:via-foreground/15 before:bg-linear-to-r before:from-transparent before:to-transparent",
+          "before:bg-linear-to-r before:from-transparent before:via-foreground/15 before:to-transparent",
           "bg-white/55 backdrop-blur-xl backdrop-saturate-150",
-          "text-foreground text-sm font-medium capitalize",
+          "text-sm font-medium text-foreground capitalize",
           "shadow-[0_2px_10px_rgba(0,0,0,0.035)]",
           "transition-all duration-200",
           "hover:border-white/90 hover:bg-white/80",
-          "focus:ring-primary/15 focus:ring-2 focus:ring-offset-0",
+          "focus:ring-2 focus:ring-primary/15 focus:ring-offset-0",
           "data-[state=open]:border-primary/20",
           "data-[state=open]:bg-white/80",
           "dark:border-white/[0.10]",
@@ -136,5 +135,5 @@ export function ExampleSelectorInline() {
         </SelectGroup>
       </SelectContent>
     </Select>
-  );
+  )
 }

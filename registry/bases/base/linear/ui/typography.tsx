@@ -1,6 +1,6 @@
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva, type VariantProps } from "class-variance-authority"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
 type FontSize =
   | "xs"
@@ -14,19 +14,20 @@ type FontSize =
   | "4xl"
   | "5xl"
   | "6xl"
-  | "7xl";
+  | "7xl"
 
-type FontWeight = "normal" | "medium" | "semibold" | "bold" | "extrabold";
+type FontWeight = "normal" | "medium" | "semibold" | "bold" | "extrabold"
 
 // extend type of props to include html attributes for the element
 interface TypographyProps
-  extends React.HTMLAttributes<HTMLElement>,
+  extends
+    React.HTMLAttributes<HTMLElement>,
     VariantProps<typeof typographyVariants> {
-  as?: React.ElementType;
-  variant?: `${FontSize}/${FontWeight}`;
+  as?: React.ElementType
+  variant?: `${FontSize}/${FontWeight}`
 }
 
-const typographyVariants = cva("font-normal  text-linear-foreground", {
+const typographyVariants = cva("font-normal text-linear-foreground", {
   variants: {
     variant: {
       // xs
@@ -44,18 +45,18 @@ const typographyVariants = cva("font-normal  text-linear-foreground", {
       "sm/extrabold": "text-xs font-extrabold sm:text-sm",
 
       // base
-      "base/normal": "text-sm font-normal sm:text-md",
-      "base/medium": "text-sm font-medium sm:text-md",
-      "base/semibold": "text-sm font-semibold sm:text-md",
-      "base/bold": "text-sm font-bold sm:text-md",
-      "base/extrabold": "text-sm font-extrabold sm:text-md",
+      "base/normal": "sm:text-md text-sm font-normal",
+      "base/medium": "sm:text-md text-sm font-medium",
+      "base/semibold": "sm:text-md text-sm font-semibold",
+      "base/bold": "sm:text-md text-sm font-bold",
+      "base/extrabold": "sm:text-md text-sm font-extrabold",
 
       // md
-      "md/normal": "text-sm font-normal md:text-md",
-      "md/medium": "text-sm font-medium md:text-md",
-      "md/semibold": "text-sm font-semibold md:text-md",
-      "md/bold": "text-sm font-bold md:text-md",
-      "md/extrabold": "text-sm font-extrabold md:text-md",
+      "md/normal": "md:text-md text-sm font-normal",
+      "md/medium": "md:text-md text-sm font-medium",
+      "md/semibold": "md:text-md text-sm font-semibold",
+      "md/bold": "md:text-md text-sm font-bold",
+      "md/extrabold": "md:text-md text-sm font-extrabold",
 
       // lg
       "lg/normal": "text-md font-normal md:text-lg",
@@ -117,7 +118,7 @@ const typographyVariants = cva("font-normal  text-linear-foreground", {
   defaultVariants: {
     variant: "md/normal",
   },
-});
+})
 
 function Typography({
   as = "p",
@@ -125,14 +126,14 @@ function Typography({
   className,
   ...props
 }: TypographyProps) {
-  const Comp = as;
+  const Comp = as
 
   return (
     <Comp
       className={cn("text-balance", typographyVariants({ variant }), className)}
       {...props}
     />
-  );
+  )
 }
 
-export { Typography, type TypographyProps, typographyVariants };
+export { Typography, type TypographyProps, typographyVariants }

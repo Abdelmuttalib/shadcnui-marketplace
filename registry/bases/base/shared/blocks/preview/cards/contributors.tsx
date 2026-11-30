@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 // GitHub usernames displayed as contributor avatars.
 const usernames = [
@@ -20,7 +20,7 @@ const usernames = [
   "vue",
   "angular",
   "solid",
-];
+]
 
 export function Contributors() {
   const {
@@ -34,7 +34,7 @@ export function Contributors() {
     Avatar,
     AvatarFallback,
     AvatarImage,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card className="max-w-sm">
@@ -62,5 +62,5 @@ export function Contributors() {
         </a>
       </CardFooter>
     </Card>
-  );
+  )
 }

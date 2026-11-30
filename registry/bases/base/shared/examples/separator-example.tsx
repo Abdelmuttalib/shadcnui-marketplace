@@ -1,8 +1,9 @@
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function SeparatorExample() {
   return (
@@ -12,11 +13,11 @@ export default function SeparatorExample() {
       <SeparatorVerticalMenu />
       <SeparatorInList />
     </ExampleWrapper>
-  );
+  )
 }
 
 function SeparatorHorizontal() {
-  const { Separator } = useDesignSystem();
+  const { Separator } = useDesignSystem()
 
   return (
     <Example title="Horizontal">
@@ -34,11 +35,11 @@ function SeparatorHorizontal() {
         </div>
       </div>
     </Example>
-  );
+  )
 }
 
 function SeparatorVertical() {
-  const { Separator } = useDesignSystem();
+  const { Separator } = useDesignSystem()
 
   return (
     <Example title="Vertical">
@@ -50,40 +51,40 @@ function SeparatorVertical() {
         <div>Source</div>
       </div>
     </Example>
-  );
+  )
 }
 
 function SeparatorVerticalMenu() {
-  const { Separator } = useDesignSystem();
+  const { Separator } = useDesignSystem()
 
   return (
     <Example title="Vertical Menu">
       <div className="style-lyra:text-xs/relaxed flex items-center gap-2 text-sm md:gap-4">
         <div className="flex flex-col gap-1">
           <span className="font-medium">Settings</span>
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-muted-foreground">
             Manage preferences
           </span>
         </div>
         <Separator orientation="vertical" />
         <div className="flex flex-col gap-1">
           <span className="font-medium">Account</span>
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-muted-foreground">
             Profile & security
           </span>
         </div>
         <Separator orientation="vertical" />
         <div className="flex flex-col gap-1">
           <span className="font-medium">Help</span>
-          <span className="text-muted-foreground text-xs">Support & docs</span>
+          <span className="text-xs text-muted-foreground">Support & docs</span>
         </div>
       </div>
     </Example>
-  );
+  )
 }
 
 function SeparatorInList() {
-  const { Separator } = useDesignSystem();
+  const { Separator } = useDesignSystem()
 
   return (
     <Example title="In List">
@@ -104,5 +105,5 @@ function SeparatorInList() {
         </dl>
       </div>
     </Example>
-  );
+  )
 }

@@ -1,19 +1,19 @@
 import type {
   ExampleName,
   ExampleStyle,
-} from "@/registry/bases/base/shared/example-renderer";
+} from "@/registry/bases/base/shared/example-renderer"
 
 export interface ExamplePreviewProps {
-  style?: ExampleStyle;
-  name?: ExampleName;
+  style?: ExampleStyle
+  name?: ExampleName
 
-  className?: string;
+  className?: string
 
-  showToolbar?: boolean;
+  showToolbar?: boolean
 
-  aspectRatio?: string;
+  aspectRatio?: string
 
-  onLoad?: () => void;
+  onLoad?: () => void
 
-  rounded?: boolean;
+  rounded?: boolean
 }

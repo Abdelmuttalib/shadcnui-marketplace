@@ -1,7 +1,7 @@
 import {
   Marker,
   MarkerContent,
-} from "@/registry/bases/base/styles/default/ui/marker";
+} from "@/registry/bases/base/styles/default/ui/marker"
 
 export function MarkerShimmerDemo() {
   return (
@@ -13,5 +13,5 @@ export function MarkerShimmerDemo() {
         <MarkerContent className="shimmer">Reading 4 files</MarkerContent>
       </Marker>
     </div>
-  );
+  )
 }

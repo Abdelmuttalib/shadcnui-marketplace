@@ -1,7 +1,8 @@
-"use client";
+"use client"
 
-import { Icons } from "@/components/icons";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { Icons } from "@/components/icons"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function DemoCreateAccount() {
   const {
@@ -16,7 +17,7 @@ export function DemoCreateAccount() {
 
     Input,
     Label,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -39,10 +40,10 @@ export function DemoCreateAccount() {
         </div>
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
-            <span className="border-t-border w-full border-t" />
+            <span className="w-full border-t border-t-border" />
           </div>
           <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-background text-muted-foreground px-2">
+            <span className="bg-background px-2 text-muted-foreground">
               Or continue with
             </span>
           </div>
@@ -60,5 +61,5 @@ export function DemoCreateAccount() {
         <Button className="w-full">Create account</Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

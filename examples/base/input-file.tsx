@@ -2,8 +2,8 @@ import {
   Field,
   FieldDescription,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 
 export function InputFile() {
   return (
@@ -12,5 +12,5 @@ export function InputFile() {
       <Input id="picture" type="file" />
       <FieldDescription>Select a picture to upload.</FieldDescription>
     </Field>
-  );
+  )
 }

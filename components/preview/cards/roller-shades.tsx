@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
   Card,
@@ -9,18 +9,18 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
-import { Slider } from "@/registry/bases/base/styles/default/ui/slider";
+} from "@/registry/bases/base/styles/default/ui/card"
+import { Slider } from "@/registry/bases/base/styles/default/ui/slider"
 import {
   ToggleGroup,
   ToggleGroupItem,
-} from "@/registry/bases/base/styles/default/ui/toggle-group";
+} from "@/registry/bases/base/styles/default/ui/toggle-group"
 
 export function RollerShades() {
-  const [position, setPosition] = React.useState([50]);
+  const [position, setPosition] = React.useState([50])
 
   const preset =
-    position[0] <= 10 ? "open" : position[0] >= 90 ? "closed" : "half";
+    position[0] <= 10 ? "open" : position[0] >= 90 ? "closed" : "half"
 
   return (
     <Card>
@@ -29,14 +29,14 @@ export function RollerShades() {
         <CardDescription>Roller Shades</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        <div className="bg-muted flex h-32 flex-col overflow-hidden rounded-lg border">
+        <div className="flex h-32 flex-col overflow-hidden rounded-lg border bg-muted">
           <div
             className="bg-muted-foreground transition-all duration-300"
             style={{ height: `${position[0]}%` }}
           />
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+          <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
             Open
           </span>
           <Slider
@@ -47,7 +47,7 @@ export function RollerShades() {
             max={100}
             className="flex-1"
           />
-          <span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+          <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
             Close
           </span>
         </div>
@@ -56,10 +56,10 @@ export function RollerShades() {
         <ToggleGroup
           value={[preset]}
           onValueChange={(value) => {
-            const v = value[0];
-            if (v === "open") setPosition([0]);
-            if (v === "half") setPosition([50]);
-            if (v === "closed") setPosition([100]);
+            const v = value[0]
+            if (v === "open") setPosition([0])
+            if (v === "half") setPosition([50])
+            if (v === "closed") setPosition([100])
           }}
           variant="outline"
           spacing={1}
@@ -77,5 +77,5 @@ export function RollerShades() {
         </ToggleGroup>
       </CardFooter>
     </Card>
-  );
+  )
 }

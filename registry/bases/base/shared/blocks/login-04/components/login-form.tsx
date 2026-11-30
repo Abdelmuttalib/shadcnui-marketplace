@@ -1,6 +1,6 @@
-import { cn } from "cn";
+import { cn } from "cn"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function LoginForm({
   className,
@@ -16,7 +16,7 @@ export function LoginForm({
     Input,
     Card,
     CardContent,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
@@ -26,7 +26,7 @@ export function LoginForm({
             <FieldGroup>
               <div className="flex flex-col items-center gap-2 text-center">
                 <h1 className="text-2xl font-bold">Welcome back</h1>
-                <p className="text-muted-foreground text-balance">
+                <p className="text-balance text-muted-foreground">
                   Login to your Acme Inc account
                 </p>
               </div>
@@ -91,7 +91,7 @@ export function LoginForm({
               </FieldDescription>
             </FieldGroup>
           </form>
-          <div className="bg-muted relative hidden md:block">
+          <div className="relative hidden bg-muted md:block">
             <img
               src="/placeholder.svg"
               alt="Image"
@@ -105,5 +105,5 @@ export function LoginForm({
         and <a href="#">Privacy Policy</a>.
       </FieldDescription>
     </div>
-  );
+  )
 }

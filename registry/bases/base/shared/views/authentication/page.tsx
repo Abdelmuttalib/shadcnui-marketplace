@@ -1,17 +1,17 @@
-import { type Metadata } from "next";
-import Link from "next/link";
-import { cn } from "cn";
+import { type Metadata } from "next"
+import Link from "next/link"
+import { cn } from "cn"
 
-import { UserAuthForm } from "./components/user-auth-form";
-import { useDesignSystem } from "../../components/design-system-provider";
+import { useDesignSystem } from "../../components/design-system-provider"
+import { UserAuthForm } from "./components/user-auth-form"
 
 export const metadata: Metadata = {
   title: "Authentication",
   description: "Authentication forms built using the components.",
-};
+}
 
 export default function AuthenticationPage() {
-  const { buttonVariants, FieldDescription } = useDesignSystem();
+  const { buttonVariants, FieldDescription } = useDesignSystem()
   return (
     <>
       <div className="relative container grid flex-1 shrink-0 items-center justify-center lg:max-w-none lg:grid-cols-2 lg:px-0">
@@ -24,8 +24,8 @@ export default function AuthenticationPage() {
         >
           Login
         </Link>
-        <div className="text-primary relative hidden h-full flex-col p-10 lg:flex dark:border-r">
-          <div className="bg-primary/5 absolute inset-0" />
+        <div className="relative hidden h-full flex-col p-10 text-primary lg:flex dark:border-r">
+          <div className="absolute inset-0 bg-primary/5" />
           <div className="relative z-20 flex items-center text-lg font-medium">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -55,7 +55,7 @@ export default function AuthenticationPage() {
               <h1 className="text-2xl font-semibold tracking-tight">
                 Create an account
               </h1>
-              <p className="text-muted-foreground text-sm">
+              <p className="text-sm text-muted-foreground">
                 Enter your email below to create your account
               </p>
             </div>
@@ -69,5 +69,5 @@ export default function AuthenticationPage() {
         </div>
       </div>
     </>
-  );
+  )
 }

@@ -1,4 +1,4 @@
-"use client";
+"use client"
 
 import {
   ChevronDown,
@@ -8,8 +8,8 @@ import {
   PieChart,
   Plus,
   Send,
-} from "lucide-react";
-import { toast, Toaster } from "sonner";
+} from "lucide-react"
+import { toast, Toaster } from "sonner"
 
 import {
   Sidebar,
@@ -22,7 +22,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
-} from "@/registry/bases/base/linear/ui/sidebar";
+} from "@/registry/bases/base/linear/ui/sidebar"
 
 export default function AppSidebar() {
   return (
@@ -75,5 +75,5 @@ export default function AppSidebar() {
         </SidebarContent>
       </Sidebar>
     </SidebarProvider>
-  );
+  )
 }

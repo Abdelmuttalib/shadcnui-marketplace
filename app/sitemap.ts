@@ -1,14 +1,14 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next"
 
-import { blocksRegistry } from "@/config/blocks-registry";
+import { blocksRegistry } from "@/config/blocks-registry"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const BASE_URL = "https://shadcn-ui-marketplace.com";
+  const BASE_URL = "https://shadcn-ui-marketplace.com"
 
   const routes = Object.keys(blocksRegistry).map((slug) => ({
     url: `${BASE_URL}/blocks/${slug}`,
     lastModified: new Date(),
-  }));
+  }))
 
   return [
     {
@@ -20,5 +20,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
     },
     ...routes,
-  ];
+  ]
 }

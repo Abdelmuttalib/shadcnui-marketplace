@@ -4,8 +4,8 @@ import {
   FieldGroup,
   FieldLabel,
   FieldSet,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Textarea } from "@/registry/bases/base/styles/default/ui/textarea";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Textarea } from "@/registry/bases/base/styles/default/ui/textarea"
 
 export default function FieldTextarea() {
   return (
@@ -24,5 +24,5 @@ export default function FieldTextarea() {
         </Field>
       </FieldGroup>
     </FieldSet>
-  );
+  )
 }

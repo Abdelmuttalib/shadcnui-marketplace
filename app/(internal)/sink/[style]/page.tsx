@@ -1,25 +1,26 @@
-import { notFound } from "next/navigation";
+import { notFound } from "next/navigation"
 
-import { isSinkStyle, sinkPageRegistry } from "../lib/style-registry";
-import { ScrollRestoration } from "@/components/scroll-restoration";
-import { getStyleFontClassname } from "@/registry/styles-components";
+import { ScrollRestoration } from "@/components/scroll-restoration"
+import { getStyleFontClassname } from "@/registry/styles-components"
+
+import { isSinkStyle, sinkPageRegistry } from "../lib/style-registry"
 
 type SinkStylePageProps = {
   params: Promise<{
-    style: string;
-  }>;
-};
+    style: string
+  }>
+}
 
 export default async function SinkStylePage({ params }: SinkStylePageProps) {
-  const { style } = await params;
+  const { style } = await params
 
   if (!isSinkStyle(style)) {
-    notFound();
+    notFound()
   }
 
-  const SinkPage = sinkPageRegistry[style].current;
+  const SinkPage = sinkPageRegistry[style].current
 
-  const styleFont = getStyleFontClassname(style);
+  const styleFont = getStyleFontClassname(style)
 
   return (
     <div className={styleFont}>
@@ -27,5 +28,5 @@ export default async function SinkStylePage({ params }: SinkStylePageProps) {
 
       <SinkPage />
     </div>
-  );
+  )
 }

@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import Image from "next/image";
-import * as React from "react";
+import * as React from "react"
+import Image from "next/image"
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 
 const socials = [
   {
@@ -50,7 +50,7 @@ const socials = [
     ),
     value: "@johndoe997",
   },
-];
+]
 
 const navLinks = [
   {
@@ -69,7 +69,7 @@ const navLinks = [
     label: "Articles",
     href: "#",
   },
-];
+]
 
 const skillsData = [
   {
@@ -380,7 +380,7 @@ const skillsData = [
       },
     ],
   },
-];
+]
 
 const testimonialsData = [
   {
@@ -397,7 +397,7 @@ const testimonialsData = [
     avatar:
       "https://images.unsplash.com/photo-1671726203390-cdc4354ee2eb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=2&w=320&h=320&q=80",
   },
-];
+]
 
 export default function Portfolio1() {
   return (
@@ -426,7 +426,7 @@ export default function Portfolio1() {
                 <a
                   key={link.label}
                   className={cn(
-                    "border-s-2 border-transparent px-4 py-0.5 text-muted-foreground hover:text-foreground focus:outline-none sm:border-b-2 sm:border-s-0 sm:px-1 sm:py-3",
+                    "border-s-2 border-transparent px-4 py-0.5 text-muted-foreground hover:text-foreground focus:outline-none sm:border-s-0 sm:border-b-2 sm:px-1 sm:py-3",
                     {
                       "border-foreground font-medium text-foreground":
                         idx === 0,
@@ -507,7 +507,7 @@ export default function Portfolio1() {
                   src="https://images.unsplash.com/photo-1656618724305-a4257e46e847?q=80&amp;w=320&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                   alt="Project"
                 />
-                <div className="absolute bottom-1 end-1 opacity-0 transition group-hover:opacity-100">
+                <div className="absolute end-1 bottom-1 opacity-0 transition group-hover:opacity-100">
                   <div className="flex items-center gap-x-1 rounded-lg border bg-white px-2 py-1 text-gray-800 dark:bg-neutral-900 dark:text-neutral-200">
                     <svg
                       className="size-3 shrink-0"
@@ -538,7 +538,7 @@ export default function Portfolio1() {
                   src="https://images.unsplash.com/photo-1616427592793-67b858804534?q=80&amp;w=320&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                   alt="Project"
                 />
-                <div className="absolute bottom-1 end-1 opacity-0 transition group-hover:opacity-100">
+                <div className="absolute end-1 bottom-1 opacity-0 transition group-hover:opacity-100">
                   <div className="flex items-center gap-x-1 rounded-lg border bg-white px-2 py-1 text-gray-800 dark:bg-neutral-900 dark:text-neutral-200">
                     <svg
                       className="size-3 shrink-0"
@@ -569,7 +569,7 @@ export default function Portfolio1() {
                   src="https://images.unsplash.com/photo-1516131206008-dd041a9764fd?q=80&amp;w=320&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                   alt="Project"
                 />
-                <div className="absolute bottom-1 end-1 opacity-0 transition group-hover:opacity-100">
+                <div className="absolute end-1 bottom-1 opacity-0 transition group-hover:opacity-100">
                   <div className="flex items-center gap-x-1 rounded-lg border bg-white px-2 py-1 text-gray-800 dark:bg-neutral-900 dark:text-neutral-200">
                     <svg
                       className="size-3 shrink-0"
@@ -600,7 +600,7 @@ export default function Portfolio1() {
                   src="https://images.unsplash.com/photo-1707760696486-2a2cd7e0b6a6?q=80&amp;w=320&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                   alt="Project"
                 />
-                <div className="absolute bottom-1 end-1 opacity-0 transition group-hover:opacity-100">
+                <div className="absolute end-1 bottom-1 opacity-0 transition group-hover:opacity-100">
                   <div className="flex items-center gap-x-1 rounded-lg border bg-white px-2 py-1 text-gray-800 dark:bg-neutral-900 dark:text-neutral-200">
                     <svg
                       className="size-3 shrink-0"
@@ -631,7 +631,7 @@ export default function Portfolio1() {
                   src="https://images.unsplash.com/photo-1585159812596-fac104f2f069?q=80&amp;w=320&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                   alt="Project"
                 />
-                <div className="absolute bottom-1 end-1 opacity-0 transition group-hover:opacity-100">
+                <div className="absolute end-1 bottom-1 opacity-0 transition group-hover:opacity-100">
                   <div className="flex items-center gap-x-1 rounded-lg border bg-white px-2 py-1 text-gray-800 dark:bg-neutral-900 dark:text-neutral-200">
                     <svg
                       className="size-3 shrink-0"
@@ -662,7 +662,7 @@ export default function Portfolio1() {
                   src="https://images.unsplash.com/photo-1654131300276-db70adf4f85d?q=80&amp;w=320&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                   alt="Project"
                 />
-                <div className="absolute bottom-1 end-1 opacity-0 transition group-hover:opacity-100">
+                <div className="absolute end-1 bottom-1 opacity-0 transition group-hover:opacity-100">
                   <div className="flex items-center gap-x-1 rounded-lg border bg-white px-2 py-1 text-gray-800 dark:bg-neutral-900 dark:text-neutral-200">
                     <svg
                       className="size-3 shrink-0"
@@ -689,7 +689,7 @@ export default function Portfolio1() {
           <div className="mt-10 sm:mt-14">
             <h2 className="mb-3 font-medium text-foreground">Testimonials</h2>
 
-            <div className="grid grid-cols-1 gap-x-3 divide-y divide-gray-200 border-y dark:divide-neutral-700 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            <div className="grid grid-cols-1 gap-x-3 divide-y divide-gray-200 border-y sm:grid-cols-2 sm:divide-x sm:divide-y-0 dark:divide-neutral-700">
               {/* sm:-ms-4  */}
               {testimonialsData.map((testimonial, idx) => (
                 <div
@@ -766,7 +766,7 @@ export default function Portfolio1() {
 
             <div>
               <div className="group relative flex gap-x-5">
-                <div className="relative after:absolute after:bottom-2 after:start-3 after:top-8 after:w-px after:-translate-x-[0.5px] after:bg-gray-200 group-last:after:hidden dark:after:bg-neutral-700">
+                <div className="relative after:absolute after:start-3 after:top-8 after:bottom-2 after:w-px after:-translate-x-[0.5px] after:bg-gray-200 group-last:after:hidden dark:after:bg-neutral-700">
                   <div className="relative z-10 flex size-6 items-center justify-center">
                     <svg
                       className="size-6 shrink-0 text-muted-foreground"
@@ -828,7 +828,7 @@ export default function Portfolio1() {
               </div>
 
               <div className="group relative flex gap-x-5">
-                <div className="relative after:absolute after:bottom-2 after:start-3 after:top-8 after:w-px after:-translate-x-[0.5px] after:bg-gray-200 group-last:after:hidden dark:after:bg-neutral-700">
+                <div className="relative after:absolute after:start-3 after:top-8 after:bottom-2 after:w-px after:-translate-x-[0.5px] after:bg-gray-200 group-last:after:hidden dark:after:bg-neutral-700">
                   <div className="relative z-10 flex size-6 items-center justify-center">
                     <svg
                       className="size-6 shrink-0 text-muted-foreground"
@@ -910,7 +910,7 @@ export default function Portfolio1() {
               </div>
 
               <div className="group relative flex gap-x-5">
-                <div className="relative after:absolute after:bottom-2 after:start-3 after:top-8 after:w-px after:-translate-x-[0.5px] after:bg-gray-200 group-last:after:hidden dark:after:bg-neutral-700">
+                <div className="relative after:absolute after:start-3 after:top-8 after:bottom-2 after:w-px after:-translate-x-[0.5px] after:bg-gray-200 group-last:after:hidden dark:after:bg-neutral-700">
                   <div className="relative z-10 flex size-6 items-center justify-center">
                     <svg
                       className="size-6 shrink-0 text-muted-foreground"
@@ -966,7 +966,7 @@ export default function Portfolio1() {
               </div>
 
               <div className="group relative flex gap-x-5">
-                <div className="relative after:absolute after:bottom-2 after:start-3 after:top-8 after:w-px after:-translate-x-[0.5px] after:bg-gray-200 group-last:after:hidden dark:after:bg-neutral-700">
+                <div className="relative after:absolute after:start-3 after:top-8 after:bottom-2 after:w-px after:-translate-x-[0.5px] after:bg-gray-200 group-last:after:hidden dark:after:bg-neutral-700">
                   <div className="relative z-10 flex size-6 items-center justify-center">
                     <svg
                       className="size-6 shrink-0 text-foreground"
@@ -1275,7 +1275,7 @@ export default function Portfolio1() {
                     type="text"
                     id="hero-input"
                     name="hero-input"
-                    className="py-2 pe-3 ps-9"
+                    className="py-2 ps-9 pe-3"
                     placeholder="Enter your email"
                   />
                 </div>
@@ -1357,5 +1357,5 @@ export default function Portfolio1() {
         </div>
       </footer>
     </div>
-  );
+  )
 }

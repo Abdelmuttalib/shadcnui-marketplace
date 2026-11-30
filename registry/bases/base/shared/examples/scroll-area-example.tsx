@@ -1,16 +1,16 @@
-import Image from "next/image";
-import * as React from "react";
+import * as React from "react"
+import Image from "next/image"
 
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 const tags = Array.from({ length: 50 }).map(
   (_, i, a) => `v1.2.0-beta.${a.length - i}`
-);
+)
 
 const works = [
   {
@@ -25,7 +25,7 @@ const works = [
     artist: "Vladimir Malyav",
     art: "https://images.unsplash.com/photo-1494337480532-3725c85fd2ab?auto=format&fit=crop&w=300&q=80",
   },
-] as const;
+] as const
 
 export default function ScrollAreaExample() {
   return (
@@ -33,11 +33,11 @@ export default function ScrollAreaExample() {
       <ScrollAreaVertical />
       <ScrollAreaHorizontal />
     </ExampleWrapper>
-  );
+  )
 }
 
 function ScrollAreaVertical() {
-  const { ScrollArea, ScrollBar, Separator } = useDesignSystem();
+  const { ScrollArea, ScrollBar, Separator } = useDesignSystem()
 
   return (
     <Example title="Vertical">
@@ -53,11 +53,11 @@ function ScrollAreaVertical() {
         </div>
       </ScrollArea>
     </Example>
-  );
+  )
 }
 
 function ScrollAreaHorizontal() {
-  const { ScrollArea, ScrollBar } = useDesignSystem();
+  const { ScrollArea, ScrollBar } = useDesignSystem()
 
   return (
     <Example title="Horizontal">
@@ -74,9 +74,9 @@ function ScrollAreaHorizontal() {
                   height={400}
                 />
               </div>
-              <figcaption className="text-muted-foreground pt-2 text-xs">
+              <figcaption className="pt-2 text-xs text-muted-foreground">
                 Photo by{" "}
-                <span className="text-foreground font-semibold">
+                <span className="font-semibold text-foreground">
                   {artwork.artist}
                 </span>
               </figcaption>
@@ -86,5 +86,5 @@ function ScrollAreaHorizontal() {
         <ScrollBar orientation="horizontal" />
       </ScrollArea>
     </Example>
-  );
+  )
 }

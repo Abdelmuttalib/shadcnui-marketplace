@@ -1,4 +1,4 @@
-import { Slider } from "@/registry/bases/base/styles/default/ui/slider";
+import { Slider } from "@/registry/bases/base/styles/default/ui/slider"
 
 export function SliderRange() {
   return (
@@ -8,5 +8,5 @@ export function SliderRange() {
       step={5}
       className="mx-auto w-full max-w-xs"
     />
-  );
+  )
 }

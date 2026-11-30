@@ -1,7 +1,7 @@
 import {
   ToggleGroup,
   ToggleGroupItem,
-} from "@/registry/bases/base/styles/default/ui/toggle-group";
+} from "@/registry/bases/base/styles/default/ui/toggle-group"
 
 export function ToggleGroupOutline() {
   return (
@@ -13,5 +13,5 @@ export function ToggleGroupOutline() {
         Missed
       </ToggleGroupItem>
     </ToggleGroup>
-  );
+  )
 }

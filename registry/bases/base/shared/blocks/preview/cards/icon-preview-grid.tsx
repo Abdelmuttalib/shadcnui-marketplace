@@ -1,10 +1,10 @@
-"use client";
+"use client"
 
-import { type IconLibraryName } from "shadcn/icons";
+import { type IconLibraryName } from "shadcn/icons"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const PREVIEW_ICONS = [
   {
@@ -119,10 +119,10 @@ const PREVIEW_ICONS = [
     phosphor: "GearIcon",
     remixicon: "RiSettingsLine",
   },
-] satisfies Record<IconLibraryName, string>[];
+] satisfies Record<IconLibraryName, string>[]
 
 export function IconPreviewGrid() {
-  const { Card, CardContent } = useDesignSystem();
+  const { Card, CardContent } = useDesignSystem()
 
   return (
     <Card>
@@ -131,7 +131,7 @@ export function IconPreviewGrid() {
           {PREVIEW_ICONS.map((icon, index) => (
             <div
               key={index}
-              className="ring-border style-sera:rounded-none flex size-8 items-center justify-center rounded-md ring *:[svg]:size-4"
+              className="style-sera:rounded-none flex size-8 items-center justify-center rounded-md ring ring-border *:[svg]:size-4"
             >
               <IconPlaceholder
                 lucide={icon.lucide}
@@ -145,5 +145,5 @@ export function IconPreviewGrid() {
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }

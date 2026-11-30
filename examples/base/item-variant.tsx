@@ -1,4 +1,4 @@
-import { InboxIcon } from "lucide-react";
+import { InboxIcon } from "lucide-react"
 
 import {
   Item,
@@ -6,7 +6,7 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
-} from "@/registry/bases/base/styles/default/ui/item";
+} from "@/registry/bases/base/styles/default/ui/item"
 
 export function ItemVariant() {
   return (
@@ -45,5 +45,5 @@ export function ItemVariant() {
         </ItemContent>
       </Item>
     </div>
-  );
+  )
 }

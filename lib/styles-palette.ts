@@ -1,12 +1,13 @@
-import { getStyleByName } from "@/lib/services/presets";
+import { getStyleByName } from "@/lib/services/presets"
+import { ThemeMode } from "@/lib/themes"
+
 import {
   RegistryThemeColors,
   RegistryThemeName,
   registryThemes as themes,
-} from "../registry/registry-themes";
-import { ThemeMode } from "@/lib/themes";
-import { StyleName } from "../registry/styles";
-import { getStyleVariablesPrefix } from "../registry/styles-components";
+} from "../registry/registry-themes"
+import { StyleName } from "../registry/styles"
+import { getStyleVariablesPrefix } from "../registry/styles-components"
 
 /**
  * Converts a theme into CSS custom properties for a specific style.
@@ -32,31 +33,31 @@ export function getStylePaletteVariables({
   themeMode,
   radius,
 }: {
-  style: StyleName;
-  theme: RegistryThemeName;
-  themeMode: ThemeMode;
-  radius: string;
+  style: StyleName
+  theme: RegistryThemeName
+  themeMode: ThemeMode
+  radius: string
 }): Partial<RegistryThemeColors> {
-  const paletteDefinition = themes[theme];
+  const paletteDefinition = themes[theme]
 
   if (!paletteDefinition) {
-    return {};
+    return {}
   }
 
-  const themePalette = paletteDefinition[themeMode];
+  const themePalette = paletteDefinition[themeMode]
 
   if (!themePalette) {
-    return {};
+    return {}
   }
 
-  const prefix = getStyleVariablesPrefix(style);
+  const prefix = getStyleVariablesPrefix(style)
 
   return Object.fromEntries(
     Object.entries(themePalette).map(([key, value]) => [
       `--${prefix}-${key}`,
       `oklch(${value})`,
     ])
-  );
+  )
 }
 
 // export function getStyleThemeCss({
@@ -99,20 +100,20 @@ export function getStyleThemeCss({
   theme,
   selector,
 }: {
-  style: StyleName;
-  theme: RegistryThemeName;
-  selector: string;
+  style: StyleName
+  theme: RegistryThemeName
+  selector: string
 }) {
-  const themeDefinition = themes[theme];
+  const themeDefinition = themes[theme]
 
-  if (!themeDefinition) return "";
+  if (!themeDefinition) return ""
 
-  const prefix = getStyleVariablesPrefix(style);
+  const prefix = getStyleVariablesPrefix(style)
 
   function buildDeclarations(variables: Record<string, string>) {
     return Object.entries(variables)
       .map(([key, value]) => `--${prefix}-${key}: oklch(${value});`)
-      .join("\n");
+      .join("\n")
   }
 
   return `
@@ -124,13 +125,13 @@ export function getStyleThemeCss({
     ${selector}.dark {
       ${buildDeclarations(themeDefinition.dark)}
     }
-  `;
+  `
 }
 
 export function getDefaultStyleTheme(styleName: StyleName) {
-  const style = getStyleByName(styleName);
+  const style = getStyleByName(styleName)
 
-  if (!style) return null;
+  if (!style) return null
 
-  return style?.defaultPalette;
+  return style?.defaultPalette
 }

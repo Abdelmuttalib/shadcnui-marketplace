@@ -1,26 +1,20 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 import {
+  ColorPickerIcon,
   Copy01Icon,
   Globe02Icon,
   HandPointingRight04Icon,
   Tick02Icon,
-  ColorPickerIcon,
-} from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { cn } from "cn";
+} from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { cn } from "cn"
+import { CheckIcon } from "lucide-react"
 
-import { useConfig } from "@/hooks/use-config-command";
-import { copyToClipboardWithMeta } from "@/components/copy-button";
-import {
-  BASES,
-  buildThemeForPreset,
-  DEFAULT_CONFIG,
-  type BaseName,
-  type DesignSystemConfig,
-} from "@/registry/config";
-import { Button } from "@/components/ui/button";
+import { useConfig } from "@/hooks/use-config-command"
+import { useInstallCommand } from "@/hooks/use-install-command"
+import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -28,7 +22,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
+} from "@/components/ui/dialog"
 import {
   Field,
   FieldContent,
@@ -39,12 +33,23 @@ import {
   FieldSeparator,
   FieldSet,
   FieldTitle,
-} from "@/components/ui/field";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Switch } from "@/components/ui/switch";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { usePresetCode } from "../hooks/use-design-system";
+} from "@/components/ui/field"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Switch } from "@/components/ui/switch"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { CodeBlockCommand } from "@/components/common/code-block-command"
+import { copyToClipboardWithMeta } from "@/components/copy-button"
+import {
+  BASES,
+  buildThemeForPreset,
+  DEFAULT_CONFIG,
+  type BaseName,
+  type DesignSystemConfig,
+} from "@/registry/config"
+
+import { useDesignSystemSearchParams } from "../../customize/lib/search-params"
+import { usePresetCode } from "../hooks/use-design-system"
 // import {
 //   useDesignSystemSearchParams,
 //   type DesignSystemSearchParams,
@@ -54,50 +59,46 @@ import {
   getTemplateValue,
   NO_MONOREPO_FRAMEWORKS,
   TEMPLATES,
-} from "../lib/templates";
-import { useDesignSystemSearchParams } from "../../customize/lib/search-params";
-import { CheckIcon } from "lucide-react";
-import { CodeBlockCommand } from "@/components/common/code-block-command";
-import { useInstallCommand } from "@/hooks/use-install-command";
+} from "../lib/templates"
 
 const TURBOREPO_LOGO =
-  '<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Turborepo</title><path d="M11.9906 4.1957c-4.2998 0-7.7981 3.501-7.7981 7.8043s3.4983 7.8043 7.7981 7.8043c4.2999 0 7.7982-3.501 7.7982-7.8043s-3.4983-7.8043-7.7982-7.8043m0 11.843c-2.229 0-4.0356-1.8079-4.0356-4.0387s1.8065-4.0387 4.0356-4.0387S16.0262 9.7692 16.0262 12s-1.8065 4.0388-4.0356 4.0388m.6534-13.1249V0C18.9726.3386 24 5.5822 24 12s-5.0274 11.66-11.356 12v-2.9139c4.7167-.3372 8.4516-4.2814 8.4516-9.0861s-3.735-8.749-8.4516-9.0861M5.113 17.9586c-1.2502-1.4446-2.0562-3.2845-2.2-5.3046H0c.151 2.8266 1.2808 5.3917 3.051 7.3668l2.0606-2.0622zM11.3372 24v-2.9139c-2.02-.1439-3.8584-.949-5.3019-2.2018l-2.0606 2.0623c1.975 1.773 4.538 2.9022 7.361 3.0534z"/></svg>';
-const ORIGIN = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:4000";
-const IS_LOCAL_DEV = ORIGIN.includes("localhost");
-const SHADCN_VERSION = process.env.NEXT_PUBLIC_RC ? "@rc" : "@latest";
-const PACKAGE_MANAGERS = ["pnpm", "npm", "yarn", "bun"] as const;
-type PackageManager = (typeof PACKAGE_MANAGERS)[number];
+  '<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Turborepo</title><path d="M11.9906 4.1957c-4.2998 0-7.7981 3.501-7.7981 7.8043s3.4983 7.8043 7.7981 7.8043c4.2999 0 7.7982-3.501 7.7982-7.8043s-3.4983-7.8043-7.7982-7.8043m0 11.843c-2.229 0-4.0356-1.8079-4.0356-4.0387s1.8065-4.0387 4.0356-4.0387S16.0262 9.7692 16.0262 12s-1.8065 4.0388-4.0356 4.0388m.6534-13.1249V0C18.9726.3386 24 5.5822 24 12s-5.0274 11.66-11.356 12v-2.9139c4.7167-.3372 8.4516-4.2814 8.4516-9.0861s-3.735-8.749-8.4516-9.0861M5.113 17.9586c-1.2502-1.4446-2.0562-3.2845-2.2-5.3046H0c.151 2.8266 1.2808 5.3917 3.051 7.3668l2.0606-2.0622zM11.3372 24v-2.9139c-2.02-.1439-3.8584-.949-5.3019-2.2018l-2.0606 2.0623c1.975 1.773 4.538 2.9022 7.361 3.0534z"/></svg>'
+const ORIGIN = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:4000"
+const IS_LOCAL_DEV = ORIGIN.includes("localhost")
+const SHADCN_VERSION = process.env.NEXT_PUBLIC_RC ? "@rc" : "@latest"
+const PACKAGE_MANAGERS = ["pnpm", "npm", "yarn", "bun"] as const
+type PackageManager = (typeof PACKAGE_MANAGERS)[number]
 
 type ThemeCssVars = NonNullable<
   ReturnType<typeof buildThemeForPreset>["cssVars"]
->;
+>
 
 function formatCssVarsRule(selector: string, cssVars?: Record<string, string>) {
   const declarations = Object.entries(cssVars ?? {})
     .map(([key, value]) => `  --${key}: ${value};`)
-    .join("\n");
+    .join("\n")
 
-  return `${selector} {\n${declarations}\n}`;
+  return `${selector} {\n${declarations}\n}`
 }
 
 function formatThemeCss(cssVars: ThemeCssVars) {
   return [
     formatCssVarsRule(":root", cssVars.light),
     formatCssVarsRule(".dark", cssVars.dark),
-  ].join("\n\n");
+  ].join("\n\n")
 }
 
 export function ProjectForm({
   className,
 }: React.ComponentProps<typeof Button>) {
-  const [open, setOpen] = React.useState(false);
-  const [params, setParams] = useDesignSystemSearchParams();
+  const [open, setOpen] = React.useState(false)
+  const [params, setParams] = useDesignSystemSearchParams()
 
   const { commands: installCommands } = useInstallCommand({
     base: params.base,
     style: params.style,
     includePalette: true,
-  });
+  })
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -110,7 +111,7 @@ export function ProjectForm({
               "h-10",
               "border border-white/60",
               "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px",
-              "before:via-foreground/15 before:bg-linear-to-r before:from-transparent before:to-transparent",
+              "before:bg-linear-to-r before:from-transparent before:via-foreground/15 before:to-transparent",
               // "bg-white/55 ",
               "backdrop-blur-xl backdrop-saturate-150",
               // "text-foreground",
@@ -119,7 +120,7 @@ export function ProjectForm({
               "transition-all duration-200",
               "hover:border-white/90",
               // " hover:bg-white/80",
-              "focus:ring-primary/15 focus:ring-2 focus:ring-offset-0",
+              "focus:ring-2 focus:ring-primary/15 focus:ring-offset-0",
               "data-[state=open]:border-primary/20",
               "data-[state=open]:bg-white/80",
               "dark:border-white/[0.10]",
@@ -220,7 +221,7 @@ export function ProjectForm({
                 </Button> */}
                 <CodeBlockCommand
                   commands={installCommands}
-                  className="ring-border min-w-0 gap-0 overflow-hidden border-0 ring-1"
+                  className="min-w-0 gap-0 overflow-hidden border-0 ring-1 ring-border"
                 />
               </div>
             </DialogFooter>
@@ -228,27 +229,27 @@ export function ProjectForm({
         </div>
       </DialogContent>
     </Dialog>
-  );
+  )
 }
 
 const TemplateGrid = React.memo(function TemplateGrid({
   template,
   setParams,
 }: {
-  template: any;
-  setParams: ReturnType<any>[1];
+  template: any
+  setParams: ReturnType<any>[1]
 }) {
-  const isMonorepo = template?.endsWith("-monorepo") ?? false;
-  const framework = getFramework(template ?? "next");
+  const isMonorepo = template?.endsWith("-monorepo") ?? false
+  const framework = getFramework(template ?? "next")
 
   const handleTemplateChange = React.useCallback(
     (value: string) => {
       setParams({
         template: getTemplateValue(value, isMonorepo) as any,
-      });
+      })
     },
     [isMonorepo, setParams]
-  );
+  )
 
   return (
     <RadioGroup
@@ -284,22 +285,22 @@ const TemplateGrid = React.memo(function TemplateGrid({
         </FieldLabel>
       ))}
     </RadioGroup>
-  );
-});
+  )
+})
 
 const BaseGrid = React.memo(function BaseGrid({
   base,
   setParams,
 }: {
-  base: any;
-  setParams: ReturnType<any>[1];
+  base: any
+  setParams: ReturnType<any>[1]
 }) {
   const handleBaseChange = React.useCallback(
     (value: string) => {
-      setParams({ base: value as BaseName });
+      setParams({ base: value as BaseName })
     },
     [setParams]
-  );
+  )
 
   return (
     <RadioGroup
@@ -338,5 +339,5 @@ const BaseGrid = React.memo(function BaseGrid({
         </FieldLabel>
       ))}
     </RadioGroup>
-  );
-});
+  )
+})

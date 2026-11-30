@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { LifeBuoyIcon, SendIcon } from "lucide-react";
+import { LifeBuoyIcon, SendIcon } from "lucide-react"
 
 import {
   Sidebar,
@@ -12,7 +12,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
-} from "@/registry/bases/base/styles/default/ui/sidebar";
+} from "@/registry/bases/base/styles/default/ui/sidebar"
 
 export default function AppSidebar() {
   return (
@@ -41,5 +41,5 @@ export default function AppSidebar() {
         </SidebarContent>
       </Sidebar>
     </SidebarProvider>
-  );
+  )
 }

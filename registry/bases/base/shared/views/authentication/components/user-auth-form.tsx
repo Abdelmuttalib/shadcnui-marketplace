@@ -1,25 +1,25 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cn } from "cn";
+import * as React from "react"
+import { cn } from "cn"
 
-import { Icons } from "@/components/icons";
+import { Icons } from "@/components/icons"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function UserAuthForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
-  const [isLoading, setIsLoading] = React.useState<boolean>(false);
+  const [isLoading, setIsLoading] = React.useState<boolean>(false)
 
   async function onSubmit(event: React.SyntheticEvent) {
-    event.preventDefault();
-    setIsLoading(true);
+    event.preventDefault()
+    setIsLoading(true)
 
     setTimeout(() => {
-      setIsLoading(false);
-    }, 3000);
+      setIsLoading(false)
+    }, 3000)
   }
 
   const {
@@ -30,7 +30,7 @@ export function UserAuthForm({
     FieldSeparator,
     Input,
     Spinner,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <div className={cn("grid gap-6", className)} {...props}>
@@ -64,5 +64,5 @@ export function UserAuthForm({
         GitHub
       </Button>
     </div>
-  );
+  )
 }

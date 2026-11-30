@@ -1,12 +1,7 @@
-"use client";
+"use client"
 
-import {
-  Check,
-  ChevronsUpDown,
-  GalleryVerticalEnd,
-  Search,
-} from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { Check, ChevronsUpDown, GalleryVerticalEnd, Search } from "lucide-react"
 
 import {
   Breadcrumb,
@@ -15,15 +10,15 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/registry/bases/base/linear/ui/breadcrumb";
+} from "@/registry/bases/base/linear/ui/breadcrumb"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/linear/ui/dropdown-menu";
-import { Label } from "@/registry/bases/base/linear/ui/label";
-import { Separator } from "@/registry/bases/base/linear/ui/separator";
+} from "@/registry/bases/base/linear/ui/dropdown-menu"
+import { Label } from "@/registry/bases/base/linear/ui/label"
+import { Separator } from "@/registry/bases/base/linear/ui/separator"
 import {
   Sidebar,
   SidebarContent,
@@ -39,12 +34,12 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "@/registry/bases/base/linear/ui/sidebar";
+} from "@/registry/bases/base/linear/ui/sidebar"
 
-export const iframeHeight = "800px";
+export const iframeHeight = "800px"
 
 export const description =
-  "A simple sidebar with navigation grouped by section.";
+  "A simple sidebar with navigation grouped by section."
 
 const data = {
   versions: ["1.0.1", "1.1.0-alpha", "2.0.0-beta1"],
@@ -175,12 +170,10 @@ const data = {
       ],
     },
   ],
-};
+}
 
 export default function Component() {
-  const [selectedVersion, setSelectedVersion] = React.useState(
-    data.versions[0]
-  );
+  const [selectedVersion, setSelectedVersion] = React.useState(data.versions[0])
 
   return (
     <SidebarProvider>
@@ -194,7 +187,7 @@ export default function Component() {
                     size="lg"
                     className="data-[state=open]:bg-linear-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
                   >
-                    <div className="size-8 bg-linear-sidebar-primary text-sidebar-primary-foreground flex aspect-square items-center justify-center rounded-lg">
+                    <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-linear-sidebar-primary text-sidebar-primary-foreground">
                       <GalleryVerticalEnd className="size-4" />
                     </div>
                     <div className="flex flex-col gap-0.5 leading-none">
@@ -234,7 +227,7 @@ export default function Component() {
                   placeholder="Search the docs..."
                   className="pl-8"
                 />
-                <Search className="size-4 pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 select-none opacity-50" />
+                <Search className="pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 opacity-50 select-none" />
               </SidebarGroupContent>
             </SidebarGroup>
           </form>
@@ -280,13 +273,13 @@ export default function Component() {
         </header>
         <div className="flex flex-1 flex-col gap-4 p-4">
           <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-            <div className="bg-linear-muted/50 aspect-video rounded-xl" />
-            <div className="bg-linear-muted/50 aspect-video rounded-xl" />
-            <div className="bg-linear-muted/50 aspect-video rounded-xl" />
+            <div className="aspect-video rounded-xl bg-linear-muted/50" />
+            <div className="aspect-video rounded-xl bg-linear-muted/50" />
+            <div className="aspect-video rounded-xl bg-linear-muted/50" />
           </div>
-          <div className="bg-linear-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+          <div className="min-h-[100vh] flex-1 rounded-xl bg-linear-muted/50 md:min-h-min" />
         </div>
       </SidebarInset>
     </SidebarProvider>
-  );
+  )
 }

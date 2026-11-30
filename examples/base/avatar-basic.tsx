@@ -2,7 +2,7 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/bases/base/styles/default/ui/avatar";
+} from "@/registry/bases/base/styles/default/ui/avatar"
 
 export default function AvatarDemo() {
   return (
@@ -14,5 +14,5 @@ export default function AvatarDemo() {
       />
       <AvatarFallback>CN</AvatarFallback>
     </Avatar>
-  );
+  )
 }

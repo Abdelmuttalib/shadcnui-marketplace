@@ -1,9 +1,9 @@
-import bundleAnalyzer from "@next/bundle-analyzer";
+import bundleAnalyzer from "@next/bundle-analyzer"
 
 const withBundleAnalyzer = bundleAnalyzer({
   // Active only for explicit baseline runs: ANALYZE=true pnpm build.
   enabled: process.env.ANALYZE === "true",
-});
+})
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -15,8 +15,8 @@ const nextConfig = {
     config.resolve.fallback = {
       fs: false,
       path: false,
-    };
-    return config;
+    }
+    return config
   },
 
   transpilePackages: ["shiki"],
@@ -24,6 +24,6 @@ const nextConfig = {
   images: {
     domains: ["images.unsplash.com", "avatar.vercel.sh"],
   },
-};
+}
 
-export default withBundleAnalyzer(nextConfig);
+export default withBundleAnalyzer(nextConfig)

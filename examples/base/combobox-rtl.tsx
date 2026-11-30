@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
-  type Translations,
   useTranslation,
-} from "@/components/language-selector";
+  type Translations,
+} from "@/components/language-selector"
 import {
   Combobox,
   ComboboxChip,
@@ -17,11 +17,11 @@ import {
   ComboboxList,
   ComboboxValue,
   useComboboxAnchor,
-} from "@/registry/bases/base/styles/default/ui/combobox";
+} from "@/registry/bases/base/styles/default/ui/combobox"
 import {
   Field,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 
 const categories = [
   "technology",
@@ -30,7 +30,7 @@ const categories = [
   "marketing",
   "education",
   "health",
-] as const;
+] as const
 
 const translations: Translations = {
   en: {
@@ -75,11 +75,11 @@ const translations: Translations = {
       health: "בריאות",
     },
   },
-};
+}
 
 export function ComboboxRtl() {
-  const { dir, t, language } = useTranslation(translations, "ar");
-  const anchor = useComboboxAnchor();
+  const { dir, t, language } = useTranslation(translations, "ar")
+  const anchor = useComboboxAnchor()
 
   const categoryLabels: Record<string, string> = {
     technology: t.technology,
@@ -88,7 +88,7 @@ export function ComboboxRtl() {
     marketing: t.marketing,
     education: t.education,
     health: t.health,
-  };
+  }
 
   return (
     <Field className="mx-auto w-full max-w-xs">
@@ -132,5 +132,5 @@ export function ComboboxRtl() {
         </ComboboxContent>
       </Combobox>
     </Field>
-  );
+  )
 }

@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function ShippingAddress() {
   const {
@@ -22,7 +22,7 @@ export function ShippingAddress() {
     SelectTrigger,
     SelectValue,
     Checkbox,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -113,5 +113,5 @@ export function ShippingAddress() {
         </Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

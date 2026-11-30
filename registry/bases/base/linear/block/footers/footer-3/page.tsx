@@ -1,3 +1,4 @@
+import Link from "next/link"
 import {
   ChevronRight,
   Facebook,
@@ -5,10 +6,9 @@ import {
   Instagram,
   Linkedin,
   Twitter,
-} from "lucide-react";
-import Link from "next/link";
+} from "lucide-react"
 
-import { Typography } from "@/registry/bases/base/linear/ui/typography";
+import { Typography } from "@/registry/bases/base/linear/ui/typography"
 
 const footerSections = [
   {
@@ -23,7 +23,7 @@ const footerSections = [
     title: "Company",
     links: ["About Us", "Careers", "Partners", "Contact Us"],
   },
-];
+]
 
 export default function FooterComprehensive() {
   return (
@@ -49,7 +49,7 @@ export default function FooterComprehensive() {
                     <Link
                       key={index}
                       href="#"
-                      className="text-muted-foreground hover:text-primary transition-colors duration-300"
+                      className="text-muted-foreground transition-colors duration-300 hover:text-primary"
                     >
                       <Icon className="h-6 w-6" />
                     </Link>
@@ -67,7 +67,7 @@ export default function FooterComprehensive() {
                     <li key={linkIndex}>
                       <Link
                         href="#"
-                        className="text-muted-foreground hover:text-primary group flex items-center transition-colors duration-300"
+                        className="group flex items-center text-muted-foreground transition-colors duration-300 hover:text-primary"
                       >
                         <ChevronRight className="-ml-4 h-4 w-4 opacity-0 transition-all duration-300 group-hover:ml-0 group-hover:opacity-100" />
                         <span>{link}</span>
@@ -78,20 +78,20 @@ export default function FooterComprehensive() {
               </div>
             ))}
           </div>
-          <div className="mt-12 flex flex-col items-center justify-between border-t border-gray-200 pt-8 dark:border-gray-700 md:flex-row">
-            <p className="text-muted-foreground text-sm">
+          <div className="mt-12 flex flex-col items-center justify-between border-t border-gray-200 pt-8 md:flex-row dark:border-gray-700">
+            <p className="text-sm text-muted-foreground">
               &copy; 2023 Elegant Co. All rights reserved.
             </p>
             <div className="mt-4 space-x-4 md:mt-0">
               <Link
                 href="#"
-                className="text-muted-foreground hover:text-primary text-sm transition-colors duration-300"
+                className="text-sm text-muted-foreground transition-colors duration-300 hover:text-primary"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="#"
-                className="text-muted-foreground hover:text-primary text-sm transition-colors duration-300"
+                className="text-sm text-muted-foreground transition-colors duration-300 hover:text-primary"
               >
                 Terms of Service
               </Link>
@@ -100,5 +100,5 @@ export default function FooterComprehensive() {
         </div>
       </footer>
     </section>
-  );
+  )
 }

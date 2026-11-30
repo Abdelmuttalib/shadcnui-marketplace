@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"
 import {
   IconApps,
   IconArrowUp,
@@ -11,10 +11,11 @@ import {
   IconPlus,
   IconWorld,
   IconX,
-} from "@tabler/icons-react";
+} from "@tabler/icons-react"
 
-import { useLanguageContext } from "@/components/language-selector";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useLanguageContext } from "@/components/language-selector"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const translations = {
   ar: {
@@ -95,14 +96,14 @@ const translations = {
     technicalSpecs: "מפרט טכני",
     analyticsReport: "דוח אנליטיקה",
   },
-};
+}
 
 function MentionableIcon({
   item,
 }: {
-  item: { type: string; title: string; image: string };
+  item: { type: string; title: string; image: string }
 }) {
-  const { Avatar, AvatarFallback, AvatarImage } = useDesignSystem();
+  const { Avatar, AvatarFallback, AvatarImage } = useDesignSystem()
 
   return item.type === "page" ? (
     <span className="flex size-4 items-center justify-center">
@@ -113,13 +114,13 @@ function MentionableIcon({
       <AvatarImage src={item.image} />
       <AvatarFallback>{item.title[0]}</AvatarFallback>
     </Avatar>
-  );
+  )
 }
 
 export function NotionPromptForm() {
-  const context = useLanguageContext();
-  const lang = context?.language === "he" ? "he" : "ar";
-  const t = translations[lang];
+  const context = useLanguageContext()
+  const lang = context?.language === "he" ? "he" : "ar"
+  const t = translations[lang]
 
   const SAMPLE_DATA = useMemo(
     () => ({
@@ -160,34 +161,34 @@ export function NotionPromptForm() {
       ],
     }),
     [t]
-  );
+  )
 
-  const [mentions, setMentions] = useState<string[]>([]);
-  const [mentionPopoverOpen, setMentionPopoverOpen] = useState(false);
-  const [modelPopoverOpen, setModelPopoverOpen] = useState(false);
+  const [mentions, setMentions] = useState<string[]>([])
+  const [mentionPopoverOpen, setMentionPopoverOpen] = useState(false)
+  const [modelPopoverOpen, setModelPopoverOpen] = useState(false)
   const [selectedModel, setSelectedModel] = useState<
     (typeof SAMPLE_DATA.models)[0]
-  >(SAMPLE_DATA.models[0]);
-  const [scopeMenuOpen, setScopeMenuOpen] = useState(false);
+  >(SAMPLE_DATA.models[0])
+  const [scopeMenuOpen, setScopeMenuOpen] = useState(false)
 
   const grouped = useMemo(() => {
     return SAMPLE_DATA.mentionable.reduce(
       (acc, item) => {
-        const isAvailable = !mentions.includes(item.title);
+        const isAvailable = !mentions.includes(item.title)
 
         if (isAvailable) {
           if (!acc[item.type]) {
-            acc[item.type] = [];
+            acc[item.type] = []
           }
-          acc[item.type].push(item);
+          acc[item.type].push(item)
         }
-        return acc;
+        return acc
       },
       {} as Record<string, typeof SAMPLE_DATA.mentionable>
-    );
-  }, [mentions, SAMPLE_DATA]);
+    )
+  }, [mentions, SAMPLE_DATA])
 
-  const hasMentions = mentions.length > 0;
+  const hasMentions = mentions.length > 0
 
   const {
     Avatar,
@@ -223,7 +224,7 @@ export function NotionPromptForm() {
     Tooltip,
     TooltipContent,
     TooltipTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <div dir={t.dir}>
@@ -272,8 +273,8 @@ export function NotionPromptForm() {
                               key={item.title}
                               value={item.title}
                               onSelect={(currentValue: any) => {
-                                setMentions((prev) => [...prev, currentValue]);
-                                setMentionPopoverOpen(false);
+                                setMentions((prev) => [...prev, currentValue])
+                                setMentionPopoverOpen(false)
                               }}
                             >
                               <MentionableIcon item={item} />
@@ -286,14 +287,14 @@ export function NotionPromptForm() {
                   </Command>
                 </PopoverContent>
               </Popover>
-              <div className="no-scrollbar -m-1.5 flex gap-1 overflow-y-auto p-1.5">
+              <div className="-m-1.5 no-scrollbar flex gap-1 overflow-y-auto p-1.5">
                 {mentions.map((mention) => {
                   const item = SAMPLE_DATA.mentionable.find(
                     (item) => item.title === mention
-                  );
+                  )
 
                   if (!item) {
-                    return null;
+                    return null
                   }
 
                   return (
@@ -303,16 +304,14 @@ export function NotionPromptForm() {
                       variant="secondary"
                       className="rounded-full pr-2!"
                       onClick={() => {
-                        setMentions((prev) =>
-                          prev.filter((m) => m !== mention)
-                        );
+                        setMentions((prev) => prev.filter((m) => m !== mention))
                       }}
                     >
                       <MentionableIcon item={item} />
                       {item.title}
                       <IconX />
                     </InputGroupButton>
-                  );
+                  )
                 })}
               </div>
             </InputGroupAddon>
@@ -352,7 +351,7 @@ export function NotionPromptForm() {
                   dir={t.dir}
                 >
                   <DropdownMenuGroup className="w-48">
-                    <DropdownMenuLabel className="text-muted-foreground text-xs">
+                    <DropdownMenuLabel className="text-xs text-muted-foreground">
                       {t.selectAgentMode}
                     </DropdownMenuLabel>
                     {SAMPLE_DATA.models.map((model) => (
@@ -361,7 +360,7 @@ export function NotionPromptForm() {
                         checked={model.name === selectedModel.name}
                         onCheckedChange={(checked: any) => {
                           if (checked) {
-                            setSelectedModel(model);
+                            setSelectedModel(model)
                           }
                         }}
                         className="pr-2 *:[span:first-child]:right-auto *:[span:first-child]:left-2"
@@ -460,7 +459,7 @@ export function NotionPromptForm() {
                                     key={user.title}
                                     value={user.title}
                                     onSelect={() => {
-                                      console.log("Selected user:", user.title);
+                                      console.log("Selected user:", user.title)
                                     }}
                                   >
                                     <Avatar className="size-4">
@@ -493,7 +492,7 @@ export function NotionPromptForm() {
                     <DropdownMenuItem>
                       <IconPlus /> {t.connectApps}
                     </DropdownMenuItem>
-                    <DropdownMenuLabel className="text-muted-foreground text-xs">
+                    <DropdownMenuLabel className="text-xs text-muted-foreground">
                       {t.searchSourcesNote}
                     </DropdownMenuLabel>
                   </DropdownMenuGroup>
@@ -512,5 +511,5 @@ export function NotionPromptForm() {
         </Field>
       </form>
     </div>
-  );
+  )
 }

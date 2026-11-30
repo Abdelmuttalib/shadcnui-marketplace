@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 
-import { siteConfig } from "@/config/site-config";
-import { cn } from "@/lib/utils";
+import { siteConfig } from "@/config/site-config"
+import { cn } from "@/lib/utils"
 
 export function MainNavLinks() {
-  const links = siteConfig.mainNavLinks;
+  const links = siteConfig.mainNavLinks
 
-  const pathname = usePathname();
+  const pathname = usePathname()
 
   return (
     <>
@@ -18,9 +18,9 @@ export function MainNavLinks() {
           <Link
             href={link.href}
             className={cn(
-              "text-muted-foreground hover:text-foreground rounded-md px-2 py-1 text-sm",
+              "rounded-md px-2 py-1 text-sm text-muted-foreground hover:text-foreground",
               {
-                "text-foreground border font-medium": pathname === link.href,
+                "border font-medium text-foreground": pathname === link.href,
               }
             )}
           >
@@ -29,5 +29,5 @@ export function MainNavLinks() {
         </li>
       ))}
     </>
-  );
+  )
 }

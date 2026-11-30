@@ -1,12 +1,13 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { Calendars } from "@/registry/bases/base/shared/blocks/sidebar-15/components/calendars";
-import { DatePicker } from "@/registry/bases/base/shared/blocks/sidebar-15/components/date-picker";
-import { NavUser } from "@/registry/bases/base/shared/blocks/sidebar-15/components/nav-user";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { Calendars } from "@/registry/bases/base/shared/blocks/sidebar-15/components/calendars"
+import { DatePicker } from "@/registry/bases/base/shared/blocks/sidebar-15/components/date-picker"
+import { NavUser } from "@/registry/bases/base/shared/blocks/sidebar-15/components/nav-user"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 // This is sample data.
 const data = {
@@ -29,7 +30,7 @@ const data = {
       items: ["Travel", "Reminders", "Deadlines"],
     },
   ],
-};
+}
 
 export function SidebarRight({ ...props }: React.ComponentProps<any>) {
   const {
@@ -41,7 +42,7 @@ export function SidebarRight({ ...props }: React.ComponentProps<any>) {
     SidebarMenuButton,
     SidebarMenuItem,
     SidebarSeparator,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Sidebar
@@ -49,7 +50,7 @@ export function SidebarRight({ ...props }: React.ComponentProps<any>) {
       className="sticky top-0 hidden h-svh border-l lg:flex"
       {...props}
     >
-      <SidebarHeader className="border-sidebar-border h-16 border-b">
+      <SidebarHeader className="h-16 border-b border-sidebar-border">
         <NavUser user={data.user} />
       </SidebarHeader>
       <SidebarContent>
@@ -74,5 +75,5 @@ export function SidebarRight({ ...props }: React.ComponentProps<any>) {
         </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
-  );
+  )
 }

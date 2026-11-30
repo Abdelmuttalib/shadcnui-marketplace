@@ -1,11 +1,12 @@
-"use client";
+"use client"
 
-import { Skeleton } from "@/components/ui/skeleton";
-import { ThemeMode, ThemeName } from "@/lib/themes";
-import { ThemeRadius } from "@/lib/radius";
-import { StyleName } from "@/registry/styles";
-import dynamic from "next/dynamic";
-import * as React from "react";
+import * as React from "react"
+import dynamic from "next/dynamic"
+
+import { ThemeRadius } from "@/lib/radius"
+import { ThemeMode, ThemeName } from "@/lib/themes"
+import { Skeleton } from "@/components/ui/skeleton"
+import { StyleName } from "@/registry/styles"
 
 const adapters = {
   carbon: dynamic(() =>
@@ -41,7 +42,7 @@ const adapters = {
   _headless: dynamic(() =>
     import("./adapters/_headless").then((mod) => mod._HeadlessAdapter)
   ),
-};
+}
 
 const examples = {
   authentication: dynamic(() => import("./views/authentication/page")),
@@ -89,30 +90,30 @@ const examples = {
   "signup-03": dynamic(() => import("./blocks/signup-03/page")),
   "signup-04": dynamic(() => import("./blocks/signup-04/page")),
   "signup-05": dynamic(() => import("./blocks/signup-05/page")),
-};
+}
 
-export type ExampleStyle = keyof typeof adapters;
+export type ExampleStyle = keyof typeof adapters
 
-export type ExampleName = keyof typeof examples;
+export type ExampleName = keyof typeof examples
 
 interface ExampleRendererProps {
-  style: ExampleStyle;
-  name: ExampleName;
-  theme?: string;
-  radius?: string;
-  themeMode?: ThemeMode;
+  style: ExampleStyle
+  name: ExampleName
+  theme?: string
+  radius?: string
+  themeMode?: ThemeMode
 }
 
 function ExampleReadyMarker() {
   React.useEffect(() => {
-    document.documentElement.dataset.exampleReady = "true";
+    document.documentElement.dataset.exampleReady = "true"
 
     return () => {
-      delete document.documentElement.dataset.exampleReady;
-    };
-  }, []);
+      delete document.documentElement.dataset.exampleReady
+    }
+  }, [])
 
-  return null;
+  return null
 }
 
 // export function ExampleRenderer({
@@ -153,29 +154,29 @@ export function ExampleRenderer({
     theme: initialTheme,
     radius: initialRadius,
     themeMode: initialThemeMode,
-  });
+  })
 
   React.useEffect(() => {
     function handleMessage(event: MessageEvent) {
       // Security checks.
-      if (event.origin !== window.location.origin) return;
-      if (event.source !== window.parent) return;
+      if (event.origin !== window.location.origin) return
+      if (event.source !== window.parent) return
 
-      if (event.data?.type !== "PREVIEW_UPDATE") return;
+      if (event.data?.type !== "PREVIEW_UPDATE") return
 
-      const next = event.data.config;
+      const next = event.data.config
 
-      if (!next || typeof next !== "object") return;
+      if (!next || typeof next !== "object") return
 
       // Validate style and example.
       const validStyle =
-        typeof next.style === "string" && Object.hasOwn(adapters, next.style);
+        typeof next.style === "string" && Object.hasOwn(adapters, next.style)
 
       const validExample =
         typeof next.example === "string" &&
-        Object.hasOwn(examples, next.example);
+        Object.hasOwn(examples, next.example)
 
-      if (!validStyle || !validExample) return;
+      if (!validStyle || !validExample) return
 
       // Update EVERYTHING together.
       setConfig((current) => ({
@@ -191,18 +192,18 @@ export function ExampleRenderer({
         themeMode: Object.hasOwn(next, "themeMode")
           ? next.themeMode
           : current.themeMode,
-      }));
+      }))
     }
 
-    window.addEventListener("message", handleMessage);
+    window.addEventListener("message", handleMessage)
 
     return () => {
-      window.removeEventListener("message", handleMessage);
-    };
-  }, []);
+      window.removeEventListener("message", handleMessage)
+    }
+  }, [])
 
-  const Adapter = adapters[config.style];
-  const Example = examples[config.name];
+  const Adapter = adapters[config.style]
+  const Example = examples[config.name]
 
   return (
     <React.Suspense
@@ -223,7 +224,7 @@ export function ExampleRenderer({
         </>
       </Adapter>
     </React.Suspense>
-  );
+  )
 }
 
 // interface ExampleRendererProps {
@@ -244,14 +245,14 @@ export function ItemRenderer({
   themeMode: initialThemeMode,
   children,
 }: {
-  style: StyleName;
-  name?: string;
-  theme?: ThemeName;
-  radius?: ThemeRadius;
-  themeMode?: ThemeMode;
-  children: React.ReactNode;
+  style: StyleName
+  name?: string
+  theme?: ThemeName
+  radius?: ThemeRadius
+  themeMode?: ThemeMode
+  children: React.ReactNode
 }) {
-  const Adapter = adapters[style];
+  const Adapter = adapters[style]
 
   return (
     <React.Suspense fallback={null}>
@@ -263,5 +264,5 @@ export function ItemRenderer({
         {children}
       </Adapter>
     </React.Suspense>
-  );
+  )
 }

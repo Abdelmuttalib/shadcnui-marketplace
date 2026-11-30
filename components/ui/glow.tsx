@@ -1,10 +1,10 @@
-import { cva, VariantProps } from "class-variance-authority";
-import React from "react";
+import React from "react"
+import { cva, VariantProps } from "class-variance-authority"
 
-import { cn } from "@/lib/utils";
-import { getStyleByName } from "@/lib/services/presets";
-import { StyleName } from "@/registry/styles";
-import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
+import { getStyleByName } from "@/lib/services/presets"
+import { cn } from "@/lib/utils"
+import { StyleName } from "@/registry/styles"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
 const glowVariants = cva("absolute w-full", {
   variants: {
@@ -19,7 +19,7 @@ const glowVariants = cva("absolute w-full", {
   defaultVariants: {
     variant: "top",
   },
-});
+})
 
 function Glow({
   className,
@@ -34,18 +34,18 @@ function Glow({
     >
       <div
         className={cn(
-          "from-brand-foreground/50 to-brand-foreground/0 absolute left-1/2 h-[256px] w-[60%] -translate-x-1/2 scale-[2.5] rounded-[50%] bg-radial from-10% to-60% opacity-40 sm:h-[512px] dark:opacity-100",
+          "absolute left-1/2 h-[256px] w-[60%] -translate-x-1/2 scale-[2.5] rounded-[50%] bg-radial from-brand-foreground/50 from-10% to-brand-foreground/0 to-60% opacity-40 sm:h-[512px] dark:opacity-100",
           variant === "center" && "-translate-y-1/2"
         )}
       />
       <div
         className={cn(
-          "from-brand/30 to-brand-foreground/0 absolute left-1/2 h-[128px] w-[40%] -translate-x-1/2 scale-200 rounded-[50%] bg-radial from-10% to-60% opacity-40 sm:h-[256px] dark:opacity-100",
+          "absolute left-1/2 h-[128px] w-[40%] -translate-x-1/2 scale-200 rounded-[50%] bg-radial from-brand/30 from-10% to-brand-foreground/0 to-60% opacity-40 sm:h-[256px] dark:opacity-100",
           variant === "center" && "-translate-y-1/2"
         )}
       />
     </div>
-  );
+  )
 }
 
 export function StyleGlow({
@@ -55,11 +55,11 @@ export function StyleGlow({
   ...props
 }: React.ComponentProps<"div"> &
   VariantProps<typeof glowVariants> & {
-    style?: StyleName;
+    style?: StyleName
   }) {
-  const [params] = useDesignSystemSearchParams();
+  const [params] = useDesignSystemSearchParams()
 
-  const currentStyle = getStyleByName(style ?? params.style);
+  const currentStyle = getStyleByName(style ?? params.style)
 
   return (
     <div
@@ -75,7 +75,7 @@ export function StyleGlow({
     >
       <div
         className={cn(
-          "from-brand-foreground/50 to-brand-foreground/0 absolute left-1/2 h-[256px] w-[60%] -translate-x-1/2 scale-[2.5] rounded-[50%] bg-radial from-10% to-60% opacity-80 sm:h-[512px] dark:to-50% dark:opacity-100",
+          "absolute left-1/2 h-[256px] w-[60%] -translate-x-1/2 scale-[2.5] rounded-[50%] bg-radial from-brand-foreground/50 from-10% to-brand-foreground/0 to-60% opacity-80 sm:h-[512px] dark:to-50% dark:opacity-100",
           variant === "center" && "-translate-y-1/2"
         )}
       />
@@ -86,7 +86,7 @@ export function StyleGlow({
         )}
       />
     </div>
-  );
+  )
 }
 
 {
@@ -128,7 +128,7 @@ export function AmbientBackground() {
         }}
       />
     </div>
-  );
+  )
 }
 
-export default Glow;
+export default Glow

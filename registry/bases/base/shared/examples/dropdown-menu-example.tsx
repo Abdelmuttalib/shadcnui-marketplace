@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function DropdownMenuExample() {
   return (
@@ -28,7 +28,7 @@ export default function DropdownMenuExample() {
       <DropdownMenuInDialog />
       <DropdownMenuWithInset />
     </ExampleWrapper>
-  );
+  )
 }
 
 function DropdownMenuBasic() {
@@ -41,7 +41,7 @@ function DropdownMenuBasic() {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -65,7 +65,7 @@ function DropdownMenuBasic() {
         </DropdownMenuContent>
       </DropdownMenu>
     </Example>
-  );
+  )
 }
 
 function DropdownMenuSides() {
@@ -76,7 +76,7 @@ function DropdownMenuSides() {
     DropdownMenuGroup,
     DropdownMenuTrigger,
     DropdownMenuItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Sides" containerClassName="col-span-2">
@@ -108,7 +108,7 @@ function DropdownMenuSides() {
         ))}
       </div>
     </Example>
-  );
+  )
 }
 
 function DropdownMenuWithIcons() {
@@ -122,7 +122,7 @@ function DropdownMenuWithIcons() {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuShortcut,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Icons">
@@ -177,7 +177,7 @@ function DropdownMenuWithIcons() {
         </DropdownMenuContent>
       </DropdownMenu>
     </Example>
-  );
+  )
 }
 
 function DropdownMenuWithShortcuts() {
@@ -191,7 +191,7 @@ function DropdownMenuWithShortcuts() {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuShortcut,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Shortcuts">
@@ -229,7 +229,7 @@ function DropdownMenuWithShortcuts() {
         </DropdownMenuContent>
       </DropdownMenu>
     </Example>
-  );
+  )
 }
 
 function DropdownMenuWithSubmenu() {
@@ -246,7 +246,7 @@ function DropdownMenuWithSubmenu() {
     DropdownMenuSubContent,
     DropdownMenuSeparator,
     DropdownMenuShortcut,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Submenu">
@@ -278,13 +278,13 @@ function DropdownMenuWithSubmenu() {
         </DropdownMenuContent>
       </DropdownMenu>
     </Example>
-  );
+  )
 }
 
 function DropdownMenuWithCheckboxes() {
-  const [showStatusBar, setShowStatusBar] = React.useState(true);
-  const [showActivityBar, setShowActivityBar] = React.useState(false);
-  const [showPanel, setShowPanel] = React.useState(false);
+  const [showStatusBar, setShowStatusBar] = React.useState(true)
+  const [showActivityBar, setShowActivityBar] = React.useState(false)
+  const [showPanel, setShowPanel] = React.useState(false)
 
   const {
     Button,
@@ -294,7 +294,7 @@ function DropdownMenuWithCheckboxes() {
     DropdownMenuTrigger,
     DropdownMenuLabel,
     DropdownMenuCheckboxItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Checkboxes">
@@ -351,11 +351,11 @@ function DropdownMenuWithCheckboxes() {
         </DropdownMenuContent>
       </DropdownMenu>
     </Example>
-  );
+  )
 }
 
 function DropdownMenuWithRadio() {
-  const [position, setPosition] = React.useState("bottom");
+  const [position, setPosition] = React.useState("bottom")
 
   const {
     Button,
@@ -366,7 +366,7 @@ function DropdownMenuWithRadio() {
     DropdownMenuLabel,
     DropdownMenuRadioGroup,
     DropdownMenuRadioItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Radio Group">
@@ -418,7 +418,7 @@ function DropdownMenuWithRadio() {
         </DropdownMenuContent>
       </DropdownMenu>
     </Example>
-  );
+  )
 }
 
 function DropdownMenuWithCheckboxesIcons() {
@@ -426,7 +426,7 @@ function DropdownMenuWithCheckboxesIcons() {
     email: true,
     sms: false,
     push: true,
-  });
+  })
 
   const {
     Button,
@@ -436,7 +436,7 @@ function DropdownMenuWithCheckboxesIcons() {
     DropdownMenuTrigger,
     DropdownMenuLabel,
     DropdownMenuCheckboxItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Checkboxes with Icons">
@@ -498,11 +498,11 @@ function DropdownMenuWithCheckboxesIcons() {
         </DropdownMenuContent>
       </DropdownMenu>
     </Example>
-  );
+  )
 }
 
 function DropdownMenuWithRadioIcons() {
-  const [paymentMethod, setPaymentMethod] = React.useState("card");
+  const [paymentMethod, setPaymentMethod] = React.useState("card")
 
   const {
     Button,
@@ -513,7 +513,7 @@ function DropdownMenuWithRadioIcons() {
     DropdownMenuLabel,
     DropdownMenuRadioGroup,
     DropdownMenuRadioItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Radio with Icons">
@@ -565,7 +565,7 @@ function DropdownMenuWithRadioIcons() {
         </DropdownMenuContent>
       </DropdownMenu>
     </Example>
-  );
+  )
 }
 
 function DropdownMenuWithDestructive() {
@@ -576,7 +576,7 @@ function DropdownMenuWithDestructive() {
     DropdownMenuItem,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Destructive Items">
@@ -631,7 +631,7 @@ function DropdownMenuWithDestructive() {
         </DropdownMenuContent>
       </DropdownMenu>
     </Example>
-  );
+  )
 }
 
 function DropdownMenuWithAvatar() {
@@ -646,7 +646,7 @@ function DropdownMenuWithAvatar() {
     DropdownMenuItem,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   const menuContent = (
     <>
@@ -694,7 +694,7 @@ function DropdownMenuWithAvatar() {
         Sign Out
       </DropdownMenuItem>
     </>
-  );
+  )
 
   return (
     <Example title="With Avatar">
@@ -714,7 +714,7 @@ function DropdownMenuWithAvatar() {
             </Avatar>
             <div className="grid flex-1 text-left text-sm leading-tight">
               <span className="truncate font-semibold">shadcn</span>
-              <span className="text-muted-foreground truncate text-xs">
+              <span className="truncate text-xs text-muted-foreground">
                 shadcn@example.com
               </span>
             </div>
@@ -724,7 +724,7 @@ function DropdownMenuWithAvatar() {
               hugeicons="UnfoldMoreIcon"
               phosphor="CaretUpDownIcon"
               remixicon="RiArrowUpDownLine"
-              className="text-muted-foreground ml-auto"
+              className="ml-auto text-muted-foreground"
             />
           </DropdownMenuTrigger>
           <DropdownMenuContent className="w-(--anchor-width) min-w-56">
@@ -748,7 +748,7 @@ function DropdownMenuWithAvatar() {
         </DropdownMenu>
       </div>
     </Example>
-  );
+  )
 }
 
 function DropdownMenuInDialog() {
@@ -769,7 +769,7 @@ function DropdownMenuInDialog() {
     DropdownMenuSubContent,
     DropdownMenuSubTrigger,
     DropdownMenuTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="In Dialog">
@@ -850,13 +850,13 @@ function DropdownMenuInDialog() {
         </DialogContent>
       </Dialog>
     </Example>
-  );
+  )
 }
 
 function DropdownMenuWithInset() {
-  const [showBookmarks, setShowBookmarks] = React.useState(true);
-  const [showUrls, setShowUrls] = React.useState(false);
-  const [theme, setTheme] = React.useState("system");
+  const [showBookmarks, setShowBookmarks] = React.useState(true)
+  const [showUrls, setShowUrls] = React.useState(false)
+  const [theme, setTheme] = React.useState("system")
 
   const {
     Button,
@@ -874,7 +874,7 @@ function DropdownMenuWithInset() {
     DropdownMenuSubContent,
     DropdownMenuSubTrigger,
     DropdownMenuTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Inset">
@@ -957,12 +957,12 @@ function DropdownMenuWithInset() {
         </DropdownMenuContent>
       </DropdownMenu>
     </Example>
-  );
+  )
 }
 
 function DropdownMenuComplex() {
-  const [showSidebar, setShowSidebar] = React.useState(true);
-  const [showStatusBar, setShowStatusBar] = React.useState(false);
+  const [showSidebar, setShowSidebar] = React.useState(true)
+  const [showStatusBar, setShowStatusBar] = React.useState(false)
 
   const {
     Button,
@@ -980,7 +980,7 @@ function DropdownMenuComplex() {
     DropdownMenuSubContent,
     DropdownMenuSubTrigger,
     DropdownMenuTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Complex">
@@ -1138,5 +1138,5 @@ function DropdownMenuComplex() {
         </DropdownMenuContent>
       </DropdownMenu>
     </Example>
-  );
+  )
 }

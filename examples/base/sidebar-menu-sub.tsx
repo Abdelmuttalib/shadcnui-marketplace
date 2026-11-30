@@ -1,4 +1,4 @@
-"use client";
+"use client"
 
 import {
   Sidebar,
@@ -12,7 +12,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarProvider,
-} from "@/registry/bases/base/styles/default/ui/sidebar";
+} from "@/registry/bases/base/styles/default/ui/sidebar"
 
 const items = [
   {
@@ -140,7 +140,7 @@ const items = [
       },
     ],
   },
-];
+]
 
 export default function AppSidebar() {
   return (
@@ -174,5 +174,5 @@ export default function AppSidebar() {
         </SidebarContent>
       </Sidebar>
     </SidebarProvider>
-  );
+  )
 }

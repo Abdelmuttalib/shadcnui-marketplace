@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import * as TabsPrimitive from "@radix-ui/react-tabs";
-import * as React from "react";
+import * as React from "react"
+import * as TabsPrimitive from "@radix-ui/react-tabs"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
-const Tabs = TabsPrimitive.Root;
+const Tabs = TabsPrimitive.Root
 
 const TabsList = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.List>,
@@ -19,8 +19,8 @@ const TabsList = React.forwardRef<
     )}
     {...props}
   />
-));
-TabsList.displayName = TabsPrimitive.List.displayName;
+))
+TabsList.displayName = TabsPrimitive.List.displayName
 
 const TabsTrigger = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.Trigger>,
@@ -29,13 +29,13 @@ const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      "inline-flex h-full items-center justify-center whitespace-nowrap rounded-linear-sm border border-transparent px-2.5 text-sm font-medium ring-offset-linear-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-linear-ring disabled:pointer-events-none disabled:opacity-50 data-[state=active]:border-linear-input data-[state=active]:bg-linear-background data-[state=active]:text-linear-foreground data-[state=active]:shadow-sm",
+      "inline-flex h-full items-center justify-center rounded-linear-sm border border-transparent px-2.5 text-sm font-medium whitespace-nowrap ring-offset-linear-background transition-all focus-visible:ring-2 focus-visible:ring-linear-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 data-[state=active]:border-linear-input data-[state=active]:bg-linear-background data-[state=active]:text-linear-foreground data-[state=active]:shadow-sm",
       className
     )}
     {...props}
   />
-));
-TabsTrigger.displayName = TabsPrimitive.Trigger.displayName;
+))
+TabsTrigger.displayName = TabsPrimitive.Trigger.displayName
 
 const TabsContent = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.Content>,
@@ -44,12 +44,12 @@ const TabsContent = React.forwardRef<
   <TabsPrimitive.Content
     ref={ref}
     className={cn(
-      "mt-2 ring-offset-linear-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-linear-ring",
+      "mt-2 ring-offset-linear-background focus-visible:ring-2 focus-visible:ring-linear-ring focus-visible:outline-none",
       className
     )}
     {...props}
   />
-));
-TabsContent.displayName = TabsPrimitive.Content.displayName;
+))
+TabsContent.displayName = TabsPrimitive.Content.displayName
 
-export { Tabs, TabsContent, TabsList, TabsTrigger };
+export { Tabs, TabsContent, TabsList, TabsTrigger }

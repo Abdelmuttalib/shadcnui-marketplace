@@ -2,7 +2,7 @@ import {
   Field,
   FieldError,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 import {
   Select,
   SelectContent,
@@ -10,14 +10,14 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/bases/base/styles/default/ui/select";
+} from "@/registry/bases/base/styles/default/ui/select"
 
 const items = [
   { label: "Select a fruit", value: null },
   { label: "Apple", value: "apple" },
   { label: "Banana", value: "banana" },
   { label: "Blueberry", value: "blueberry" },
-];
+]
 
 export function SelectInvalid() {
   return (
@@ -39,5 +39,5 @@ export function SelectInvalid() {
       </Select>
       <FieldError>Please select a fruit.</FieldError>
     </Field>
-  );
+  )
 }

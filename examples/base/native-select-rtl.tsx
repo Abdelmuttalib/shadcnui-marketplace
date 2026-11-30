@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
-  type Translations,
   useTranslation,
-} from "@/components/language-selector";
+  type Translations,
+} from "@/components/language-selector"
 import {
   NativeSelect,
   NativeSelectOption,
-} from "@/registry/bases/base/styles/default/ui/native-select";
+} from "@/registry/bases/base/styles/default/ui/native-select"
 
 const translations: Translations = {
   en: {
@@ -42,10 +42,10 @@ const translations: Translations = {
       cancelled: "בוטל",
     },
   },
-};
+}
 
 export function NativeSelectRtl() {
-  const { dir, t } = useTranslation(translations, "ar");
+  const { dir, t } = useTranslation(translations, "ar")
 
   return (
     <NativeSelect dir={dir}>
@@ -57,5 +57,5 @@ export function NativeSelectRtl() {
       <NativeSelectOption value="done">{t.done}</NativeSelectOption>
       <NativeSelectOption value="cancelled">{t.cancelled}</NativeSelectOption>
     </NativeSelect>
-  );
+  )
 }

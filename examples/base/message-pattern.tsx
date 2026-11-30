@@ -1,5 +1,6 @@
-"use client";
+"use client"
 
+import * as React from "react"
 import {
   CheckIcon,
   CopyIcon,
@@ -7,25 +8,24 @@ import {
   RefreshCcwIcon,
   ThumbsDownIcon,
   ThumbsUpIcon,
-} from "lucide-react";
-import * as React from "react";
+} from "lucide-react"
 
-import { Markdown } from "@/components/markdown";
+import { Markdown } from "@/components/markdown"
 import {
   Bubble,
   BubbleContent,
-} from "@/registry/bases/base/styles/default/ui/bubble";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+} from "@/registry/bases/base/styles/default/ui/bubble"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Message,
   MessageContent,
   MessageFooter,
-} from "@/registry/bases/base/styles/default/ui/message";
+} from "@/registry/bases/base/styles/default/ui/message"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/bases/base/styles/default/ui/tooltip";
+} from "@/registry/bases/base/styles/default/ui/tooltip"
 
 const reply = `Install Dialog, then open it from the gear button in \`site-header.tsx\`.
 
@@ -33,22 +33,22 @@ const reply = `Install Dialog, then open it from the gear button in \`site-heade
 npx shadcn@latest add dialog
 \`\`\`
 
-Wrap the button in a \`DialogTrigger\` and put the settings form in \`DialogContent\`. Focus moves into the dialog when it opens, and **Esc** closes it.`;
+Wrap the button in a \`DialogTrigger\` and put the settings form in \`DialogContent\`. Focus moves into the dialog when it opens, and **Esc** closes it.`
 
 export function MessagePattern() {
-  const [copied, setCopied] = React.useState(false);
+  const [copied, setCopied] = React.useState(false)
   const [feedback, setFeedback] = React.useState<"like" | "dislike" | null>(
     null
-  );
+  )
 
   React.useEffect(() => {
     if (!copied) {
-      return;
+      return
     }
 
-    const timeout = setTimeout(() => setCopied(false), 2000);
-    return () => clearTimeout(timeout);
-  }, [copied]);
+    const timeout = setTimeout(() => setCopied(false), 2000)
+    return () => clearTimeout(timeout)
+  }, [copied])
 
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-8 py-6 text-sm">
@@ -77,8 +77,8 @@ export function MessagePattern() {
             <MessageAction
               label={copied ? "Copied" : "Copy"}
               onClick={() => {
-                navigator.clipboard.writeText(reply);
-                setCopied(true);
+                navigator.clipboard.writeText(reply)
+                setCopied(true)
               }}
             >
               {copied ? <CheckIcon /> : <CopyIcon />}
@@ -110,7 +110,7 @@ export function MessagePattern() {
         </MessageContent>
       </Message>
     </div>
-  );
+  )
 }
 
 function MessageAction({
@@ -136,5 +136,5 @@ function MessageAction({
         <p>{label}</p>
       </TooltipContent>
     </Tooltip>
-  );
+  )
 }

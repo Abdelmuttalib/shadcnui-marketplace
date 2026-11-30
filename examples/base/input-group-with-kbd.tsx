@@ -1,19 +1,19 @@
-import { CheckIcon, InfoIcon, SearchIcon, SparklesIcon } from "lucide-react";
+import { CheckIcon, InfoIcon, SearchIcon, SparklesIcon } from "lucide-react"
 
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/registry/bases/base/styles/default/ui/input-group";
-import { Kbd, KbdGroup } from "@/registry/bases/base/styles/default/ui/kbd";
-import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner";
+} from "@/registry/bases/base/styles/default/ui/input-group"
+import { Kbd, KbdGroup } from "@/registry/bases/base/styles/default/ui/kbd"
+import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner"
 
 export function InputGroupWithKbd() {
   return (
@@ -128,5 +128,5 @@ export function InputGroupWithKbd() {
         </FieldDescription>
       </Field>
     </FieldGroup>
-  );
+  )
 }

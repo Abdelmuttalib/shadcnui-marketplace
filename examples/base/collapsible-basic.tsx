@@ -1,20 +1,17 @@
-import { ChevronDownIcon } from "@/registry/icons/__lucide__";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import {
-  Card,
-  CardContent,
-} from "@/registry/bases/base/styles/default/ui/card";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { Card, CardContent } from "@/registry/bases/base/styles/default/ui/card"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/registry/bases/base/styles/default/ui/collapsible";
+} from "@/registry/bases/base/styles/default/ui/collapsible"
+import { ChevronDownIcon } from "@/registry/icons/__lucide__"
 
 export function CollapsibleBasic() {
   return (
     <Card className="mx-auto w-full max-w-sm">
       <CardContent>
-        <Collapsible className="data-open:bg-muted rounded-md">
+        <Collapsible className="rounded-md data-open:bg-muted">
           <CollapsibleTrigger
             render={<Button variant="ghost" className="w-full" />}
           >
@@ -31,5 +28,5 @@ export function CollapsibleBasic() {
         </Collapsible>
       </CardContent>
     </Card>
-  );
+  )
 }

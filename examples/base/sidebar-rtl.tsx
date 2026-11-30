@@ -1,5 +1,6 @@
-"use client";
+"use client"
 
+import * as React from "react"
 import {
   BadgeCheck,
   Bell,
@@ -20,26 +21,25 @@ import {
   Sparkles,
   SquareTerminal,
   Trash2,
-} from "lucide-react";
-import * as React from "react";
+} from "lucide-react"
 
 import {
   LanguageProvider,
   LanguageSelector,
-  type Translations,
   useTranslation,
-} from "@/components/language-selector";
+  type Translations,
+} from "@/components/language-selector"
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/bases/base/styles/default/ui/avatar";
+} from "@/registry/bases/base/styles/default/ui/avatar"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/registry/bases/base/styles/default/ui/collapsible";
-import { DirectionProvider } from "@/registry/bases/base/styles/default/ui/direction";
+} from "@/registry/bases/base/styles/default/ui/collapsible"
+import { DirectionProvider } from "@/registry/bases/base/styles/default/ui/direction"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -48,7 +48,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/dropdown-menu";
+} from "@/registry/bases/base/styles/default/ui/dropdown-menu"
 import {
   Sidebar,
   SidebarContent,
@@ -68,7 +68,7 @@ import {
   SidebarRail,
   SidebarTrigger,
   useSidebar,
-} from "@/registry/bases/base/styles/default/ui/sidebar";
+} from "@/registry/bases/base/styles/default/ui/sidebar"
 
 const translations: Translations = {
   en: {
@@ -182,18 +182,18 @@ const translations: Translations = {
       travel: "נסיעות",
     },
   },
-};
+}
 
 export function SidebarRtl() {
   return (
     <LanguageProvider defaultLanguage="ar">
       <AppSidebarWithProvider />
     </LanguageProvider>
-  );
+  )
 }
 
 function AppSidebarWithProvider() {
-  const { language, setLanguage, dir } = useTranslation(translations, "ar");
+  const { language, setLanguage, dir } = useTranslation(translations, "ar")
 
   return (
     <DirectionProvider direction={dir}>
@@ -206,11 +206,11 @@ function AppSidebarWithProvider() {
         <AppSidebar />
       </div>
     </DirectionProvider>
-  );
+  )
 }
 
 function AppSidebar() {
-  const { dir, t } = useTranslation(translations, "ar");
+  const { dir, t } = useTranslation(translations, "ar")
 
   const navMain = [
     {
@@ -256,19 +256,19 @@ function AppSidebar() {
         { title: t.limits, url: "#" },
       ],
     },
-  ];
+  ]
 
   const projects = [
     { name: t.designEngineering, url: "#", icon: Frame },
     { name: t.salesMarketing, url: "#", icon: PieChart },
     { name: t.travel, url: "#", icon: Map },
-  ];
+  ]
 
   const user = {
     name: "shadcn",
     email: "m@example.com",
     avatar: "/avatars/shadcn.jpg",
-  };
+  }
 
   return (
     <SidebarProvider>
@@ -280,7 +280,7 @@ function AppSidebar() {
         user={user}
       />
     </SidebarProvider>
-  );
+  )
 }
 
 function SidebarContentInner({
@@ -290,27 +290,27 @@ function SidebarContentInner({
   projects,
   user,
 }: {
-  dir: "ltr" | "rtl";
-  t: typeof translations.ar.values;
+  dir: "ltr" | "rtl"
+  t: typeof translations.ar.values
   navMain: Array<{
-    title: string;
-    url: string;
-    icon?: React.ElementType;
-    isActive?: boolean;
-    items?: Array<{ title: string; url: string }>;
-  }>;
+    title: string
+    url: string
+    icon?: React.ElementType
+    isActive?: boolean
+    items?: Array<{ title: string; url: string }>
+  }>
   projects: Array<{
-    name: string;
-    url: string;
-    icon: React.ElementType;
-  }>;
+    name: string
+    url: string
+    icon: React.ElementType
+  }>
   user: {
-    name: string;
-    email: string;
-    avatar: string;
-  };
+    name: string
+    email: string
+    avatar: string
+  }
 }) {
-  const { isMobile } = useSidebar();
+  const { isMobile } = useSidebar()
 
   return (
     <>
@@ -324,7 +324,7 @@ function SidebarContentInner({
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton size="lg" render={<a href="#" />}>
-                <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
+                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                   <GalleryVerticalEnd className="size-4" />
                 </div>
                 <div className="flex flex-col gap-0.5 leading-none">
@@ -517,5 +517,5 @@ function SidebarContentInner({
         </header>
       </SidebarInset>
     </>
-  );
+  )
 }

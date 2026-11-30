@@ -1,12 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest"
 
+import { StyleName } from "@/registry/styles"
 import {
   getStyleBackgroundClassname,
   getStyleFontClassname,
   getStyleForegroundClassname,
   getStyleVariablesPrefix,
-} from "@/registry/styles-components";
-import { StyleName } from "@/registry/styles";
+} from "@/registry/styles-components"
 
 // Contract tables derived from the product's namespaced design system
 // (globals.css tokens + tailwind.config.ts mappings). Values below are the
@@ -24,7 +24,7 @@ const PREFIX_BY_STYLE: Array<[StyleName, string]> = [
   ["snow", "snow"],
   ["neon", "neon"],
   ["libelle", "libelle"],
-];
+]
 
 const BACKGROUND_BY_STYLE: Array<[StyleName, string]> = [
   ["default", "bg-dft-background"],
@@ -39,7 +39,7 @@ const BACKGROUND_BY_STYLE: Array<[StyleName, string]> = [
   ["snow", "bg-snow-background"],
   ["neon", "bg-neon-background"],
   ["libelle", "bg-libelle-background"],
-];
+]
 
 const FOREGROUND_BY_STYLE: Array<[StyleName, string]> = [
   ["default", "text-dft-foreground"],
@@ -54,7 +54,7 @@ const FOREGROUND_BY_STYLE: Array<[StyleName, string]> = [
   ["snow", "text-snow-foreground"],
   ["neon", "text-neon-foreground"],
   ["libelle", "text-libelle-foreground"],
-];
+]
 
 const FONT_BY_STYLE: Array<[StyleName, string]> = [
   ["default", "font-sans"],
@@ -69,50 +69,50 @@ const FONT_BY_STYLE: Array<[StyleName, string]> = [
   ["snow", "font-sans"],
   ["neon", "font-poppins"],
   ["libelle", "font-outfit"],
-];
+]
 
 describe("style variable prefixes", () => {
   it.each(PREFIX_BY_STYLE)("resolves %s to %s", (style, expected) => {
-    expect(getStyleVariablesPrefix(style)).toBe(expected);
-  });
+    expect(getStyleVariablesPrefix(style)).toBe(expected)
+  })
 
   it("falls back to the default prefix for unknown styles", () => {
-    expect(getStyleVariablesPrefix("unknown-style" as StyleName)).toBe("dft");
-  });
-});
+    expect(getStyleVariablesPrefix("unknown-style" as StyleName)).toBe("dft")
+  })
+})
 
 describe("style background classnames", () => {
   it.each(BACKGROUND_BY_STYLE)("resolves %s to %s", (style, expected) => {
-    expect(getStyleBackgroundClassname(style)).toBe(expected);
-  });
+    expect(getStyleBackgroundClassname(style)).toBe(expected)
+  })
 
   it("falls back to the linear background for unknown styles", () => {
     expect(getStyleBackgroundClassname("unknown-style" as StyleName)).toBe(
       "bg-linear-background"
-    );
-  });
-});
+    )
+  })
+})
 
 describe("style foreground classnames", () => {
   it.each(FOREGROUND_BY_STYLE)("resolves %s to %s", (style, expected) => {
-    expect(getStyleForegroundClassname(style)).toBe(expected);
-  });
+    expect(getStyleForegroundClassname(style)).toBe(expected)
+  })
 
   it("falls back to the linear foreground for unknown styles", () => {
     expect(getStyleForegroundClassname("unknown-style" as StyleName)).toBe(
       "text-linear-foreground"
-    );
-  });
-});
+    )
+  })
+})
 
 describe("style font classnames", () => {
   it.each(FONT_BY_STYLE)("resolves %s to %s", (style, expected) => {
-    expect(getStyleFontClassname(style)).toBe(expected);
-  });
+    expect(getStyleFontClassname(style)).toBe(expected)
+  })
 
   it("falls back to the sans font for unknown styles", () => {
     expect(getStyleFontClassname("unknown-style" as StyleName)).toBe(
       "font-sans"
-    );
-  });
-});
+    )
+  })
+})

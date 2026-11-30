@@ -1,9 +1,9 @@
-import { previewFontVariables } from "@/app/(view)/preview/fonts";
+import { previewFontVariables } from "@/app/(view)/preview/fonts"
 
 export default function PreviewLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: React.ReactNode
 }) {
-  return <div>{children}</div>;
+  return <div>{children}</div>
 }

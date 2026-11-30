@@ -1,7 +1,7 @@
-import { Facebook, Github, Instagram, Linkedin, Twitter } from "lucide-react";
-import Link from "next/link";
+import Link from "next/link"
+import { Facebook, Github, Instagram, Linkedin, Twitter } from "lucide-react"
 
-import { Typography } from "@/components/ui/typography";
+import { Typography } from "@/components/ui/typography"
 
 export default function FooterMinimal() {
   return (
@@ -20,7 +20,7 @@ export default function FooterMinimal() {
               <Typography
                 as="p"
                 variant="sm/normal"
-                className="text-muted-foreground mt-2"
+                className="mt-2 text-muted-foreground"
               >
                 Crafting digital experiences
               </Typography>
@@ -31,7 +31,7 @@ export default function FooterMinimal() {
                   <Link
                     key={index}
                     href="#"
-                    className="text-muted-foreground hover:text-primary transition-colors duration-300"
+                    className="text-muted-foreground transition-colors duration-300 hover:text-primary"
                   >
                     <Icon className="h-6 w-6" />
                   </Link>
@@ -51,5 +51,5 @@ export default function FooterMinimal() {
         </div>
       </footer>
     </section>
-  );
+  )
 }

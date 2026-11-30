@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import { motion } from "framer-motion";
+import { motion } from "framer-motion"
 
 interface PageHeroProps {
-  tag?: string;
-  title?: string;
-  subtitle?: string;
-  description?: string;
-  actions?: React.ReactNode;
+  tag?: string
+  title?: string
+  subtitle?: string
+  description?: string
+  actions?: React.ReactNode
 }
 
 export function PageHero({
@@ -29,7 +29,7 @@ export function PageHero({
           {tag && (
             <div className="flex items-center gap-1.5">
               {/* <UsersIcon className="text-foreground/60 h-4 w-4" /> */}
-              <span className="text-foreground/60 text-sm">{tag}</span>
+              <span className="text-sm text-foreground/60">{tag}</span>
             </div>
           )}
           {title && (
@@ -44,7 +44,7 @@ export function PageHero({
             </h1>
           )}
           {description && (
-            <p className="text-foreground/70 dark:text-foreground/50 max-w-[260px] text-sm leading-relaxed">
+            <p className="max-w-[260px] text-sm leading-relaxed text-foreground/70 dark:text-foreground/50">
               {description}
             </p>
           )}
@@ -52,5 +52,5 @@ export function PageHero({
         </div>
       </div>
     </motion.div>
-  );
+  )
 }

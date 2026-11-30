@@ -1,25 +1,25 @@
-import type { Metadata } from "next";
-import { Activity, FileSearch, Layers3 } from "lucide-react";
+import type { Metadata } from "next"
+import { Activity, FileSearch, Layers3 } from "lucide-react"
 
-import { AuditBrowser } from "@/components/audit/audit-browser";
-import { getAuditDocuments } from "@/lib/audit-docs";
+import { getAuditDocuments } from "@/lib/audit-docs"
+import { AuditBrowser } from "@/components/audit/audit-browser"
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "Audit Explorer",
   description:
     "Browse component audits, compare design systems, and review implementation findings.",
-};
+}
 
 export default async function AuditPage() {
-  const documents = await getAuditDocuments();
+  const documents = await getAuditDocuments()
 
   return (
     <main className="mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 sm:py-12">
       {/* Page heading */}
       <header className="mb-9">
-        <div className="text-muted-foreground mb-3 flex items-center gap-2 text-sm">
+        <div className="mb-3 flex items-center gap-2 text-sm text-muted-foreground">
           <Activity className="size-4" />
           <span>Workspace</span>
           <span>/</span>
@@ -32,13 +32,13 @@ export default async function AuditPage() {
               Audit Explorer
             </h1>
 
-            <p className="text-muted-foreground mt-3 max-w-2xl text-sm leading-6 sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
               Explore component comparisons, inspect design differences, and
               navigate your project audit documentation from one place.
             </p>
           </div>
 
-          <div className="text-muted-foreground flex items-center gap-2 text-sm">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <FileSearch className="size-4" />
             <span>
               {documents.length}{" "}
@@ -52,18 +52,18 @@ export default async function AuditPage() {
       <section className="mb-10 grid gap-3 sm:grid-cols-2">
         <a
           href="/audit/COMPONENT_INVENTORY"
-          className="group border-border bg-card hover:bg-accent/50 flex items-start gap-4 rounded-xl border p-5 transition-colors"
+          className="group flex items-start gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:bg-accent/50"
         >
-          <div className="bg-muted flex size-10 shrink-0 items-center justify-center rounded-lg">
-            <Layers3 className="text-foreground size-5" />
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted">
+            <Layers3 className="size-5 text-foreground" />
           </div>
 
           <div className="min-w-0">
-            <h2 className="group-hover:text-primary font-medium tracking-tight">
+            <h2 className="font-medium tracking-tight group-hover:text-primary">
               Component inventory
             </h2>
 
-            <p className="text-muted-foreground mt-1 text-sm leading-5">
+            <p className="mt-1 text-sm leading-5 text-muted-foreground">
               Browse the complete component catalog and locate individual
               audits.
             </p>
@@ -72,18 +72,18 @@ export default async function AuditPage() {
 
         <a
           href="/audit/COMPONENT_COMPARISON_INDEX"
-          className="group border-border bg-card hover:bg-accent/50 flex items-start gap-4 rounded-xl border p-5 transition-colors"
+          className="group flex items-start gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:bg-accent/50"
         >
-          <div className="bg-muted flex size-10 shrink-0 items-center justify-center rounded-lg">
-            <FileSearch className="text-foreground size-5" />
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted">
+            <FileSearch className="size-5 text-foreground" />
           </div>
 
           <div className="min-w-0">
-            <h2 className="group-hover:text-primary font-medium tracking-tight">
+            <h2 className="font-medium tracking-tight group-hover:text-primary">
               Component comparisons
             </h2>
 
-            <p className="text-muted-foreground mt-1 text-sm leading-5">
+            <p className="mt-1 text-sm leading-5 text-muted-foreground">
               Find reports such as button-vs-default across Neon, Linear,
               Carbon, and other styles.
             </p>
@@ -98,7 +98,7 @@ export default async function AuditPage() {
             All documentation
           </h2>
 
-          <p className="text-muted-foreground mt-1 text-sm">
+          <p className="mt-1 text-sm text-muted-foreground">
             Browse and search your available audit documents.
           </p>
         </div>
@@ -106,5 +106,5 @@ export default async function AuditPage() {
         <AuditBrowser documents={documents} />
       </section>
     </main>
-  );
+  )
 }

@@ -1,23 +1,23 @@
-import { type Metadata } from "next";
-import { RotateCcw } from "lucide-react";
+import { type Metadata } from "next"
+import { RotateCcw } from "lucide-react"
 
-import { CodeViewer } from "./components/code-viewer";
-import { MaxLengthSelector } from "./components/maxlength-selector";
-import { ModelSelector } from "./components/model-selector";
-import { StyleActions } from "./components/preset-actions";
-import { PresetSave } from "./components/preset-save";
-import { PresetSelector } from "./components/preset-selector";
-import { PresetShare } from "./components/preset-share";
-import { TemperatureSelector } from "./components/temperature-selector";
-import { TopPSelector } from "./components/top-p-selector";
-import { models, types } from "./data/models";
-import { presets } from "./data/presets";
-import { useDesignSystem } from "../../components/design-system-provider";
+import { useDesignSystem } from "../../components/design-system-provider"
+import { CodeViewer } from "./components/code-viewer"
+import { MaxLengthSelector } from "./components/maxlength-selector"
+import { ModelSelector } from "./components/model-selector"
+import { StyleActions } from "./components/preset-actions"
+import { PresetSave } from "./components/preset-save"
+import { PresetSelector } from "./components/preset-selector"
+import { PresetShare } from "./components/preset-share"
+import { TemperatureSelector } from "./components/temperature-selector"
+import { TopPSelector } from "./components/top-p-selector"
+import { models, types } from "./data/models"
+import { presets } from "./data/presets"
 
 export const metadata: Metadata = {
   title: "Playground",
   description: "The OpenAI Playground built using the components.",
-};
+}
 
 export default function PlaygroundPage() {
   const {
@@ -32,7 +32,7 @@ export default function PlaygroundPage() {
     TabsContent,
     TabsList,
     TabsTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <>
       <div className="flex flex-1 flex-col">
@@ -261,7 +261,7 @@ export default function PlaygroundPage() {
                       placeholder="We're writing to [inset]. Congrats from OpenAI!"
                       className="h-full min-h-[300px] p-4 lg:min-h-[700px] xl:min-h-[700px]"
                     />
-                    <div className="bg-muted rounded-md border"></div>
+                    <div className="rounded-md border bg-muted"></div>
                   </div>
                   <div className="flex items-center gap-2">
                     <Button>Submit</Button>
@@ -295,7 +295,7 @@ export default function PlaygroundPage() {
                         />
                       </div>
                     </div>
-                    <div className="bg-muted min-h-[400px] rounded-md border lg:min-h-[700px]" />
+                    <div className="min-h-[400px] rounded-md border bg-muted lg:min-h-[700px]" />
                   </div>
                   <div className="flex items-center gap-2">
                     <Button>Submit</Button>
@@ -311,5 +311,5 @@ export default function PlaygroundPage() {
         </Tabs>
       </div>
     </>
-  );
+  )
 }

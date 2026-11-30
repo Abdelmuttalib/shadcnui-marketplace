@@ -1,4 +1,4 @@
-"use client";
+"use client"
 
 const logos: { name: string; icon: React.ReactNode }[] = [
   {
@@ -166,11 +166,11 @@ const logos: { name: string; icon: React.ReactNode }[] = [
       </svg>
     ),
   },
-];
+]
 
 function LogoItem({ name, icon }: { name: string; icon: React.ReactNode }) {
   return (
-    <div className="text-foreground/60 dark:text-foreground/40 flex shrink-0 items-center gap-2 px-5">
+    <div className="flex shrink-0 items-center gap-2 px-5 text-foreground/60 dark:text-foreground/40">
       <span className="shrink-0">{icon}</span>
       {name && (
         <span className="text-xs font-medium tracking-wide whitespace-nowrap">
@@ -178,7 +178,7 @@ function LogoItem({ name, icon }: { name: string; icon: React.ReactNode }) {
         </span>
       )}
     </div>
-  );
+  )
 }
 
 export function TrustedBy() {
@@ -221,5 +221,5 @@ export function TrustedBy() {
         </div>
       </div>
     </div>
-  );
+  )
 }

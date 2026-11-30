@@ -1,11 +1,11 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import { ButtonGroup } from "@/registry/bases/base/styles/default/ui/button-group";
-import { Kbd, KbdGroup } from "@/registry/bases/base/styles/default/ui/kbd";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { ButtonGroup } from "@/registry/bases/base/styles/default/ui/button-group"
+import { Kbd, KbdGroup } from "@/registry/bases/base/styles/default/ui/kbd"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/bases/base/styles/default/ui/tooltip";
+} from "@/registry/bases/base/styles/default/ui/tooltip"
 
 export default function KbdTooltip() {
   return (
@@ -33,5 +33,5 @@ export default function KbdTooltip() {
         </Tooltip>
       </ButtonGroup>
     </div>
-  );
+  )
 }

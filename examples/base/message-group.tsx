@@ -2,17 +2,17 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/bases/base/styles/default/ui/avatar";
+} from "@/registry/bases/base/styles/default/ui/avatar"
 import {
   Bubble,
   BubbleContent,
-} from "@/registry/bases/base/styles/default/ui/bubble";
+} from "@/registry/bases/base/styles/default/ui/bubble"
 import {
   Message,
   MessageAvatar,
   MessageContent,
   MessageGroup,
-} from "@/registry/bases/base/styles/default/ui/message";
+} from "@/registry/bases/base/styles/default/ui/message"
 
 export function MessageGroupDemo() {
   return (
@@ -43,5 +43,5 @@ export function MessageGroupDemo() {
         </Message>
       </MessageGroup>
     </div>
-  );
+  )
 }

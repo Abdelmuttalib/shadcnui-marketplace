@@ -1,3 +1,4 @@
+import Link from "next/link"
 import {
   ChevronRight,
   Facebook,
@@ -5,10 +6,9 @@ import {
   Instagram,
   Linkedin,
   Twitter,
-} from "lucide-react";
-import Link from "next/link";
+} from "lucide-react"
 
-import { Typography } from "@/components/ui/typography";
+import { Typography } from "@/components/ui/typography"
 
 const footerSections = [
   {
@@ -23,7 +23,7 @@ const footerSections = [
     title: "Company",
     links: ["About Us", "Careers", "Partners", "Contact Us"],
   },
-];
+]
 
 export default function FooterComprehensive() {
   return (
@@ -78,7 +78,7 @@ export default function FooterComprehensive() {
               </div>
             ))}
           </div>
-          <div className="mt-12 flex flex-col items-center justify-between border-t border-gray-200 pt-8 dark:border-gray-700 md:flex-row">
+          <div className="mt-12 flex flex-col items-center justify-between border-t border-gray-200 pt-8 md:flex-row dark:border-gray-700">
             <p className="text-sm text-muted-foreground">
               &copy; 2023 Elegant Co. All rights reserved.
             </p>
@@ -100,5 +100,5 @@ export default function FooterComprehensive() {
         </div>
       </footer>
     </section>
-  );
+  )
 }

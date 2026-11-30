@@ -1,17 +1,17 @@
-"use client";
+"use client"
 
-import { addDays, format } from "date-fns";
-import * as React from "react";
-import { type DateRange } from "react-day-picker";
-import { es } from "react-day-picker/locale";
+import * as React from "react"
+import { addDays, format } from "date-fns"
+import { type DateRange } from "react-day-picker"
+import { es } from "react-day-picker/locale"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function CalendarExample() {
   return (
@@ -31,11 +31,11 @@ export default function CalendarExample() {
       <CalendarInCard />
       <CalendarInPopover />
     </ExampleWrapper>
-  );
+  )
 }
 
 function CalendarInCard() {
-  const { Calendar, Card, CardContent } = useDesignSystem();
+  const { Calendar, Card, CardContent } = useDesignSystem()
 
   return (
     <Example title="In Card">
@@ -45,12 +45,12 @@ function CalendarInCard() {
         </CardContent>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CalendarInPopover() {
   const { Button, Calendar, Popover, PopoverContent, PopoverTrigger } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="In Popover">
@@ -73,15 +73,15 @@ function CalendarInPopover() {
         </PopoverContent>
       </Popover>
     </Example>
-  );
+  )
 }
 
 function CalendarSingle() {
   const [date, setDate] = React.useState<Date | undefined>(
     new Date(new Date().getFullYear(), new Date().getMonth(), 12)
-  );
+  )
 
-  const { Calendar, Card, CardContent } = useDesignSystem();
+  const { Calendar, Card, CardContent } = useDesignSystem()
 
   return (
     <Example title="Single">
@@ -96,11 +96,11 @@ function CalendarSingle() {
         </CardContent>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CalendarMultiple() {
-  const { Calendar, Card, CardContent } = useDesignSystem();
+  const { Calendar, Card, CardContent } = useDesignSystem()
 
   return (
     <Example title="Multiple">
@@ -110,16 +110,16 @@ function CalendarMultiple() {
         </CardContent>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CalendarRange() {
   const [dateRange, setDateRange] = React.useState<DateRange | undefined>({
     from: new Date(new Date().getFullYear(), 0, 12),
     to: addDays(new Date(new Date().getFullYear(), 0, 12), 30),
-  });
+  })
 
-  const { Calendar, Card, CardContent } = useDesignSystem();
+  const { Calendar, Card, CardContent } = useDesignSystem()
 
   return (
     <Example
@@ -142,16 +142,16 @@ function CalendarRange() {
         </CardContent>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CalendarRangeMultipleMonths() {
   const [range, setRange] = React.useState<DateRange | undefined>({
     from: new Date(new Date().getFullYear(), 3, 12),
     to: addDays(new Date(new Date().getFullYear(), 3, 12), 60),
-  });
+  })
 
-  const { Calendar, Card, CardContent } = useDesignSystem();
+  const { Calendar, Card, CardContent } = useDesignSystem()
 
   return (
     <Example
@@ -173,19 +173,19 @@ function CalendarRangeMultipleMonths() {
         </CardContent>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CalendarBookedDates() {
   const [date, setDate] = React.useState<Date | undefined>(
     new Date(new Date().getFullYear(), 1, 3)
-  );
+  )
   const bookedDates = Array.from(
     { length: 15 },
     (_, i) => new Date(new Date().getFullYear(), 1, 12 + i)
-  );
+  )
 
-  const { Calendar, Card, CardContent } = useDesignSystem();
+  const { Calendar, Card, CardContent } = useDesignSystem()
 
   return (
     <Example title="Booked Dates">
@@ -207,13 +207,13 @@ function CalendarBookedDates() {
         </CardContent>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CalendarWithTime() {
   const [date, setDate] = React.useState<Date | undefined>(
     new Date(new Date().getFullYear(), new Date().getMonth(), 12)
-  );
+  )
 
   const {
     Calendar,
@@ -226,7 +226,7 @@ function CalendarWithTime() {
     InputGroup,
     InputGroupAddon,
     InputGroupInput,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Time">
@@ -239,7 +239,7 @@ function CalendarWithTime() {
             className="p-0"
           />
         </CardContent>
-        <CardFooter className="bg-card border-t">
+        <CardFooter className="border-t bg-card">
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor="time-from">Start Time</FieldLabel>
@@ -289,16 +289,16 @@ function CalendarWithTime() {
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CalendarCustomDays() {
   const [range, setRange] = React.useState<DateRange | undefined>({
     from: new Date(new Date().getFullYear(), 11, 8),
     to: addDays(new Date(new Date().getFullYear(), 11, 8), 10),
-  });
+  })
 
-  const { Calendar, CalendarDayButton, Card, CardContent } = useDesignSystem();
+  const { Calendar, CalendarDayButton, Card, CardContent } = useDesignSystem()
 
   return (
     <Example title="Custom Days">
@@ -314,13 +314,13 @@ function CalendarCustomDays() {
             className="[--cell-size:--spacing(10)] md:[--cell-size:--spacing(12)]"
             formatters={{
               formatMonthDropdown: (date: any) => {
-                return date.toLocaleString("default", { month: "long" });
+                return date.toLocaleString("default", { month: "long" })
               },
             }}
             components={{
               DayButton: ({ children, modifiers, day, ...props }: any) => {
                 const isWeekend =
-                  day.date.getDay() === 0 || day.date.getDay() === 6;
+                  day.date.getDay() === 0 || day.date.getDay() === 6
 
                 return (
                   <CalendarDayButton day={day} modifiers={modifiers} {...props}>
@@ -329,25 +329,25 @@ function CalendarCustomDays() {
                       <span>{isWeekend ? "$120" : "$100"}</span>
                     )}
                   </CalendarDayButton>
-                );
+                )
               },
             }}
           />
         </CardContent>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CalendarWithPresets() {
   const [date, setDate] = React.useState<Date | undefined>(
     new Date(new Date().getFullYear(), 1, 12)
-  );
+  )
   const [currentMonth, setCurrentMonth] = React.useState<Date>(
     new Date(new Date().getFullYear(), new Date().getMonth(), 1)
-  );
+  )
 
-  const { Button, Calendar, Card, CardContent, CardFooter } = useDesignSystem();
+  const { Button, Calendar, Card, CardContent, CardFooter } = useDesignSystem()
 
   return (
     <Example title="With Presets">
@@ -377,11 +377,11 @@ function CalendarWithPresets() {
               size="sm"
               className="flex-1"
               onClick={() => {
-                const newDate = addDays(new Date(), preset.value);
-                setDate(newDate);
+                const newDate = addDays(new Date(), preset.value)
+                setDate(newDate)
                 setCurrentMonth(
                   new Date(newDate.getFullYear(), newDate.getMonth(), 1)
-                );
+                )
               }}
             >
               {preset.label}
@@ -390,11 +390,11 @@ function CalendarWithPresets() {
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }
 
 function DatePickerSimple() {
-  const [date, setDate] = React.useState<Date>();
+  const [date, setDate] = React.useState<Date>()
 
   const {
     Button,
@@ -404,7 +404,7 @@ function DatePickerSimple() {
     Popover,
     PopoverContent,
     PopoverTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Date Picker Simple">
@@ -436,14 +436,14 @@ function DatePickerSimple() {
         </Popover>
       </Field>
     </Example>
-  );
+  )
 }
 
 function DatePickerWithRange() {
   const [date, setDate] = React.useState<DateRange | undefined>({
     from: new Date(new Date().getFullYear(), 0, 20),
     to: addDays(new Date(new Date().getFullYear(), 0, 20), 20),
-  });
+  })
 
   const {
     Button,
@@ -453,7 +453,7 @@ function DatePickerWithRange() {
     Popover,
     PopoverContent,
     PopoverTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Date Picker Range">
@@ -502,12 +502,12 @@ function DatePickerWithRange() {
         </Popover>
       </Field>
     </Example>
-  );
+  )
 }
 
 function DataPickerWithDropdowns() {
-  const [date, setDate] = React.useState<Date>();
-  const [open, setOpen] = React.useState(false);
+  const [date, setDate] = React.useState<Date>()
+  const [open, setOpen] = React.useState(false)
 
   const {
     Button,
@@ -517,7 +517,7 @@ function DataPickerWithDropdowns() {
     Popover,
     PopoverContent,
     PopoverTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Date Picker with Dropdowns">
@@ -567,15 +567,15 @@ function DataPickerWithDropdowns() {
         </Popover>
       </Field>
     </Example>
-  );
+  )
 }
 
 function CalendarWeekNumbers() {
   const [date, setDate] = React.useState<Date | undefined>(
     new Date(new Date().getFullYear(), 1, 3)
-  );
+  )
 
-  const { Calendar, Card, CardContent } = useDesignSystem();
+  const { Calendar, Card, CardContent } = useDesignSystem()
 
   return (
     <Example title="Week Numbers" className="justify-center">
@@ -591,5 +591,5 @@ function CalendarWeekNumbers() {
         </CardContent>
       </Card>
     </Example>
-  );
+  )
 }

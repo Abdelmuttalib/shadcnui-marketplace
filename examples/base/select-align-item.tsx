@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
   Field,
@@ -8,8 +8,8 @@ import {
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Label } from "@/registry/bases/base/styles/default/ui/label";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Label } from "@/registry/bases/base/styles/default/ui/label"
 import {
   Select,
   SelectContent,
@@ -17,8 +17,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/bases/base/styles/default/ui/select";
-import { Switch } from "@/registry/bases/base/styles/default/ui/switch";
+} from "@/registry/bases/base/styles/default/ui/select"
+import { Switch } from "@/registry/bases/base/styles/default/ui/switch"
 
 const items = [
   { label: "Select a fruit", value: null },
@@ -27,10 +27,10 @@ const items = [
   { label: "Blueberry", value: "blueberry" },
   { label: "Grapes", value: "grapes" },
   { label: "Pineapple", value: "pineapple" },
-];
+]
 
 export function SelectAlignItem() {
-  const [alignItemWithTrigger, setAlignItemWithTrigger] = React.useState(true);
+  const [alignItemWithTrigger, setAlignItemWithTrigger] = React.useState(true)
 
   return (
     <FieldGroup className="w-full max-w-xs">
@@ -64,5 +64,5 @@ export function SelectAlignItem() {
         </Select>
       </Field>
     </FieldGroup>
-  );
+  )
 }

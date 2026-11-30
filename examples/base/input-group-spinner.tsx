@@ -1,12 +1,12 @@
-import { LoaderIcon } from "lucide-react";
+import { LoaderIcon } from "lucide-react"
 
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from "@/registry/bases/base/styles/default/ui/input-group";
-import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner";
+} from "@/registry/bases/base/styles/default/ui/input-group"
+import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner"
 
 export default function InputGroupSpinner() {
   return (
@@ -42,5 +42,5 @@ export default function InputGroupSpinner() {
         </InputGroupAddon>
       </InputGroup>
     </div>
-  );
+  )
 }

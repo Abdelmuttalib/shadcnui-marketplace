@@ -1,10 +1,11 @@
-"use client";
+"use client"
 
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function ToastExample() {
   return (
@@ -13,11 +14,11 @@ export default function ToastExample() {
       <ToastWithAction />
       <ToastPromise />
     </ExampleWrapper>
-  );
+  )
 }
 
 function ToastBasic() {
-  const { Button, toast }: any = useDesignSystem();
+  const { Button, toast }: any = useDesignSystem()
 
   return (
     <Example title="Basic" className="items-center justify-center">
@@ -34,11 +35,11 @@ function ToastBasic() {
         Show Toast
       </Button>
     </Example>
-  );
+  )
 }
 
 function ToastWithAction() {
-  const { Button, toast }: any = useDesignSystem();
+  const { Button, toast }: any = useDesignSystem()
 
   function showToast() {
     const id = toast.add({
@@ -47,13 +48,13 @@ function ToastWithAction() {
       actionProps: {
         children: "Undo",
         onClick() {
-          toast.close(id);
+          toast.close(id)
           toast.add({
             description: "Event creation undone.",
-          });
+          })
         },
       },
-    });
+    })
   }
 
   return (
@@ -62,23 +63,23 @@ function ToastWithAction() {
         Show Toast
       </Button>
     </Example>
-  );
+  )
 }
 
 function ToastPromise() {
-  const { Button, toast }: any = useDesignSystem();
+  const { Button, toast }: any = useDesignSystem()
 
   function showToast() {
     toast.promise(
       new Promise<{ name: string }>((resolve) => {
-        window.setTimeout(() => resolve({ name: "Event" }), 2000);
+        window.setTimeout(() => resolve({ name: "Event" }), 2000)
       }),
       {
         loading: "Creating event…",
         success: (data: any) => `${data.name} created.`,
         error: "Could not create event.",
       }
-    );
+    )
   }
 
   return (
@@ -87,5 +88,5 @@ function ToastPromise() {
         Create Event
       </Button>
     </Example>
-  );
+  )
 }

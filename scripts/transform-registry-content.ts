@@ -7,10 +7,10 @@ export function stripStyleVariablePrefix(
   prefix: string
 ): string {
   if (!prefix) {
-    return content;
+    return content
   }
 
-  const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 
   // Match the prefix only when it follows a hyphen and is followed
   // by a word boundary.
@@ -23,9 +23,9 @@ export function stripStyleVariablePrefix(
   // --radius-cb-lg       -> --radius-lg
   //
   // This avoids removing unrelated words such as ease-linear.
-  const prefixPattern = new RegExp(`-${escapedPrefix}\\b`, "g");
+  const prefixPattern = new RegExp(`-${escapedPrefix}\\b`, "g")
 
-  return content.replace(prefixPattern, "");
+  return content.replace(prefixPattern, "")
 }
 
 /**
@@ -43,7 +43,7 @@ export function rewriteRegistryUIImports(content: string): string {
   return content.replace(
     /@\/registry\/(?:bases\/[^/"']+\/styles\/)?(?:default-v4|default|carbon|catalyst|linear|material|spectrum|wedges|moon|lucid|snow|neon|libelle)\/ui(?=\/|["'])/g,
     "@/components/ui"
-  );
+  )
 }
 
 /**
@@ -56,7 +56,7 @@ export function transformRegistryContent(
   content: string,
   prefix: string
 ): string {
-  const withoutStylePrefix = stripStyleVariablePrefix(content, prefix);
+  const withoutStylePrefix = stripStyleVariablePrefix(content, prefix)
 
-  return rewriteRegistryUIImports(withoutStylePrefix);
+  return rewriteRegistryUIImports(withoutStylePrefix)
 }

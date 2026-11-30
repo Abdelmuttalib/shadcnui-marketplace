@@ -1,4 +1,4 @@
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function AlbumCard() {
   const {
@@ -9,7 +9,7 @@ export function AlbumCard() {
     CardTitle,
     Badge,
     Separator,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -33,13 +33,13 @@ export function AlbumCard() {
         <Separator />
         <div className="grid w-full grid-cols-2 gap-4">
           <div className="flex flex-col gap-0.5">
-            <span className="text-muted-foreground text-xs tracking-wider uppercase">
+            <span className="text-xs tracking-wider text-muted-foreground uppercase">
               Tracks
             </span>
             <span className="text-lg font-medium tabular-nums">6 Tracks</span>
           </div>
           <div className="flex flex-col gap-0.5">
-            <span className="text-muted-foreground line-clamp-1 text-xs tracking-wider uppercase">
+            <span className="line-clamp-1 text-xs tracking-wider text-muted-foreground uppercase">
               Cumulative Streams
             </span>
             <span className="text-lg font-medium tabular-nums">6,198,524</span>
@@ -47,5 +47,5 @@ export function AlbumCard() {
         </div>
       </CardFooter>
     </Card>
-  );
+  )
 }

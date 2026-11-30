@@ -1,5 +1,6 @@
-"use client";
+"use client"
 
+import * as React from "react"
 import {
   Frame,
   LifeBuoy,
@@ -8,10 +9,9 @@ import {
   PanelLeftOpen,
   PieChart,
   Send,
-} from "lucide-react";
-import * as React from "react";
+} from "lucide-react"
 
-import { Button } from "@/registry/bases/base/linear/ui/button";
+import { Button } from "@/registry/bases/base/linear/ui/button"
 import {
   Sidebar,
   SidebarContent,
@@ -23,7 +23,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
-} from "@/registry/bases/base/linear/ui/sidebar";
+} from "@/registry/bases/base/linear/ui/sidebar"
 
 const projects = [
   {
@@ -51,10 +51,10 @@ const projects = [
     url: "#",
     icon: Send,
   },
-];
+]
 
 export default function AppSidebar() {
-  const [open, setOpen] = React.useState(true);
+  const [open, setOpen] = React.useState(true)
 
   return (
     <SidebarProvider open={open} onOpenChange={setOpen}>
@@ -92,5 +92,5 @@ export default function AppSidebar() {
         </header>
       </SidebarInset>
     </SidebarProvider>
-  );
+  )
 }

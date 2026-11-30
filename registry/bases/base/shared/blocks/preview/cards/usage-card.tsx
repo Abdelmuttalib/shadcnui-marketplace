@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 // Usage items with percentage and value.
 const items = [
@@ -34,13 +34,13 @@ const items = [
     percentage: 5.11,
     value: "5.11 GB Hrs / 1K GB Hrs",
   },
-];
+]
 
 // Circular gauge SVG component for displaying a percentage.
 function CircularGauge({ percentage }: { percentage: number }) {
-  const normalizedPercentage = Math.min(Math.max(percentage, 0), 100);
-  const circumference = 2 * Math.PI * 42.5;
-  const strokePercent = (normalizedPercentage / 100) * circumference;
+  const normalizedPercentage = Math.min(Math.max(percentage, 0), 100)
+  const circumference = 2 * Math.PI * 42.5
+  const strokePercent = (normalizedPercentage / 100) * circumference
 
   return (
     <svg
@@ -81,7 +81,7 @@ function CircularGauge({ percentage }: { percentage: number }) {
         }}
       />
     </svg>
-  );
+  )
 }
 
 export function UsageCard() {
@@ -98,7 +98,7 @@ export function UsageCard() {
     CardTitle,
     ItemGroup,
     ItemMedia,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card className="w-full max-w-sm gap-4">
@@ -123,7 +123,7 @@ export function UsageCard() {
                 <ItemTitle className="inline">{item.name}</ItemTitle>
               </ItemContent>
               <ItemActions>
-                <span className="text-muted-foreground font-mono text-xs font-medium tabular-nums">
+                <span className="font-mono text-xs font-medium text-muted-foreground tabular-nums">
                   {item.value}
                 </span>
               </ItemActions>
@@ -132,5 +132,5 @@ export function UsageCard() {
         </ItemGroup>
       </CardContent>
     </Card>
-  );
+  )
 }

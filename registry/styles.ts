@@ -11,7 +11,7 @@
 // linear: "0.5rem",
 // libelle: "0rem",
 
-const stylesPath = "/styles";
+const stylesPath = "/styles"
 
 export const styles = [
   {
@@ -196,17 +196,17 @@ export const styles = [
     defaultPalette: "theme-_headless",
     styleSitePath: stylesPath + `/_headless`,
   },
-] as const;
+] as const
 
-export type StyleRegistry = (typeof styles)[number];
-export type Style = StyleRegistry;
-export type StyleName = StyleRegistry["name"];
+export type StyleRegistry = (typeof styles)[number]
+export type Style = StyleRegistry
+export type StyleName = StyleRegistry["name"]
 
-export const DEFAULT_STYLE = styles[2];
-export const DEFAULT_STYLE_NAME = DEFAULT_STYLE.name;
+export const DEFAULT_STYLE = styles[2]
+export const DEFAULT_STYLE_NAME = DEFAULT_STYLE.name
 
-export const STYLES = styles;
+export const STYLES = styles
 
 export const stylesData = Object.fromEntries(
   styles.map((style) => [style.name as StyleName, style])
-);
+)

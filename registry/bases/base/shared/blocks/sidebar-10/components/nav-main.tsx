@@ -1,18 +1,18 @@
-"use client";
+"use client"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function NavMain({
   items,
 }: {
   items: {
-    title: string;
-    url: string;
-    icon: React.ReactNode;
-    isActive?: boolean;
-  }[];
+    title: string
+    url: string
+    icon: React.ReactNode
+    isActive?: boolean
+  }[]
 }) {
-  const { SidebarMenu, SidebarMenuButton, SidebarMenuItem } = useDesignSystem();
+  const { SidebarMenu, SidebarMenuButton, SidebarMenuItem } = useDesignSystem()
 
   return (
     <SidebarMenu>
@@ -28,5 +28,5 @@ export function NavMain({
         </SidebarMenuItem>
       ))}
     </SidebarMenu>
-  );
+  )
 }

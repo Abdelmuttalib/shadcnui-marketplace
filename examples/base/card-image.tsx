@@ -1,5 +1,5 @@
-import { Badge } from "@/registry/bases/base/styles/default/ui/badge";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Badge } from "@/registry/bases/base/styles/default/ui/badge"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardAction,
@@ -7,7 +7,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 
 export function CardImage() {
   return (
@@ -32,5 +32,5 @@ export function CardImage() {
         <Button className="w-full">View Event</Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

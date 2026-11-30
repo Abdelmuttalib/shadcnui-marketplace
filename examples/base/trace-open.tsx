@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import { TerminalIcon } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { TerminalIcon } from "lucide-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   CodeBlock,
   CodeBlockContent,
-} from "@/registry/bases/base/styles/default/ui/code-block";
+} from "@/registry/bases/base/styles/default/ui/code-block"
 import {
   TraceCollapsible,
   TraceCollapsibleContent,
@@ -15,10 +15,10 @@ import {
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from "@/registry/bases/base/styles/default/ui/trace";
+} from "@/registry/bases/base/styles/default/ui/trace"
 
 export function TraceOpen() {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(false)
 
   return (
     <div className="flex w-full max-w-sm flex-col items-start gap-4">
@@ -60,5 +60,5 @@ export function TraceOpen() {
         {open ? "Hide" : "Show"} the pnpm output
       </Button>
     </div>
-  );
+  )
 }

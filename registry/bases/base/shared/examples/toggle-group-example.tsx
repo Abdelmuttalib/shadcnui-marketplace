@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function ToggleGroupExample() {
   return (
@@ -29,11 +29,11 @@ export default function ToggleGroupExample() {
       <ToggleGroupVerticalWithSpacing />
       <ToggleGroupFontWeightSelector />
     </ExampleWrapper>
-  );
+  )
 }
 
 function ToggleGroupBasic() {
-  const { ToggleGroup, ToggleGroupItem } = useDesignSystem();
+  const { ToggleGroup, ToggleGroupItem } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -67,11 +67,11 @@ function ToggleGroupBasic() {
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
-  );
+  )
 }
 
 function ToggleGroupOutline() {
-  const { ToggleGroup, ToggleGroupItem } = useDesignSystem();
+  const { ToggleGroup, ToggleGroupItem } = useDesignSystem()
 
   return (
     <Example title="Outline">
@@ -84,11 +84,11 @@ function ToggleGroupOutline() {
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
-  );
+  )
 }
 
 function ToggleGroupOutlineWithIcons() {
-  const { ToggleGroup, ToggleGroupItem } = useDesignSystem();
+  const { ToggleGroup, ToggleGroupItem } = useDesignSystem()
 
   return (
     <Example title="Outline With Icons">
@@ -122,11 +122,11 @@ function ToggleGroupOutlineWithIcons() {
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
-  );
+  )
 }
 
 function ToggleGroupSizes() {
-  const { ToggleGroup, ToggleGroupItem } = useDesignSystem();
+  const { ToggleGroup, ToggleGroupItem } = useDesignSystem()
 
   return (
     <Example title="Sizes">
@@ -161,11 +161,11 @@ function ToggleGroupSizes() {
         </ToggleGroup>
       </div>
     </Example>
-  );
+  )
 }
 
 function ToggleGroupSpacing() {
-  const { ToggleGroup, ToggleGroupItem } = useDesignSystem();
+  const { ToggleGroup, ToggleGroupItem } = useDesignSystem()
 
   return (
     <Example title="With Spacing">
@@ -184,11 +184,11 @@ function ToggleGroupSpacing() {
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
-  );
+  )
 }
 
 function ToggleGroupWithIcons() {
-  const { ToggleGroup, ToggleGroupItem } = useDesignSystem();
+  const { ToggleGroup, ToggleGroupItem } = useDesignSystem()
 
   return (
     <Example title="With Icons">
@@ -196,7 +196,7 @@ function ToggleGroupWithIcons() {
         <ToggleGroupItem
           value="star"
           aria-label="Toggle star"
-          className="aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground aria-pressed:bg-transparent"
+          className="aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground"
         >
           <IconPlaceholder
             lucide="StarIcon"
@@ -210,7 +210,7 @@ function ToggleGroupWithIcons() {
         <ToggleGroupItem
           value="heart"
           aria-label="Toggle heart"
-          className="aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground aria-pressed:bg-transparent"
+          className="aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground"
         >
           <IconPlaceholder
             lucide="HeartIcon"
@@ -224,7 +224,7 @@ function ToggleGroupWithIcons() {
         <ToggleGroupItem
           value="bookmark"
           aria-label="Toggle bookmark"
-          className="aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground aria-pressed:bg-transparent"
+          className="aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground"
         >
           <IconPlaceholder
             lucide="BookmarkIcon"
@@ -237,11 +237,11 @@ function ToggleGroupWithIcons() {
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
-  );
+  )
 }
 
 function ToggleGroupFilter() {
-  const { ToggleGroup, ToggleGroupItem } = useDesignSystem();
+  const { ToggleGroup, ToggleGroupItem } = useDesignSystem()
 
   return (
     <Example title="Filter">
@@ -260,11 +260,11 @@ function ToggleGroupFilter() {
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
-  );
+  )
 }
 
 function ToggleGroupDateRange() {
-  const { ToggleGroup, ToggleGroupItem } = useDesignSystem();
+  const { ToggleGroup, ToggleGroupItem } = useDesignSystem()
 
   return (
     <Example title="Date Range">
@@ -288,11 +288,11 @@ function ToggleGroupDateRange() {
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
-  );
+  )
 }
 
 function ToggleGroupSort() {
-  const { ToggleGroup, ToggleGroupItem } = useDesignSystem();
+  const { ToggleGroup, ToggleGroupItem } = useDesignSystem()
 
   return (
     <Example title="Sort">
@@ -329,7 +329,7 @@ function ToggleGroupSort() {
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
-  );
+  )
 }
 
 function ToggleGroupWithInputAndSelect() {
@@ -337,7 +337,7 @@ function ToggleGroupWithInputAndSelect() {
     { label: "All", value: "all" },
     { label: "Active", value: "active" },
     { label: "Archived", value: "archived" },
-  ];
+  ]
 
   const {
     ToggleGroup,
@@ -349,7 +349,7 @@ function ToggleGroupWithInputAndSelect() {
     SelectContent,
     SelectGroup,
     SelectItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Input and Select">
@@ -379,11 +379,11 @@ function ToggleGroupWithInputAndSelect() {
         </ToggleGroup>
       </div>
     </Example>
-  );
+  )
 }
 
 function ToggleGroupVertical() {
-  const { ToggleGroup, ToggleGroupItem } = useDesignSystem();
+  const { ToggleGroup, ToggleGroupItem } = useDesignSystem()
 
   return (
     <Example title="Vertical">
@@ -417,11 +417,11 @@ function ToggleGroupVertical() {
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
-  );
+  )
 }
 
 function ToggleGroupVerticalOutline() {
-  const { ToggleGroup, ToggleGroupItem } = useDesignSystem();
+  const { ToggleGroup, ToggleGroupItem } = useDesignSystem()
 
   return (
     <Example title="Vertical Outline">
@@ -445,11 +445,11 @@ function ToggleGroupVerticalOutline() {
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
-  );
+  )
 }
 
 function ToggleGroupVerticalOutlineWithIcons() {
-  const { ToggleGroup, ToggleGroupItem } = useDesignSystem();
+  const { ToggleGroup, ToggleGroupItem } = useDesignSystem()
 
   return (
     <Example title="Vertical Outline With Icons">
@@ -483,14 +483,14 @@ function ToggleGroupVerticalOutlineWithIcons() {
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
-  );
+  )
 }
 
 function ToggleGroupFontWeightSelector() {
-  const [fontWeight, setFontWeight] = React.useState("normal");
+  const [fontWeight, setFontWeight] = React.useState("normal")
 
   const { ToggleGroup, ToggleGroupItem, Field, FieldLabel, FieldDescription } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Font Weight Selector">
@@ -509,7 +509,7 @@ function ToggleGroupFontWeightSelector() {
             className="flex size-16 flex-col items-center justify-center rounded-xl"
           >
             <span className="text-2xl leading-none font-light">Aa</span>
-            <span className="text-muted-foreground text-xs">Light</span>
+            <span className="text-xs text-muted-foreground">Light</span>
           </ToggleGroupItem>
           <ToggleGroupItem
             value="normal"
@@ -517,7 +517,7 @@ function ToggleGroupFontWeightSelector() {
             className="flex size-16 flex-col items-center justify-center rounded-xl"
           >
             <span className="text-2xl leading-none font-normal">Aa</span>
-            <span className="text-muted-foreground text-xs">Normal</span>
+            <span className="text-xs text-muted-foreground">Normal</span>
           </ToggleGroupItem>
           <ToggleGroupItem
             value="medium"
@@ -525,7 +525,7 @@ function ToggleGroupFontWeightSelector() {
             className="flex size-16 flex-col items-center justify-center rounded-xl"
           >
             <span className="text-2xl leading-none font-medium">Aa</span>
-            <span className="text-muted-foreground text-xs">Medium</span>
+            <span className="text-xs text-muted-foreground">Medium</span>
           </ToggleGroupItem>
           <ToggleGroupItem
             value="bold"
@@ -533,23 +533,23 @@ function ToggleGroupFontWeightSelector() {
             className="flex size-16 flex-col items-center justify-center rounded-xl"
           >
             <span className="text-2xl leading-none font-bold">Aa</span>
-            <span className="text-muted-foreground text-xs">Bold</span>
+            <span className="text-xs text-muted-foreground">Bold</span>
           </ToggleGroupItem>
         </ToggleGroup>
         <FieldDescription>
           Use{" "}
-          <code className="bg-muted rounded-md px-1 py-0.5 font-mono">
+          <code className="rounded-md bg-muted px-1 py-0.5 font-mono">
             font-{fontWeight}
           </code>{" "}
           to set the font weight.
         </FieldDescription>
       </Field>
     </Example>
-  );
+  )
 }
 
 function ToggleGroupVerticalWithSpacing() {
-  const { ToggleGroup, ToggleGroupItem } = useDesignSystem();
+  const { ToggleGroup, ToggleGroupItem } = useDesignSystem()
 
   return (
     <Example title="Vertical With Spacing">
@@ -573,5 +573,5 @@ function ToggleGroupVerticalWithSpacing() {
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
-  );
+  )
 }

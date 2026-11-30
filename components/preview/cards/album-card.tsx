@@ -1,12 +1,12 @@
-import { Badge } from "@/registry/bases/base/styles/default/ui/badge";
+import { Badge } from "@/registry/bases/base/styles/default/ui/badge"
 import {
   Card,
   CardContent,
   CardDescription,
   CardFooter,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
-import { Separator } from "@/registry/bases/base/styles/default/ui/separator";
+} from "@/registry/bases/base/styles/default/ui/card"
+import { Separator } from "@/registry/bases/base/styles/default/ui/separator"
 
 export function AlbumCard() {
   return (
@@ -31,13 +31,13 @@ export function AlbumCard() {
         <Separator />
         <div className="grid w-full grid-cols-2 gap-4">
           <div className="flex flex-col gap-0.5">
-            <span className="text-muted-foreground text-xs tracking-wider uppercase">
+            <span className="text-xs tracking-wider text-muted-foreground uppercase">
               Tracks
             </span>
             <span className="text-lg font-medium tabular-nums">6 Tracks</span>
           </div>
           <div className="flex flex-col gap-0.5">
-            <span className="text-muted-foreground line-clamp-1 text-xs tracking-wider uppercase">
+            <span className="line-clamp-1 text-xs tracking-wider text-muted-foreground uppercase">
               Cumulative Streams
             </span>
             <span className="text-lg font-medium tabular-nums">6,198,524</span>
@@ -45,5 +45,5 @@ export function AlbumCard() {
         </div>
       </CardFooter>
     </Card>
-  );
+  )
 }

@@ -1,14 +1,15 @@
-"use client";
+"use client"
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { CalendarIcon, CaretSortIcon, CheckIcon } from "@radix-ui/react-icons";
-import { format } from "date-fns";
-import { useForm } from "react-hook-form";
-import { toast } from "sonner";
-import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod"
+import { CalendarIcon, CaretSortIcon, CheckIcon } from "@radix-ui/react-icons"
+import { format } from "date-fns"
+import { useForm } from "react-hook-form"
+import { toast } from "sonner"
+import { z } from "zod"
 
-import { cn } from "@/lib/utils";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { cn } from "@/lib/utils"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const languages = [
   { label: "English", value: "en" },
@@ -20,7 +21,7 @@ const languages = [
   { label: "Japanese", value: "ja" },
   { label: "Korean", value: "ko" },
   { label: "Chinese", value: "zh" },
-] as const;
+] as const
 
 const accountFormSchema = z.object({
   name: z
@@ -37,26 +38,26 @@ const accountFormSchema = z.object({
   language: z.string({
     required_error: "Please select a language.",
   }),
-});
+})
 
-type AccountFormValues = z.infer<typeof accountFormSchema>;
+type AccountFormValues = z.infer<typeof accountFormSchema>
 
 // This can come from your database or API.
 const defaultValues: Partial<AccountFormValues> = {
   // name: "Your name",
   // dob: new Date("2023-01-23"),
-};
+}
 
 export function AccountForm() {
   const form = useForm<AccountFormValues>({
     resolver: zodResolver(accountFormSchema),
     defaultValues,
-  });
+  })
 
   function onSubmit(data: AccountFormValues) {
     toast.message("You submitted the following values:", {
       description: JSON.stringify(data, null, 2),
-    });
+    })
   }
 
   const {
@@ -79,7 +80,7 @@ export function AccountForm() {
     Popover,
     PopoverContent,
     PopoverTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Form {...form}>
@@ -182,7 +183,7 @@ export function AccountForm() {
                             value={language.label}
                             key={language.value}
                             onSelect={() => {
-                              form.setValue("language", language.value);
+                              form.setValue("language", language.value)
                             }}
                           >
                             <CheckIcon
@@ -211,5 +212,5 @@ export function AccountForm() {
         <Button type="submit">Update account</Button>
       </form>
     </Form>
-  );
+  )
 }

@@ -1,5 +1,5 @@
-import { Badge } from "@/registry/bases/base/styles/default/ui/badge";
-import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner";
+import { Badge } from "@/registry/bases/base/styles/default/ui/badge"
+import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner"
 
 export function BadgeWithSpinner() {
   return (
@@ -13,5 +13,5 @@ export function BadgeWithSpinner() {
         <Spinner data-icon="inline-end" />
       </Badge>
     </div>
-  );
+  )
 }

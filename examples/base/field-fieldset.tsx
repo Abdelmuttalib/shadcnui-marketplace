@@ -5,8 +5,8 @@ import {
   FieldLabel,
   FieldLegend,
   FieldSet,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 
 export function FieldFieldset() {
   return (
@@ -32,5 +32,5 @@ export function FieldFieldset() {
         </div>
       </FieldGroup>
     </FieldSet>
-  );
+  )
 }

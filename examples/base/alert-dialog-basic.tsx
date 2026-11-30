@@ -8,8 +8,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/registry/bases/base/styles/default/ui/alert-dialog";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+} from "@/registry/bases/base/styles/default/ui/alert-dialog"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 
 export function AlertDialogBasic() {
   return (
@@ -31,5 +31,5 @@ export function AlertDialogBasic() {
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  );
+  )
 }

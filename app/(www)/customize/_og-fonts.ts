@@ -1,113 +1,111 @@
-import type { Style } from "@/registry/styles";
-import { FONT_DEFINITIONS, type FontName } from "@/lib/font-definitions";
+import { FONT_DEFINITIONS, type FontName } from "@/lib/font-definitions"
+import type { Style } from "@/registry/styles"
 
 export type OgFont = {
-  name: string;
-  data: ArrayBuffer;
-  weight: 400 | 500 | 600 | 700;
-  style: "normal";
-};
+  name: string
+  data: ArrayBuffer
+  weight: 400 | 500 | 600 | 700
+  style: "normal"
+}
 
 const OLD_SAFARI_UA =
-  "Mozilla/5.0 (iPad; CPU OS 9_1 like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13B143 Safari/601.1";
+  "Mozilla/5.0 (iPad; CPU OS 9_1 like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13B143 Safari/601.1"
 
-const TARGET_WEIGHTS = [400, 500, 600, 700] as const;
+const TARGET_WEIGHTS = [400, 500, 600, 700] as const
 
-const fontCache = new Map<string, Promise<OgFont[]>>();
+const fontCache = new Map<string, Promise<OgFont[]>>()
 
 function getFontTitle(name: string | undefined): string | null {
-  if (!name) return null;
+  if (!name) return null
 
-  return FONT_DEFINITIONS.find((font) => font.name === name)?.title ?? null;
+  return FONT_DEFINITIONS.find((font) => font.name === name)?.title ?? null
 }
 
 function extractFontFaces(css: string) {
   const faces: {
-    weight: string;
-    url: string;
-  }[] = [];
+    weight: string
+    url: string
+  }[] = []
 
-  const faceRegex = /@font-face\s*{([^}]+)}/g;
+  const faceRegex = /@font-face\s*{([^}]+)}/g
 
-  let match: RegExpExecArray | null;
+  let match: RegExpExecArray | null
 
   while ((match = faceRegex.exec(css)) !== null) {
-    const block = match[1];
+    const block = match[1]
 
-    const weightMatch = block.match(
-      /font-weight:\s*([\d]+)(?:\s+([\d]+))?\s*;/
-    );
+    const weightMatch = block.match(/font-weight:\s*([\d]+)(?:\s+([\d]+))?\s*;/)
 
-    const urlMatch = block.match(/src:\s*url\(["']?(https:\/\/[^)"']+)["']?\)/);
+    const urlMatch = block.match(/src:\s*url\(["']?(https:\/\/[^)"']+)["']?\)/)
 
-    if (!weightMatch || !urlMatch) continue;
+    if (!weightMatch || !urlMatch) continue
 
     faces.push({
       weight: weightMatch[2]
         ? `${weightMatch[1]} ${weightMatch[2]}`
         : weightMatch[1],
       url: urlMatch[1],
-    });
+    })
   }
 
-  return faces;
+  return faces
 }
 
 function resolveWeight(
   declaredWeight: string,
   target: (typeof TARGET_WEIGHTS)[number]
 ) {
-  const [min, max = min] = declaredWeight.split(" ").map(Number);
+  const [min, max = min] = declaredWeight.split(" ").map(Number)
 
   if (target >= min && target <= max) {
-    return true;
+    return true
   }
 
-  return false;
+  return false
 }
 
 async function fetchFamilyTtf(family: string): Promise<OgFont[]> {
-  const cached = fontCache.get(family);
+  const cached = fontCache.get(family)
 
-  if (cached) return cached;
+  if (cached) return cached
 
   const request = (async () => {
     const url = new URL(
       `https://fonts.googleapis.com/css2?family=${encodeURIComponent(
         family
       )}:wght@400;500;600;700&display=swap`
-    );
+    )
 
     const cssRes = await fetch(url, {
       headers: {
         "User-Agent": OLD_SAFARI_UA,
       },
       cache: "force-cache",
-    });
+    })
 
     if (!cssRes.ok) {
       throw new Error(
         `Google Fonts CSS request failed: ${cssRes.status} (${family})`
-      );
+      )
     }
 
-    const css = await cssRes.text();
+    const css = await cssRes.text()
 
-    const faces = extractFontFaces(css);
+    const faces = extractFontFaces(css)
 
     if (faces.length === 0) {
-      throw new Error(`No supported font faces found for ${family}`);
+      throw new Error(`No supported font faces found for ${family}`)
     }
 
-    const selected = new Map<number, string>();
+    const selected = new Map<number, string>()
 
     for (const target of TARGET_WEIGHTS) {
       const face = faces.find((item) => {
-        return resolveWeight(item.weight, target);
-      });
+        return resolveWeight(item.weight, target)
+      })
 
       if (face) {
-        selected.set(target, face.url);
+        selected.set(target, face.url)
       }
     }
 
@@ -115,16 +113,16 @@ async function fetchFamilyTtf(family: string): Promise<OgFont[]> {
       Array.from(selected.entries()).map(async ([weight, fontUrl]) => {
         const res = await fetch(fontUrl, {
           cache: "force-cache",
-        });
+        })
 
         if (!res.ok) {
-          throw new Error(`Font download failed: ${family} (${weight})`);
+          throw new Error(`Font download failed: ${family} (${weight})`)
         }
 
-        const data = await res.arrayBuffer();
+        const data = await res.arrayBuffer()
 
         if (data.byteLength < 1000) {
-          throw new Error(`Invalid font file: ${family} (${weight})`);
+          throw new Error(`Invalid font file: ${family} (${weight})`)
         }
 
         return {
@@ -132,24 +130,24 @@ async function fetchFamilyTtf(family: string): Promise<OgFont[]> {
           data,
           weight: weight as 400 | 500 | 600 | 700,
           style: "normal" as const,
-        };
+        }
       })
-    );
+    )
 
     if (fonts.length === 0) {
-      throw new Error(`No font weights downloaded for ${family}`);
+      throw new Error(`No font weights downloaded for ${family}`)
     }
 
-    return fonts;
-  })();
+    return fonts
+  })()
 
-  fontCache.set(family, request);
+  fontCache.set(family, request)
 
   try {
-    return await request;
+    return await request
   } catch (error) {
-    fontCache.delete(family);
-    throw error;
+    fontCache.delete(family)
+    throw error
   }
 }
 
@@ -157,12 +155,12 @@ async function fetchFamilyTtf(family: string): Promise<OgFont[]> {
  * Loads fonts configured for a style.
  */
 export async function loadStyleFonts(style: Style): Promise<OgFont[]> {
-  const sansTitle = getFontTitle(style.font as FontName);
+  const sansTitle = getFontTitle(style.font as FontName)
 
   const headingRaw =
-    style.fontHeading === "inherit" ? style.font : style.fontHeading;
+    style.fontHeading === "inherit" ? style.font : style.fontHeading
 
-  const headingTitle = getFontTitle(headingRaw as FontName);
+  const headingTitle = getFontTitle(headingRaw as FontName)
 
   const families = Array.from(
     new Set(
@@ -170,40 +168,40 @@ export async function loadStyleFonts(style: Style): Promise<OgFont[]> {
         Boolean(value)
       )
     )
-  );
+  )
 
   const groups = await Promise.all(
     families.map(async (family) => {
       try {
-        return await fetchFamilyTtf(family);
+        return await fetchFamilyTtf(family)
       } catch (error) {
-        console.error(`[og-fonts] Failed to load ${family}:`, error);
-        return [];
+        console.error(`[og-fonts] Failed to load ${family}:`, error)
+        return []
       }
     })
-  );
+  )
 
-  return groups.flat();
+  return groups.flat()
 }
 
 /**
  * Returns the font families configured for a style.
  */
 export function getStyleFontFamilies(style: Style): {
-  sans: string;
-  heading: string;
+  sans: string
+  heading: string
 } {
-  const sans = getFontTitle(style.font as FontName) ?? "sans-serif";
+  const sans = getFontTitle(style.font as FontName) ?? "sans-serif"
 
   const headingRaw =
-    style.fontHeading === "inherit" ? style.font : style.fontHeading;
+    style.fontHeading === "inherit" ? style.font : style.fontHeading
 
-  const heading = getFontTitle(headingRaw as FontName) ?? sans;
+  const heading = getFontTitle(headingRaw as FontName) ?? sans
 
   return {
     sans,
     heading,
-  };
+  }
 }
 
 // import type { PresetConfig } from "shadcn/preset";

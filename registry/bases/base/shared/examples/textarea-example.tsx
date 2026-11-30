@@ -1,9 +1,9 @@
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function TextareaExample() {
   return (
@@ -14,31 +14,31 @@ export default function TextareaExample() {
       <TextareaWithDescription />
       <TextareaDisabled />
     </ExampleWrapper>
-  );
+  )
 }
 
 function TextareaBasic() {
-  const { Textarea } = useDesignSystem();
+  const { Textarea } = useDesignSystem()
 
   return (
     <Example title="Basic">
       <Textarea placeholder="Type your message here." />
     </Example>
-  );
+  )
 }
 
 function TextareaInvalid() {
-  const { Textarea } = useDesignSystem();
+  const { Textarea } = useDesignSystem()
 
   return (
     <Example title="Invalid">
       <Textarea placeholder="Type your message here." aria-invalid="true" />
     </Example>
-  );
+  )
 }
 
 function TextareaWithLabel() {
-  const { Field, Textarea, FieldLabel } = useDesignSystem();
+  const { Field, Textarea, FieldLabel } = useDesignSystem()
 
   return (
     <Example title="With Label">
@@ -51,11 +51,11 @@ function TextareaWithLabel() {
         />
       </Field>
     </Example>
-  );
+  )
 }
 
 function TextareaWithDescription() {
-  const { Field, Textarea, FieldLabel, FieldDescription } = useDesignSystem();
+  const { Field, Textarea, FieldLabel, FieldDescription } = useDesignSystem()
 
   return (
     <Example title="With Description">
@@ -71,11 +71,11 @@ function TextareaWithDescription() {
         </FieldDescription>
       </Field>
     </Example>
-  );
+  )
 }
 
 function TextareaDisabled() {
-  const { Field, Textarea, FieldLabel } = useDesignSystem();
+  const { Field, Textarea, FieldLabel } = useDesignSystem()
 
   return (
     <Example title="Disabled">
@@ -88,5 +88,5 @@ function TextareaDisabled() {
         />
       </Field>
     </Example>
-  );
+  )
 }

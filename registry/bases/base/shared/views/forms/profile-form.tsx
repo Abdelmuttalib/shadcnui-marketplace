@@ -1,13 +1,14 @@
-"use client";
+"use client"
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import Link from "next/link";
-import { useFieldArray, useForm } from "react-hook-form";
-import { toast } from "sonner";
-import { z } from "zod";
+import Link from "next/link"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useFieldArray, useForm } from "react-hook-form"
+import { toast } from "sonner"
+import { z } from "zod"
 
-import { cn } from "@/lib/utils";
-import { useDesignSystem } from "../../components/design-system-provider";
+import { cn } from "@/lib/utils"
+
+import { useDesignSystem } from "../../components/design-system-provider"
 
 const profileFormSchema = z.object({
   username: z
@@ -31,9 +32,9 @@ const profileFormSchema = z.object({
       })
     )
     .optional(),
-});
+})
 
-type ProfileFormValues = z.infer<typeof profileFormSchema>;
+type ProfileFormValues = z.infer<typeof profileFormSchema>
 
 // This can come from your database or API.
 const defaultValues: Partial<ProfileFormValues> = {
@@ -42,24 +43,24 @@ const defaultValues: Partial<ProfileFormValues> = {
     { value: "https://shadcn.com" },
     { value: "http://twitter.com/shadcn" },
   ],
-};
+}
 
 export function ProfileForm() {
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileFormSchema),
     defaultValues,
     mode: "onChange",
-  });
+  })
 
   const { fields, append } = useFieldArray({
     name: "urls",
     control: form.control,
-  });
+  })
 
   function onSubmit(data: ProfileFormValues) {
     toast.message("You submitted the following values:", {
       description: JSON.stringify(data, null, 2),
-    });
+    })
   }
 
   const {
@@ -78,7 +79,7 @@ export function ProfileForm() {
     SelectTrigger,
     SelectValue,
     Textarea,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Form {...form}>
@@ -182,5 +183,5 @@ export function ProfileForm() {
         <Button type="submit">Update profile</Button>
       </form>
     </Form>
-  );
+  )
 }

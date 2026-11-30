@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function BookAppointment() {
   const {
@@ -24,7 +24,7 @@ export function BookAppointment() {
 
     ToggleGroup,
     ToggleGroupItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -56,5 +56,5 @@ export function BookAppointment() {
         <Button className="w-full">Book Appointment</Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

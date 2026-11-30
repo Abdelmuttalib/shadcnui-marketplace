@@ -4,7 +4,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 
 export function IndexInvesting() {
   return (
@@ -19,7 +19,7 @@ export function IndexInvesting() {
         <CardDescription className="style-sera:mt-0 mt-3 text-sm leading-relaxed">
           <a
             href="#"
-            className="hover:text-primary underline underline-offset-4"
+            className="underline underline-offset-4 hover:text-primary"
           >
             Over time
           </a>
@@ -30,5 +30,5 @@ export function IndexInvesting() {
         </CardDescription>
       </CardContent>
     </Card>
-  );
+  )
 }

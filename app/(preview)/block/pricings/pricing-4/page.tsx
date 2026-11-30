@@ -1,18 +1,17 @@
-"use client";
+"use client"
 
-import { Briefcase, Building, Rocket } from "lucide-react";
-import { Check } from "lucide-react";
-import type React from "react";
+import type React from "react"
+import { Briefcase, Building, Check, Rocket } from "lucide-react"
 
-import { cn } from "@/lib/utils";
-import { Button } from "@/registry/bases/base/linear/ui/button";
+import { cn } from "@/lib/utils"
+import { Button } from "@/registry/bases/base/linear/ui/button"
 import {
   Card,
   CardContent,
   CardFooter,
   CardHeader,
-} from "@/registry/bases/base/linear/ui/card";
-import { Typography } from "@/registry/bases/base/linear/ui/typography";
+} from "@/registry/bases/base/linear/ui/card"
+import { Typography } from "@/registry/bases/base/linear/ui/typography"
 
 const pricingTiers = [
   {
@@ -20,7 +19,7 @@ const pricingTiers = [
     price: "$2,900",
     description:
       "Perfect for small businesses looking to establish a professional online presence.",
-    icon: <Briefcase className="text-wedges-primary h-6 w-6" />,
+    icon: <Briefcase className="h-6 w-6 text-wedges-primary" />,
     features: [
       { text: "Custom website design" },
       { text: "Basic SEO optimization" },
@@ -35,7 +34,7 @@ const pricingTiers = [
     price: "$4,900",
     description:
       "Ideal for growing businesses needing comprehensive digital solutions.",
-    icon: <Rocket className="text-wedges-primary h-6 w-6" />,
+    icon: <Rocket className="h-6 w-6 text-wedges-primary" />,
     highlighted: true,
     features: [
       { text: "Everything in Essential" },
@@ -51,7 +50,7 @@ const pricingTiers = [
     price: "$7,900",
     description:
       "For established businesses requiring a full suite of digital services.",
-    icon: <Building className="text-wedges-primary h-6 w-6" />,
+    icon: <Building className="h-6 w-6 text-wedges-primary" />,
     features: [
       { text: "Everything in Growth" },
       { text: "Custom web application" },
@@ -61,7 +60,7 @@ const pricingTiers = [
       { text: "12 months of support" },
     ],
   },
-];
+]
 
 export default function PricingPage() {
   return (
@@ -79,7 +78,7 @@ export default function PricingPage() {
           <Typography
             as="p"
             variant="xl/normal"
-            className="text-wedges-muted-foreground mx-auto mt-6 max-w-xl"
+            className="mx-auto mt-6 max-w-xl text-wedges-muted-foreground"
           >
             Choose the perfect plan to transform your online identity and
             accelerate your business growth.
@@ -102,20 +101,20 @@ export default function PricingPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 interface PricingFeature {
-  text: string;
+  text: string
 }
 
 interface PricingTierProps {
-  name: string;
-  price: string;
-  description: string;
-  features: PricingFeature[];
-  icon: React.ReactNode;
-  highlighted?: boolean;
+  name: string
+  price: string
+  description: string
+  features: PricingFeature[]
+  icon: React.ReactNode
+  highlighted?: boolean
 }
 
 function PricingCard({
@@ -141,7 +140,7 @@ function PricingCard({
         )}
       >
         <CardHeader>
-          <div className="bg-wedges-primary/10 mb-4 flex w-fit items-center rounded-md pr-4">
+          <div className="mb-4 flex w-fit items-center rounded-md bg-wedges-primary/10 pr-4">
             <div className="flex h-12 w-12 items-center justify-center">
               {icon}
             </div>
@@ -156,7 +155,7 @@ function PricingCard({
             <Typography
               as="span"
               variant="sm/normal"
-              className="text-wedges-muted-foreground ml-1"
+              className="ml-1 text-wedges-muted-foreground"
             >
               /month
             </Typography>
@@ -173,8 +172,8 @@ function PricingCard({
           <ul className="mt-6 space-y-2">
             {features.map((feature, index) => (
               <li key={index} className="flex items-center text-sm">
-                <span className="bg-wedges-primary/10 mr-2 rounded-md p-1.5">
-                  <Check className="text-wedges-primary h-4 w-4" />
+                <span className="mr-2 rounded-md bg-wedges-primary/10 p-1.5">
+                  <Check className="h-4 w-4 text-wedges-primary" />
                 </span>
                 {feature.text}
               </li>
@@ -195,5 +194,5 @@ function PricingCard({
         </CardFooter>
       </Card>
     </div>
-  );
+  )
 }

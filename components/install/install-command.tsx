@@ -1,20 +1,19 @@
-"use client";
+"use client"
 
-import { useInstallCommand } from "@/hooks/use-install-command";
+import { useInstallCommand } from "@/hooks/use-install-command"
+import { ClientStringCode } from "@/components/common/client-string-code"
+import type { BaseName } from "@/registry/bases"
+import type { StyleName } from "@/registry/styles"
 
-import { ClientStringCode } from "@/components/common/client-string-code";
-
-import type { BaseName } from "@/registry/bases";
-import type { StyleName } from "@/registry/styles";
-import { PackageManagerSelector } from "./package-manager-selector";
-import { CodeBlockCommand } from "../common/code-block-command";
+import { CodeBlockCommand } from "../common/code-block-command"
+import { PackageManagerSelector } from "./package-manager-selector"
 
 type InstallCommandProps = {
-  base?: BaseName;
-  style?: StyleName;
-  includePalette?: boolean;
-  overwrite?: boolean;
-};
+  base?: BaseName
+  style?: StyleName
+  includePalette?: boolean
+  overwrite?: boolean
+}
 
 export function InstallCommand({
   base,
@@ -27,14 +26,14 @@ export function InstallCommand({
     style,
     includePalette,
     overwrite,
-  });
+  })
 
   return (
     <CodeBlockCommand
       commands={commands}
-      className="ring-border min-w-0 gap-0 overflow-hidden border-0 ring-1"
+      className="min-w-0 gap-0 overflow-hidden border-0 ring-1 ring-border"
     />
-  );
+  )
 
   // return (
   //   <PackageManagerSelector className="bg-card ring-border min-w-0 gap-0 overflow-hidden border-0 ring-1">

@@ -1,20 +1,17 @@
-"use client";
+"use client"
 
-import { addDays } from "date-fns";
-import * as React from "react";
-import { type DateRange } from "react-day-picker";
+import * as React from "react"
+import { addDays } from "date-fns"
+import { type DateRange } from "react-day-picker"
 
-import { Calendar } from "@/registry/bases/base/styles/default/ui/calendar";
-import {
-  Card,
-  CardContent,
-} from "@/registry/bases/base/styles/default/ui/card";
+import { Calendar } from "@/registry/bases/base/styles/default/ui/calendar"
+import { Card, CardContent } from "@/registry/bases/base/styles/default/ui/card"
 
 export function CalendarRange() {
   const [dateRange, setDateRange] = React.useState<DateRange | undefined>({
     from: new Date(new Date().getFullYear(), 0, 12),
     to: addDays(new Date(new Date().getFullYear(), 0, 12), 30),
-  });
+  })
 
   return (
     <Calendar
@@ -25,5 +22,5 @@ export function CalendarRange() {
       numberOfMonths={2}
       className="rounded-lg border"
     />
-  );
+  )
 }

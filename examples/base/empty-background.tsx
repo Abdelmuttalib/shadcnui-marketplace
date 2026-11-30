@@ -1,7 +1,7 @@
-import { IconBell } from "@tabler/icons-react";
-import { RefreshCcwIcon } from "lucide-react";
+import { IconBell } from "@tabler/icons-react"
+import { RefreshCcwIcon } from "lucide-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Empty,
   EmptyContent,
@@ -9,11 +9,11 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/registry/bases/base/styles/default/ui/empty";
+} from "@/registry/bases/base/styles/default/ui/empty"
 
 export function EmptyMuted() {
   return (
-    <Empty className="bg-muted/30 h-full">
+    <Empty className="h-full bg-muted/30">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <IconBell />
@@ -30,5 +30,5 @@ export function EmptyMuted() {
         </Button>
       </EmptyContent>
     </Empty>
-  );
+  )
 }

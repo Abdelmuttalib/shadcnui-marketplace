@@ -1,7 +1,8 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function SidebarNav() {
   const {
@@ -16,7 +17,7 @@ export function SidebarNav() {
     SidebarMenuItem,
     SidebarProvider,
     SidebarSeparator,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <div className="grid grid-cols-2 items-start gap-6">
@@ -283,5 +284,5 @@ export function SidebarNav() {
         </SidebarProvider>
       </Card>
     </div>
-  );
+  )
 }

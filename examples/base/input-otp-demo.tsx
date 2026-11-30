@@ -2,7 +2,7 @@ import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot,
-} from "@/registry/bases/base/styles/default/ui/input-otp";
+} from "@/registry/bases/base/styles/default/ui/input-otp"
 
 export function InputOTPDemo() {
   return (
@@ -16,5 +16,5 @@ export function InputOTPDemo() {
         <InputOTPSlot index={5} />
       </InputOTPGroup>
     </InputOTP>
-  );
+  )
 }

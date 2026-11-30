@@ -4,23 +4,23 @@ import {
   CopyIcon,
   InfoIcon,
   RefreshCwIcon,
-} from "lucide-react";
+} from "lucide-react"
 
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupText,
   InputGroupTextarea,
-} from "@/registry/bases/base/styles/default/ui/input-group";
-import { Textarea } from "@/registry/bases/base/styles/default/ui/textarea";
+} from "@/registry/bases/base/styles/default/ui/input-group"
+import { Textarea } from "@/registry/bases/base/styles/default/ui/textarea"
 
 export function InputGroupTextareaExamples() {
   return (
@@ -78,7 +78,7 @@ export function InputGroupTextareaExamples() {
           <InputGroupTextarea id="prompt-31" />
           <InputGroupAddon align="block-start">
             <InputGroupText>Ask, Search or Chat...</InputGroupText>
-            <InfoIcon className="text-muted-foreground ml-auto" />
+            <InfoIcon className="ml-auto text-muted-foreground" />
           </InputGroupAddon>
         </InputGroup>
         <FieldDescription>
@@ -152,5 +152,5 @@ export function InputGroupTextareaExamples() {
         </InputGroup>
       </Field>
     </FieldGroup>
-  );
+  )
 }

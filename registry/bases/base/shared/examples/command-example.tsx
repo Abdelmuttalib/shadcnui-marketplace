@@ -1,13 +1,14 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function CommandExample() {
   return (
@@ -18,7 +19,7 @@ export default function CommandExample() {
       <CommandWithGroups />
       <CommandManyItems />
     </ExampleWrapper>
-  );
+  )
 }
 
 function CommandInline() {
@@ -33,7 +34,7 @@ function CommandInline() {
     CommandList,
     CommandSeparator,
     CommandShortcut,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Inline">
@@ -116,11 +117,11 @@ function CommandInline() {
         </CardContent>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CommandBasic() {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(false)
 
   const {
     Button,
@@ -131,7 +132,7 @@ function CommandBasic() {
     CommandInput,
     CommandItem,
     CommandList,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -158,11 +159,11 @@ function CommandBasic() {
         </CommandDialog>
       </div>
     </Example>
-  );
+  )
 }
 
 function CommandWithShortcuts() {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(false)
 
   const {
     Button,
@@ -174,7 +175,7 @@ function CommandWithShortcuts() {
     CommandItem,
     CommandList,
     CommandShortcut,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Shortcuts">
@@ -231,11 +232,11 @@ function CommandWithShortcuts() {
         </CommandDialog>
       </div>
     </Example>
-  );
+  )
 }
 
 function CommandWithGroups() {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(false)
 
   const {
     Button,
@@ -248,7 +249,7 @@ function CommandWithGroups() {
     CommandList,
     CommandSeparator,
     CommandShortcut,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Groups">
@@ -338,11 +339,11 @@ function CommandWithGroups() {
         </CommandDialog>
       </div>
     </Example>
-  );
+  )
 }
 
 function CommandManyItems() {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(false)
 
   const {
     Button,
@@ -355,7 +356,7 @@ function CommandManyItems() {
     CommandList,
     CommandSeparator,
     CommandShortcut,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Many Groups & Items">
@@ -636,5 +637,5 @@ function CommandManyItems() {
         </CommandDialog>
       </div>
     </Example>
-  );
+  )
 }

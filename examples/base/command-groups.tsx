@@ -1,5 +1,6 @@
-"use client";
+"use client"
 
+import * as React from "react"
 import {
   CalculatorIcon,
   CalendarIcon,
@@ -7,10 +8,9 @@ import {
   SettingsIcon,
   SmileIcon,
   UserIcon,
-} from "lucide-react";
-import * as React from "react";
+} from "lucide-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Command,
   CommandDialog,
@@ -21,10 +21,10 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut,
-} from "@/registry/bases/base/styles/default/ui/command";
+} from "@/registry/bases/base/styles/default/ui/command"
 
 export function CommandWithGroups() {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(false)
 
   return (
     <div className="flex flex-col gap-4">
@@ -72,5 +72,5 @@ export function CommandWithGroups() {
         </Command>
       </CommandDialog>
     </div>
-  );
+  )
 }

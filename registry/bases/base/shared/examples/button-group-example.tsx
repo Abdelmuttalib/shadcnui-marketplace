@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function ButtonGroupExample() {
   return (
@@ -29,11 +29,11 @@ export default function ButtonGroupExample() {
       <ButtonGroupVertical />
       <ButtonGroupVerticalNested />
     </ExampleWrapper>
-  );
+  )
 }
 
 function ButtonGroupBasic() {
-  const { ButtonGroup, Button } = useDesignSystem();
+  const { ButtonGroup, Button } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -44,11 +44,11 @@ function ButtonGroupBasic() {
         </ButtonGroup>
       </div>
     </Example>
-  );
+  )
 }
 
 function ButtonGroupWithInput() {
-  const { ButtonGroup, Button, Input } = useDesignSystem();
+  const { ButtonGroup, Button, Input } = useDesignSystem()
 
   return (
     <Example title="With Input">
@@ -63,12 +63,12 @@ function ButtonGroupWithInput() {
         </ButtonGroup>
       </div>
     </Example>
-  );
+  )
 }
 
 function ButtonGroupWithText() {
   const { ButtonGroup, Button, ButtonGroupText, Input, Label } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="With Text">
@@ -89,7 +89,7 @@ function ButtonGroupWithText() {
         </ButtonGroup>
       </div>
     </Example>
-  );
+  )
 }
 
 function ButtonGroupWithDropdown() {
@@ -102,7 +102,7 @@ function ButtonGroupWithDropdown() {
     DropdownMenuItem,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Dropdown">
@@ -224,14 +224,14 @@ function ButtonGroupWithDropdown() {
         </ButtonGroup>
       </div>
     </Example>
-  );
+  )
 }
 
 const currencyItems = [
   { label: "$", value: "$" },
   { label: "€", value: "€" },
   { label: "£", value: "£" },
-];
+]
 
 function ButtonGroupWithSelect() {
   const {
@@ -246,7 +246,7 @@ function ButtonGroupWithSelect() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Select">
@@ -280,11 +280,11 @@ function ButtonGroupWithSelect() {
         </ButtonGroup>
       </Field>
     </Example>
-  );
+  )
 }
 
 function ButtonGroupWithIcons() {
-  const { Button, ButtonGroup } = useDesignSystem();
+  const { Button, ButtonGroup } = useDesignSystem()
 
   return (
     <Example title="With Icons">
@@ -320,11 +320,11 @@ function ButtonGroupWithIcons() {
         </ButtonGroup>
       </div>
     </Example>
-  );
+  )
 }
 
 function ButtonGroupWithInputGroup() {
-  const { InputGroup, InputGroupAddon, InputGroupInput } = useDesignSystem();
+  const { InputGroup, InputGroupAddon, InputGroupInput } = useDesignSystem()
 
   return (
     <Example title="With Input Group">
@@ -346,7 +346,7 @@ function ButtonGroupWithInputGroup() {
         </InputGroup>
       </div>
     </Example>
-  );
+  )
 }
 
 function ButtonGroupWithFields() {
@@ -359,7 +359,7 @@ function ButtonGroupWithFields() {
     InputGroupAddon,
     InputGroupInput,
     Label,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Fields">
@@ -401,11 +401,11 @@ function ButtonGroupWithFields() {
         </Field>
       </FieldGroup>
     </Example>
-  );
+  )
 }
 
 function ButtonGroupWithLike() {
-  const { Button, ButtonGroup } = useDesignSystem();
+  const { Button, ButtonGroup } = useDesignSystem()
 
   return (
     <Example title="With Like">
@@ -432,14 +432,14 @@ function ButtonGroupWithLike() {
         </Button>
       </ButtonGroup>
     </Example>
-  );
+  )
 }
 
 const durationItems = [
   { label: "Hours", value: "hours" },
   { label: "Days", value: "days" },
   { label: "Weeks", value: "weeks" },
-];
+]
 
 function ButtonGroupWithSelectAndInput() {
   const {
@@ -451,7 +451,7 @@ function ButtonGroupWithSelectAndInput() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Select and Input">
@@ -473,7 +473,7 @@ function ButtonGroupWithSelectAndInput() {
         <Input />
       </ButtonGroup>
     </Example>
-  );
+  )
 }
 
 function ButtonGroupNested() {
@@ -486,7 +486,7 @@ function ButtonGroupNested() {
     Tooltip,
     TooltipContent,
     TooltipTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Nested">
@@ -521,11 +521,11 @@ function ButtonGroupNested() {
         </ButtonGroup>
       </ButtonGroup>
     </Example>
-  );
+  )
 }
 
 function ButtonGroupPagination() {
-  const { Button, ButtonGroup } = useDesignSystem();
+  const { Button, ButtonGroup } = useDesignSystem()
 
   return (
     <Example title="Pagination">
@@ -569,11 +569,11 @@ function ButtonGroupPagination() {
         </Button>
       </ButtonGroup>
     </Example>
-  );
+  )
 }
 
 function ButtonGroupPaginationSplit() {
-  const { Button, ButtonGroup } = useDesignSystem();
+  const { Button, ButtonGroup } = useDesignSystem()
 
   return (
     <Example title="Pagination Split">
@@ -617,11 +617,11 @@ function ButtonGroupPaginationSplit() {
         </ButtonGroup>
       </ButtonGroup>
     </Example>
-  );
+  )
 }
 
 function ButtonGroupNavigation() {
-  const { Button, ButtonGroup } = useDesignSystem();
+  const { Button, ButtonGroup } = useDesignSystem()
 
   return (
     <Example title="Navigation">
@@ -659,11 +659,11 @@ function ButtonGroupNavigation() {
         </ButtonGroup>
       </ButtonGroup>
     </Example>
-  );
+  )
 }
 
 function ButtonGroupTextAlignment() {
-  const { Button, ButtonGroup, Field, Label } = useDesignSystem();
+  const { Button, ButtonGroup, Field, Label } = useDesignSystem()
 
   return (
     <Example title="Text Alignment">
@@ -685,11 +685,11 @@ function ButtonGroupTextAlignment() {
         </ButtonGroup>
       </Field>
     </Example>
-  );
+  )
 }
 
 function ButtonGroupVertical() {
-  const { Button, ButtonGroup } = useDesignSystem();
+  const { Button, ButtonGroup } = useDesignSystem()
 
   return (
     <Example title="Vertical">
@@ -720,11 +720,11 @@ function ButtonGroupVertical() {
         </ButtonGroup>
       </div>
     </Example>
-  );
+  )
 }
 
 function ButtonGroupVerticalNested() {
-  const { Button, ButtonGroup } = useDesignSystem();
+  const { Button, ButtonGroup } = useDesignSystem()
 
   return (
     <Example title="Vertical Nested">
@@ -800,5 +800,5 @@ function ButtonGroupVerticalNested() {
         </ButtonGroup>
       </ButtonGroup>
     </Example>
-  );
+  )
 }

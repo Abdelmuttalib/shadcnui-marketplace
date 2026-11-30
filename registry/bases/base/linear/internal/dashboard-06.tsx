@@ -1,3 +1,5 @@
+import Image from "next/image"
+import Link from "next/link"
 import {
   File,
   Home,
@@ -12,11 +14,9 @@ import {
   Settings,
   ShoppingCart,
   Users2,
-} from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
+} from "lucide-react"
 
-import { Badge } from "@/registry/bases/base/linear/ui/badge";
+import { Badge } from "@/registry/bases/base/linear/ui/badge"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -24,8 +24,8 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/registry/bases/base/linear/ui/breadcrumb";
-import { Button } from "@/registry/bases/base/linear/ui/button";
+} from "@/registry/bases/base/linear/ui/breadcrumb"
+import { Button } from "@/registry/bases/base/linear/ui/button"
 import {
   Card,
   CardContent,
@@ -33,7 +33,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/linear/ui/card";
+} from "@/registry/bases/base/linear/ui/card"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -42,13 +42,13 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/linear/ui/dropdown-menu";
-import { Input } from "@/registry/bases/base/linear/ui/input";
+} from "@/registry/bases/base/linear/ui/dropdown-menu"
+import { Input } from "@/registry/bases/base/linear/ui/input"
 import {
   Sheet,
   SheetContent,
   SheetTrigger,
-} from "@/registry/bases/base/linear/ui/sheet";
+} from "@/registry/bases/base/linear/ui/sheet"
 import {
   Table,
   TableBody,
@@ -56,34 +56,34 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/registry/bases/base/linear/ui/table";
+} from "@/registry/bases/base/linear/ui/table"
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@/registry/bases/base/linear/ui/tabs";
+} from "@/registry/bases/base/linear/ui/tabs"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/bases/base/linear/ui/tooltip";
+} from "@/registry/bases/base/linear/ui/tooltip"
 
 export const description =
-  "An products dashboard with a sidebar navigation. The sidebar has icon navigation. The content area has a breadcrumb and search in the header. It displays a list of products in a table with actions.";
+  "An products dashboard with a sidebar navigation. The sidebar has icon navigation. The content area has a breadcrumb and search in the header. It displays a list of products in a table with actions."
 
-export const iframeHeight = "820px";
+export const iframeHeight = "820px"
 
-export const containerClassName = "w-full h-full";
+export const containerClassName = "w-full h-full"
 
 export default function Dashboard() {
   return (
-    <div className="bg-linear-muted/40 flex min-h-screen w-full flex-col">
-      <aside className="bg-linear-background fixed inset-y-0 left-0 z-10 hidden w-14 flex-col border-r sm:flex">
+    <div className="flex min-h-screen w-full flex-col bg-linear-muted/40">
+      <aside className="fixed inset-y-0 left-0 z-10 hidden w-14 flex-col border-r bg-linear-background sm:flex">
         <nav className="flex flex-col items-center gap-4 px-2 py-4">
           <Link
             href="#"
-            className="bg-linear-primary text-linear-primary-foreground group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full text-lg font-semibold md:h-8 md:w-8 md:text-base"
+            className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-linear-primary text-lg font-semibold text-linear-primary-foreground md:h-8 md:w-8 md:text-base"
           >
             <Package2 className="h-4 w-4 transition-all group-hover:scale-110" />
             <span className="sr-only">Acme Inc</span>
@@ -92,7 +92,7 @@ export default function Dashboard() {
             <TooltipTrigger asChild>
               <Link
                 href="#"
-                className="text-linear-muted-foreground hover:text-linear-foreground flex h-9 w-9 items-center justify-center rounded-lg transition-colors md:h-8 md:w-8"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-linear-muted-foreground transition-colors hover:text-linear-foreground md:h-8 md:w-8"
               >
                 <Home className="h-5 w-5" />
                 <span className="sr-only">Dashboard</span>
@@ -104,7 +104,7 @@ export default function Dashboard() {
             <TooltipTrigger asChild>
               <Link
                 href="#"
-                className="hover:text-linear-foreground flex h-9 w-9 items-center justify-center rounded-lg transition-colors md:h-8 md:w-8"
+                className="flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:text-linear-foreground md:h-8 md:w-8"
               >
                 <ShoppingCart className="h-5 w-5" />
                 <span className="sr-only">Orders</span>
@@ -116,7 +116,7 @@ export default function Dashboard() {
             <TooltipTrigger asChild>
               <Link
                 href="#"
-                className="bg-linear-accent text-linear-accent-foreground hover:text-linear-foreground flex h-9 w-9 items-center justify-center rounded-lg transition-colors md:h-8 md:w-8"
+                className="flex h-9 w-9 items-center justify-center rounded-lg bg-linear-accent text-linear-accent-foreground transition-colors hover:text-linear-foreground md:h-8 md:w-8"
               >
                 <Package className="h-5 w-5" />
                 <span className="sr-only">Products</span>
@@ -128,7 +128,7 @@ export default function Dashboard() {
             <TooltipTrigger asChild>
               <Link
                 href="#"
-                className="text-linear-muted-foreground hover:text-linear-foreground flex h-9 w-9 items-center justify-center rounded-lg transition-colors md:h-8 md:w-8"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-linear-muted-foreground transition-colors hover:text-linear-foreground md:h-8 md:w-8"
               >
                 <Users2 className="h-5 w-5" />
                 <span className="sr-only">Customers</span>
@@ -140,7 +140,7 @@ export default function Dashboard() {
             <TooltipTrigger asChild>
               <Link
                 href="#"
-                className="text-linear-muted-foreground hover:text-linear-foreground flex h-9 w-9 items-center justify-center rounded-lg transition-colors md:h-8 md:w-8"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-linear-muted-foreground transition-colors hover:text-linear-foreground md:h-8 md:w-8"
               >
                 <LineChart className="h-5 w-5" />
                 <span className="sr-only">Analytics</span>
@@ -154,7 +154,7 @@ export default function Dashboard() {
             <TooltipTrigger asChild>
               <Link
                 href="#"
-                className="text-linear-muted-foreground hover:text-linear-foreground flex h-9 w-9 items-center justify-center rounded-lg transition-colors md:h-8 md:w-8"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-linear-muted-foreground transition-colors hover:text-linear-foreground md:h-8 md:w-8"
               >
                 <Settings className="h-5 w-5" />
                 <span className="sr-only">Settings</span>
@@ -165,7 +165,7 @@ export default function Dashboard() {
         </nav>
       </aside>
       <div className="flex flex-col sm:gap-4 sm:py-4 sm:pl-14">
-        <header className="bg-linear-background sticky top-0 z-30 flex h-14 items-center gap-4 border-b px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-linear-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
           <Sheet>
             <SheetTrigger asChild>
               <Button size="icon" variant="outline" className="sm:hidden">
@@ -177,42 +177,42 @@ export default function Dashboard() {
               <nav className="grid gap-6 text-lg font-medium">
                 <Link
                   href="#"
-                  className="bg-linear-primary text-linear-primary-foreground group flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-full text-lg font-semibold md:text-base"
+                  className="group flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-full bg-linear-primary text-lg font-semibold text-linear-primary-foreground md:text-base"
                 >
                   <Package2 className="h-5 w-5 transition-all group-hover:scale-110" />
                   <span className="sr-only">Acme Inc</span>
                 </Link>
                 <Link
                   href="#"
-                  className="text-linear-muted-foreground hover:text-linear-foreground flex items-center gap-4 px-2.5"
+                  className="flex items-center gap-4 px-2.5 text-linear-muted-foreground hover:text-linear-foreground"
                 >
                   <Home className="h-5 w-5" />
                   Dashboard
                 </Link>
                 <Link
                   href="#"
-                  className="text-linear-muted-foreground hover:text-linear-foreground flex items-center gap-4 px-2.5"
+                  className="flex items-center gap-4 px-2.5 text-linear-muted-foreground hover:text-linear-foreground"
                 >
                   <ShoppingCart className="h-5 w-5" />
                   Orders
                 </Link>
                 <Link
                   href="#"
-                  className="text-linear-foreground flex items-center gap-4 px-2.5"
+                  className="flex items-center gap-4 px-2.5 text-linear-foreground"
                 >
                   <Package className="h-5 w-5" />
                   Products
                 </Link>
                 <Link
                   href="#"
-                  className="text-linear-muted-foreground hover:text-linear-foreground flex items-center gap-4 px-2.5"
+                  className="flex items-center gap-4 px-2.5 text-linear-muted-foreground hover:text-linear-foreground"
                 >
                   <Users2 className="h-5 w-5" />
                   Customers
                 </Link>
                 <Link
                   href="#"
-                  className="text-linear-muted-foreground hover:text-linear-foreground flex items-center gap-4 px-2.5"
+                  className="flex items-center gap-4 px-2.5 text-linear-muted-foreground hover:text-linear-foreground"
                 >
                   <LineChart className="h-5 w-5" />
                   Settings
@@ -240,11 +240,11 @@ export default function Dashboard() {
             </BreadcrumbList>
           </Breadcrumb>
           <div className="relative ml-auto flex-1 md:grow-0">
-            <Search className="text-linear-muted-foreground absolute left-2.5 top-2.5 h-4 w-4" />
+            <Search className="absolute top-2.5 left-2.5 h-4 w-4 text-linear-muted-foreground" />
             <Input
               type="search"
               placeholder="Search..."
-              className="bg-linear-background w-full rounded-lg pl-8 md:w-[200px] lg:w-[320px]"
+              className="w-full rounded-lg bg-linear-background pl-8 md:w-[200px] lg:w-[320px]"
             />
           </div>
           <DropdownMenu>
@@ -354,7 +354,7 @@ export default function Dashboard() {
                         <TableCell className="hidden sm:table-cell">
                           <Image
                             alt="Product image"
-                            className="rounded-linear-md aspect-square object-cover"
+                            className="aspect-square rounded-linear-md object-cover"
                             height="64"
                             src="/placeholder.svg"
                             width="64"
@@ -397,7 +397,7 @@ export default function Dashboard() {
                         <TableCell className="hidden sm:table-cell">
                           <Image
                             alt="Product image"
-                            className="rounded-linear-md aspect-square object-cover"
+                            className="aspect-square rounded-linear-md object-cover"
                             height="64"
                             src="/placeholder.svg"
                             width="64"
@@ -440,7 +440,7 @@ export default function Dashboard() {
                         <TableCell className="hidden sm:table-cell">
                           <Image
                             alt="Product image"
-                            className="rounded-linear-md aspect-square object-cover"
+                            className="aspect-square rounded-linear-md object-cover"
                             height="64"
                             src="/placeholder.svg"
                             width="64"
@@ -483,7 +483,7 @@ export default function Dashboard() {
                         <TableCell className="hidden sm:table-cell">
                           <Image
                             alt="Product image"
-                            className="rounded-linear-md aspect-square object-cover"
+                            className="aspect-square rounded-linear-md object-cover"
                             height="64"
                             src="/placeholder.svg"
                             width="64"
@@ -526,7 +526,7 @@ export default function Dashboard() {
                         <TableCell className="hidden sm:table-cell">
                           <Image
                             alt="Product image"
-                            className="rounded-linear-md aspect-square object-cover"
+                            className="aspect-square rounded-linear-md object-cover"
                             height="64"
                             src="/placeholder.svg"
                             width="64"
@@ -569,7 +569,7 @@ export default function Dashboard() {
                         <TableCell className="hidden sm:table-cell">
                           <Image
                             alt="Product image"
-                            className="rounded-linear-md aspect-square object-cover"
+                            className="aspect-square rounded-linear-md object-cover"
                             height="64"
                             src="/placeholder.svg"
                             width="64"
@@ -612,7 +612,7 @@ export default function Dashboard() {
                   </Table>
                 </CardContent>
                 <CardFooter>
-                  <div className="text-linear-muted-foreground text-xs">
+                  <div className="text-xs text-linear-muted-foreground">
                     Showing <strong>1-10</strong> of <strong>32</strong>{" "}
                     products
                   </div>
@@ -623,5 +623,5 @@ export default function Dashboard() {
         </main>
       </div>
     </div>
-  );
+  )
 }

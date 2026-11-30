@@ -1,13 +1,13 @@
-import { toJsxRuntime } from "hast-util-to-jsx-runtime";
-import { Fragment } from "react";
-import { jsx, jsxs } from "react/jsx-runtime";
-import { codeToHast } from "shiki/bundle/web";
+import { Fragment } from "react"
+import { jsx, jsxs } from "react/jsx-runtime"
+import { toJsxRuntime } from "hast-util-to-jsx-runtime"
+import { codeToHast } from "shiki/bundle/web"
 
 export async function highlightCode(code: string) {
   const out = await codeToHast(code, {
     lang: "tsx",
     theme: "vesper",
-  });
+  })
 
   return toJsxRuntime(out, {
     Fragment,
@@ -15,7 +15,7 @@ export async function highlightCode(code: string) {
     jsx,
     // @ts-ignore - jsx-runtime is not typed
     jsxs,
-  });
+  })
 }
 
 // export async function highlight(code: string) {

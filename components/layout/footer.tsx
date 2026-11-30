@@ -1,13 +1,13 @@
-import { GithubIcon, MailIcon, TwitterIcon } from "lucide-react";
-import Link from "next/link";
+import Link from "next/link"
+import { GithubIcon, MailIcon, TwitterIcon } from "lucide-react"
 
-import { PageContainer } from "@/components/common/page-container";
-import { Icons } from "@/components/icons";
-import { LogoSvg } from "@/components/logo-svg";
-import { ThemeModeRadio } from "@/components/theme-select";
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { siteConfig } from "@/config/site-config";
+import { siteConfig } from "@/config/site-config"
+import { Button } from "@/components/ui/button"
+import { Separator } from "@/components/ui/separator"
+import { PageContainer } from "@/components/common/page-container"
+import { Icons } from "@/components/icons"
+import { LogoSvg } from "@/components/logo-svg"
+import { ThemeModeRadio } from "@/components/theme-select"
 
 // shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-shadow duration-100
 
@@ -15,7 +15,7 @@ export function Footer() {
   return (
     <footer
       id="footer"
-      className="border-border/50 relative flex flex-col border-t pt-40 pb-8"
+      className="relative flex flex-col border-t border-border/50 pt-40 pb-8"
     >
       {/* gradient */}
       {/* <div className="absolute bottom-0 h-32 w-full bg-linear-to-t from-accent/60 to-background"></div> */}
@@ -28,7 +28,7 @@ export function Footer() {
             <h3 className="text-xl">
               <span className="font-medium tracking-tight">
                 shadcn{" "}
-                <span className="from-foreground/90 to-primary dark:to-foreground/30 bg-linear-to-r bg-clip-text font-normal text-transparent italic">
+                <span className="bg-linear-to-r from-foreground/90 to-primary bg-clip-text font-normal text-transparent italic dark:to-foreground/30">
                   marketplace
                   {/* styles */}
                 </span>
@@ -54,7 +54,7 @@ export function Footer() {
       <PageContainer>
         <div className="flex w-full flex-col justify-between border-t py-6 pb-4 sm:flex-row sm:items-center">
           <div>
-            <p className="text-muted-foreground text-sm">
+            <p className="text-sm text-muted-foreground">
               &copy; {new Date().getFullYear()} shadcn marketplace. All rights
               reserved.
             </p>
@@ -121,7 +121,7 @@ export function Footer() {
         </div>
       </PageContainer>
     </footer>
-  );
+  )
 }
 
 {

@@ -1,4 +1,4 @@
-"use client";
+"use client"
 
 import {
   FrameIcon,
@@ -7,14 +7,14 @@ import {
   MoreHorizontalIcon,
   PieChartIcon,
   SendIcon,
-} from "lucide-react";
+} from "lucide-react"
 
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/dropdown-menu";
+} from "@/registry/bases/base/styles/default/ui/dropdown-menu"
 import {
   Sidebar,
   SidebarContent,
@@ -26,7 +26,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
-} from "@/registry/bases/base/styles/default/ui/sidebar";
+} from "@/registry/bases/base/styles/default/ui/sidebar"
 
 const projects = [
   {
@@ -54,7 +54,7 @@ const projects = [
     url: "#",
     icon: SendIcon,
   },
-];
+]
 
 export default function AppSidebar() {
   return (
@@ -96,5 +96,5 @@ export default function AppSidebar() {
         </SidebarContent>
       </Sidebar>
     </SidebarProvider>
-  );
+  )
 }

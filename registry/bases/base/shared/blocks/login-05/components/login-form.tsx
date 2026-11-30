@@ -1,10 +1,10 @@
-"use client";
+"use client"
 
-import { cn } from "cn";
+import { cn } from "cn"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function LoginForm({
   className,
@@ -18,7 +18,7 @@ export function LoginForm({
     FieldGroup,
     FieldLabel,
     Input,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
@@ -86,5 +86,5 @@ export function LoginForm({
         and <a href="#">Privacy Policy</a>.
       </FieldDescription>
     </div>
-  );
+  )
 }

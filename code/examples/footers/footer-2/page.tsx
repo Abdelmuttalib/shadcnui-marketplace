@@ -1,3 +1,4 @@
+import Link from "next/link"
 import {
   ChevronRight,
   Facebook,
@@ -5,12 +6,11 @@ import {
   Instagram,
   Linkedin,
   Twitter,
-} from "lucide-react";
-import Link from "next/link";
+} from "lucide-react"
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Typography } from "@/components/ui/typography";
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Typography } from "@/components/ui/typography"
 
 export default function FooterWithNewsletter() {
   return (
@@ -106,5 +106,5 @@ export default function FooterWithNewsletter() {
         </div>
       </footer>
     </section>
-  );
+  )
 }

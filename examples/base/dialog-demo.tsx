@@ -1,4 +1,4 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Dialog,
   DialogClose,
@@ -8,13 +8,13 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/registry/bases/base/styles/default/ui/dialog";
+} from "@/registry/bases/base/styles/default/ui/dialog"
 import {
   Field,
   FieldGroup,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
-import { Label } from "@/registry/bases/base/styles/default/ui/label";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
+import { Label } from "@/registry/bases/base/styles/default/ui/label"
 
 export function DialogDemo() {
   return (
@@ -50,5 +50,5 @@ export function DialogDemo() {
         </DialogContent>
       </form>
     </Dialog>
-  );
+  )
 }

@@ -1,8 +1,10 @@
-"use client";
+"use client"
 
-import { Bar, BarChart, XAxis } from "recharts";
+import { Bar, BarChart, XAxis } from "recharts"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { useIsRounded } from "@/hooks/use-is-rounded"
+import { IconPlaceholder } from "@/components/icon-placeholder"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardAction,
@@ -10,22 +12,20 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/registry/bases/base/styles/default/ui/chart";
+} from "@/registry/bases/base/styles/default/ui/chart"
 import {
   Item,
   ItemContent,
   ItemDescription,
   ItemGroup,
   ItemTitle,
-} from "@/registry/bases/base/styles/default/ui/item";
-import { IconPlaceholder } from "@/components/icon-placeholder";
-import { useIsRounded } from "@/hooks/use-is-rounded";
+} from "@/registry/bases/base/styles/default/ui/item"
 
 const HOLDINGS = [
   {
@@ -72,17 +72,17 @@ const HOLDINGS = [
       { q: "Q4", value: 360 },
     ],
   },
-];
+]
 
 const miniChartConfig = {
   value: {
     label: "Dividend",
     color: "var(--chart-2)",
   },
-} satisfies ChartConfig;
+} satisfies ChartConfig
 
 export function DividendIncome() {
-  const isRounded = useIsRounded();
+  const isRounded = useIsRounded()
 
   return (
     <Card>
@@ -138,5 +138,5 @@ export function DividendIncome() {
         </ItemGroup>
       </CardContent>
     </Card>
-  );
+  )
 }

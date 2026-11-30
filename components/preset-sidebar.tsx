@@ -1,24 +1,23 @@
-"use client";
+"use client"
 
-import { useRef } from "react";
-import { PresetListItem } from "@/components/preset-list-item";
+import { useRef } from "react"
 
-import { useScrollActiveIntoView } from "@/hooks/use-scroll-active-into-view";
-
-import type { StyleWithColors } from "@/lib/services/presets";
-import { cn } from "@/lib/utils";
-import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
+import type { StyleWithColors } from "@/lib/services/presets"
+import { cn } from "@/lib/utils"
+import { useScrollActiveIntoView } from "@/hooks/use-scroll-active-into-view"
+import { PresetListItem } from "@/components/preset-list-item"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
 type Props = {
-  initialItems: StyleWithColors[];
-  initialCursor: string | null;
-};
+  initialItems: StyleWithColors[]
+  initialCursor: string | null
+}
 
 export function PresetSidebar({ initialItems, initialCursor }: Props) {
-  const [params] = useDesignSystemSearchParams();
+  const [params] = useDesignSystemSearchParams()
 
-  const rootRef = useRef<HTMLDivElement>(null);
-  useScrollActiveIntoView(rootRef, params.style);
+  const rootRef = useRef<HTMLDivElement>(null)
+  useScrollActiveIntoView(rootRef, params.style)
 
   return (
     <div ref={rootRef} className="flex h-full flex-col">
@@ -28,5 +27,5 @@ export function PresetSidebar({ initialItems, initialCursor }: Props) {
         ))}
       </div>
     </div>
-  );
+  )
 }

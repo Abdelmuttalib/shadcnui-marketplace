@@ -1,31 +1,31 @@
-"use client";
+"use client"
 
-import { useChat } from "@ai-sdk/react";
-import type { UIDataTypes, UIMessage } from "ai";
+import * as React from "react"
+import { useChat } from "@ai-sdk/react"
+import type { UIDataTypes, UIMessage } from "ai"
 import {
   ArrowUpRightIcon,
   CircleAlertIcon,
   CircleCheckIcon,
   GlobeIcon,
   LoaderCircleIcon,
-} from "lucide-react";
-import * as React from "react";
+} from "lucide-react"
 
-import { createChat, getMessageText } from "@/lib/ai";
-import { Badge } from "@/registry/bases/base/styles/default/ui/badge";
+import { createChat, getMessageText } from "@/lib/ai"
+import { Badge } from "@/registry/bases/base/styles/default/ui/badge"
 import {
   Bubble,
   BubbleContent,
-} from "@/registry/bases/base/styles/default/ui/bubble";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+} from "@/registry/bases/base/styles/default/ui/bubble"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   CodeBlock,
   CodeBlockContent,
-} from "@/registry/bases/base/styles/default/ui/code-block";
+} from "@/registry/bases/base/styles/default/ui/code-block"
 import {
   Message,
   MessageContent,
-} from "@/registry/bases/base/styles/default/ui/message";
+} from "@/registry/bases/base/styles/default/ui/message"
 import {
   Trace,
   TraceCollapsible,
@@ -34,31 +34,31 @@ import {
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from "@/registry/bases/base/styles/default/ui/trace";
+} from "@/registry/bases/base/styles/default/ui/trace"
 
 type ChatMessage = UIMessage<
   unknown,
   UIDataTypes,
   {
     searchWeb: {
-      input: { query: string };
-      output: { results: { title: string; url: string }[] };
-    };
+      input: { query: string }
+      output: { results: { title: string; url: string }[] }
+    }
     readBuildLog: {
-      input: { deployment: string };
-      output: { log: string };
-    };
+      input: { deployment: string }
+      output: { log: string }
+    }
     searchCode: {
-      input: { query: string };
-      output: { files: string[] };
-    };
+      input: { query: string }
+      output: { files: string[] }
+    }
   }
->;
+>
 
 type StepPart = Extract<
   ChatMessage["parts"][number],
   { type: "tool-searchWeb" | "tool-readBuildLog" | "tool-searchCode" }
->;
+>
 
 const chat = createChat<ChatMessage>()
   .user("Why is the checkout deploy so slow?")
@@ -68,7 +68,7 @@ const chat = createChat<ChatMessage>()
       .sleep(900)
       .output({
         log: "install    41s\ncompile    38s\nimages   3m 52s",
-      });
+      })
     writer
       .tool("searchWeb", { input: { query: "next.js image cache key" } })
       .sleep(900)
@@ -83,26 +83,26 @@ const chat = createChat<ChatMessage>()
             url: "https://vercel.com/docs/deployments/troubleshoot-a-build",
           },
         ],
-      });
+      })
     writer
       .tool("searchCode", { input: { query: "cacheKey" } })
       .sleep(900)
-      .output({ files: ["next.config.ts", "scripts/optimize-images.ts"] });
+      .output({ files: ["next.config.ts", "scripts/optimize-images.ts"] })
     writer.text(
       "Image optimization takes almost four minutes because its cache key includes the commit hash. Key it on the image directory instead."
-    );
-  });
+    )
+  })
 
-const transcript = chat.get();
-const [question] = chat.get(1);
-const transport = chat.transport({ delayMs: 20 });
+const transcript = chat.get()
+const [question] = chat.get(1)
+const transport = chat.transport({ delayMs: 20 })
 
 function StatusIcon({ status }: { status?: "running" | "error" }) {
   if (status === "running") {
-    return <LoaderCircleIcon className="animate-spin" />;
+    return <LoaderCircleIcon className="animate-spin" />
   }
 
-  return status === "error" ? <CircleAlertIcon /> : <CircleCheckIcon />;
+  return status === "error" ? <CircleAlertIcon /> : <CircleCheckIcon />
 }
 
 function Step({
@@ -111,10 +111,10 @@ function Step({
   defaultOpen,
   children,
 }: {
-  title: string;
-  status?: "running" | "error";
-  defaultOpen?: boolean;
-  children?: React.ReactNode;
+  title: string
+  status?: "running" | "error"
+  defaultOpen?: boolean
+  children?: React.ReactNode
 }) {
   const line = (
     <TraceLine status={status}>
@@ -123,10 +123,10 @@ function Step({
       </TraceIcon>
       <TraceTitle>{title}</TraceTitle>
     </TraceLine>
-  );
+  )
 
   if (!children) {
-    return line;
+    return line
   }
 
   return (
@@ -134,7 +134,7 @@ function Step({
       <TraceCollapsibleTrigger>{line}</TraceCollapsibleTrigger>
       <TraceCollapsibleContent>{children}</TraceCollapsibleContent>
     </TraceCollapsible>
-  );
+  )
 }
 
 function StepRow({ part, streaming }: { part: StepPart; streaming: boolean }) {
@@ -143,16 +143,16 @@ function StepRow({ part, streaming }: { part: StepPart; streaming: boolean }) {
       ? undefined
       : part.state === "output-error" || !streaming
         ? "error"
-        : "running";
+        : "running"
   const verb = (running: string, done: string, failed: string) =>
-    status === "running" ? running : status === "error" ? failed : done;
+    status === "running" ? running : status === "error" ? failed : done
   const error = part.state === "output-error" && (
     <CodeBlock size="sm" variant="destructive">
       <CodeBlockContent wrap className="max-h-64">
         {part.errorText}
       </CodeBlockContent>
     </CodeBlock>
-  );
+  )
 
   if (part.type === "tool-searchWeb") {
     return (
@@ -191,7 +191,7 @@ function StepRow({ part, streaming }: { part: StepPart; streaming: boolean }) {
             </Trace>
           ))}
       </Step>
-    );
+    )
   }
 
   if (part.type === "tool-readBuildLog") {
@@ -214,7 +214,7 @@ function StepRow({ part, streaming }: { part: StepPart; streaming: boolean }) {
             </CodeBlock>
           ))}
       </Step>
-    );
+    )
   }
 
   return (
@@ -237,7 +237,7 @@ function StepRow({ part, streaming }: { part: StepPart; streaming: boolean }) {
           </div>
         ))}
     </Step>
-  );
+  )
 }
 
 function ChainOfThought({
@@ -245,14 +245,14 @@ function ChainOfThought({
   streaming,
   answering,
 }: {
-  steps: StepPart[];
-  streaming: boolean;
-  answering: boolean;
+  steps: StepPart[]
+  streaming: boolean
+  answering: boolean
 }) {
-  const [open, setOpen] = React.useState<boolean>();
-  const running = streaming && !answering;
-  const failed = steps.filter((part) => part.state === "output-error").length;
-  const status = running ? "running" : failed > 0 ? "error" : undefined;
+  const [open, setOpen] = React.useState<boolean>()
+  const running = streaming && !answering
+  const failed = steps.filter((part) => part.state === "output-error").length
+  const status = running ? "running" : failed > 0 ? "error" : undefined
 
   return (
     <Trace>
@@ -284,15 +284,15 @@ function ChainOfThought({
         </TraceCollapsibleContent>
       </TraceCollapsible>
     </Trace>
-  );
+  )
 }
 
 export function ChainOfThoughtDemo() {
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,
     transport,
-  });
-  const busy = status === "submitted" || status === "streaming";
+  })
+  const busy = status === "submitted" || status === "streaming"
 
   return (
     <div className="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
@@ -306,17 +306,17 @@ export function ChainOfThoughtDemo() {
                 </Bubble>
               </MessageContent>
             </Message>
-          );
+          )
         }
 
-        const streaming = busy && message === messages.at(-1);
+        const streaming = busy && message === messages.at(-1)
         const steps = message.parts.filter(
           (part) =>
             part.type === "tool-searchWeb" ||
             part.type === "tool-readBuildLog" ||
             part.type === "tool-searchCode"
-        );
-        const text = getMessageText(message);
+        )
+        const text = getMessageText(message)
 
         return (
           <Message key={message.id}>
@@ -331,7 +331,7 @@ export function ChainOfThoughtDemo() {
               {text && <p>{text}</p>}
             </MessageContent>
           </Message>
-        );
+        )
       })}
       {!busy && (
         <Button
@@ -339,13 +339,13 @@ export function ChainOfThoughtDemo() {
           size="sm"
           className="mt-auto self-start"
           onClick={() => {
-            setMessages([]);
-            sendMessage(question);
+            setMessages([])
+            sendMessage(question)
           }}
         >
           Replay
         </Button>
       )}
     </div>
-  );
+  )
 }

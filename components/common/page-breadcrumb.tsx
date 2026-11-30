@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import { HomeIcon } from "lucide-react";
-import { usePathname } from "next/navigation";
+import { usePathname } from "next/navigation"
+import { HomeIcon } from "lucide-react"
 
 import {
   Breadcrumb,
@@ -10,10 +10,10 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+} from "@/components/ui/breadcrumb"
 
 export function PageBreadcrumb() {
-  const pathname = usePathname();
+  const pathname = usePathname()
 
   // /styles
 
@@ -32,7 +32,7 @@ export function PageBreadcrumb() {
                   <span>Home</span>
                 </BreadcrumbLink>
               </BreadcrumbItem>
-            );
+            )
           }
 
           if (index === pathname?.split("/").length - 1) {
@@ -43,7 +43,7 @@ export function PageBreadcrumb() {
                   <BreadcrumbPage className="capitalize">{item}</BreadcrumbPage>
                 </BreadcrumbItem>
               </>
-            );
+            )
           }
 
           return (
@@ -55,9 +55,9 @@ export function PageBreadcrumb() {
                 </BreadcrumbLink>
               </BreadcrumbItem>
             </>
-          );
+          )
         })}
       </BreadcrumbList>
     </Breadcrumb>
-  );
+  )
 }

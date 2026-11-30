@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import { ChevronsUpDown, Plus } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { ChevronsUpDown, Plus } from "lucide-react"
 
 import {
   DropdownMenu,
@@ -11,28 +11,28 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/linear/ui/dropdown-menu";
+} from "@/registry/bases/base/linear/ui/dropdown-menu"
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@/registry/bases/base/linear/ui/sidebar";
+} from "@/registry/bases/base/linear/ui/sidebar"
 
 export function TeamSwitcher({
   teams,
 }: {
   teams: {
-    name: string;
-    logo: React.ElementType;
-    plan: string;
-  }[];
+    name: string
+    logo: React.ElementType
+    plan: string
+  }[]
 }) {
-  const { isMobile } = useSidebar();
-  const [activeTeam, setActiveTeam] = React.useState(teams[0]);
+  const { isMobile } = useSidebar()
+  const [activeTeam, setActiveTeam] = React.useState(teams[0])
 
   if (!activeTeam) {
-    return null;
+    return null
   }
 
   return (
@@ -44,7 +44,7 @@ export function TeamSwitcher({
               size="lg"
               className="data-[state=open]:bg-cb-sidebar-accent data-[state=open]:text-cb-sidebar-accent-foreground"
             >
-              <div className="size-8 rounded-cb-lg bg-cb-sidebar-primary text-cb-sidebar-primary-foreground flex aspect-square items-center justify-center">
+              <div className="flex aspect-square size-8 items-center justify-center rounded-cb-lg bg-cb-sidebar-primary text-cb-sidebar-primary-foreground">
                 <activeTeam.logo className="size-4" />
               </div>
               <div className="grid flex-1 text-left text-sm leading-tight">
@@ -57,12 +57,12 @@ export function TeamSwitcher({
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent
-            className="min-w-56 rounded-cb-lg w-[--radix-dropdown-menu-trigger-width]"
+            className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-cb-lg"
             align="start"
             side={isMobile ? "bottom" : "right"}
             sideOffset={4}
           >
-            <DropdownMenuLabel className="text-cb-muted-foreground text-xs">
+            <DropdownMenuLabel className="text-xs text-cb-muted-foreground">
               Teams
             </DropdownMenuLabel>
             {teams.map((team, index) => (
@@ -71,7 +71,7 @@ export function TeamSwitcher({
                 onClick={() => setActiveTeam(team)}
                 className="gap-2 p-2"
               >
-                <div className="size-6 rounded-cb-sm border-cb-border flex items-center justify-center border">
+                <div className="flex size-6 items-center justify-center rounded-cb-sm border border-cb-border">
                   <team.logo className="size-4 shrink-0" />
                 </div>
                 {team.name}
@@ -80,10 +80,10 @@ export function TeamSwitcher({
             ))}
             <DropdownMenuSeparator />
             <DropdownMenuItem className="gap-2 p-2">
-              <div className="size-6 rounded-cb-md border-cb-border bg-cb-background flex items-center justify-center border">
+              <div className="flex size-6 items-center justify-center rounded-cb-md border border-cb-border bg-cb-background">
                 <Plus className="size-4" />
               </div>
-              <div className="text-cb-muted-foreground font-medium">
+              <div className="font-medium text-cb-muted-foreground">
                 Add team
               </div>
             </DropdownMenuItem>
@@ -91,5 +91,5 @@ export function TeamSwitcher({
         </DropdownMenu>
       </SidebarMenuItem>
     </SidebarMenu>
-  );
+  )
 }

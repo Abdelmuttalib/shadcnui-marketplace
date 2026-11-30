@@ -1,10 +1,10 @@
-import Image from "next/image";
+import Image from "next/image"
 
-import { AspectRatio } from "@/registry/bases/base/styles/default/ui/aspect-ratio";
+import { AspectRatio } from "@/registry/bases/base/styles/default/ui/aspect-ratio"
 
 export default function AspectRatioDemo() {
   return (
-    <AspectRatio ratio={16 / 9} className="bg-muted w-full max-w-sm rounded-lg">
+    <AspectRatio ratio={16 / 9} className="w-full max-w-sm rounded-lg bg-muted">
       <Image
         src="https://avatar.vercel.sh/shadcn1"
         alt="Photo"
@@ -12,5 +12,5 @@ export default function AspectRatioDemo() {
         className="rounded-lg object-cover grayscale dark:brightness-20"
       />
     </AspectRatio>
-  );
+  )
 }

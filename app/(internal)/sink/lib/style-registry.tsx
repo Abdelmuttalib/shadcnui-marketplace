@@ -1,8 +1,7 @@
-import dynamic from "next/dynamic";
+import type { ComponentType } from "react"
+import dynamic from "next/dynamic"
 
-import type { ComponentType } from "react";
-
-type SinkPageComponent = ComponentType;
+type SinkPageComponent = ComponentType
 
 export const sinkPageRegistry = {
   default: {
@@ -79,13 +78,13 @@ export const sinkPageRegistry = {
 } satisfies Record<
   string,
   {
-    current: SinkPageComponent;
-    legacy?: SinkPageComponent;
+    current: SinkPageComponent
+    legacy?: SinkPageComponent
   }
->;
+>
 
-export type SinkStyleName = keyof typeof sinkPageRegistry;
+export type SinkStyleName = keyof typeof sinkPageRegistry
 
 export function isSinkStyle(style: string): style is SinkStyleName {
-  return Object.prototype.hasOwnProperty.call(sinkPageRegistry, style);
+  return Object.prototype.hasOwnProperty.call(sinkPageRegistry, style)
 }

@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { motion } from "framer-motion";
+import { motion } from "framer-motion"
 
 export function HeroTitle() {
   return (
@@ -11,7 +11,7 @@ export function HeroTitle() {
       className="pointer-events-none relative z-2 flex h-full w-full flex-col justify-center pt-12 pb-6"
     >
       <div>
-        <h1 className="text-foreground text-2xl leading-tight tracking-tight text-balance md:text-3xl lg:text-4xl xl:text-5xl">
+        <h1 className="text-2xl leading-tight tracking-tight text-balance text-foreground md:text-3xl lg:text-4xl xl:text-5xl">
           shadcn/ui, <br /> <span className="tabular-nums">12</span> design
           systems.
         </h1>
@@ -56,5 +56,5 @@ export function HeroTitle() {
         </div> */}
       </div>
     </motion.div>
-  );
+  )
 }

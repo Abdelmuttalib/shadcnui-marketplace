@@ -1,16 +1,16 @@
-"use client";
+"use client"
 
 import {
-  type Translations,
   useTranslation,
-} from "@/components/language-selector";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+  type Translations,
+} from "@/components/language-selector"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Field,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 import {
   Sheet,
   SheetClose,
@@ -20,7 +20,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/registry/bases/base/styles/default/ui/sheet";
+} from "@/registry/bases/base/styles/default/ui/sheet"
 
 const translations: Translations = {
   en: {
@@ -61,10 +61,10 @@ const translations: Translations = {
       close: "סגור",
     },
   },
-};
+}
 
 export function SheetRtl() {
-  const { dir, t, language } = useTranslation(translations, "ar");
+  const { dir, t, language } = useTranslation(translations, "ar")
 
   return (
     <Sheet>
@@ -98,5 +98,5 @@ export function SheetRtl() {
         </SheetFooter>
       </SheetContent>
     </Sheet>
-  );
+  )
 }

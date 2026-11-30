@@ -1,9 +1,9 @@
-"use client";
+"use client"
 
-import { usePathname } from "next/navigation";
+import { usePathname } from "next/navigation"
 
-import { PageContainer } from "@/components/common/page-container";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
+import { PageContainer } from "@/components/common/page-container"
 
 export function DocsLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -45,17 +45,17 @@ export function DocsLayout({ children }: { children: React.ReactNode }) {
         </PageContainer>
       </div>
     </div>
-  );
+  )
 }
 
 function DocsLayoutSidebar({
   children,
   className,
 }: {
-  children?: React.ReactNode;
-  className?: string;
+  children?: React.ReactNode
+  className?: string
 }) {
-  const pathname = usePathname();
+  const pathname = usePathname()
 
   return (
     <aside
@@ -87,45 +87,45 @@ function DocsLayoutSidebar({
         ))} */}
       </nav>
     </aside>
-  );
+  )
 }
 
 function DocsLayoutMain({
   children,
   className,
 }: {
-  children: React.ReactNode;
-  className?: string;
+  children: React.ReactNode
+  className?: string
 }) {
   return (
     <main className={cn("h-full min-h-screen flex-1", className)}>
       {children}
     </main>
-  );
+  )
 }
 
 function DocsLayoutSidebarReferrer({
   children,
   className,
 }: {
-  children: React.ReactNode;
-  className?: string;
+  children: React.ReactNode
+  className?: string
 }) {
   return (
     <div className={cn("w-44 text-sm text-gray-500", className)}>
       {children}
     </div>
-  );
+  )
 }
 
 function DocsLayoutContainer({
   children,
   className,
 }: {
-  children: React.ReactNode;
-  className?: string;
+  children: React.ReactNode
+  className?: string
 }) {
   return (
     <div className={cn("mx-auto w-full max-w-7xl", className)}>{children}</div>
-  );
+  )
 }

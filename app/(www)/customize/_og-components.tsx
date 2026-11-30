@@ -1,7 +1,7 @@
 interface OgGlowProps {
-  color?: string;
-  secondaryColor?: string;
-  variant?: "top" | "above" | "center" | "bottom" | "below";
+  color?: string
+  secondaryColor?: string
+  variant?: "top" | "above" | "center" | "bottom" | "below"
 }
 
 export function OgGlow({
@@ -15,7 +15,7 @@ export function OgGlow({
     center: { top: 150 },
     bottom: { bottom: -100 },
     below: { bottom: -220 },
-  };
+  }
 
   return (
     <div
@@ -50,7 +50,7 @@ export function OgGlow({
         }}
       />
     </div>
-  );
+  )
 }
 
 export function OgGrain() {
@@ -67,9 +67,9 @@ export function OgGrain() {
       </filter>
       <rect width="100%" height="100%" filter="url(#noise)" />
     </svg>
-  `;
+  `
 
-  const noiseUrl = `data:image/svg+xml;base64,${Buffer.from(noiseSvg).toString("base64")}`;
+  const noiseUrl = `data:image/svg+xml;base64,${Buffer.from(noiseSvg).toString("base64")}`
 
   return (
     <div
@@ -85,7 +85,7 @@ export function OgGrain() {
         pointerEvents: "none",
       }}
     />
-  );
+  )
 }
 
 // interface OgGrainProps {

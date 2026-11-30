@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function NewMilestone() {
   const {
@@ -17,7 +17,7 @@ export function NewMilestone() {
     FieldGroup,
     FieldLabel,
     Input,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -56,5 +56,5 @@ export function NewMilestone() {
         </Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

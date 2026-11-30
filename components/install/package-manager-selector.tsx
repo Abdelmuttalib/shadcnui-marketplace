@@ -1,22 +1,21 @@
-"use client";
+"use client"
 
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ReactNode } from "react"
 
-import { usePackageManagerConfig } from "@/lib/config/package-manager-config";
-
-import { PACKAGE_MANAGERS, PackageManager } from "@/registry/package-managers";
-import { ReactNode } from "react";
+import { usePackageManagerConfig } from "@/lib/config/package-manager-config"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { PACKAGE_MANAGERS, PackageManager } from "@/registry/package-managers"
 
 type PackageManagerSelectorProps = {
-  children: (packageManager: PackageManager) => ReactNode;
-  className?: string;
-};
+  children: (packageManager: PackageManager) => ReactNode
+  className?: string
+}
 
 export function PackageManagerSelector({
   children,
   className,
 }: PackageManagerSelectorProps) {
-  const [config, setConfig] = usePackageManagerConfig();
+  const [config, setConfig] = usePackageManagerConfig()
 
   return (
     <Tabs
@@ -25,7 +24,7 @@ export function PackageManagerSelector({
         setConfig((prev) => ({
           ...prev,
           packageManager: value as typeof prev.packageManager,
-        }));
+        }))
       }}
       className={className}
     >
@@ -39,5 +38,5 @@ export function PackageManagerSelector({
 
       {children(config.packageManager)}
     </Tabs>
-  );
+  )
 }

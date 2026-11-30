@@ -1,4 +1,4 @@
-import { SignupForm } from "@/registry/bases/base/shared/blocks/signup-01/components/signup-form";
+import { SignupForm } from "@/registry/bases/base/shared/blocks/signup-01/components/signup-form"
 
 export default function Page() {
   return (
@@ -7,5 +7,5 @@ export default function Page() {
         <SignupForm />
       </div>
     </div>
-  );
+  )
 }

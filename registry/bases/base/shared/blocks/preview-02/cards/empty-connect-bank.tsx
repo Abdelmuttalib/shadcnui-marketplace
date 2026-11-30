@@ -1,5 +1,6 @@
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function EmptyConnectBank() {
   const {
@@ -14,7 +15,7 @@ export function EmptyConnectBank() {
     CardContent,
 
     Button,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -42,5 +43,5 @@ export function EmptyConnectBank() {
         </Empty>
       </CardContent>
     </Card>
-  );
+  )
 }

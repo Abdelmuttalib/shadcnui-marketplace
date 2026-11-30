@@ -1,7 +1,7 @@
 // This file is auto-generated.
 // Do not edit manually.
 
-import { type RegistryItem } from "shadcn/schema";
+import { type RegistryItem } from "shadcn/schema"
 
 export const THEMES: RegistryItem[] = [
   {
@@ -2402,4 +2402,4 @@ export const THEMES: RegistryItem[] = [
       },
     },
   },
-];
+]

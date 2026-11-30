@@ -2,54 +2,54 @@ import {
   iconLibraries,
   type IconLibrary,
   type IconLibraryName,
-} from "shadcn/icons";
-import { type RegistryItem, registryItemSchema } from "shadcn/schema";
-import { z } from "zod";
+} from "shadcn/icons"
+import { registryItemSchema, type RegistryItem } from "shadcn/schema"
+import { z } from "zod"
 
-import { BASE_COLORS, type BaseColor } from "@/registry/base-colors";
-import { type Base, BASES } from "@/registry/bases";
-import { bodyFonts, fonts, headingFonts } from "@/registry/fonts";
-import { type Style, STYLES } from "@/registry/styles";
+import { DEFAULT_RADIUS, RADIIS } from "@/lib/radius"
+import { BASE_COLORS, type BaseColor } from "@/registry/base-colors"
+import { BASES, type Base } from "@/registry/bases"
+import { bodyFonts, fonts, headingFonts } from "@/registry/fonts"
 import {
-  type RegistryTheme,
   RegistryThemeName,
-} from "@/registry/registry-themes";
+  type RegistryTheme,
+} from "@/registry/registry-themes"
+import { STYLES, type Style } from "@/registry/styles"
+import { THEMES } from "@/registry/themes"
 
-import { THEMES } from "@/registry/themes";
-import { EXAMPLES } from "./bases/base/shared/examples-registry";
-import { ExampleName } from "./bases/base/shared/example-renderer";
-import { DEFAULT_RADIUS, RADIIS } from "@/lib/radius";
+import { ExampleName } from "./bases/base/shared/example-renderer"
+import { EXAMPLES } from "./bases/base/shared/examples-registry"
 
-const SHADCN_VERSION = "latest";
-const DEFAULT_RADIUS_VALUE = "0.625rem";
+const SHADCN_VERSION = "latest"
+const DEFAULT_RADIUS_VALUE = "0.625rem"
 
-export { type Base, BASES };
-export { type Style, STYLES };
-export { type RegistryTheme as Theme, THEMES };
-export { BASE_COLORS, type BaseColor };
-export { bodyFonts, fonts, headingFonts };
-export { iconLibraries, type IconLibrary, type IconLibraryName };
+export { type Base, BASES }
+export { type Style, STYLES }
+export { type RegistryTheme as Theme, THEMES }
+export { BASE_COLORS, type BaseColor }
+export { bodyFonts, fonts, headingFonts }
+export { iconLibraries, type IconLibrary, type IconLibraryName }
 
-export type BaseName = Base["name"];
-export type StyleName = Style["name"];
-export type ThemeName = RegistryThemeName;
-export const REGISTRY_BASE_PARTS = ["theme", "font"] as const;
-export type RegistryBasePart = (typeof REGISTRY_BASE_PARTS)[number];
+export type BaseName = Base["name"]
+export type StyleName = Style["name"]
+export type ThemeName = RegistryThemeName
+export const REGISTRY_BASE_PARTS = ["theme", "font"] as const
+export type RegistryBasePart = (typeof REGISTRY_BASE_PARTS)[number]
 export const POINTER_CURSOR_SELECTOR =
-  'button:not(:disabled), [role="button"]:not(:disabled)';
+  'button:not(:disabled), [role="button"]:not(:disabled)'
 
 // Derive font values from registry fonts (e.g., "font-inter" -> "inter").
 const fontValues = bodyFonts.map((f) => f.name.replace("font-", "")) as [
   string,
   ...string[],
-];
-const fontHeadingValues = ["inherit", ...fontValues] as const;
+]
+const fontHeadingValues = ["inherit", ...fontValues] as const
 
-export type FontValue = (typeof fontValues)[number];
-export type FontHeadingValue = (typeof fontHeadingValues)[number];
+export type FontValue = (typeof fontValues)[number]
+export type FontHeadingValue = (typeof fontHeadingValues)[number]
 
 export function getBodyFont(font: FontValue) {
-  return bodyFonts.find((item) => item.name === `font-${font}`);
+  return bodyFonts.find((item) => item.name === `font-${font}`)
 }
 
 export function getHeadingFont(
@@ -57,16 +57,16 @@ export function getHeadingFont(
 ) {
   return headingFonts.find(
     (item) => item.name === `font-heading-${fontHeading}`
-  );
+  )
 }
 
 export function getInheritedHeadingFontValue(font: FontValue) {
-  return `var(${getBodyFont(font)?.font.variable ?? "--font-sans"})`;
+  return `var(${getBodyFont(font)?.font.variable ?? "--font-sans"})`
 }
 
-export type Radius = (typeof RADIIS)[number];
+export type Radius = (typeof RADIIS)[number]
 
-export type RadiusValue = Radius;
+export type RadiusValue = Radius
 
 export const designSystemConfigSchema = z.object({
   base: z.enum(BASES.map((b) => b.name) as [BaseName, ...BaseName[]]),
@@ -104,9 +104,9 @@ export const designSystemConfigSchema = z.object({
   example: z
     .enum(EXAMPLES.map((r) => r) as [ExampleName, ...ExampleName[]])
     .default("preview"),
-});
+})
 
-export type DesignSystemConfig = z.infer<typeof designSystemConfigSchema>;
+export type DesignSystemConfig = z.infer<typeof designSystemConfigSchema>
 
 export const DEFAULT_CONFIG: DesignSystemConfig = {
   base: "base",
@@ -121,19 +121,19 @@ export const DEFAULT_CONFIG: DesignSystemConfig = {
   radius: null,
   template: "next",
   example: "preview",
-};
+}
 
 export type Preset = {
-  name: string;
-  title: string;
-  description: string;
-} & Omit<DesignSystemConfig, "pointer">;
+  name: string
+  title: string
+  description: string
+} & Omit<DesignSystemConfig, "pointer">
 
 export type BaseStyle = {
-  name: string;
-  title: string;
-  description: string;
-} & Omit<DesignSystemConfig, "pointer">;
+  name: string
+  title: string
+  description: string
+} & Omit<DesignSystemConfig, "pointer">
 
 export const BASES_STYLES: BaseStyle[] = BASES.flatMap((base) =>
   STYLES.map((style) => ({
@@ -151,50 +151,50 @@ export const BASES_STYLES: BaseStyle[] = BASES.flatMap((base) =>
     rtl: false,
     radius: style.defaultRadius,
   }))
-);
+)
 
 export function getThemesForBaseColor(baseColorName: string) {
-  const baseColorNames = BASE_COLORS.map((bc) => bc.name);
+  const baseColorNames = BASE_COLORS.map((bc) => bc.name)
 
   return THEMES.filter((theme) => {
     if (theme.name === baseColorName) {
-      return true;
+      return true
     }
-    return !baseColorNames.includes(theme.name);
-  });
+    return !baseColorNames.includes(theme.name)
+  })
 }
 
 export function getBase(name: BaseName) {
-  return BASES.find((base) => base.name === name);
+  return BASES.find((base) => base.name === name)
 }
 
 export function getStyle(name: StyleName) {
-  return STYLES.find((style) => style.name === name);
+  return STYLES.find((style) => style.name === name)
 }
 
 export function getTheme(name: ThemeName) {
-  return THEMES.find((theme) => theme.name === name);
+  return THEMES.find((theme) => theme.name === name)
 }
 
 export function getIconLibrary(name: IconLibraryName) {
-  return iconLibraries[name];
+  return iconLibraries[name]
 }
 
 export function parseRegistryBaseParts(value: string | null) {
   if (value === null) {
-    return { success: true as const, parts: undefined };
+    return { success: true as const, parts: undefined }
   }
 
   const aliases: Record<string, RegistryBasePart> = {
     theme: "theme",
     font: "font",
     fonts: "font",
-  };
+  }
   const rawParts = value
     .split(",")
     .map((part) => part.trim().toLowerCase())
-    .filter(Boolean);
-  const invalid = rawParts.filter((part) => !aliases[part]);
+    .filter(Boolean)
+  const invalid = rawParts.filter((part) => !aliases[part])
 
   if (!rawParts.length || invalid.length) {
     return {
@@ -202,37 +202,37 @@ export function parseRegistryBaseParts(value: string | null) {
       error: `Invalid only value. Use one or more of: ${REGISTRY_BASE_PARTS.join(
         ", "
       )}`,
-    };
+    }
   }
 
   return {
     success: true as const,
     parts: Array.from(new Set(rawParts.map((part) => aliases[part]))),
-  };
+  }
 }
 
 // Builds a registry:theme item from a design system config.
 export function buildRegistryTheme(config: DesignSystemConfig) {
   // const baseColor = getBaseColor(config.baseColor);
   // const baseColor = getBaseColor("neutral");
-  const theme = getTheme(config.theme ?? `theme-${config.style}`);
+  const theme = getTheme(config.theme ?? `theme-${config.style}`)
 
   if (!theme) {
     throw new Error(
       `Base color "${"neutral"}" or theme "${config.theme}" not found`
-    );
+    )
   }
 
   // Merge base color and theme CSS vars.
   const lightVars: Record<string, string> = {
     // ...(baseColor.cssVars?.light as Record<string, string>),
     ...(theme.cssVars?.light as Record<string, string>),
-  };
+  }
   const darkVars: Record<string, string> = {
     // ...(baseColor.cssVars?.dark as Record<string, string>),
     ...(theme.cssVars?.dark as Record<string, string>),
-  };
-  const themeVars: Record<string, string> = {};
+  }
+  const themeVars: Record<string, string> = {}
 
   // Apply chart color override.
   // const chartTheme = getTheme(config.chartColor);
@@ -248,9 +248,9 @@ export function buildRegistryTheme(config: DesignSystemConfig) {
 
   // Apply radius transformation.
   if (config.radius) {
-    const radius = RADIIS.find((r) => r === config.radius);
+    const radius = RADIIS.find((r) => r === config.radius)
     if (radius) {
-      lightVars.radius = radius;
+      lightVars.radius = radius
     }
   }
 
@@ -262,15 +262,15 @@ export function buildRegistryTheme(config: DesignSystemConfig) {
       light: lightVars,
       dark: darkVars,
     },
-  };
+  }
 }
 
 export function buildThemeForPreset(config: DesignSystemConfig) {
-  const registryTheme = buildRegistryTheme(config);
-  const radius = RADIIS.find((r) => r === config.radius);
+  const registryTheme = buildRegistryTheme(config)
+  const radius = RADIIS.find((r) => r === config.radius)
   const radiusValue = config.radius
     ? (registryTheme.cssVars?.light?.radius ?? DEFAULT_RADIUS_VALUE)
-    : (radius ?? registryTheme.cssVars?.light?.radius);
+    : (radius ?? registryTheme.cssVars?.light?.radius)
 
   return registryItemSchema.parse({
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
@@ -283,23 +283,23 @@ export function buildThemeForPreset(config: DesignSystemConfig) {
         ...(radiusValue && { radius: radiusValue }),
       },
     },
-  });
+  })
 }
 
 // Builds a registry:base item from a design system config.
 export function buildRegistryBase(config: DesignSystemConfig) {
-  const baseItem = getBase(config.base);
-  const iconLibraryItem = getIconLibrary(config.iconLibrary);
+  const baseItem = getBase(config.base)
+  const iconLibraryItem = getIconLibrary(config.iconLibrary)
   const normalizedFontHeading =
-    config.fontHeading === config.font ? "inherit" : config.fontHeading;
+    config.fontHeading === config.font ? "inherit" : config.fontHeading
 
   if (!baseItem || !iconLibraryItem) {
     throw new Error(
       `Base "${config.base}" or icon library "${config.iconLibrary}" not found`
-    );
+    )
   }
 
-  const registryTheme = buildRegistryTheme(config);
+  const registryTheme = buildRegistryTheme(config)
 
   // Build dependencies.
   const dependencies = [
@@ -309,22 +309,22 @@ export function buildRegistryBase(config: DesignSystemConfig) {
     "tw-animate-css",
     ...(baseItem.dependencies ?? []),
     ...iconLibraryItem.packages,
-  ];
+  ]
 
-  const registryDependencies = ["utils"];
+  const registryDependencies = ["utils"]
   const themeVars = {
     ...(registryTheme.cssVars?.theme ?? {}),
     ...(normalizedFontHeading === "inherit"
       ? { "--font-heading": getInheritedHeadingFontValue(config.font) }
       : {}),
-  };
+  }
 
   if (config.font) {
-    registryDependencies.push(`font-${config.font}`);
+    registryDependencies.push(`font-${config.font}`)
   }
 
   if (normalizedFontHeading !== "inherit") {
-    registryDependencies.push(`font-heading-${normalizedFontHeading}`);
+    registryDependencies.push(`font-heading-${normalizedFontHeading}`)
   }
 
   return {
@@ -365,57 +365,57 @@ export function buildRegistryBase(config: DesignSystemConfig) {
           : (config.template ?? "next")
       }`,
     }),
-  };
+  }
 }
 
 export function buildPartialRegistryBase(
   config: DesignSystemConfig,
   parts: RegistryBasePart[]
 ) {
-  const uniqueParts = Array.from(new Set(parts));
+  const uniqueParts = Array.from(new Set(parts))
   const normalizedFontHeading =
-    config.fontHeading === config.font ? "inherit" : config.fontHeading;
+    config.fontHeading === config.font ? "inherit" : config.fontHeading
   const partialConfig: {
     tailwind?: {
       // baseColor?: string;
-    };
-  } = {};
-  const registryDependencies: string[] = [];
-  const cssVars: NonNullable<RegistryItem["cssVars"]> = {};
+    }
+  } = {}
+  const registryDependencies: string[] = []
+  const cssVars: NonNullable<RegistryItem["cssVars"]> = {}
 
   if (uniqueParts.includes("theme")) {
-    const registryTheme = buildRegistryTheme(config);
+    const registryTheme = buildRegistryTheme(config)
 
     partialConfig.tailwind = {
       // baseColor: config.baseColor,
-    };
+    }
 
     if (registryTheme.cssVars.theme) {
       cssVars.theme = {
         ...(cssVars.theme ?? {}),
         ...registryTheme.cssVars.theme,
-      };
+      }
     }
     cssVars.light = {
       ...(cssVars.light ?? {}),
       ...registryTheme.cssVars.light,
-    };
+    }
     cssVars.dark = {
       ...(cssVars.dark ?? {}),
       ...registryTheme.cssVars.dark,
-    };
+    }
   }
 
   if (uniqueParts.includes("font")) {
-    registryDependencies.push(`font-${config.font}`);
+    registryDependencies.push(`font-${config.font}`)
 
     if (normalizedFontHeading !== "inherit") {
-      registryDependencies.push(`font-heading-${normalizedFontHeading}`);
+      registryDependencies.push(`font-heading-${normalizedFontHeading}`)
     } else {
       cssVars.theme = {
         ...(cssVars.theme ?? {}),
         "--font-heading": getInheritedHeadingFontValue(config.font),
-      };
+      }
     }
   }
 
@@ -426,5 +426,5 @@ export function buildPartialRegistryBase(
     ...(Object.keys(partialConfig).length > 0 && { config: partialConfig }),
     ...(registryDependencies.length > 0 && { registryDependencies }),
     ...(Object.keys(cssVars).length > 0 && { cssVars }),
-  } satisfies RegistryItem;
+  } satisfies RegistryItem
 }

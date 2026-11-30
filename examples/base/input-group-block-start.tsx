@@ -1,11 +1,11 @@
-import { CopyIcon, FileCodeIcon } from "lucide-react";
+import { CopyIcon, FileCodeIcon } from "lucide-react"
 
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
@@ -13,7 +13,7 @@ import {
   InputGroupInput,
   InputGroupText,
   InputGroupTextarea,
-} from "@/registry/bases/base/styles/default/ui/input-group";
+} from "@/registry/bases/base/styles/default/ui/input-group"
 
 export function InputGroupBlockStart() {
   return (
@@ -53,5 +53,5 @@ export function InputGroupBlockStart() {
         </FieldDescription>
       </Field>
     </FieldGroup>
-  );
+  )
 }

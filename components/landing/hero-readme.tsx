@@ -1,9 +1,10 @@
-"use client";
+"use client"
 
-import { motion } from "framer-motion";
-import { ExamplePreview } from "../common/example-preview";
-import { StyleGlow } from "../ui/glow";
-import { Suspense } from "react";
+import { Suspense } from "react"
+import { motion } from "framer-motion"
+
+import { ExamplePreview } from "../common/example-preview"
+import { StyleGlow } from "../ui/glow"
 
 export function HeroReadMe() {
   return (
@@ -26,13 +27,13 @@ export function HeroReadMe() {
           className="animate-appear-zoom opacity-100 delay-1000"
         />
       </div>
-      <div className="no-scrollbar z-2 flex-1 overflow-x-hidden">
+      <div className="z-2 no-scrollbar flex-1 overflow-x-hidden">
         <div className="p-4 py-2 sm:px-6">
           <motion.article
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4, delay: 0.3 }}
-            className="fade-bottom no-scrollbar flex flex-col gap-4 pt-2 pb-0"
+            className="no-scrollbar flex flex-col gap-4 fade-bottom pt-2 pb-0"
           >
             {/* <div className="flex flex-col justify-between gap-6 px-px py-2 md:flex-row md:items-center">
               <div className="flex flex-wrap items-center gap-1 backdrop-blur-2xl md:inline-flex md:flex-row">
@@ -58,7 +59,7 @@ export function HeroReadMe() {
 
             <div className="relative overflow-hidden">
               <div className="overflow-hidden" suppressHydrationWarning>
-                <div className="glass-4 z-20 rounded-xl p-2">
+                <div className="z-20 rounded-xl glass-4 p-2">
                   <Suspense fallback={null}>
                     <ExamplePreview
                       aspectRatio="2528 / 1440"
@@ -149,5 +150,5 @@ export function HeroReadMe() {
         </div>
       </div>
     </motion.div>
-  );
+  )
 }

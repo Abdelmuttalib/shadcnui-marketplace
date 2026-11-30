@@ -1,25 +1,25 @@
+import React from "react"
+import Link from "next/link"
+import { useRouter } from "next/router"
 import {
   ChatBubbleOvalLeftIcon,
   Cog6ToothIcon,
   HomeIcon,
   Squares2X2Icon,
   XMarkIcon,
-} from "@heroicons/react/20/solid";
-import { FigmaIcon, Framer } from "lucide-react";
-import Link from "next/link";
-import { useRouter } from "next/router";
-import React from "react";
+} from "@heroicons/react/20/solid"
+import { FigmaIcon, Framer } from "lucide-react"
 
+import { cn } from "@/lib/utils"
 // import LanguageSwitcher from "@/components/language-switcher";
 // import ThemeSwitcher from "@/components/theme-switcher";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button"
 
 type DashboardLinkT = {
-  text: string;
-  icon: React.ReactNode;
-  href: string;
-};
+  text: string
+  icon: React.ReactNode
+  href: string
+}
 
 export const dashboardLinks: DashboardLinkT[] = [
   {
@@ -47,17 +47,17 @@ export const dashboardLinks: DashboardLinkT[] = [
     icon: <FigmaIcon className="w-[18px] text-current" />,
     href: "/dashboard/design-system",
   },
-];
+]
 
 // [#0A0F13]
 export function SideBar({
   mode = "normal",
   setShowSidebarMenu,
 }: {
-  mode: "mobile" | "normal";
-  setShowSidebarMenu?: (show: boolean) => void;
+  mode: "mobile" | "normal"
+  setShowSidebarMenu?: (show: boolean) => void
 }) {
-  const { pathname } = useRouter();
+  const { pathname } = useRouter()
   return (
     <div
       className={cn("bg-background", {
@@ -91,7 +91,7 @@ export function SideBar({
               <Link
                 href={link.href}
                 className={cn(
-                  "text-foreground-lighter dark:hover:bg-layer-3 dark:hover:text-foreground-muted bg-background hover:bg-card inline-flex w-full items-center gap-x-3 rounded px-4 py-2.5 text-sm font-medium",
+                  "text-foreground-lighter dark:hover:bg-layer-3 dark:hover:text-foreground-muted inline-flex w-full items-center gap-x-3 rounded bg-background px-4 py-2.5 text-sm font-medium hover:bg-card",
                   {
                     "bg-layer-3 text-foreground hover:text-foreground dark:hover:text-foreground":
                       pathname === link.href,
@@ -112,5 +112,5 @@ export function SideBar({
         </div>
       </div>
     </div>
-  );
+  )
 }

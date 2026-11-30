@@ -1,16 +1,17 @@
-import { Suspense } from "react";
-import { FeedAside } from "@/components/feed-aside";
-import { PresetSidebar } from "@/components/preset-sidebar";
+import { Suspense } from "react"
+
 // import { PreviewSurface } from "@/components/preview-surface";
-import { listStylesWithColors } from "@/lib/services/presets";
-import { PreviewSurface } from "@/components/preview-surface";
+import { listStylesWithColors } from "@/lib/services/presets"
+import { FeedAside } from "@/components/feed-aside"
+import { PresetSidebar } from "@/components/preset-sidebar"
+import { PreviewSurface } from "@/components/preview-surface"
 
 export default async function CustomizeLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: React.ReactNode
 }) {
-  const { items, nextCursor } = await listStylesWithColors();
+  const { items, nextCursor } = await listStylesWithColors()
 
   return (
     <>
@@ -29,5 +30,5 @@ export default async function CustomizeLayout({
         </div>
       </div>
     </>
-  );
+  )
 }

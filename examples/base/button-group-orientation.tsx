@@ -1,7 +1,7 @@
-import { MinusIcon, PlusIcon } from "lucide-react";
+import { MinusIcon, PlusIcon } from "lucide-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import { ButtonGroup } from "@/registry/bases/base/styles/default/ui/button-group";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { ButtonGroup } from "@/registry/bases/base/styles/default/ui/button-group"
 
 export default function ButtonGroupOrientation() {
   return (
@@ -17,5 +17,5 @@ export default function ButtonGroupOrientation() {
         <MinusIcon />
       </Button>
     </ButtonGroup>
-  );
+  )
 }

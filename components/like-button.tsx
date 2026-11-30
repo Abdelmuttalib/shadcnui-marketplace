@@ -1,15 +1,16 @@
-"use client";
+"use client"
 
-import { FavouriteIcon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { useAtomValue, useSetAtom } from "jotai";
-import { useEffect, useOptimistic, useRef, useTransition } from "react";
-import { Button } from "@/components/ui/button";
-import { loginModalAtom } from "@/lib/atoms/login-modal";
-import { likeTriggerAtom } from "@/lib/atoms/preset-ui";
-import { cn } from "@/lib/utils";
+import { useEffect, useOptimistic, useRef, useTransition } from "react"
+import { FavouriteIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { useAtomValue, useSetAtom } from "jotai"
 
-type State = { liked: boolean; count: number };
+import { loginModalAtom } from "@/lib/atoms/login-modal"
+import { likeTriggerAtom } from "@/lib/atoms/preset-ui"
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+
+type State = { liked: boolean; count: number }
 
 export function LikeButton({
   presetId,
@@ -19,39 +20,39 @@ export function LikeButton({
   size = "icon",
   showCount = false,
 }: {
-  presetId: string;
-  initialLiked: boolean;
-  initialCount: number;
-  variant?: "ghost" | "outline" | "default" | "secondary";
-  size?: "icon" | "sm" | "default";
-  showCount?: boolean;
+  presetId: string
+  initialLiked: boolean
+  initialCount: number
+  variant?: "ghost" | "outline" | "default" | "secondary"
+  size?: "icon" | "sm" | "default"
+  showCount?: boolean
 }) {
-  const [isPending, startTransition] = useTransition();
+  const [isPending, startTransition] = useTransition()
   const [state, apply] = useOptimistic<State, boolean>(
     { liked: initialLiked, count: initialCount },
     (prev, next) => ({
       liked: next,
       count: next ? prev.count + 1 : Math.max(prev.count - 1, 0),
     })
-  );
-  const setLogin = useSetAtom(loginModalAtom);
+  )
+  const setLogin = useSetAtom(loginModalAtom)
 
   function onClick() {
-    const next = !state.liked;
+    const next = !state.liked
     startTransition(async () => {
-      apply(next);
-    });
+      apply(next)
+    })
   }
 
-  const onClickRef = useRef(onClick);
-  onClickRef.current = onClick;
-  const trigger = useAtomValue(likeTriggerAtom);
-  const lastTrigger = useRef(trigger);
+  const onClickRef = useRef(onClick)
+  onClickRef.current = onClick
+  const trigger = useAtomValue(likeTriggerAtom)
+  const lastTrigger = useRef(trigger)
   useEffect(() => {
-    if (trigger === lastTrigger.current) return;
-    lastTrigger.current = trigger;
-    onClickRef.current();
-  }, [trigger]);
+    if (trigger === lastTrigger.current) return
+    lastTrigger.current = trigger
+    onClickRef.current()
+  }, [trigger])
 
   return (
     <Button
@@ -70,5 +71,5 @@ export function LikeButton({
       />
       <span>{state.count}</span>
     </Button>
-  );
+  )
 }

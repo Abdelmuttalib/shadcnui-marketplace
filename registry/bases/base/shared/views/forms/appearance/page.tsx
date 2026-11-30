@@ -1,14 +1,14 @@
-import { useDesignSystem } from "../../../components/design-system-provider";
-import { AppearanceForm } from "./appearance-form";
+import { useDesignSystem } from "../../../components/design-system-provider"
+import { AppearanceForm } from "./appearance-form"
 
 export default function SettingsAppearancePage() {
-  const { Separator } = useDesignSystem();
+  const { Separator } = useDesignSystem()
 
   return (
     <div className="space-y-6">
       <div>
         <h3 className="text-lg font-medium">Appearance</h3>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-sm text-muted-foreground">
           Customize the appearance of the app. Automatically switch between day
           and night themes.
         </p>
@@ -16,5 +16,5 @@ export default function SettingsAppearancePage() {
       <Separator />
       <AppearanceForm />
     </div>
-  );
+  )
 }

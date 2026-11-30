@@ -1,7 +1,8 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function CatalogToolbar() {
   const {
@@ -11,7 +12,7 @@ export function CatalogToolbar() {
     InputGroup,
     InputGroupAddon,
     InputGroupInput,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <div className="flex items-center gap-3">
@@ -43,5 +44,5 @@ export function CatalogToolbar() {
         <ToggleGroupItem value="top-earners">Top Earners</ToggleGroupItem>
       </ToggleGroup>
     </div>
-  );
+  )
 }

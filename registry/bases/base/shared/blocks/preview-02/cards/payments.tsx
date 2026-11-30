@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function Payments() {
   const {
@@ -27,7 +27,7 @@ export function Payments() {
     ItemGroup,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -92,7 +92,7 @@ export function Payments() {
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
-              className="text-muted-foreground size-4 shrink-0"
+              className="size-4 shrink-0 text-muted-foreground"
             />
           </Item>
           <Item variant="muted" render={<a href="#" />}>
@@ -117,7 +117,7 @@ export function Payments() {
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
-              className="text-muted-foreground size-4 shrink-0"
+              className="size-4 shrink-0 text-muted-foreground"
             />
           </Item>
           <Item variant="muted" render={<a href="#" />}>
@@ -142,7 +142,7 @@ export function Payments() {
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
-              className="text-muted-foreground size-4 shrink-0"
+              className="size-4 shrink-0 text-muted-foreground"
             />
           </Item>
           <Item variant="muted" render={<a href="#" />}>
@@ -167,11 +167,11 @@ export function Payments() {
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
-              className="text-muted-foreground size-4 shrink-0"
+              className="size-4 shrink-0 text-muted-foreground"
             />
           </Item>
         </ItemGroup>
       </CardContent>
     </Card>
-  );
+  )
 }

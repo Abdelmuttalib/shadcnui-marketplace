@@ -1,17 +1,17 @@
-import { PlusCircledIcon } from "@radix-ui/react-icons";
-import Image from "next/image";
+import Image from "next/image"
+import { PlusCircledIcon } from "@radix-ui/react-icons"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
-import { Album } from "../data/albums";
-import { playlists } from "../data/playlists";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
+import { Album } from "../data/albums"
+import { playlists } from "../data/playlists"
 
 interface AlbumArtworkProps extends React.HTMLAttributes<HTMLDivElement> {
-  album: Album;
-  aspectRatio?: "portrait" | "square";
-  width?: number;
-  height?: number;
+  album: Album
+  aspectRatio?: "portrait" | "square"
+  width?: number
+  height?: number
 }
 
 export function AlbumArtwork({
@@ -31,13 +31,13 @@ export function AlbumArtwork({
     ContextMenuSubContent,
     ContextMenuSubTrigger,
     ContextMenuTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <div className={cn("space-y-3", className)} {...props}>
       <ContextMenu>
         <ContextMenuTrigger>
           <div
-            className="rounded-neon-md overflow-hidden"
+            className="overflow-hidden rounded-neon-md"
             style={{
               height: height ? height : 375,
             }}
@@ -94,8 +94,8 @@ export function AlbumArtwork({
       </ContextMenu>
       <div className="space-y-1 text-sm">
         <h3 className="leading-none font-medium">{album.name}</h3>
-        <p className="text-muted-foreground text-xs">{album.artist}</p>
+        <p className="text-xs text-muted-foreground">{album.artist}</p>
       </div>
     </div>
-  );
+  )
 }

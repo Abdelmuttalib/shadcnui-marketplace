@@ -3,7 +3,7 @@ import {
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
@@ -11,7 +11,7 @@ import {
   InputGroupInput,
   InputGroupText,
   InputGroupTextarea,
-} from "@/registry/bases/base/styles/default/ui/input-group";
+} from "@/registry/bases/base/styles/default/ui/input-group"
 
 export function InputGroupBlockEnd() {
   return (
@@ -45,5 +45,5 @@ export function InputGroupBlockEnd() {
         </FieldDescription>
       </Field>
     </FieldGroup>
-  );
+  )
 }

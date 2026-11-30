@@ -1,9 +1,10 @@
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function BadgeExample() {
   return (
@@ -16,11 +17,11 @@ export default function BadgeExample() {
       <BadgeLongText />
       <BadgeCustomColors />
     </ExampleWrapper>
-  );
+  )
 }
 
 function BadgeVariants() {
-  const { Badge } = useDesignSystem();
+  const { Badge } = useDesignSystem()
 
   return (
     <Example title="Variants">
@@ -33,11 +34,11 @@ function BadgeVariants() {
         <Badge variant="link">Link</Badge>
       </div>
     </Example>
-  );
+  )
 }
 
 function BadgeWithIconLeft() {
-  const { Badge } = useDesignSystem();
+  const { Badge } = useDesignSystem()
 
   return (
     <Example title="Icon Left" className="max-w-fit">
@@ -110,11 +111,11 @@ function BadgeWithIconLeft() {
         </Badge>
       </div>
     </Example>
-  );
+  )
 }
 
 function BadgeWithIconRight() {
-  const { Badge } = useDesignSystem();
+  const { Badge } = useDesignSystem()
 
   return (
     <Example title="Icon Right" className="max-w-fit">
@@ -187,11 +188,11 @@ function BadgeWithIconRight() {
         </Badge>
       </div>
     </Example>
-  );
+  )
 }
 
 function BadgeWithSpinner() {
-  const { Badge, Spinner } = useDesignSystem();
+  const { Badge, Spinner } = useDesignSystem()
 
   return (
     <Example title="With Spinner" className="max-w-fit">
@@ -222,11 +223,11 @@ function BadgeWithSpinner() {
         </Badge>
       </div>
     </Example>
-  );
+  )
 }
 
 function BadgeAsLink() {
-  const { Badge, Spinner } = useDesignSystem();
+  const { Badge, Spinner } = useDesignSystem()
 
   return (
     <Example title="asChild">
@@ -296,11 +297,11 @@ function BadgeAsLink() {
         />
       </div>
     </Example>
-  );
+  )
 }
 
 function BadgeLongText() {
-  const { Badge } = useDesignSystem();
+  const { Badge } = useDesignSystem()
 
   return (
     <Example title="Long Text">
@@ -310,11 +311,11 @@ function BadgeLongText() {
         </Badge>
       </div>
     </Example>
-  );
+  )
 }
 
 function BadgeCustomColors() {
-  const { Badge } = useDesignSystem();
+  const { Badge } = useDesignSystem()
 
   return (
     <Example title="Custom Colors" className="max-w-fit">
@@ -348,5 +349,5 @@ function BadgeCustomColors() {
         </Badge>
       </div>
     </Example>
-  );
+  )
 }

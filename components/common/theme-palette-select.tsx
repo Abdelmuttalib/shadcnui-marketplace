@@ -1,35 +1,42 @@
-"use client";
+"use client"
 
-import { useTheme } from "next-themes";
+import { useTheme } from "next-themes"
 
-import { Button, ButtonProps } from "@/components/ui/button";
+import { formatCssValueColor, getResolvedTheme } from "@/lib/registry"
+import { getDefaultStyleTheme } from "@/lib/styles-palette"
+import {
+  mainThemeColorsKeys,
+  themeEntries,
+  ThemeName,
+  THEMES,
+} from "@/lib/themes"
+import { cn } from "@/lib/utils"
+import { Button, ButtonProps } from "@/components/ui/button"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { cn } from "@/lib/utils";
-import { mainThemeColorsKeys, ThemeName, themeEntries } from "@/lib/themes";
-import { formatCssValueColor, getResolvedTheme } from "@/lib/registry";
+} from "@/components/ui/select"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
 export function ThemePaletteSelect() {
-  const { resolvedTheme } = useTheme();
+  const { resolvedTheme } = useTheme()
 
-  const [params, setParams] = useDesignSystemSearchParams();
+  const [params, setParams] = useDesignSystemSearchParams()
 
-  const activePalette = params.theme ?? getDefaultStyleTheme(params.style);
+  const activePalette = params.theme ?? getDefaultStyleTheme(params.style)
 
   function handlePaletteChange(value: ThemeName) {
-    const styleDefaultPalette = getDefaultStyleTheme(params.style);
+    const styleDefaultPalette = getDefaultStyleTheme(params.style)
 
     void setParams({
       theme: value === styleDefaultPalette ? null : value,
-    });
+    })
   }
 
-  const resTheme = getResolvedTheme(resolvedTheme);
+  const resTheme = getResolvedTheme(resolvedTheme)
 
   return (
     <Select
@@ -50,7 +57,7 @@ export function ThemePaletteSelect() {
               className={cn("flex rounded-none lg:flex-row")}
               value={paletteName as ThemeName}
             >
-              <div className="border-foreground/15 flex rounded-none border">
+              <div className="flex rounded-none border border-foreground/15">
                 {mainThemeColorsKeys.map((color, index) => (
                   <div
                     key={`theme-theme-${paletteName}-${color}-${index}`}
@@ -69,33 +76,28 @@ export function ThemePaletteSelect() {
                 ))}
               </div>
             </SelectItem>
-          );
+          )
         })}
       </SelectContent>
     </Select>
-  );
+  )
 }
 
-import { THEMES } from "@/lib/themes";
-
-import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
-import { getDefaultStyleTheme } from "@/lib/styles-palette";
-
 export function PaletteSelectorInline() {
-  const { resolvedTheme } = useTheme();
+  const { resolvedTheme } = useTheme()
 
-  const resTheme = getResolvedTheme(resolvedTheme);
+  const resTheme = getResolvedTheme(resolvedTheme)
 
-  const [params, setParams] = useDesignSystemSearchParams();
+  const [params, setParams] = useDesignSystemSearchParams()
 
-  const activePalette = params.theme ?? getDefaultStyleTheme(params.style);
+  const activePalette = params.theme ?? getDefaultStyleTheme(params.style)
 
   function handlePaletteChange(value: ThemeName | null) {
-    const styleDefaultPalette = getDefaultStyleTheme(params.style);
+    const styleDefaultPalette = getDefaultStyleTheme(params.style)
 
     void setParams({
       theme: !value || value === styleDefaultPalette ? null : value,
-    });
+    })
   }
 
   return (
@@ -107,15 +109,15 @@ export function PaletteSelectorInline() {
         aria-label="Select theme"
         className={cn(
           "group relative min-w-[112px] rounded-full px-4 data-[size=default]:h-10",
-          "border-border/60 border",
+          "border border-border/60",
           "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px",
-          "before:via-foreground/15 before:bg-linear-to-r before:from-transparent before:to-transparent",
+          "before:bg-linear-to-r before:from-transparent before:via-foreground/15 before:to-transparent",
           "bg-white/55 backdrop-blur-xl backdrop-saturate-150",
-          "text-foreground text-sm font-medium capitalize",
+          "text-sm font-medium text-foreground capitalize",
           "shadow-[0_2px_10px_rgba(0,0,0,0.035)]",
           "transition-all duration-200",
           "hover:border-white/90 hover:bg-white/80",
-          "focus:ring-primary/15 focus:ring-2 focus:ring-offset-0",
+          "focus:ring-2 focus:ring-primary/15 focus:ring-offset-0",
           "data-[state=open]:border-primary/20",
           "data-[state=open]:bg-white/80",
           "dark:border-white/[0.10]",
@@ -144,7 +146,7 @@ export function PaletteSelectorInline() {
             className={cn("flex rounded-none lg:flex-row")}
             value={paletteName}
           >
-            <div className="border-foreground/15 flex rounded-none border">
+            <div className="flex rounded-none border border-foreground/15">
               {mainThemeColorsKeys.map((color, index) => (
                 <div
                   key={`theme-theme-${paletteName}-${color}-${index}`}
@@ -165,16 +167,16 @@ export function PaletteSelectorInline() {
         ))}
       </SelectContent>
     </Select>
-  );
+  )
 }
 
 export function ThemeResetButton({ ...props }: ButtonProps) {
-  const [params, setParams] = useDesignSystemSearchParams();
+  const [params, setParams] = useDesignSystemSearchParams()
 
   function onResetTheme() {
     void setParams({
       theme: null,
-    });
+    })
   }
 
   //   <Undo2 className="h-4 w-4" />
@@ -190,5 +192,5 @@ export function ThemeResetButton({ ...props }: ButtonProps) {
       title="Reset Theme"
       {...props}
     />
-  );
+  )
 }

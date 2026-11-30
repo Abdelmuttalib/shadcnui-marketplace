@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function DialogExample() {
   return (
@@ -19,7 +19,7 @@ export default function DialogExample() {
       <DialogNoCloseButton />
       <DialogChatSettings />
     </ExampleWrapper>
-  );
+  )
 }
 
 function DialogWithForm() {
@@ -37,7 +37,7 @@ function DialogWithForm() {
     FieldGroup,
     FieldLabel,
     Input,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Form" className="items-center justify-center">
@@ -78,7 +78,7 @@ function DialogWithForm() {
         </form>
       </Dialog>
     </Example>
-  );
+  )
 }
 
 function DialogScrollableContent() {
@@ -90,7 +90,7 @@ function DialogScrollableContent() {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Scrollable Content" className="items-center justify-center">
@@ -105,7 +105,7 @@ function DialogScrollableContent() {
               This is a dialog with scrollable content.
             </DialogDescription>
           </DialogHeader>
-          <div className="no-scrollbar style-vega:-mx-6 style-vega:px-6 style-nova:-mx-4 style-nova:px-4 style-lyra:-mx-4 style-lyra:px-4 style-maia:-mx-6 style-maia:px-6 style-mira:-mx-4 style-mira:px-4 style-luma:-mx-6 style-luma:px-6 style-rhea:-mx-6 style-rhea:px-6 max-h-[70vh] overflow-y-auto">
+          <div className="style-vega:-mx-6 style-vega:px-6 style-nova:-mx-4 style-nova:px-4 style-lyra:-mx-4 style-lyra:px-4 style-maia:-mx-6 style-maia:px-6 style-mira:-mx-4 style-mira:px-4 style-luma:-mx-6 style-luma:px-6 style-rhea:-mx-6 style-rhea:px-6 no-scrollbar max-h-[70vh] overflow-y-auto">
             {Array.from({ length: 10 }).map((_, index) => (
               <p
                 key={index}
@@ -124,7 +124,7 @@ function DialogScrollableContent() {
         </DialogContent>
       </Dialog>
     </Example>
-  );
+  )
 }
 
 function DialogWithStickyFooter() {
@@ -138,7 +138,7 @@ function DialogWithStickyFooter() {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Sticky Footer" className="items-center justify-center">
@@ -153,7 +153,7 @@ function DialogWithStickyFooter() {
               This is a dialog with scrollable content.
             </DialogDescription>
           </DialogHeader>
-          <div className="no-scrollbar style-vega:-mx-6 style-vega:px-6 style-nova:-mx-4 style-nova:px-4 style-lyra:-mx-4 style-lyra:px-4 style-maia:-mx-6 style-maia:px-6 style-mira:-mx-4 style-mira:px-4 style-luma:-mx-6 style-luma:px-6 style-rhea:-mx-6 style-rhea:px-6 max-h-[70vh] overflow-y-auto">
+          <div className="style-vega:-mx-6 style-vega:px-6 style-nova:-mx-4 style-nova:px-4 style-lyra:-mx-4 style-lyra:px-4 style-maia:-mx-6 style-maia:px-6 style-mira:-mx-4 style-mira:px-4 style-luma:-mx-6 style-luma:px-6 style-rhea:-mx-6 style-rhea:px-6 no-scrollbar max-h-[70vh] overflow-y-auto">
             {Array.from({ length: 10 }).map((_, index) => (
               <p
                 key={index}
@@ -177,7 +177,7 @@ function DialogWithStickyFooter() {
         </DialogContent>
       </Dialog>
     </Example>
-  );
+  )
 }
 
 function DialogNoCloseButton() {
@@ -191,7 +191,7 @@ function DialogNoCloseButton() {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="No Close Button" className="items-center justify-center">
@@ -215,7 +215,7 @@ function DialogNoCloseButton() {
         </DialogContent>
       </Dialog>
     </Example>
-  );
+  )
 }
 
 const spokenLanguages = [
@@ -237,7 +237,7 @@ const spokenLanguages = [
   { label: "Marathi", value: "mr" },
   { label: "Kannada", value: "kn" },
   { label: "Malayalam", value: "ml" },
-];
+]
 
 const voices = [
   { label: "Samantha", value: "samantha" },
@@ -248,13 +248,13 @@ const voices = [
   { label: "Karen", value: "karen" },
   { label: "Sam", value: "sam" },
   { label: "Daniel", value: "daniel" },
-];
+]
 
 const themes = [
   { label: "Light", value: "light" },
   { label: "Dark", value: "dark" },
   { label: "System", value: "system" },
-];
+]
 
 const accents = [
   { label: "Default", value: "default" },
@@ -263,14 +263,14 @@ const accents = [
   { label: "Green", value: "green" },
   { label: "Purple", value: "purple" },
   { label: "Pink", value: "pink" },
-];
+]
 
 function DialogChatSettings() {
-  const [tab, setTab] = React.useState("general");
-  const [theme, setTheme] = React.useState("system");
-  const [accentColor, setAccentColor] = React.useState("default");
-  const [spokenLanguage, setSpokenLanguage] = React.useState("en");
-  const [voice, setVoice] = React.useState("samantha");
+  const [tab, setTab] = React.useState("general")
+  const [theme, setTheme] = React.useState("system")
+  const [accentColor, setAccentColor] = React.useState("default")
+  const [spokenLanguage, setSpokenLanguage] = React.useState("en")
+  const [voice, setVoice] = React.useState("samantha")
 
   const {
     Button,
@@ -311,7 +311,7 @@ function DialogChatSettings() {
     Tooltip,
     TooltipContent,
     TooltipTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Chat Settings" className="items-center justify-center">
@@ -638,5 +638,5 @@ function DialogChatSettings() {
         </DialogContent>
       </Dialog>
     </Example>
-  );
+  )
 }

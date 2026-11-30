@@ -1,19 +1,19 @@
-"use client";
+"use client"
 
-import { ArrowRight, CalendarDays, Clock } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import React from "react";
+import React from "react"
+import Image from "next/image"
+import Link from "next/link"
+import { ArrowRight, CalendarDays, Clock } from "lucide-react"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/bases/base/linear/ui/avatar";
-import { Button } from "@/registry/bases/base/linear/ui/button";
-import { Card, CardContent } from "@/registry/bases/base/linear/ui/card";
-import { Typography } from "@/registry/bases/base/linear/ui/typography";
+} from "@/registry/bases/base/linear/ui/avatar"
+import { Button } from "@/registry/bases/base/linear/ui/button"
+import { Card, CardContent } from "@/registry/bases/base/linear/ui/card"
+import { Typography } from "@/registry/bases/base/linear/ui/typography"
 
 const blogPosts = [
   {
@@ -88,24 +88,24 @@ const blogPosts = [
     imageUrl: "",
     slug: "demystifying-graphql-guide-for-rest-developers",
   },
-];
+]
 
 function formatDate(dateString: string): string {
   const options: Intl.DateTimeFormatOptions = {
     year: "numeric",
     month: "long",
     day: "numeric",
-  };
-  return new Date(dateString).toLocaleDateString("en-US", options);
+  }
+  return new Date(dateString).toLocaleDateString("en-US", options)
 }
 
 export default function BlogSectionPage() {
-  const [visiblePosts, setVisiblePosts] = React.useState(3);
+  const [visiblePosts, setVisiblePosts] = React.useState(3)
 
   function loadMore() {
     setVisiblePosts((prevVisible) =>
       Math.min(prevVisible + 3, blogPosts.length)
-    );
+    )
   }
 
   return (
@@ -122,7 +122,7 @@ export default function BlogSectionPage() {
           <Typography
             as="p"
             variant="xl/normal"
-            className="text-wedges-muted-foreground mb-8"
+            className="mb-8 text-wedges-muted-foreground"
           >
             Stay updated with the newest design and development stories, case
             studies, and insights.
@@ -143,22 +143,22 @@ export default function BlogSectionPage() {
         </div>
       </section>
     </main>
-  );
+  )
 }
 
 interface BlogCardProps {
-  title: string;
-  excerpt: string;
-  date: string;
-  readTime: string;
+  title: string
+  excerpt: string
+  date: string
+  readTime: string
   author: {
-    name: string;
-    avatar: string;
-  };
-  category: string;
-  imageUrl: string;
-  slug: string;
-  featured?: boolean;
+    name: string
+    avatar: string
+  }
+  category: string
+  imageUrl: string
+  slug: string
+  featured?: boolean
 }
 
 function BlogCard({
@@ -200,7 +200,7 @@ function BlogCard({
             <div className="absolute inset-0 bg-linear-to-b from-transparent to-black/60" />
           )}
 
-          <span className="bg-wedges-card text-wedges-foreground absolute bottom-4 left-4 rounded-full px-3 py-1 text-sm font-medium">
+          <span className="absolute bottom-4 left-4 rounded-full bg-wedges-card px-3 py-1 text-sm font-medium text-wedges-foreground">
             {category}
           </span>
         </div>
@@ -209,7 +209,7 @@ function BlogCard({
             <Typography
               as="h3"
               variant={featured ? "3xl/semibold" : "xl/semibold"}
-              className="text-wedges-foreground group-hover:decoration-wedges-primary mb-2 font-semibold tracking-tight underline-offset-4 group-hover:underline"
+              className="mb-2 font-semibold tracking-tight text-wedges-foreground underline-offset-4 group-hover:underline group-hover:decoration-wedges-primary"
             >
               {title}
             </Typography>
@@ -234,7 +234,7 @@ function BlogCard({
                 <Typography as="p" variant="sm/medium">
                   {author.name}
                 </Typography>
-                <div className="text-wedges-muted-foreground/70 flex items-center text-xs">
+                <div className="flex items-center text-xs text-wedges-muted-foreground/70">
                   <CalendarDays className="mr-1 h-3 w-3" />
                   <time dateTime={date}>{formatDate(date)}</time>
                   <span className="mx-1">•</span>
@@ -252,5 +252,5 @@ function BlogCard({
         </CardContent>
       </Link>
     </Card>
-  );
+  )
 }

@@ -1,4 +1,4 @@
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function SyncingState() {
   const {
@@ -12,7 +12,7 @@ export function SyncingState() {
     EmptyHeader,
     EmptyMedia,
     EmptyTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -34,5 +34,5 @@ export function SyncingState() {
         </Empty>
       </CardContent>
     </Card>
-  );
+  )
 }

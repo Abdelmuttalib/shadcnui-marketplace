@@ -1,17 +1,18 @@
-import z from "zod";
-import { type PresetConfig } from "shadcn/preset";
-import { STYLES } from "./styles";
-import { iconLibraries, IconLibraryName } from "shadcn/icons";
-import { BASE_COLORS, BaseColorName } from "./base-colors";
-import { ChartColorName, THEMES, ThemeName } from "./theme";
-import { fontHeadingValues, fontValues } from "./fonts";
+import { iconLibraries, IconLibraryName } from "shadcn/icons"
+import { type PresetConfig } from "shadcn/preset"
+import z from "zod"
+
+import { BASE_COLORS, BaseColorName } from "./base-colors"
+import { fontHeadingValues, fontValues } from "./fonts"
 import {
   MENU_ACCENTS,
   MENU_COLORS,
   MenuAccentValue,
   MenuColorValue,
-} from "./menu";
-import { RADII, RadiusValue } from "./radius";
+} from "./menu"
+import { RADII, RadiusValue } from "./radius"
+import { STYLES } from "./styles"
+import { ChartColorName, ThemeName, THEMES } from "./theme"
 
 export const designSystemConfigSchema = z.object({
   base: "base" as any,
@@ -62,9 +63,9 @@ export const designSystemConfigSchema = z.object({
     ])
     .default("next")
     .optional(),
-});
+})
 
-export type DesignSystemConfig = z.infer<typeof designSystemConfigSchema>;
+export type DesignSystemConfig = z.infer<typeof designSystemConfigSchema>
 
 export const DEFAULT_CONFIG: DesignSystemConfig = {
   base: "base",
@@ -81,7 +82,7 @@ export const DEFAULT_CONFIG: DesignSystemConfig = {
   menuColor: "default",
   radius: "default",
   template: "next",
-};
+}
 
 export function presetConfigToDesignSystem(
   config: PresetConfig
@@ -97,5 +98,5 @@ export function presetConfigToDesignSystem(
     fontHeading: config.fontHeading,
     iconLibrary: config.iconLibrary,
     style: config.style,
-  };
+  }
 }

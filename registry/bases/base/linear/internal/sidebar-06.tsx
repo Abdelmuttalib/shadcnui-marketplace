@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { GalleryVerticalEnd, MoreHorizontal } from "lucide-react";
+import { GalleryVerticalEnd, MoreHorizontal } from "lucide-react"
 
 import {
   Breadcrumb,
@@ -9,22 +9,22 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/registry/bases/base/linear/ui/breadcrumb";
-import { Button } from "@/registry/bases/base/linear/ui/button";
+} from "@/registry/bases/base/linear/ui/breadcrumb"
+import { Button } from "@/registry/bases/base/linear/ui/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/linear/ui/card";
+} from "@/registry/bases/base/linear/ui/card"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/linear/ui/dropdown-menu";
-import { Separator } from "@/registry/bases/base/linear/ui/separator";
+} from "@/registry/bases/base/linear/ui/dropdown-menu"
+import { Separator } from "@/registry/bases/base/linear/ui/separator"
 import {
   Sidebar,
   SidebarContent,
@@ -40,11 +40,11 @@ import {
   SidebarRail,
   SidebarTrigger,
   useSidebar,
-} from "@/registry/bases/base/linear/ui/sidebar";
+} from "@/registry/bases/base/linear/ui/sidebar"
 
-export const iframeHeight = "800px";
+export const iframeHeight = "800px"
 
-export const description = "A sidebar with submenus as dropdowns.";
+export const description = "A sidebar with submenus as dropdowns."
 
 // This is sample data.
 const data = {
@@ -175,7 +175,7 @@ const data = {
       ],
     },
   ],
-};
+}
 
 export default function Page() {
   return (
@@ -186,7 +186,7 @@ export default function Page() {
             <SidebarMenuItem>
               <SidebarMenuButton size="lg" asChild>
                 <a href="#">
-                  <div className="size-8 bg-linear-sidebar-primary text-sidebar-primary-foreground flex aspect-square items-center justify-center rounded-lg">
+                  <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-linear-sidebar-primary text-sidebar-primary-foreground">
                     <GalleryVerticalEnd className="size-4" />
                   </div>
                   <div className="flex flex-col gap-0.5 leading-none">
@@ -243,7 +243,7 @@ export default function Page() {
                 <CardContent className="grid gap-2.5 p-4">
                   <SidebarInput type="email" placeholder="Email" />
                   <Button
-                    className="bg-linear-sidebar-primary text-sidebar-primary-foreground w-full shadow-none"
+                    className="w-full bg-linear-sidebar-primary text-sidebar-primary-foreground shadow-none"
                     size="sm"
                   >
                     Subscribe
@@ -275,13 +275,13 @@ export default function Page() {
         </header>
         <div className="flex flex-1 flex-col gap-4 p-4">
           <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-            <div className="bg-linear-muted/50 aspect-video rounded-xl" />
-            <div className="bg-linear-muted/50 aspect-video rounded-xl" />
-            <div className="bg-linear-muted/50 aspect-video rounded-xl" />
+            <div className="aspect-video rounded-xl bg-linear-muted/50" />
+            <div className="aspect-video rounded-xl bg-linear-muted/50" />
+            <div className="aspect-video rounded-xl bg-linear-muted/50" />
           </div>
-          <div className="bg-linear-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+          <div className="min-h-[100vh] flex-1 rounded-xl bg-linear-muted/50 md:min-h-min" />
         </div>
       </SidebarInset>
     </SidebarProvider>
-  );
+  )
 }

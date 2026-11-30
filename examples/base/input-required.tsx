@@ -2,8 +2,8 @@ import {
   Field,
   FieldDescription,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 
 export function InputRequired() {
   return (
@@ -18,5 +18,5 @@ export function InputRequired() {
       />
       <FieldDescription>This field must be filled out.</FieldDescription>
     </Field>
-  );
+  )
 }

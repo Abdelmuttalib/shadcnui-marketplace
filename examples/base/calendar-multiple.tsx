@@ -1,8 +1,5 @@
-import { Calendar } from "@/registry/bases/base/styles/default/ui/calendar";
-import {
-  Card,
-  CardContent,
-} from "@/registry/bases/base/styles/default/ui/card";
+import { Calendar } from "@/registry/bases/base/styles/default/ui/calendar"
+import { Card, CardContent } from "@/registry/bases/base/styles/default/ui/card"
 
 export function CalendarMultiple() {
   return (
@@ -11,5 +8,5 @@ export function CalendarMultiple() {
         <Calendar mode="multiple" />
       </CardContent>
     </Card>
-  );
+  )
 }

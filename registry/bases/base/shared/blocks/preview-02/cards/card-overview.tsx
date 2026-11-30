@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { Bar, BarChart, XAxis } from "recharts";
+import { Bar, BarChart, XAxis } from "recharts"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const activityData = [
   { month: "Jan", amount: 40 },
@@ -17,14 +17,14 @@ const activityData = [
   { month: "Oct", amount: 70 },
   { month: "Nov", amount: 45 },
   { month: "Dec", amount: 80 },
-];
+]
 
 const chartConfig = {
   amount: {
     label: "Activity",
     color: "var(--chart-2)",
   },
-} satisfies any;
+} satisfies any
 
 export function CardOverview() {
   const {
@@ -37,7 +37,7 @@ export function CardOverview() {
     CardDescription,
     CardTitle,
     Badge,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <div className="grid grid-cols-2 gap-3">
@@ -94,5 +94,5 @@ export function CardOverview() {
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }

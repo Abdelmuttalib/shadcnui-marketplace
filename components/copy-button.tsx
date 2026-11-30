@@ -1,66 +1,66 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { IconCheck, IconCopy } from "@tabler/icons-react";
-import { cn } from "cn";
+import * as React from "react"
+import { IconCheck, IconCopy } from "@tabler/icons-react"
+import { cn } from "cn"
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button"
 
 function legacyCopyToClipboard(value: string) {
-  const textArea = document.createElement("textarea");
-  textArea.value = value;
-  textArea.setAttribute("readonly", "");
-  textArea.style.position = "fixed";
-  textArea.style.opacity = "0";
-  textArea.style.pointerEvents = "none";
+  const textArea = document.createElement("textarea")
+  textArea.value = value
+  textArea.setAttribute("readonly", "")
+  textArea.style.position = "fixed"
+  textArea.style.opacity = "0"
+  textArea.style.pointerEvents = "none"
 
-  document.body.appendChild(textArea);
-  textArea.focus();
-  textArea.select();
-  textArea.setSelectionRange(0, value.length);
+  document.body.appendChild(textArea)
+  textArea.focus()
+  textArea.select()
+  textArea.setSelectionRange(0, value.length)
 
-  let hasCopied = false;
+  let hasCopied = false
   try {
-    hasCopied = document.execCommand("copy");
+    hasCopied = document.execCommand("copy")
   } catch {
-    hasCopied = false;
+    hasCopied = false
   }
 
-  document.body.removeChild(textArea);
-  return hasCopied;
+  document.body.removeChild(textArea)
+  return hasCopied
 }
 
 export async function copyToClipboardWithMeta(value: string, event?: Event) {
   if (typeof window === "undefined") {
-    return false;
+    return false
   }
 
   if (!value) {
-    return false;
+    return false
   }
 
-  let hasCopied = false;
+  let hasCopied = false
 
   if (navigator.clipboard?.writeText) {
     try {
-      await navigator.clipboard.writeText(value);
-      hasCopied = true;
+      await navigator.clipboard.writeText(value)
+      hasCopied = true
     } catch {
-      hasCopied = legacyCopyToClipboard(value);
+      hasCopied = legacyCopyToClipboard(value)
     }
   } else {
-    hasCopied = legacyCopyToClipboard(value);
+    hasCopied = legacyCopyToClipboard(value)
   }
 
   if (!hasCopied) {
-    return false;
+    return false
   }
 
   // if (event) {
   //   trackEvent(event)
   // }
 
-  return true;
+  return true
 }
 
 export function CopyButton({
@@ -70,19 +70,19 @@ export function CopyButton({
   event,
   ...props
 }: React.ComponentProps<typeof Button> & {
-  value: string;
-  src?: string;
-  event?: any;
-  tooltip?: string;
+  value: string
+  src?: string
+  event?: any
+  tooltip?: string
 }) {
-  const [hasCopied, setHasCopied] = React.useState(false);
+  const [hasCopied, setHasCopied] = React.useState(false)
 
   React.useEffect(() => {
     if (hasCopied) {
-      const timer = setTimeout(() => setHasCopied(false), 2000);
-      return () => clearTimeout(timer);
+      const timer = setTimeout(() => setHasCopied(false), 2000)
+      return () => clearTimeout(timer)
     }
-  }, [hasCopied]);
+  }, [hasCopied])
 
   return (
     <Button
@@ -91,7 +91,7 @@ export function CopyButton({
       size="icon"
       variant={variant}
       className={cn(
-        "bg-code absolute top-3 right-2 z-10 size-7 hover:opacity-100 focus-visible:opacity-100",
+        "absolute top-3 right-2 z-10 size-7 bg-code hover:opacity-100 focus-visible:opacity-100",
         className
       )}
       onClick={async () => {
@@ -105,10 +105,10 @@ export function CopyButton({
           //       },
           //     }
           //   : undefined
-        );
+        )
 
         if (hasCopied) {
-          setHasCopied(true);
+          setHasCopied(true)
         }
       }}
       {...props}
@@ -116,5 +116,5 @@ export function CopyButton({
       <span className="sr-only">Copy</span>
       {hasCopied ? <IconCheck /> : <IconCopy />}
     </Button>
-  );
+  )
 }

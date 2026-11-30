@@ -1,7 +1,7 @@
 import {
   Bubble,
   BubbleContent,
-} from "@/registry/bases/base/styles/default/ui/bubble";
+} from "@/registry/bases/base/styles/default/ui/bubble"
 
 export function BubbleAlignmentDemo() {
   return (
@@ -17,5 +17,5 @@ export function BubbleAlignmentDemo() {
         </BubbleContent>
       </Bubble>
     </div>
-  );
+  )
 }

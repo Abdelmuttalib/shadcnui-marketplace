@@ -1,25 +1,27 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { getStyleFontClassname } from "@/registry/styles-components";
-import { StyleWithColors } from "@/lib/services/presets";
-import { getStyleFontFamilies } from "../_og-fonts";
+import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
+
+import { StyleWithColors } from "@/lib/services/presets"
+import { cn } from "@/lib/utils"
+import { getStyleFontClassname } from "@/registry/styles-components"
+
+import { getStyleFontFamilies } from "../_og-fonts"
 
 interface StylePreviewTemplateProps {
-  title: string;
-  description: string;
-  screenshot?: string;
-  typography: string;
-  radius: string;
-  colors: StyleWithColors["colors"];
-  website?: string;
-  href?: string;
-  className?: string;
-  style: StyleWithColors;
+  title: string
+  description: string
+  screenshot?: string
+  typography: string
+  radius: string
+  colors: StyleWithColors["colors"]
+  website?: string
+  href?: string
+  className?: string
+  style: StyleWithColors
 }
 
 function hexToRgba(hex: string, alpha: number) {
-  const normalized = hex.replace("#", "");
+  const normalized = hex.replace("#", "")
 
   const full =
     normalized.length === 3
@@ -27,19 +29,19 @@ function hexToRgba(hex: string, alpha: number) {
           .split("")
           .map((char) => char + char)
           .join("")
-      : normalized;
+      : normalized
 
-  const value = Number.parseInt(full, 16);
+  const value = Number.parseInt(full, 16)
 
   if (!Number.isFinite(value)) {
-    return `rgba(99, 102, 241, ${alpha})`;
+    return `rgba(99, 102, 241, ${alpha})`
   }
 
-  const r = (value >> 16) & 255;
-  const g = (value >> 8) & 255;
-  const b = value & 255;
+  const r = (value >> 16) & 255
+  const g = (value >> 8) & 255
+  const b = value & 255
 
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`
 }
 
 function blendHex(
@@ -47,24 +49,24 @@ function blendHex(
   color2: string | undefined,
   amount: number
 ) {
-  const hex = (color: string) => color.replace("#", "");
+  const hex = (color: string) => color.replace("#", "")
 
-  const d1 = "#fff";
-  const d2 = "#212121";
+  const d1 = "#fff"
+  const d2 = "#212121"
 
-  const c1 = hex(color1 ?? d1);
-  const c2 = hex(color2 ?? d2);
+  const c1 = hex(color1 ?? d1)
+  const c2 = hex(color2 ?? d2)
 
   const result = [0, 2, 4].map((i) => {
-    const a = parseInt(c1.slice(i, i + 2), 16);
-    const b = parseInt(c2.slice(i, i + 2), 16);
+    const a = parseInt(c1.slice(i, i + 2), 16)
+    const b = parseInt(c2.slice(i, i + 2), 16)
 
     return Math.round(a + (b - a) * amount)
       .toString(16)
-      .padStart(2, "0");
-  });
+      .padStart(2, "0")
+  })
 
-  return `#${result.join("")}`;
+  return `#${result.join("")}`
 }
 
 export function StylePreviewTemplate({
@@ -82,12 +84,12 @@ export function StylePreviewTemplate({
   // const primary = colors[0] ?? "#6366f1";
   // const secondary = colors[1] ?? "#a1a1aa";
 
-  const primary = colors?.primary;
-  const secondary = colors?.secondary;
+  const primary = colors?.primary
+  const secondary = colors?.secondary
 
-  const { sans, heading } = getStyleFontFamilies(style);
+  const { sans, heading } = getStyleFontFamilies(style)
 
-  const fontClass = getStyleFontClassname(style.name);
+  const fontClass = getStyleFontClassname(style.name)
 
   const content = (
     <>
@@ -96,7 +98,7 @@ export function StylePreviewTemplate({
         className={cn(
           "group relative isolate flex flex-col overflow-hidden",
           "aspect-[1.55/1] min-h-[280px] w-full",
-          "border-border/70 border",
+          "border border-border/70",
           "bg-[#09090b] text-white",
           "shadow-[0_2px_8px_rgba(0,0,0,0.04)]",
           "transition-all duration-500 ease-out",
@@ -186,7 +188,7 @@ export function StylePreviewTemplate({
               <div className="flex flex-col gap-1">
                 <span
                   // className="size-10 border-t border-l border-white text-white/80"
-                  className="border-muted-foreground bg-foreground/10 dark:bg-foreground/5 dark:border-foreground/80 size-5 border border-r-0 border-b-0"
+                  className="size-5 border border-r-0 border-b-0 border-muted-foreground bg-foreground/10 dark:border-foreground/80 dark:bg-foreground/5"
                   style={{
                     borderRadius: `${style.defaultRadius} 0 0 0`,
                   }}
@@ -230,19 +232,19 @@ export function StylePreviewTemplate({
         </div>
       </div>
     </>
-  );
+  )
 
   if (!href) {
-    return content;
+    return content
   }
 
   return (
     <Link
       href={href}
       aria-label={`Explore ${title} style`}
-      className="group focus-visible:ring-ring block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-offset-4"
+      className="group block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
     >
       {content}
     </Link>
-  );
+  )
 }

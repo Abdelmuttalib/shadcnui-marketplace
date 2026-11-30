@@ -3,14 +3,14 @@ import {
   ChevronRightIcon,
   FileTextIcon,
   GlobeIcon,
-} from "lucide-react";
+} from "lucide-react"
 
 import {
   Trace,
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from "@/registry/bases/base/styles/default/ui/trace";
+} from "@/registry/bases/base/styles/default/ui/trace"
 
 export function TraceLink() {
   return (
@@ -45,5 +45,5 @@ export function TraceLink() {
         </TraceLine>
       </a>
     </Trace>
-  );
+  )
 }

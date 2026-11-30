@@ -1,21 +1,21 @@
-"use client";
+"use client"
 
-import { type Row, type RowData } from "@tanstack/react-table";
-import { MoreHorizontal } from "lucide-react";
+import { type Row, type RowData } from "@tanstack/react-table"
+import { MoreHorizontal } from "lucide-react"
 
-import { labels } from "../data/data";
-import { taskSchema } from "../data/schema";
-import { type TasksTableFeatures } from "./data-table-features";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
+import { labels } from "../data/data"
+import { taskSchema } from "../data/schema"
+import { type TasksTableFeatures } from "./data-table-features"
 
 interface DataTableRowActionsProps<TData extends RowData> {
-  row: Row<TasksTableFeatures, TData>;
+  row: Row<TasksTableFeatures, TData>
 }
 
 export function DataTableRowActions<TData extends RowData>({
   row,
 }: DataTableRowActionsProps<TData>) {
-  const task = taskSchema.parse(row.original);
+  const task = taskSchema.parse(row.original)
 
   const {
     Button,
@@ -30,7 +30,7 @@ export function DataTableRowActions<TData extends RowData>({
     DropdownMenuSubContent,
     DropdownMenuSubTrigger,
     DropdownMenuTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <DropdownMenu>
@@ -39,7 +39,7 @@ export function DataTableRowActions<TData extends RowData>({
           <Button
             variant="ghost"
             size="icon"
-            className="data-[state=open]:bg-muted size-8"
+            className="size-8 data-[state=open]:bg-muted"
           >
             <MoreHorizontal />
             <span className="sr-only">Open menu</span>
@@ -70,5 +70,5 @@ export function DataTableRowActions<TData extends RowData>({
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
-  );
+  )
 }

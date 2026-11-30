@@ -1,7 +1,7 @@
 import {
   Marker,
   MarkerContent,
-} from "@/registry/bases/base/styles/default/ui/marker";
+} from "@/registry/bases/base/styles/default/ui/marker"
 
 export function MarkerSeparatorDemo() {
   return (
@@ -16,5 +16,5 @@ export function MarkerSeparatorDemo() {
         <MarkerContent>Conversation compacted</MarkerContent>
       </Marker>
     </div>
-  );
+  )
 }

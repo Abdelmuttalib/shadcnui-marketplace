@@ -1,6 +1,6 @@
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function EmptyExploreCatalog() {
   const {
@@ -14,7 +14,7 @@ export function EmptyExploreCatalog() {
     EmptyHeader,
     EmptyMedia,
     EmptyTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -42,5 +42,5 @@ export function EmptyExploreCatalog() {
         </Empty>
       </CardContent>
     </Card>
-  );
+  )
 }

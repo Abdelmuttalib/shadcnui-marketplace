@@ -1,23 +1,23 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
-import sharp from "sharp";
+import { readFile } from "node:fs/promises"
+import path from "node:path"
+import { ImageResponse } from "next/og"
+import sharp from "sharp"
 
-import { OgGrain } from "@/app/(www)/customize/_og-components";
-import { ImageResponse } from "next/og";
-
-import { getStyleByName } from "@/lib/services/presets";
-import { getStylePalette } from "@/app/(www)/customize/_og-colors";
+import { siteConfig } from "@/config/site-config"
+import { getStyleByName } from "@/lib/services/presets"
+import { getStylePalette } from "@/app/(www)/customize/_og-colors"
+import { OgGrain } from "@/app/(www)/customize/_og-components"
 import {
   getStyleFontFamilies,
   loadStyleFonts,
-} from "@/app/(www)/customize/_og-fonts";
-import { siteConfig } from "@/config/site-config";
-import { getOptimizedScreenshot } from "./optimize-screenshot";
+} from "@/app/(www)/customize/_og-fonts"
+
+import { getOptimizedScreenshot } from "./optimize-screenshot"
 
 type OgCapture = {
-  main: string | null;
-  secondary: string | null;
-};
+  main: string | null
+  secondary: string | null
+}
 
 // async function loadCapture(
 //   style: string,
@@ -53,7 +53,7 @@ type OgCapture = {
 //   }
 // }
 
-const imageCache = new Map<string, string>();
+const imageCache = new Map<string, string>()
 
 async function loadCapture(
   style: string,
@@ -61,12 +61,12 @@ async function loadCapture(
   theme = "dark",
   example = "dashboard"
 ): Promise<string | null> {
-  const key = `${style}/${palette}/${theme}/${example}`;
+  const key = `${style}/${palette}/${theme}/${example}`
 
-  const cached = imageCache.get(key);
+  const cached = imageCache.get(key)
 
   if (cached) {
-    return cached;
+    return cached
   }
 
   const filePath = path.join(
@@ -77,12 +77,12 @@ async function loadCapture(
     palette,
     theme,
     `${example}.png`
-  );
+  )
 
   try {
-    console.log("[OG] Loading screenshot:", filePath);
+    console.log("[OG] Loading screenshot:", filePath)
 
-    const buffer = await readFile(filePath);
+    const buffer = await readFile(filePath)
 
     // Convert PNG to optimized JPEG.
     const jpegBuffer = await sharp(buffer)
@@ -97,22 +97,22 @@ async function loadCapture(
         quality: 85,
         mozjpeg: true,
       })
-      .toBuffer();
+      .toBuffer()
 
-    const data = `data:image/jpeg;base64,${jpegBuffer.toString("base64")}`;
+    const data = `data:image/jpeg;base64,${jpegBuffer.toString("base64")}`
 
-    imageCache.set(key, data);
+    imageCache.set(key, data)
 
     console.log("[OG] Screenshot converted:", {
       original: `${(buffer.length / 1024).toFixed(0)} KB`,
       converted: `${(jpegBuffer.length / 1024).toFixed(0)} KB`,
-    });
+    })
 
-    return data;
+    return data
   } catch (error) {
-    console.error("[OG] Failed to load screenshot:", error);
+    console.error("[OG] Failed to load screenshot:", error)
 
-    return null;
+    return null
   }
 }
 
@@ -124,23 +124,23 @@ async function getOgCaptures(
     getOptimizedScreenshot(style, "default", "dark", "preview"),
 
     getOptimizedScreenshot(style, "default", "dark", "preview-02"),
-  ]);
+  ])
 
   const [main, secondary] = await Promise.all([
     loadCapture(style, palette, "dark", "preview"),
     loadCapture(style, palette, "dark", "preview-02"),
-  ]);
+  ])
 
   return {
     main: `data:image/jpeg;base64,${dashboardImage?.toString("base64")}`,
     secondary: `data:image/jpeg;base64,${cardsImage?.toString("base64")}`,
-  };
+  }
 }
 
 export const size = {
   width: 1200,
   height: 630,
-};
+}
 
 function brandedFallback() {
   return new ImageResponse(
@@ -160,25 +160,25 @@ function brandedFallback() {
       shadcnmarketplace.com
     </div>,
     size
-  );
+  )
 }
 
 function blendHex(color1: string, color2: string, amount: number) {
-  const hex = (color: string) => color.replace("#", "");
+  const hex = (color: string) => color.replace("#", "")
 
-  const c1 = hex(color1);
-  const c2 = hex(color2);
+  const c1 = hex(color1)
+  const c2 = hex(color2)
 
   const result = [0, 2, 4].map((i) => {
-    const a = parseInt(c1.slice(i, i + 2), 16);
-    const b = parseInt(c2.slice(i, i + 2), 16);
+    const a = parseInt(c1.slice(i, i + 2), 16)
+    const b = parseInt(c2.slice(i, i + 2), 16)
 
     return Math.round(a + (b - a) * amount)
       .toString(16)
-      .padStart(2, "0");
-  });
+      .padStart(2, "0")
+  })
 
-  return `#${result.join("")}`;
+  return `#${result.join("")}`
 }
 
 export async function renderStyleOgImage(
@@ -187,42 +187,42 @@ export async function renderStyleOgImage(
 ) {
   try {
     // 1. Retrieve the style.
-    const style = getStyleByName(styleName);
+    const style = getStyleByName(styleName)
 
     if (!style) {
-      return brandedFallback();
+      return brandedFallback()
     }
 
     // 2. Retrieve the style's palette.
-    const palette = getStylePalette(style.name);
+    const palette = getStylePalette(style.name)
 
-    const colors = palette.light;
+    const colors = palette.light
 
     // 3. Retrieve the style's fonts.
-    const { sans, heading } = getStyleFontFamilies(style);
+    const { sans, heading } = getStyleFontFamilies(style)
 
-    const fonts = await loadStyleFonts(style);
+    const fonts = await loadStyleFonts(style)
 
-    const captures = await getOgCaptures(styleName, paletteName);
+    const captures = await getOgCaptures(styleName, paletteName)
 
     // 4. Resolve colors with sensible fallbacks.
-    const background = colors.background ?? "#ffffff";
-    const foreground = colors.foreground ?? "#18181b";
-    const card = colors.card ?? background;
-    const primary = colors.primary ?? "#6366f1";
-    const primaryForeground = colors["primary-foreground"] ?? "#ffffff";
-    const secondary = colors.secondary ?? "#f4f4f5";
-    const muted = colors.muted ?? "#f4f4f5";
-    const mutedForeground = colors["muted-foreground"] ?? "#71717a";
-    const border = colors.border ?? "#e4e4e7";
+    const background = colors.background ?? "#ffffff"
+    const foreground = colors.foreground ?? "#18181b"
+    const card = colors.card ?? background
+    const primary = colors.primary ?? "#6366f1"
+    const primaryForeground = colors["primary-foreground"] ?? "#ffffff"
+    const secondary = colors.secondary ?? "#f4f4f5"
+    const muted = colors.muted ?? "#f4f4f5"
+    const mutedForeground = colors["muted-foreground"] ?? "#71717a"
+    const border = colors.border ?? "#e4e4e7"
 
-    const radius = style.defaultRadius;
+    const radius = style.defaultRadius
 
     // const gradient = `linear-gradient(135deg, ${foreground} 10%, ${primary} 45%, transparent 90%)`;
     // const gradient = `linear-gradient(135deg, ${foreground} 0%, color-mix(in srgb, ${primary} 20%, ${foreground}) 35%, color-mix(in srgb, ${primary} 45%, transparent) 100%)`;
     // const gradient = `linear-gradient(135deg, ${foreground} 0%, ${blendHex(foreground, primary, 0.12)} 30%, ${blendHex(foreground, primary, 0.28)} 60%, ${foreground} 100%)`;
 
-    const gradient = `linear-gradient(90deg, ${foreground} 0%, ${blendHex(foreground, primary, 0.12)} 20%, ${blendHex(foreground, primary, 0.28)} 35%, transparent 70%)`;
+    const gradient = `linear-gradient(90deg, ${foreground} 0%, ${blendHex(foreground, primary, 0.12)} 20%, ${blendHex(foreground, primary, 0.28)} 35%, transparent 70%)`
 
     // const gradient = `linear-gradient(135deg, ${background} 0%, ${primary} 40%, ${foreground} 100%)`;
 
@@ -230,11 +230,11 @@ export async function renderStyleOgImage(
 
     // const gradient = `linear-gradient(135deg, ${background} 0%, ${primary} 80%, ${colors.accent} 100%)`;
 
-    const gradientGlow = `radial-gradient(ellipse at center, ${primary} 10%, transparent 90%)`;
+    const gradientGlow = `radial-gradient(ellipse at center, ${primary} 10%, transparent 90%)`
 
     // const gradientGlow2 = `radial-gradient(ellipse at center, rgba(255, 255, 255, 0.1) 10%, rgba(255, 255, 255, 0) 60%)`;
 
-    const gradientGlow2 = `radial-gradient(ellipse at center, ${primary} 10%, transparent 90%)`;
+    const gradientGlow2 = `radial-gradient(ellipse at center, ${primary} 10%, transparent 90%)`
 
     // 5. Generate the OG image.
     return new ImageResponse(
@@ -432,10 +432,10 @@ export async function renderStyleOgImage(
         ...size,
         fonts: fonts.length > 0 ? fonts : undefined,
       }
-    );
+    )
   } catch (err) {
-    console.error("[opengraph-image] render failed", err);
+    console.error("[opengraph-image] render failed", err)
 
-    return brandedFallback();
+    return brandedFallback()
   }
 }

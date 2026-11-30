@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function PaginationExample() {
   return (
@@ -14,7 +14,7 @@ export default function PaginationExample() {
       <PaginationSimple />
       <PaginationIconsOnly />
     </ExampleWrapper>
-  );
+  )
 }
 
 function PaginationBasic() {
@@ -26,7 +26,7 @@ function PaginationBasic() {
     PaginationLink,
     PaginationNext,
     PaginationPrevious,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -55,12 +55,12 @@ function PaginationBasic() {
         </PaginationContent>
       </Pagination>
     </Example>
-  );
+  )
 }
 
 function PaginationSimple() {
   const { Pagination, PaginationContent, PaginationItem, PaginationLink } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Simple">
@@ -86,7 +86,7 @@ function PaginationSimple() {
         </PaginationContent>
       </Pagination>
     </Example>
-  );
+  )
 }
 
 function PaginationIconsOnly() {
@@ -104,7 +104,7 @@ function PaginationIconsOnly() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Select">
@@ -137,5 +137,5 @@ function PaginationIconsOnly() {
         </Pagination>
       </div>
     </Example>
-  );
+  )
 }

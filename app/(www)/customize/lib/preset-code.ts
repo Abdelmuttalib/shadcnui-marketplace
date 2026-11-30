@@ -1,11 +1,11 @@
-import { encodePreset, type PresetConfig } from "shadcn/preset";
+import { encodePreset, type PresetConfig } from "shadcn/preset"
 
-import { type DesignSystemConfig } from "@/registry/config";
+import { type DesignSystemConfig } from "@/registry/config"
 
 type PresetCodeConfig = Pick<
   DesignSystemConfig,
   "style" | "theme" | "iconLibrary" | "font" | "fontHeading" | "radius"
->;
+>
 
 export function getPresetCode(config: PresetCodeConfig) {
   const presetConfig: Partial<PresetConfig> = {
@@ -15,7 +15,7 @@ export function getPresetCode(config: PresetCodeConfig) {
     font: config.font as PresetConfig["font"],
     fontHeading: config.fontHeading as PresetConfig["fontHeading"],
     radius: config.radius as PresetConfig["radius"],
-  };
+  }
 
-  return encodePreset(presetConfig);
+  return encodePreset(presetConfig)
 }

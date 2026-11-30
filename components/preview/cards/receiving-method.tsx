@@ -1,6 +1,7 @@
-"use client";
+"use client"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { IconPlaceholder } from "@/components/icon-placeholder"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardAction,
@@ -9,7 +10,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   Field,
   FieldContent,
@@ -19,13 +20,12 @@ import {
   FieldLegend,
   FieldSet,
   FieldTitle,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@/registry/bases/base/styles/default/ui/radio-group";
-import { IconPlaceholder } from "@/components/icon-placeholder";
+} from "@/registry/bases/base/styles/default/ui/radio-group"
 
 export function ReceivingMethod() {
   return (
@@ -96,5 +96,5 @@ export function ReceivingMethod() {
         </Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

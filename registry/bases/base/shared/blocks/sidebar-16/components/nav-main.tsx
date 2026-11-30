@@ -1,21 +1,22 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function NavMain({
   items,
 }: {
   items: {
-    title: string;
-    url: string;
-    icon: React.ReactNode;
-    isActive?: boolean;
+    title: string
+    url: string
+    icon: React.ReactNode
+    isActive?: boolean
     items?: {
-      title: string;
-      url: string;
-    }[];
-  }[];
+      title: string
+      url: string
+    }[]
+  }[]
 }) {
   const {
     SidebarMenu,
@@ -30,7 +31,7 @@ export function NavMain({
     Collapsible,
     CollapsibleContent,
     CollapsibleTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <SidebarGroup>
@@ -81,5 +82,5 @@ export function NavMain({
         ))}
       </SidebarMenu>
     </SidebarGroup>
-  );
+  )
 }

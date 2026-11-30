@@ -1,5 +1,5 @@
-import { CreateSkeleton } from "@/app/(www)/customize/components/create-skeleton";
+import { CreateSkeleton } from "@/app/(www)/customize/components/create-skeleton"
 
 export default function CreateLoading() {
-  return <CreateSkeleton />;
+  return <CreateSkeleton />
 }

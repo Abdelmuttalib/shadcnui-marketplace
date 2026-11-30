@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import { Check, MessageSquare, Sparkles, Users } from "lucide-react";
+import { Check, MessageSquare, Sparkles, Users } from "lucide-react"
 
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Typography } from "@/components/ui/typography";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import { Typography } from "@/components/ui/typography"
 
 const pricingTiers = [
   {
@@ -55,7 +55,7 @@ const pricingTiers = [
       { text: "1-month minimum commitment", included: true },
     ],
   },
-];
+]
 
 export default function PricingPage() {
   return (
@@ -98,22 +98,22 @@ export default function PricingPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 interface PricingFeature {
-  text: string;
-  included: boolean;
+  text: string
+  included: boolean
 }
 
 interface PricingTierProps {
-  name: string;
-  price: string;
-  description: string;
-  features: PricingFeature[];
-  teamMembers: string;
-  highlighted?: boolean;
-  popular?: boolean;
+  name: string
+  price: string
+  description: string
+  features: PricingFeature[]
+  teamMembers: string
+  highlighted?: boolean
+  popular?: boolean
 }
 
 export function PricingCard({
@@ -131,7 +131,7 @@ export function PricingCard({
           "border-2 border-primary shadow-2xl": highlighted,
         })}
       >
-        <CardHeader className="space-y-2 pb-8 pt-6">
+        <CardHeader className="space-y-2 pt-6 pb-8">
           <div className="space-y-1.5">
             <Typography
               as="h3"
@@ -199,5 +199,5 @@ export function PricingCard({
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }

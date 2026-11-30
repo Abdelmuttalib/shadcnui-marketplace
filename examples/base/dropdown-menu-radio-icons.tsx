@@ -1,9 +1,9 @@
-"use client";
+"use client"
 
-import { Building2Icon, CreditCardIcon, WalletIcon } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { Building2Icon, CreditCardIcon, WalletIcon } from "lucide-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,10 +12,10 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/dropdown-menu";
+} from "@/registry/bases/base/styles/default/ui/dropdown-menu"
 
 export function DropdownMenuRadioIcons() {
-  const [paymentMethod, setPaymentMethod] = React.useState("card");
+  const [paymentMethod, setPaymentMethod] = React.useState("card")
 
   return (
     <DropdownMenu>
@@ -45,5 +45,5 @@ export function DropdownMenuRadioIcons() {
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
-  );
+  )
 }

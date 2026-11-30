@@ -1,9 +1,9 @@
-import { Checkbox } from "@/registry/bases/base/styles/default/ui/checkbox";
+import { Checkbox } from "@/registry/bases/base/styles/default/ui/checkbox"
 import {
   Field,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 
 export function CheckboxInvalid() {
   return (
@@ -19,5 +19,5 @@ export function CheckboxInvalid() {
         </FieldLabel>
       </Field>
     </FieldGroup>
-  );
+  )
 }

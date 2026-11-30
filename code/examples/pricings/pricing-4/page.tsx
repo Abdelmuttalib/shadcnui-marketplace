@@ -1,18 +1,12 @@
-"use client";
+"use client"
 
-import { Briefcase, Building, Rocket } from "lucide-react";
-import { Check } from "lucide-react";
-import type React from "react";
+import type React from "react"
+import { Briefcase, Building, Check, Rocket } from "lucide-react"
 
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-} from "@/components/ui/card";
-import { Typography } from "@/components/ui/typography";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
+import { Typography } from "@/components/ui/typography"
 
 const pricingTiers = [
   {
@@ -61,7 +55,7 @@ const pricingTiers = [
       { text: "12 months of support" },
     ],
   },
-];
+]
 
 export default function PricingPage() {
   return (
@@ -102,20 +96,20 @@ export default function PricingPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 interface PricingFeature {
-  text: string;
+  text: string
 }
 
 interface PricingTierProps {
-  name: string;
-  price: string;
-  description: string;
-  features: PricingFeature[];
-  icon: React.ReactNode;
-  highlighted?: boolean;
+  name: string
+  price: string
+  description: string
+  features: PricingFeature[]
+  icon: React.ReactNode
+  highlighted?: boolean
 }
 
 export function PricingCard({
@@ -195,5 +189,5 @@ export function PricingCard({
         </CardFooter>
       </Card>
     </div>
-  );
+  )
 }

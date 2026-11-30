@@ -1,9 +1,9 @@
-import { Badge } from "@/registry/bases/base/styles/default/ui/badge";
+import { Badge } from "@/registry/bases/base/styles/default/ui/badge"
 import {
   Field,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 
 export function InputBadge() {
   return (
@@ -20,5 +20,5 @@ export function InputBadge() {
         placeholder="https://api.example.com/webhook"
       />
     </Field>
-  );
+  )
 }

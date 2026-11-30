@@ -1,13 +1,14 @@
-import { siteConfig } from "@/config/site-config";
-import { GithubIcon, NewTwitterIcon } from "@hugeicons/core-free-icons";
-import type { IconSvgElement } from "@hugeicons/react";
+import { GithubIcon, NewTwitterIcon } from "@hugeicons/core-free-icons"
+import type { IconSvgElement } from "@hugeicons/react"
+
+import { siteConfig } from "@/config/site-config"
 
 export type SocialLink = {
-  key: "github" | "x";
-  label: string;
-  href: string;
-  icon: IconSvgElement;
-};
+  key: "github" | "x"
+  label: string
+  href: string
+  icon: IconSvgElement
+}
 
 export const SOCIAL_LINKS: SocialLink[] = [
   {
@@ -22,4 +23,4 @@ export const SOCIAL_LINKS: SocialLink[] = [
     href: siteConfig.twitterUrl,
     icon: NewTwitterIcon,
   },
-];
+]

@@ -1,10 +1,10 @@
-import ReactMarkdown from "react-markdown";
-import rehypeHighlight from "rehype-highlight";
-import remarkGfm from "remark-gfm";
+import ReactMarkdown from "react-markdown"
+import rehypeHighlight from "rehype-highlight"
+import remarkGfm from "remark-gfm"
 
 type MarkdownViewerProps = {
-  content: string;
-};
+  content: string
+}
 
 export function MarkdownViewer({ content }: MarkdownViewerProps) {
   return (
@@ -16,5 +16,5 @@ export function MarkdownViewer({ content }: MarkdownViewerProps) {
         {content}
       </ReactMarkdown>
     </article>
-  );
+  )
 }

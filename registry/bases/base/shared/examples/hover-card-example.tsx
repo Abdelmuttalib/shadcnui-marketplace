@@ -1,9 +1,9 @@
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function HoverCardExample() {
   return (
@@ -11,7 +11,7 @@ export default function HoverCardExample() {
       <HoverCardSides />
       <HoverCardInDialog />
     </ExampleWrapper>
-  );
+  )
 }
 
 const HOVER_CARD_SIDES = [
@@ -21,11 +21,11 @@ const HOVER_CARD_SIDES = [
   "bottom",
   "right",
   "inline-end",
-] as const;
+] as const
 
 function HoverCardSides() {
   const { Button, HoverCard, HoverCardContent, HoverCardTrigger } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Sides" containerClassName="col-span-2">
@@ -52,7 +52,7 @@ function HoverCardSides() {
         ))}
       </div>
     </Example>
-  );
+  )
 }
 
 function HoverCardInDialog() {
@@ -67,7 +67,7 @@ function HoverCardInDialog() {
     HoverCard,
     HoverCardContent,
     HoverCardTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="In Dialog">
@@ -103,5 +103,5 @@ function HoverCardInDialog() {
         </DialogContent>
       </Dialog>
     </Example>
-  );
+  )
 }

@@ -1,5 +1,5 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner"
 
 export function SpinnerButton() {
   return (
@@ -17,5 +17,5 @@ export function SpinnerButton() {
         Processing
       </Button>
     </div>
-  );
+  )
 }

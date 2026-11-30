@@ -1,31 +1,31 @@
-import { promises as fs } from "node:fs";
-import path from "node:path";
+import { promises as fs } from "node:fs"
+import path from "node:path"
 
-import { styles } from "@/registry/styles";
-import { ui } from "@/registry/registry-ui";
+import { ui } from "@/registry/registry-ui"
+import { styles } from "@/registry/styles"
 
 export type WorkshopStyle = {
-  name: string;
-  label: string;
-};
+  name: string
+  label: string
+}
 
 export type WorkshopComponent = {
   /** Registry item name, e.g. "button". */
-  name: string;
+  name: string
   /** Display title, e.g. "Button". */
-  title: string;
+  title: string
   /** Curated group for the sidebar. */
-  group: string;
+  group: string
   /** Style names that have a `ui/<name>.tsx` source file. */
-  styles: string[];
+  styles: string[]
   /** Source file path relative to a style dir, e.g. `ui/button.tsx`. */
-  filePath: string;
-};
+  filePath: string
+}
 
 export type WorkshopCatalog = {
-  styles: WorkshopStyle[];
-  components: WorkshopComponent[];
-};
+  styles: WorkshopStyle[]
+  components: WorkshopComponent[]
+}
 
 const GROUP_BY_COMPONENT: Record<string, string> = {
   button: "Actions",
@@ -92,37 +92,37 @@ const GROUP_BY_COMPONENT: Record<string, string> = {
   direction: "Utilities",
   toggle: "Selection controls",
   "toggle-group": "Selection controls",
-};
+}
 
 function titleize(name: string) {
   return name
     .split("-")
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ");
+    .join(" ")
 }
 
 async function fileExists(filePath: string) {
   try {
-    await fs.access(filePath);
-    return true;
+    await fs.access(filePath)
+    return true
   } catch {
-    return false;
+    return false
   }
 }
 
 export async function getWorkshopCatalog(): Promise<WorkshopCatalog> {
-  const root = process.cwd();
-  const styleNames = styles.map((style) => style.name);
+  const root = process.cwd()
+  const styleNames = styles.map((style) => style.name)
 
-  const components: WorkshopComponent[] = [];
+  const components: WorkshopComponent[] = []
   for (const item of ui) {
-    const file = item.files?.[0];
-    const filePath = typeof file === "string" ? file : file?.path;
-    if (!filePath) continue;
-    const available: string[] = [];
+    const file = item.files?.[0]
+    const filePath = typeof file === "string" ? file : file?.path
+    if (!filePath) continue
+    const available: string[] = []
     for (const styleName of styleNames) {
       if (await fileExists(path.join(root, "registry", styleName, filePath))) {
-        available.push(styleName);
+        available.push(styleName)
       }
     }
     components.push({
@@ -131,13 +131,13 @@ export async function getWorkshopCatalog(): Promise<WorkshopCatalog> {
       group: GROUP_BY_COMPONENT[item.name] ?? "Utilities",
       styles: available,
       filePath,
-    });
+    })
   }
 
-  components.sort((a, b) => a.title.localeCompare(b.title));
+  components.sort((a, b) => a.title.localeCompare(b.title))
 
   return {
     styles: styles.map((style) => ({ name: style.name, label: style.label })),
     components,
-  };
+  }
 }

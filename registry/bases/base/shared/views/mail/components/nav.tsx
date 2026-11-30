@@ -1,24 +1,25 @@
-"use client";
+"use client"
 
-import { LucideIcon } from "lucide-react";
-import Link from "next/link";
+import Link from "next/link"
+import { LucideIcon } from "lucide-react"
 
-import { cn } from "@/lib/utils";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { cn } from "@/lib/utils"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 interface NavProps {
-  isCollapsed: boolean;
+  isCollapsed: boolean
   links: {
-    title: string;
-    label?: string;
-    icon: LucideIcon;
-    variant: "default" | "ghost";
-  }[];
+    title: string
+    label?: string
+    icon: LucideIcon
+    variant: "default" | "ghost"
+  }[]
 }
 
 export function Nav({ links, isCollapsed }: NavProps) {
   const { Tooltip, TooltipContent, TooltipTrigger, buttonVariants } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <div
@@ -46,7 +47,7 @@ export function Nav({ links, isCollapsed }: NavProps) {
               <TooltipContent side="right" className="flex items-center gap-4">
                 {link.title}
                 {link.label && (
-                  <span className="text-muted-foreground ml-auto">
+                  <span className="ml-auto text-muted-foreground">
                     {link.label}
                   </span>
                 )}
@@ -59,7 +60,7 @@ export function Nav({ links, isCollapsed }: NavProps) {
               className={cn(
                 buttonVariants({ variant: link.variant, size: "sm" }),
                 link.variant === "default" &&
-                  "dark:bg-muted dark:hover:bg-muted dark:text-white dark:hover:text-white",
+                  "dark:bg-muted dark:text-white dark:hover:bg-muted dark:hover:text-white",
                 "justify-start"
               )}
             >
@@ -81,5 +82,5 @@ export function Nav({ links, isCollapsed }: NavProps) {
         )}
       </nav>
     </div>
-  );
+  )
 }

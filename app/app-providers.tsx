@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import { NextThemesProvider } from "@/components/next-themes-provider";
-import { Toaster } from "@/components/ui/sonner";
+import { Toaster } from "@/components/ui/sonner"
+import { NextThemesProvider } from "@/components/next-themes-provider"
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
@@ -9,5 +9,5 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       {children}
       <Toaster />
     </NextThemesProvider>
-  );
+  )
 }

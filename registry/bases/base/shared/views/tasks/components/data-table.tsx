@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 import {
   useTable,
   type ColumnDef,
@@ -8,29 +8,29 @@ import {
   type ColumnVisibilityState,
   type RowData,
   type SortingState,
-} from "@tanstack/react-table";
+} from "@tanstack/react-table"
 
-import { features, type TasksTableFeatures } from "./data-table-features";
-import { DataTablePagination } from "./data-table-pagination";
-import { DataTableToolbar } from "./data-table-toolbar";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
+import { features, type TasksTableFeatures } from "./data-table-features"
+import { DataTablePagination } from "./data-table-pagination"
+import { DataTableToolbar } from "./data-table-toolbar"
 
 interface DataTableProps<TData extends RowData> {
-  columns: ColumnDef<TasksTableFeatures, TData>[];
-  data: TData[];
+  columns: ColumnDef<TasksTableFeatures, TData>[]
+  data: TData[]
 }
 
 export function DataTable<TData extends RowData>({
   columns,
   data,
 }: DataTableProps<TData>) {
-  const [rowSelection, setRowSelection] = React.useState({});
+  const [rowSelection, setRowSelection] = React.useState({})
   const [columnVisibility, setColumnVisibility] =
-    React.useState<ColumnVisibilityState>({});
+    React.useState<ColumnVisibilityState>({})
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
-  );
-  const [sorting, setSorting] = React.useState<SortingState>([]);
+  )
+  const [sorting, setSorting] = React.useState<SortingState>([])
 
   const table = useTable({
     features,
@@ -53,10 +53,10 @@ export function DataTable<TData extends RowData>({
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
     onColumnVisibilityChange: setColumnVisibility,
-  });
+  })
 
   const { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <div className="flex flex-col gap-4">
@@ -73,7 +73,7 @@ export function DataTable<TData extends RowData>({
                         <table.FlexRender header={header} />
                       )}
                     </TableHead>
-                  );
+                  )
                 })}
               </TableRow>
             ))}
@@ -107,5 +107,5 @@ export function DataTable<TData extends RowData>({
       </div>
       <DataTablePagination table={table} />
     </div>
-  );
+  )
 }

@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function FeedbackForm() {
   const {
@@ -14,7 +14,7 @@ export function FeedbackForm() {
     NativeSelect,
     NativeSelectOption,
     Textarea,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -72,5 +72,5 @@ export function FeedbackForm() {
         </Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

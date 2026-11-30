@@ -1,14 +1,14 @@
 import {
   Field,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 import {
   Pagination,
   PaginationContent,
   PaginationItem,
   PaginationNext,
   PaginationPrevious,
-} from "@/registry/bases/base/styles/default/ui/pagination";
+} from "@/registry/bases/base/styles/default/ui/pagination"
 import {
   Select,
   SelectContent,
@@ -16,7 +16,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/bases/base/styles/default/ui/select";
+} from "@/registry/bases/base/styles/default/ui/select"
 
 export function PaginationIconsOnly() {
   return (
@@ -48,5 +48,5 @@ export function PaginationIconsOnly() {
         </PaginationContent>
       </Pagination>
     </div>
-  );
+  )
 }

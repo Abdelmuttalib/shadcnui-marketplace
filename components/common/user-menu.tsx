@@ -1,5 +1,5 @@
 export function UserMenu() {
-  return <div>UserMenu</div>;
+  return <div>UserMenu</div>
 }
 
 // "use client";

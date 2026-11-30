@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function FileUpload() {
   const {
@@ -19,7 +19,7 @@ export function FileUpload() {
     EmptyHeader,
     EmptyMedia,
     EmptyTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -48,5 +48,5 @@ export function FileUpload() {
         </Empty>
       </CardContent>
     </Card>
-  );
+  )
 }

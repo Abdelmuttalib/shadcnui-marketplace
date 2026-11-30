@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
   ContextMenu,
@@ -11,11 +11,11 @@ import {
   ContextMenuRadioItem,
   ContextMenuSeparator,
   ContextMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/context-menu";
+} from "@/registry/bases/base/styles/default/ui/context-menu"
 
 export function ContextMenuRadio() {
-  const [user, setUser] = React.useState("pedro");
-  const [theme, setTheme] = React.useState("light");
+  const [user, setUser] = React.useState("pedro")
+  const [theme, setTheme] = React.useState("light")
 
   return (
     <ContextMenu>
@@ -48,5 +48,5 @@ export function ContextMenuRadio() {
         </ContextMenuGroup>
       </ContextMenuContent>
     </ContextMenu>
-  );
+  )
 }

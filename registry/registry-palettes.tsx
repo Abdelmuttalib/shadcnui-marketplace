@@ -2680,7 +2680,7 @@ export const themes = {
   //     "sidebar-ring": "oklch(0.59 0.2105 257.71)",
   //   },
   // },
-};
+}
 
 /*
   #FFFCF2

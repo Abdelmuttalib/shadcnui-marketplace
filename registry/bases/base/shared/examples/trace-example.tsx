@@ -1,28 +1,28 @@
-"use client";
+"use client"
 
-import { useChat } from "@ai-sdk/react";
+import * as React from "react"
+import { useChat } from "@ai-sdk/react"
 import {
   isToolUIPart,
   lastAssistantMessageIsCompleteWithApprovalResponses,
   type UIDataTypes,
   type UIMessage,
-} from "ai";
-import * as React from "react";
+} from "ai"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { createChat } from "@/lib/ai";
+import { createChat } from "@/lib/ai"
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 const REASONING = `The user wants to know why the checkout deploy is slow, so I should start from the build log instead of guessing.
 
 The install and compile steps finish in under a minute. Image optimization takes almost four, and it runs on every deploy because the cache key includes the commit hash.
 
-Keying the cache on the lockfile and the image directory should let most deploys skip that step entirely.`;
+Keying the cache on the lockfile and the image directory should let most deploys skip that step entirely.`
 
 export default function TraceExample() {
   return (
@@ -36,7 +36,7 @@ export default function TraceExample() {
       <TraceSources />
       <TraceTurn />
     </ExampleWrapper>
-  );
+  )
 }
 
 type ChatbotMessage = UIMessage<
@@ -44,35 +44,35 @@ type ChatbotMessage = UIMessage<
   UIDataTypes,
   {
     getWeather: {
-      input: { city: string };
-      output: { location: string; temperature: number; condition: string };
-    };
+      input: { city: string }
+      output: { location: string; temperature: number; condition: string }
+    }
     searchWikipedia: {
-      input: { query: string };
-      output: { results: { title: string; url: string }[] };
-    };
+      input: { query: string }
+      output: { results: { title: string; url: string }[] }
+    }
     fetchPage: {
-      input: { url: string };
-      output: { status: number; title: string; excerpt: string };
-    };
+      input: { url: string }
+      output: { status: number; title: string; excerpt: string }
+    }
     readFile: {
-      input: { path: string };
-      output: { path: string; content: string };
-    };
+      input: { path: string }
+      output: { path: string; content: string }
+    }
     runCommand: {
-      input: { command: string };
-      output: { stdout: string };
-    };
+      input: { command: string }
+      output: { stdout: string }
+    }
   }
->;
+>
 
-type ChatbotPart = ChatbotMessage["parts"][number];
+type ChatbotPart = ChatbotMessage["parts"][number]
 
-type ReasoningPart = Extract<ChatbotPart, { type: "reasoning" }>;
+type ReasoningPart = Extract<ChatbotPart, { type: "reasoning" }>
 
-type ToolPart = Extract<ChatbotPart, { toolCallId: string }>;
+type ToolPart = Extract<ChatbotPart, { toolCallId: string }>
 
-type ApprovalResponse = { id: string; approved: boolean };
+type ApprovalResponse = { id: string; approved: boolean }
 
 const README = `# Acme Chat
 
@@ -86,7 +86,7 @@ pnpm dev
 ## Chat route
 
 app/api/chat/route.ts streams responses through the AI Gateway.
-Set AI_GATEWAY_API_KEY in .env.local.`;
+Set AI_GATEWAY_API_KEY in .env.local.`
 
 const chatbot = createChat<ChatbotMessage>()
   .user("What's the weather in Lisbon and Tokyo?")
@@ -94,7 +94,7 @@ const chatbot = createChat<ChatbotMessage>()
   .assistant(({ writer }) => {
     writer.reasoning(
       "The user wants the weather in two cities. I'll look both up at once, then compare them in a sentence."
-    );
+    )
     writer
       .tool("getWeather", { input: { city: "Lisbon" } })
       .sleep(1200)
@@ -102,7 +102,7 @@ const chatbot = createChat<ChatbotMessage>()
         location: "Lisbon, Portugal",
         temperature: 18,
         condition: "Mainly clear",
-      });
+      })
     writer
       .tool("getWeather", { input: { city: "Tokyo" } })
       .sleep(600)
@@ -110,17 +110,17 @@ const chatbot = createChat<ChatbotMessage>()
         location: "Tokyo, Japan",
         temperature: 26,
         condition: "Clear sky",
-      });
+      })
     writer.text(
       "Lisbon is 18°C and mainly clear. Tokyo is warmer at 26°C under a clear sky."
-    );
+    )
   })
   .user("Search Wikipedia for the Voyager probes and summarise with sources.")
   .sleep(800)
   .assistant(({ writer }) => {
     writer.reasoning(
       "Start with a Wikipedia search. The Voyager 1 article should say where the probe is now."
-    );
+    )
     writer
       .tool("searchWikipedia", { input: { query: "Voyager probes" } })
       .sleep(1000)
@@ -139,7 +139,7 @@ const chatbot = createChat<ChatbotMessage>()
             url: "https://en.wikipedia.org/wiki/Voyager_2",
           },
         ],
-      });
+      })
     writer
       .tool("fetchPage", {
         input: { url: "https://en.wikipedia.org/wiki/Voyager_1" },
@@ -150,48 +150,48 @@ const chatbot = createChat<ChatbotMessage>()
         title: "Voyager 1 - Wikipedia",
         excerpt:
           "Voyager 1 is a space probe launched by NASA on September 5, 1977. It is the most distant human-made object from Earth.",
-      });
+      })
     writer.text(
       "NASA launched both Voyager probes in 1977 to study the outer planets. Both have since reached interstellar space, and Voyager 1 is the most distant human-made object from Earth."
-    );
+    )
     writer.sourceUrl({
       url: "https://en.wikipedia.org/wiki/Voyager_program",
       title: "Voyager program",
-    });
+    })
     writer.sourceUrl({
       url: "https://en.wikipedia.org/wiki/Voyager_1",
       title: "Voyager 1",
-    });
+    })
   })
   .user("Read the README and the changelog, then check the Node version.")
   .sleep(800)
   .assistant(({ writer }) => {
     writer.reasoning(
       "Read both files first. Running a command needs the user's approval."
-    );
+    )
     writer
       .tool("readFile", { input: { path: "README.md" } })
       .sleep(700)
-      .output({ path: "README.md", content: README });
+      .output({ path: "README.md", content: README })
     writer
       .tool("readFile", { input: { path: "CHANGELOG.md" } })
       .sleep(500)
-      .error("ENOENT: no such file or directory, open 'CHANGELOG.md'");
+      .error("ENOENT: no such file or directory, open 'CHANGELOG.md'")
     writer.tool("runCommand", {
       input: { command: "node --version" },
       needsApproval: true,
       output: { stdout: "v24.18.0" },
-    });
+    })
   })
   .assistant(({ writer, toolCall }) => {
     writer.text(
       toolCall?.approved
         ? "The README covers setup and the chat route. There is no changelog. The project runs on Node v24.18.0."
         : "The README covers setup and the chat route. There is no changelog. I didn't run the command."
-    );
-  });
+    )
+  })
 
-const chatbotTransport = chatbot.transport({ delayMs: 20 });
+const chatbotTransport = chatbot.transport({ delayMs: 20 })
 
 function TraceChat() {
   const {
@@ -204,21 +204,21 @@ function TraceChat() {
     messages: chatbot.get(0),
     transport: chatbotTransport,
     sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,
-  });
-  const nextMessage = chatbot.next(messages);
-  const isBusy = status === "submitted" || status === "streaming";
-  const lastMessage = messages.at(-1);
+  })
+  const nextMessage = chatbot.next(messages)
+  const isBusy = status === "submitted" || status === "streaming"
+  const lastMessage = messages.at(-1)
 
   function handleClick() {
     if (nextMessage) {
-      void sendMessage(nextMessage);
-      return;
+      void sendMessage(nextMessage)
+      return
     }
 
-    setMessages(chatbot.get(0));
+    setMessages(chatbot.get(0))
   }
 
-  const { Button, Trace } = useDesignSystem();
+  const { Button, Trace } = useDesignSystem()
 
   return (
     <Example title="Chat" containerClassName="md:col-span-2">
@@ -253,7 +253,7 @@ function TraceChat() {
         </Button>
       </div>
     </Example>
-  );
+  )
 }
 
 function ChatbotMessageItem({
@@ -261,12 +261,12 @@ function ChatbotMessageItem({
   isStreaming,
   onApprovalResponse,
 }: {
-  message: ChatbotMessage;
-  isStreaming: boolean;
-  onApprovalResponse: (response: ApprovalResponse) => void;
+  message: ChatbotMessage
+  isStreaming: boolean
+  onApprovalResponse: (response: ApprovalResponse) => void
 }) {
   const { Trace, Bubble, BubbleContent, Message, MessageContent } =
-    useDesignSystem();
+    useDesignSystem()
 
   if (message.role === "user") {
     return (
@@ -281,10 +281,10 @@ function ChatbotMessageItem({
           </Bubble>
         </MessageContent>
       </Message>
-    );
+    )
   }
 
-  const { runs, sources } = groupParts(message.parts);
+  const { runs, sources } = groupParts(message.parts)
 
   return (
     <Message align="start">
@@ -295,7 +295,7 @@ function ChatbotMessageItem({
               <p key={run.key} className="leading-relaxed">
                 {run.text}
               </p>
-            );
+            )
           }
 
           if (run.type === "approval") {
@@ -305,7 +305,7 @@ function ChatbotMessageItem({
                 part={run.part}
                 onApprovalResponse={onApprovalResponse}
               />
-            );
+            )
           }
 
           return (
@@ -326,7 +326,7 @@ function ChatbotMessageItem({
                 )
               )}
             </Trace>
-          );
+          )
         })}
         {!isStreaming && sources.length > 0 && (
           <Trace>
@@ -348,7 +348,7 @@ function ChatbotMessageItem({
         )}
       </MessageContent>
     </Message>
-  );
+  )
 }
 
 // Each run of reasoning and tool parts becomes one group. A text part or a
@@ -358,59 +358,59 @@ function groupParts(parts: ChatbotPart[]) {
     | { type: "text"; key: string; text: string }
     | { type: "approval"; key: string; part: ToolPart }
     | { type: "activity"; key: string; parts: (ReasoningPart | ToolPart)[] }
-  )[] = [];
-  const sources: Extract<ChatbotPart, { type: "source-url" }>[] = [];
+  )[] = []
+  const sources: Extract<ChatbotPart, { type: "source-url" }>[] = []
 
   parts.forEach((part, index) => {
-    const last = runs.at(-1);
+    const last = runs.at(-1)
 
     if (part.type === "source-url") {
       if (!sources.some((source) => source.url === part.url)) {
-        sources.push(part);
+        sources.push(part)
       }
-      return;
+      return
     }
 
     if (part.type === "text") {
       if (last?.type === "text") {
-        last.text += part.text;
+        last.text += part.text
       } else if (part.text.trim()) {
-        runs.push({ type: "text", key: `text-${index}`, text: part.text });
+        runs.push({ type: "text", key: `text-${index}`, text: part.text })
       }
-      return;
+      return
     }
 
     if (isToolUIPart(part) && part.state === "approval-requested") {
-      runs.push({ type: "approval", key: part.toolCallId, part });
-      return;
+      runs.push({ type: "approval", key: part.toolCallId, part })
+      return
     }
 
     if (part.type === "reasoning" || isToolUIPart(part)) {
       if (last?.type === "activity") {
-        last.parts.push(part);
+        last.parts.push(part)
       } else {
         runs.push({
           type: "activity",
           key: `activity-${index}`,
           parts: [part],
-        });
+        })
       }
     }
-  });
+  })
 
-  return { runs, sources };
+  return { runs, sources }
 }
 
 function ReasoningActivity({
   part,
   isStreaming,
 }: {
-  part: ReasoningPart;
-  isStreaming: boolean;
+  part: ReasoningPart
+  isStreaming: boolean
 }) {
-  const running = isStreaming && part.state === "streaming";
-  const text = part.text.trim();
-  const [open, setOpen] = React.useState<boolean>();
+  const running = isStreaming && part.state === "streaming"
+  const text = part.text.trim()
+  const [open, setOpen] = React.useState<boolean>()
 
   const {
     TraceCollapsible,
@@ -419,7 +419,7 @@ function ReasoningActivity({
     TraceIcon,
     TraceLine,
     TraceTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   if (!text) {
     return (
@@ -428,7 +428,7 @@ function ReasoningActivity({
         icon={<BrainGlyph />}
         title={running ? "Thinking" : "Thought"}
       />
-    );
+    )
   }
 
   return (
@@ -445,23 +445,23 @@ function ReasoningActivity({
         {text}
       </TraceCollapsibleContent>
     </TraceCollapsible>
-  );
+  )
 }
 
 function ToolActivity({
   part,
   isStreaming,
 }: {
-  part: ToolPart;
-  isStreaming: boolean;
+  part: ToolPart
+  isStreaming: boolean
 }) {
-  const { CodeBlock, CodeBlockContent, Trace } = useDesignSystem();
+  const { CodeBlock, CodeBlockContent, Trace } = useDesignSystem()
 
-  const props = { part, isStreaming };
+  const props = { part, isStreaming }
 
   switch (part.type) {
     case "tool-getWeather": {
-      const city = part.input?.city;
+      const city = part.input?.city
 
       return (
         <ToolRow
@@ -480,11 +480,11 @@ function ToolActivity({
             />
           )}
         </ToolRow>
-      );
+      )
     }
 
     case "tool-searchWikipedia": {
-      const query = part.input?.query;
+      const query = part.input?.query
 
       return (
         <ToolRow
@@ -508,11 +508,11 @@ function ToolActivity({
             </Trace>
           )}
         </ToolRow>
-      );
+      )
     }
 
     case "tool-fetchPage": {
-      const url = part.input?.url?.replace(/^https?:\/\//, "");
+      const url = part.input?.url?.replace(/^https?:\/\//, "")
 
       return (
         <ToolRow
@@ -531,17 +531,17 @@ function ToolActivity({
             />
           )}
         </ToolRow>
-      );
+      )
     }
 
     case "tool-readFile": {
       if (part.state === "output-available") {
         return (
           <FileActivity path={part.output.path} content={part.output.content} />
-        );
+        )
       }
 
-      const path = part.input?.path;
+      const path = part.input?.path
 
       return (
         <ToolRow
@@ -553,11 +553,11 @@ function ToolActivity({
             failed: `Couldn't read ${path}`,
           }}
         />
-      );
+      )
     }
 
     case "tool-runCommand": {
-      const command = part.input?.command;
+      const command = part.input?.command
 
       return (
         <ToolRow
@@ -578,11 +578,11 @@ function ToolActivity({
             </CodeBlock>
           )}
         </ToolRow>
-      );
+      )
     }
 
     default:
-      return null;
+      return null
   }
 }
 
@@ -595,37 +595,37 @@ function ToolRow({
   title,
   children,
 }: {
-  part: ToolPart;
-  isStreaming: boolean;
-  icon: React.ReactNode;
+  part: ToolPart
+  isStreaming: boolean
+  icon: React.ReactNode
   title: {
-    running: string;
-    done: string;
-    failed: string;
-    denied?: string;
-  };
-  children?: React.ReactNode;
+    running: string
+    done: string
+    failed: string
+    denied?: string
+  }
+  children?: React.ReactNode
 }) {
-  const running = isStreaming ? "running" : undefined;
-  const denied = title.denied ?? `Denied: ${title.running}`;
+  const running = isStreaming ? "running" : undefined
+  const denied = title.denied ?? `Denied: ${title.running}`
 
-  const { CodeBlock, CodeBlockContent } = useDesignSystem();
+  const { CodeBlock, CodeBlockContent } = useDesignSystem()
 
   switch (part.state) {
     case "input-streaming":
     case "input-available":
-      return <ActivityRow status={running} icon={icon} title={title.running} />;
+      return <ActivityRow status={running} icon={icon} title={title.running} />
     case "approval-requested":
       // A pending approval renders outside Trace, as ToolApproval.
-      return null;
+      return null
     case "approval-responded":
       return part.approval.approved ? (
         <ActivityRow status={running} icon={icon} title={title.running} />
       ) : (
         <ActivityRow icon={icon} title={denied} />
-      );
+      )
     case "output-denied":
-      return <ActivityRow icon={icon} title={denied} />;
+      return <ActivityRow icon={icon} title={denied} />
     case "output-error":
       return (
         <ActivityRow status="error" icon={icon} title={title.failed}>
@@ -635,13 +635,13 @@ function ToolRow({
             </CodeBlockContent>
           </CodeBlock>
         </ActivityRow>
-      );
+      )
     case "output-available":
       return (
         <ActivityRow icon={icon} title={title.done}>
           {children}
         </ActivityRow>
-      );
+      )
   }
 }
 
@@ -652,10 +652,10 @@ function ActivityRow({
   title,
   children,
 }: {
-  status?: "running" | "error";
-  icon: React.ReactNode;
-  title: React.ReactNode;
-  children?: React.ReactNode;
+  status?: "running" | "error"
+  icon: React.ReactNode
+  title: React.ReactNode
+  children?: React.ReactNode
 }) {
   const {
     TraceCollapsible,
@@ -664,7 +664,7 @@ function ActivityRow({
     TraceIcon,
     TraceLine,
     TraceTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   if (!children) {
     return (
@@ -672,7 +672,7 @@ function ActivityRow({
         <TraceIcon>{icon}</TraceIcon>
         <TraceTitle>{title}</TraceTitle>
       </TraceLine>
-    );
+    )
   }
 
   return (
@@ -685,7 +685,7 @@ function ActivityRow({
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent>{children}</TraceCollapsibleContent>
     </TraceCollapsible>
-  );
+  )
 }
 
 // A pending approval is a prompt, not activity, so it is an Item. Once
@@ -694,8 +694,8 @@ function ToolApproval({
   part,
   onApprovalResponse,
 }: {
-  part: ToolPart;
-  onApprovalResponse: (response: ApprovalResponse) => void;
+  part: ToolPart
+  onApprovalResponse: (response: ApprovalResponse) => void
 }) {
   const {
     Button,
@@ -705,13 +705,13 @@ function ToolApproval({
     ItemDescription,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   if (part.state !== "approval-requested" || part.type !== "tool-runCommand") {
-    return null;
+    return null
   }
 
-  const id = part.approval.id;
+  const id = part.approval.id
 
   return (
     <Item variant="outline" size="sm">
@@ -738,11 +738,11 @@ function ToolApproval({
         </Button>
       </ItemActions>
     </Item>
-  );
+  )
 }
 
 function LinkActivity({ href, title }: { href: string; title: string }) {
-  const { TraceIcon, TraceLine, TraceTitle } = useDesignSystem();
+  const { TraceIcon, TraceLine, TraceTitle } = useDesignSystem()
 
   return (
     <a href={href} target="_blank" rel="noreferrer">
@@ -759,7 +759,7 @@ function LinkActivity({ href, title }: { href: string; title: string }) {
         </TraceIcon>
       </TraceLine>
     </a>
-  );
+  )
 }
 
 function FileActivity({ path, content }: { path: string; content: string }) {
@@ -775,7 +775,7 @@ function FileActivity({ path, content }: { path: string; content: string }) {
     TraceIcon,
     TraceLine,
     TraceTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Sheet>
@@ -802,18 +802,18 @@ function FileActivity({ path, content }: { path: string; content: string }) {
         </CodeBlock>
       </SheetContent>
     </Sheet>
-  );
+  )
 }
 
 function ToolInputOutput({
   input,
   output,
 }: {
-  input: unknown;
-  output: string;
+  input: unknown
+  output: string
 }) {
   const { CodeBlock, CodeBlockContent, CodeBlockHeader, CodeBlockTitle } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <div className="flex flex-col gap-2">
@@ -834,7 +834,7 @@ function ToolInputOutput({
         </CodeBlockContent>
       </CodeBlock>
     </div>
-  );
+  )
 }
 
 function TraceRows() {
@@ -860,7 +860,7 @@ function TraceRows() {
     TraceIcon,
     TraceLine,
     TraceTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Rows">
@@ -954,7 +954,7 @@ function TraceRows() {
         </Dialog>
       </Trace>
     </Example>
-  );
+  )
 }
 
 function TraceToolCalls() {
@@ -969,7 +969,7 @@ function TraceToolCalls() {
     TraceIcon,
     TraceLine,
     TraceTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Tool Calls">
@@ -1049,26 +1049,26 @@ function TraceToolCalls() {
         </TraceCollapsible>
       </Trace>
     </Example>
-  );
+  )
 }
 
 const chat = createChat()
   .user("Why is the checkout deploy so slow?")
   .assistant(({ writer }) => {
-    writer.reasoning(REASONING, { delayMs: 60 });
-    writer.sleep(400);
+    writer.reasoning(REASONING, { delayMs: 60 })
+    writer.sleep(400)
     writer.text(
       "Image optimization is the bottleneck. It reruns on every deploy because the cache key includes the commit hash. Key it on the lockfile and the image directory instead."
-    );
-  });
+    )
+  })
 
-const initialMessages = chat.get(0);
+const initialMessages = chat.get(0)
 const transport = chat.transport({
   delayMs: 20,
-});
+})
 
 function ThinkingTrace({ text, running }: { text: string; running: boolean }) {
-  const [open, setOpen] = React.useState<boolean>();
+  const [open, setOpen] = React.useState<boolean>()
 
   const {
     TraceCollapsible,
@@ -1076,7 +1076,7 @@ function ThinkingTrace({ text, running }: { text: string; running: boolean }) {
     TraceCollapsibleTrigger,
     TraceLine,
     TraceTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <TraceCollapsible
@@ -1092,7 +1092,7 @@ function ThinkingTrace({ text, running }: { text: string; running: boolean }) {
         {text}
       </TraceCollapsibleContent>
     </TraceCollapsible>
-  );
+  )
 }
 
 function TraceReasoning() {
@@ -1104,22 +1104,22 @@ function TraceReasoning() {
     TraceCollapsibleTrigger,
     TraceLine,
     TraceTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: initialMessages,
     transport,
-  });
-  const nextMessage = chat.next(messages);
-  const isBusy = status === "submitted" || status === "streaming";
+  })
+  const nextMessage = chat.next(messages)
+  const isBusy = status === "submitted" || status === "streaming"
 
   function handleClick() {
     if (nextMessage) {
-      void sendMessage(nextMessage);
-      return;
+      void sendMessage(nextMessage)
+      return
     }
 
-    setMessages(initialMessages);
+    setMessages(initialMessages)
   }
 
   return (
@@ -1137,22 +1137,22 @@ function TraceReasoning() {
         </TraceCollapsible>
         <div className="flex min-h-80 flex-col gap-4 border-t pt-8">
           {messages.map((message) => {
-            const live = status === "streaming" && message === messages.at(-1);
-            const runs: { trace: boolean; parts: typeof message.parts }[] = [];
+            const live = status === "streaming" && message === messages.at(-1)
+            const runs: { trace: boolean; parts: typeof message.parts }[] = []
 
             for (const part of message.parts) {
-              const trace = part.type === "reasoning";
+              const trace = part.type === "reasoning"
 
               if (!trace && part.type !== "text") {
-                continue;
+                continue
               }
 
-              const last = runs.at(-1);
+              const last = runs.at(-1)
 
               if (last?.trace === trace) {
-                last.parts.push(part);
+                last.parts.push(part)
               } else {
-                runs.push({ trace, parts: [part] });
+                runs.push({ trace, parts: [part] })
               }
             }
 
@@ -1189,7 +1189,7 @@ function TraceReasoning() {
                   )
                 )}
               </React.Fragment>
-            );
+            )
           })}
           <Button
             variant="outline"
@@ -1203,7 +1203,7 @@ function TraceReasoning() {
         </div>
       </div>
     </Example>
-  );
+  )
 }
 
 function TraceChainOfThought() {
@@ -1218,7 +1218,7 @@ function TraceChainOfThought() {
     TraceIcon,
     TraceLine,
     TraceTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Chain of Thought">
@@ -1280,7 +1280,7 @@ function TraceChainOfThought() {
         </TraceCollapsibleContent>
       </TraceCollapsible>
     </Example>
-  );
+  )
 }
 
 function TraceTask() {
@@ -1292,7 +1292,7 @@ function TraceTask() {
     TraceIcon,
     TraceLine,
     TraceTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Task">
@@ -1342,7 +1342,7 @@ function TraceTask() {
         </TraceCollapsibleContent>
       </TraceCollapsible>
     </Example>
-  );
+  )
 }
 
 const SOURCES = [
@@ -1358,7 +1358,7 @@ const SOURCES = [
     title: "Deploy hooks and cache keys | example.com",
     href: "https://example.com/docs/deploy-hooks",
   },
-];
+]
 
 function TraceSources() {
   const {
@@ -1369,7 +1369,7 @@ function TraceSources() {
     TraceIcon,
     TraceLine,
     TraceTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Sources">
@@ -1406,7 +1406,7 @@ function TraceSources() {
         </TraceCollapsibleContent>
       </TraceCollapsible>
     </Example>
-  );
+  )
 }
 
 function TraceTurn() {
@@ -1420,7 +1420,7 @@ function TraceTurn() {
     TraceIcon,
     TraceLine,
     TraceTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Whole Turn" containerClassName="md:col-span-2">
@@ -1517,7 +1517,7 @@ function TraceTurn() {
         </TraceCollapsibleContent>
       </TraceCollapsible>
     </Example>
-  );
+  )
 }
 
 function ChevronRightGlyph() {
@@ -1529,7 +1529,7 @@ function ChevronRightGlyph() {
       phosphor="CaretRightIcon"
       remixicon="RiArrowRightSLine"
     />
-  );
+  )
 }
 
 function ArrowUpRightGlyph() {
@@ -1541,7 +1541,7 @@ function ArrowUpRightGlyph() {
       phosphor="ArrowUpRightIcon"
       remixicon="RiArrowRightUpLine"
     />
-  );
+  )
 }
 
 function BrainGlyph() {
@@ -1553,7 +1553,7 @@ function BrainGlyph() {
       phosphor="BrainIcon"
       remixicon="RiBrainLine"
     />
-  );
+  )
 }
 
 function SearchGlyph() {
@@ -1565,7 +1565,7 @@ function SearchGlyph() {
       phosphor="MagnifyingGlassIcon"
       remixicon="RiSearchLine"
     />
-  );
+  )
 }
 
 function FileGlyph() {
@@ -1577,7 +1577,7 @@ function FileGlyph() {
       phosphor="FileTextIcon"
       remixicon="RiFileTextLine"
     />
-  );
+  )
 }
 
 function FileSearchGlyph() {
@@ -1589,7 +1589,7 @@ function FileSearchGlyph() {
       phosphor="FileSearchIcon"
       remixicon="RiFileSearchLine"
     />
-  );
+  )
 }
 
 function TerminalGlyph() {
@@ -1601,7 +1601,7 @@ function TerminalGlyph() {
       phosphor="TerminalIcon"
       remixicon="RiTerminalBoxLine"
     />
-  );
+  )
 }
 
 function SunGlyph() {
@@ -1613,7 +1613,7 @@ function SunGlyph() {
       phosphor="SunIcon"
       remixicon="RiSunLine"
     />
-  );
+  )
 }
 
 function BookGlyph() {
@@ -1625,7 +1625,7 @@ function BookGlyph() {
       phosphor="BookOpenIcon"
       remixicon="RiBookOpenLine"
     />
-  );
+  )
 }
 
 function LinkGlyph() {
@@ -1637,7 +1637,7 @@ function LinkGlyph() {
       phosphor="LinkIcon"
       remixicon="RiLinksLine"
     />
-  );
+  )
 }
 
 function GlobeGlyph() {
@@ -1649,5 +1649,5 @@ function GlobeGlyph() {
       phosphor="GlobeIcon"
       remixicon="RiGlobeLine"
     />
-  );
+  )
 }

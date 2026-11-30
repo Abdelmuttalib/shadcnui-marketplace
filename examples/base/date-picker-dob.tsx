@@ -1,22 +1,22 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import { Calendar } from "@/registry/bases/base/styles/default/ui/calendar";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { Calendar } from "@/registry/bases/base/styles/default/ui/calendar"
 import {
   Field,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/registry/bases/base/styles/default/ui/popover";
+} from "@/registry/bases/base/styles/default/ui/popover"
 
 export function DatePickerSimple() {
-  const [open, setOpen] = React.useState(false);
-  const [date, setDate] = React.useState<Date | undefined>(undefined);
+  const [open, setOpen] = React.useState(false)
+  const [date, setDate] = React.useState<Date | undefined>(undefined)
 
   return (
     <Field className="mx-auto w-44">
@@ -40,12 +40,12 @@ export function DatePickerSimple() {
             defaultMonth={date}
             captionLayout="dropdown"
             onSelect={(date) => {
-              setDate(date);
-              setOpen(false);
+              setDate(date)
+              setOpen(false)
             }}
           />
         </PopoverContent>
       </Popover>
     </Field>
-  );
+  )
 }

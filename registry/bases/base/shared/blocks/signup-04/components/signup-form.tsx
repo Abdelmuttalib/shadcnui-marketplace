@@ -1,6 +1,6 @@
-import { cn } from "cn";
+import { cn } from "cn"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function SignupForm({
   className,
@@ -16,7 +16,7 @@ export function SignupForm({
     FieldGroup,
     FieldLabel,
     Input,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
@@ -26,7 +26,7 @@ export function SignupForm({
             <FieldGroup>
               <div className="flex flex-col items-center gap-2 text-center">
                 <h1 className="text-2xl font-bold">Create your account</h1>
-                <p className="text-muted-foreground text-sm text-balance">
+                <p className="text-sm text-balance text-muted-foreground">
                   Enter your email below to create your account
                 </p>
               </div>
@@ -100,7 +100,7 @@ export function SignupForm({
               </FieldDescription>
             </FieldGroup>
           </form>
-          <div className="bg-muted relative hidden md:block">
+          <div className="relative hidden bg-muted md:block">
             <img
               src="/placeholder.svg"
               alt="Image"
@@ -114,5 +114,5 @@ export function SignupForm({
         and <a href="#">Privacy Policy</a>.
       </FieldDescription>
     </div>
-  );
+  )
 }

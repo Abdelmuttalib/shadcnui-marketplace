@@ -1,13 +1,13 @@
-import { MoreHorizontalIcon } from "lucide-react";
+import { MoreHorizontalIcon } from "lucide-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/dropdown-menu";
+} from "@/registry/bases/base/styles/default/ui/dropdown-menu"
 import {
   Table,
   TableBody,
@@ -15,7 +15,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/registry/bases/base/styles/default/ui/table";
+} from "@/registry/bases/base/styles/default/ui/table"
 
 export function TableActions() {
   return (
@@ -102,5 +102,5 @@ export function TableActions() {
         </TableRow>
       </TableBody>
     </Table>
-  );
+  )
 }

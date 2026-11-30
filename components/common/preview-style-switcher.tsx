@@ -1,62 +1,61 @@
-"use client";
+"use client"
 
-import { Check, ChevronsUpDown, Palette } from "lucide-react";
-import { usePathname, useRouter } from "next/navigation";
+import * as React from "react"
+import { usePathname, useRouter } from "next/navigation"
+import { Check, ChevronsUpDown, Palette } from "lucide-react"
 
-import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 import {
   Command,
   CommandEmpty,
   CommandGroup,
   CommandItem,
   CommandList,
-} from "@/components/ui/command";
+} from "@/components/ui/command"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
-import { STYLES } from "@/registry/styles";
-
-import * as React from "react";
+} from "@/components/ui/popover"
+import { STYLES } from "@/registry/styles"
 
 export function PreviewStyleSwitcher() {
-  const pathname = usePathname();
-  const router = useRouter();
+  const pathname = usePathname()
+  const router = useRouter()
 
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(false)
 
-  if (!pathname) return;
+  if (!pathname) return
 
   // Only show this switcher on /preview/[base]/[style]/[name].
-  const segments = pathname.split("/").filter(Boolean);
+  const segments = pathname.split("/").filter(Boolean)
 
-  const isPreviewRoute = segments.length === 4 && segments[0] === "preview";
+  const isPreviewRoute = segments.length === 4 && segments[0] === "preview"
 
   if (!isPreviewRoute || process.env.NODE_ENV === "production") {
-    return null;
+    return null
   }
 
-  const currentStyle = segments[2];
+  const currentStyle = segments[2]
 
-  const selectedStyle = STYLES.find((style) => style.name === currentStyle);
+  const selectedStyle = STYLES.find((style) => style.name === currentStyle)
 
   function handleStyleChange(styleName: string) {
     if (styleName === currentStyle) {
-      setOpen(false);
-      return;
+      setOpen(false)
+      return
     }
 
-    const nextSegments = [...segments];
+    const nextSegments = [...segments]
 
     // Replace only the [style] segment.
-    nextSegments[2] = styleName;
+    nextSegments[2] = styleName
 
-    const nextPath = `/${nextSegments.join("/")}`;
+    const nextPath = `/${nextSegments.join("/")}`
 
-    setOpen(false);
-    router.push(nextPath);
+    setOpen(false)
+    router.push(nextPath)
   }
 
   return (
@@ -118,5 +117,5 @@ export function PreviewStyleSwitcher() {
         </PopoverContent>
       </Popover>
     </div>
-  );
+  )
 }

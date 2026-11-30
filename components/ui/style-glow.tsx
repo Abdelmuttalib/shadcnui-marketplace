@@ -1,7 +1,7 @@
-import { cva, VariantProps } from "class-variance-authority";
-import React from "react";
+import React from "react"
+import { cva, VariantProps } from "class-variance-authority"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
 const glowVariants = cva("absolute w-full", {
   variants: {
@@ -16,18 +16,18 @@ const glowVariants = cva("absolute w-full", {
   defaultVariants: {
     variant: "top",
   },
-});
+})
 
 interface GlowProps
   extends React.ComponentProps<"div">, VariantProps<typeof glowVariants> {
   colors?: {
-    primary?: string;
-    secondary?: string;
-  };
+    primary?: string
+    secondary?: string
+  }
 }
 
 function Glow({ className, variant, colors, ...props }: GlowProps) {
-  const isCustom = Boolean(colors);
+  const isCustom = Boolean(colors)
 
   return (
     <div
@@ -65,7 +65,7 @@ function Glow({ className, variant, colors, ...props }: GlowProps) {
         }
       />
     </div>
-  );
+  )
 }
 
-export default Glow;
+export default Glow

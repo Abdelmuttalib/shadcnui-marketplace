@@ -1,7 +1,7 @@
-import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
+import * as React from "react"
+import { cva, type VariantProps } from "class-variance-authority"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
 const FONT_SIZES = [
   "xs",
@@ -16,7 +16,7 @@ const FONT_SIZES = [
   "5xl",
   "6xl",
   "7xl",
-] as const;
+] as const
 
 const FONT_WEIGHTS = [
   "normal",
@@ -24,12 +24,12 @@ const FONT_WEIGHTS = [
   "semibold",
   "bold",
   "extrabold",
-] as const;
+] as const
 
-type TypographyFontSize = (typeof FONT_SIZES)[number];
-type TypographyFontWeight = (typeof FONT_WEIGHTS)[number];
+type TypographyFontSize = (typeof FONT_SIZES)[number]
+type TypographyFontWeight = (typeof FONT_WEIGHTS)[number]
 
-type TypographyVariant = `${TypographyFontSize}/${TypographyFontWeight}`;
+type TypographyVariant = `${TypographyFontSize}/${TypographyFontWeight}`
 
 /**
 
@@ -52,7 +52,7 @@ Desktop: md breakpoint
   "5xl": "text-3xl sm:text-4xl md:text-5xl",
   "6xl": "text-4xl sm:text-5xl md:text-6xl",
   "7xl": "text-5xl sm:text-6xl md:text-7xl",
-};
+}
 
 const FONT_WEIGHT_CLASSES: Record<TypographyFontWeight, string> = {
   normal: "font-normal",
@@ -60,7 +60,7 @@ const FONT_WEIGHT_CLASSES: Record<TypographyFontWeight, string> = {
   semibold: "font-semibold",
   bold: "font-bold",
   extrabold: "font-extrabold",
-};
+}
 
 /**
 
@@ -74,20 +74,20 @@ const typographyVariantsMap = Object.fromEntries(
       cn(RESPONSIVE_FONT_SIZES[size], FONT_WEIGHT_CLASSES[weight]),
     ])
   )
-) as Record<TypographyVariant, string>;
+) as Record<TypographyVariant, string>
 
 const typographyVariants = cva("font-normal text-foreground", {
   variants: { variant: typographyVariantsMap },
   defaultVariants: { variant: "md/normal" },
-});
+})
 
 type TypographyProps<T extends React.ElementType = "p"> = {
   // as?: T;
-  as?: React.ElementType;
-  variant?: TypographyVariant;
+  as?: React.ElementType
+  variant?: TypographyVariant
 } & Omit<React.ComponentPropsWithoutRef<T>, "as" | "className"> & {
-    className?: string;
-  };
+    className?: string
+  }
 
 function Typography<T extends React.ElementType = "p">({
   as,
@@ -95,14 +95,14 @@ function Typography<T extends React.ElementType = "p">({
   className,
   ...props
 }: TypographyProps<T>) {
-  const Component = as ?? "p";
+  const Component = as ?? "p"
 
   return (
     <Component
       className={cn("text-balance", typographyVariants({ variant }), className)}
       {...props}
     />
-  );
+  )
 }
 
 export {
@@ -112,7 +112,7 @@ export {
   type TypographyFontSize,
   type TypographyFontWeight,
   type TypographyVariant,
-};
+}
 
 // import { cva, type VariantProps } from "class-variance-authority";
 

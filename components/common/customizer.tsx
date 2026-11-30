@@ -1,11 +1,11 @@
-import { StyleSelectorInline } from "@/components/common/style-select";
+import { cn } from "@/lib/utils"
+import { StyleSelectorInline } from "@/components/common/style-select"
+import { InstallDialog } from "@/app/(www)/customize/components/install-dialog"
 
-import { PaletteSelectorInline } from "./theme-palette-select";
-import { ThemeToggleInline } from "./theme";
-import { PreviewStyleSwitcher } from "./preview-style-switcher";
-import { ExampleSelectorInline } from "./example-preview/example-selector";
-import { InstallDialog } from "@/app/(www)/customize/components/install-dialog";
-import { cn } from "@/lib/utils";
+import { ExampleSelectorInline } from "./example-preview/example-selector"
+import { PreviewStyleSwitcher } from "./preview-style-switcher"
+import { ThemeToggleInline } from "./theme"
+import { PaletteSelectorInline } from "./theme-palette-select"
 
 export function Customizer() {
   return (
@@ -68,10 +68,10 @@ export function Customizer() {
         <PreviewStyleSwitcher />
         <ThemeToggleInline />
       </div>
-      <div className="bg-border/60 my-1 h-px w-full sm:mx-1 sm:my-0 sm:h-6 sm:w-px" />
+      <div className="my-1 h-px w-full bg-border/60 sm:mx-1 sm:my-0 sm:h-6 sm:w-px" />
       <div className="w-full sm:w-auto">
         <InstallDialog />
       </div>
     </div>
-  );
+  )
 }

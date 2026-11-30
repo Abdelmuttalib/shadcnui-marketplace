@@ -1,12 +1,12 @@
-import sharp from "sharp";
-import fs from "node:fs/promises";
-import path from "node:path";
+import fs from "node:fs/promises"
+import path from "node:path"
+import sharp from "sharp"
 
 const CACHE_DIR = path.join(
   process.cwd(),
   "public",
   "example-captures-optimized"
-);
+)
 
 export async function getOptimizedScreenshot(
   style: string,
@@ -14,7 +14,7 @@ export async function getOptimizedScreenshot(
   theme: string,
   example: string
 ) {
-  const filename = `${example}.jpg`;
+  const filename = `${example}.jpg`
 
   const source = path.join(
     process.cwd(),
@@ -24,19 +24,19 @@ export async function getOptimizedScreenshot(
     palette,
     theme,
     `${example}.png`
-  );
+  )
 
-  const destination = path.join(CACHE_DIR, style, palette, theme, filename);
+  const destination = path.join(CACHE_DIR, style, palette, theme, filename)
 
   try {
-    await fs.access(destination);
-    return await fs.readFile(destination);
+    await fs.access(destination)
+    return await fs.readFile(destination)
   } catch {
     // Generate optimized image.
   }
 
   try {
-    const input = await fs.readFile(source);
+    const input = await fs.readFile(source)
 
     const output = await sharp(input)
       .resize({
@@ -49,23 +49,23 @@ export async function getOptimizedScreenshot(
         quality: 80,
         mozjpeg: true,
       })
-      .toBuffer();
+      .toBuffer()
 
     await fs.mkdir(path.dirname(destination), {
       recursive: true,
-    });
+    })
 
-    await fs.writeFile(destination, output);
+    await fs.writeFile(destination, output)
 
     console.log(
       `[OG] Optimized ${example}:`,
       `${(output.length / 1024).toFixed(1)} KB`
-    );
+    )
 
-    return output;
+    return output
   } catch (error) {
-    console.error(`[OG] Failed to optimize ${example}`, error);
+    console.error(`[OG] Failed to optimize ${example}`, error)
 
-    return null;
+    return null
   }
 }

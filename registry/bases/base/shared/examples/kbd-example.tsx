@@ -1,9 +1,10 @@
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function KbdExample() {
   return (
@@ -18,11 +19,11 @@ export default function KbdExample() {
       <KbdInTooltip />
       <KbdWithSamp />
     </ExampleWrapper>
-  );
+  )
 }
 
 function KbdBasic() {
-  const { Kbd } = useDesignSystem();
+  const { Kbd } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -32,11 +33,11 @@ function KbdBasic() {
         <Kbd>Ctrl + B</Kbd>
       </div>
     </Example>
-  );
+  )
 }
 
 function KbdModifierKeys() {
-  const { Kbd } = useDesignSystem();
+  const { Kbd } = useDesignSystem()
   return (
     <Example title="Modifier Keys">
       <div className="flex items-center gap-2">
@@ -44,11 +45,11 @@ function KbdModifierKeys() {
         <Kbd>C</Kbd>
       </div>
     </Example>
-  );
+  )
 }
 
 function KbdGroupExample() {
-  const { Kbd, KbdGroup } = useDesignSystem();
+  const { Kbd, KbdGroup } = useDesignSystem()
 
   return (
     <Example title="KbdGroup">
@@ -58,11 +59,11 @@ function KbdGroupExample() {
         <Kbd>P</Kbd>
       </KbdGroup>
     </Example>
-  );
+  )
 }
 
 function KbdArrowKeys() {
-  const { Kbd } = useDesignSystem();
+  const { Kbd } = useDesignSystem()
 
   return (
     <Example title="Arrow Keys">
@@ -73,11 +74,11 @@ function KbdArrowKeys() {
         <Kbd>→</Kbd>
       </div>
     </Example>
-  );
+  )
 }
 
 function KbdWithIcons() {
-  const { Kbd, KbdGroup } = useDesignSystem();
+  const { Kbd, KbdGroup } = useDesignSystem()
 
   return (
     <Example title="With Icons">
@@ -111,11 +112,11 @@ function KbdWithIcons() {
         </Kbd>
       </KbdGroup>
     </Example>
-  );
+  )
 }
 
 function KbdWithIconsAndText() {
-  const { Kbd, KbdGroup } = useDesignSystem();
+  const { Kbd, KbdGroup } = useDesignSystem()
 
   return (
     <Example title="With Icons and Text">
@@ -142,12 +143,12 @@ function KbdWithIconsAndText() {
         </Kbd>
       </KbdGroup>
     </Example>
-  );
+  )
 }
 
 function KbdInInputGroup() {
   const { InputGroup, InputGroupAddon, InputGroupInput, Kbd } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="InputGroup">
@@ -158,12 +159,12 @@ function KbdInInputGroup() {
         </InputGroupAddon>
       </InputGroup>
     </Example>
-  );
+  )
 }
 
 function KbdInTooltip() {
   const { Button, Kbd, Tooltip, TooltipContent, TooltipTrigger } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Tooltip">
@@ -184,16 +185,16 @@ function KbdInTooltip() {
         </TooltipContent>
       </Tooltip>
     </Example>
-  );
+  )
 }
 
 function KbdWithSamp() {
-  const { Kbd } = useDesignSystem();
+  const { Kbd } = useDesignSystem()
   return (
     <Example title="With samp">
       <Kbd>
         <samp>File</samp>
       </Kbd>
     </Example>
-  );
+  )
 }

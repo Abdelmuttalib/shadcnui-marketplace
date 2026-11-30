@@ -1,22 +1,20 @@
-"use client";
+"use client"
 
-import { Check } from "lucide-react";
+import { motion } from "framer-motion"
+import { Check } from "lucide-react"
 
-import { RichBadge } from "@/components/ui/rich-badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Typography, TypographyProps } from "@/components/ui/typography";
+import { RichBadge } from "@/components/ui/rich-badge"
+import { ScrollArea } from "@/components/ui/scroll-area"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Typography, TypographyProps } from "@/components/ui/typography"
+import { CodeBlock } from "@/components/common/code-block"
+import { StringCode } from "@/components/common/string-code"
+import Footer from "@/components/landing/footer"
+import { HalftoneBackground } from "@/components/landing/halftone-bg"
+import { LineFieldBackground } from "@/components/landing/line-field-bg"
+import { SignatureMark } from "@/components/landing/signature-mark"
 
-import { StringCode } from "@/components/common/string-code";
-import { ScrollArea } from "@/components/ui/scroll-area";
-
-import { motion } from "framer-motion";
-import Footer from "@/components/landing/footer";
-import { HalftoneBackground } from "@/components/landing/halftone-bg";
-import { SignatureMark } from "@/components/landing/signature-mark";
-
-import { LineFieldBackground } from "@/components/landing/line-field-bg";
-import { typographyComponentCode } from "./components/typography-code";
-import { CodeBlock } from "@/components/common/code-block";
+import { typographyComponentCode } from "./components/typography-code"
 
 const typographyVariantsList: TypographyProps["variant"][] = [
   "7xl/extrabold",
@@ -79,7 +77,7 @@ const typographyVariantsList: TypographyProps["variant"][] = [
   "xs/semibold",
   "xs/medium",
   "xs/normal",
-];
+]
 
 function TypographyHero() {
   return (
@@ -98,22 +96,22 @@ function TypographyHero() {
           <h1 className="text-2xl leading-tight tracking-tight text-neutral-800 md:text-3xl xl:text-4xl dark:text-neutral-200">
             Typography
           </h1>
-          <p className="text-foreground/70 dark:text-foreground/50 text-sm leading-relaxed">
+          <p className="text-sm leading-relaxed text-foreground/70 dark:text-foreground/50">
             A collection of typography styles for your web applications.
           </p>
         </div>
       </div>
     </motion.div>
-  );
+  )
 }
 
 export default function TypographyPageClient() {
   return (
     <div className="relative min-h-dvh pt-14 lg:pt-0">
-      <div className="text-foreground relative">
+      <div className="relative text-foreground">
         <div className="flex flex-col lg:flex-row">
           {/* Left side — Community hero */}
-          <div className="border-foreground/6 relative hidden w-full shrink-0 overflow-clip border-b px-5 sm:px-6 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-[30%] lg:border-r lg:border-b-0 lg:px-10">
+          <div className="relative hidden w-full shrink-0 overflow-clip border-b border-foreground/6 px-5 sm:px-6 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-[30%] lg:border-r lg:border-b-0 lg:px-10">
             <div className="hidden lg:block">
               <LineFieldBackground />
             </div>
@@ -124,10 +122,10 @@ export default function TypographyPageClient() {
           </div>
 
           {/* Right side — Stats & platforms */}
-          <div className="no-scrollbar relative w-full overflow-x-hidden lg:w-[70%]">
+          <div className="relative no-scrollbar w-full overflow-x-hidden lg:w-[70%]">
             <div className="space-y-8 px-5 lg:p-8 lg:pt-20">
               {/* Mobile header */}
-              <div className="border-foreground/6 relative -mx-5 mb-5 overflow-hidden border-b px-5 sm:-mx-6 sm:px-6 lg:hidden">
+              <div className="relative -mx-5 mb-5 overflow-hidden border-b border-foreground/6 px-5 sm:-mx-6 sm:px-6 lg:hidden">
                 <HalftoneBackground />
                 <div className="relative space-y-2 py-16">
                   <div className="flex items-center gap-1.5">
@@ -137,7 +135,7 @@ export default function TypographyPageClient() {
                   <h1 className="text-2xl leading-tight tracking-tight text-neutral-800 md:text-3xl xl:text-4xl dark:text-neutral-200">
                     Typography
                   </h1>
-                  <p className="text-foreground/70 dark:text-foreground/50 text-sm leading-relaxed">
+                  <p className="text-sm leading-relaxed text-foreground/70 dark:text-foreground/50">
                     A collection of typography styles for your web applications.
                   </p>
                 </div>
@@ -145,7 +143,7 @@ export default function TypographyPageClient() {
 
               <h2 className="mb-4 flex items-center gap-3 font-mono text-sm text-neutral-900 sm:mb-5 sm:text-[15px] dark:text-neutral-100">
                 Typography
-                <span className="bg-foreground/15 h-px flex-1" />
+                <span className="h-px flex-1 bg-foreground/15" />
               </h2>
 
               <div className="w-full space-y-8 py-2">
@@ -175,8 +173,8 @@ export default function TypographyPageClient() {
                               className="rounded-none"
                             >
                               <ScrollArea className="relative h-[45rem]">
-                                <div className="from-accent/60 absolute top-0 right-0 left-0 z-10 h-6 w-full bg-linear-to-b to-transparent"></div>
-                                <div className="from-accent/60 absolute right-0 bottom-0 left-0 z-10 h-6 w-full bg-linear-to-t to-transparent"></div>
+                                <div className="absolute top-0 right-0 left-0 z-10 h-6 w-full bg-linear-to-b from-accent/60 to-transparent"></div>
+                                <div className="absolute right-0 bottom-0 left-0 z-10 h-6 w-full bg-linear-to-t from-accent/60 to-transparent"></div>
                                 <div className="bg-card p-4 py-8">
                                   <div className="flex flex-col gap-8">
                                     {typographyVariantsList.map((variant) => (
@@ -239,7 +237,7 @@ export default function TypographyPageClient() {
                               with a simple API.
                             </p>
                             <div className="space-y-4">
-                              <ul className="text-foreground/70 flex flex-wrap gap-3">
+                              <ul className="flex flex-wrap gap-3 text-foreground/70">
                                 <li className="flex items-center gap-2">
                                   <RichBadge
                                     variant="neutral"
@@ -363,7 +361,7 @@ export default function TypographyPageClient() {
                                   <tr className="">
                                     <td className="px-4 py-3">xs</td>
                                     <td className="px-4 py-3">
-                                      <code className="bg-accent mr-1 border px-1 py-0.5 italic">
+                                      <code className="mr-1 border bg-accent px-1 py-0.5 italic">
                                         variant=&quot;xs/bold&quot;
                                       </code>
                                       → text-xs font-bold
@@ -372,7 +370,7 @@ export default function TypographyPageClient() {
                                   <tr>
                                     <td className="px-4 py-3">base</td>
                                     <td className="px-4 py-3">
-                                      <code className="bg-accent mr-1 border px-1 py-0.5 italic">
+                                      <code className="mr-1 border bg-accent px-1 py-0.5 italic">
                                         variant=&quot;base/medium&quot;
                                       </code>
                                       → text-sm font-medium
@@ -381,7 +379,7 @@ export default function TypographyPageClient() {
                                   <tr>
                                     <td className="px-4 py-3">4xl</td>
                                     <td className="px-4 py-3">
-                                      <code className="bg-accent mr-1 border px-1 py-0.5 italic">
+                                      <code className="mr-1 border bg-accent px-1 py-0.5 italic">
                                         variant=&quot;4xl/semibold&quot;
                                       </code>
                                       → text-2xl font-semibold
@@ -390,7 +388,7 @@ export default function TypographyPageClient() {
                                   <tr>
                                     <td className="px-4 py-3">7xl</td>
                                     <td className="px-4 py-3">
-                                      <code className="bg-accent mr-1 border px-1 py-0.5 italic">
+                                      <code className="mr-1 border bg-accent px-1 py-0.5 italic">
                                         variant=&quot;7xl/extrabold&quot;
                                       </code>
                                       → text-5xl sm:text-6xl md:text-7xl
@@ -422,7 +420,7 @@ export default function TypographyPageClient() {
                                 <tr>
                                   <td className="px-4 py-3">variant</td>
                                   <td className="px-4 py-3">
-                                    <code className="bg-accent border px-1 py-0.5 italic">
+                                    <code className="border bg-accent px-1 py-0.5 italic">
                                       &quot;xs/normal&quot; |
                                       &quot;2xl/bold&quot;
                                     </code>
@@ -434,7 +432,7 @@ export default function TypographyPageClient() {
                                 <tr>
                                   <td className="px-4 py-3">as</td>
                                   <td className="px-4 py-3">
-                                    <code className="bg-accent border px-1 py-0.5 italic">
+                                    <code className="border bg-accent px-1 py-0.5 italic">
                                       React.ElementType
                                     </code>
                                   </td>
@@ -445,7 +443,7 @@ export default function TypographyPageClient() {
                                 <tr>
                                   <td className="px-4 py-3">className</td>
                                   <td className="px-4 py-3">
-                                    <code className="bg-accent border px-1 py-0.5 italic">
+                                    <code className="border bg-accent px-1 py-0.5 italic">
                                       string
                                     </code>
                                   </td>
@@ -456,7 +454,7 @@ export default function TypographyPageClient() {
                                 <tr>
                                   <td className="px-4 py-3">...props</td>
                                   <td className="px-4 py-3">
-                                    <code className="bg-accent border px-1 py-0.5 italic">
+                                    <code className="border bg-accent px-1 py-0.5 italic">
                                       HTMLAttributes
                                     </code>
                                   </td>
@@ -477,7 +475,7 @@ export default function TypographyPageClient() {
                               Example Showcase
                             </Typography>
                             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                              <div className="bg-card space-y-2 border p-4">
+                              <div className="space-y-2 border bg-card p-4">
                                 <Typography variant="xl/bold">
                                   Typography: xl/bold
                                 </Typography>
@@ -489,7 +487,7 @@ export default function TypographyPageClient() {
                                   disableCopyButton
                                 />
                               </div>
-                              <div className="bg-card space-y-2 border p-4">
+                              <div className="space-y-2 border bg-card p-4">
                                 <Typography variant="4xl/normal">
                                   Typography: 4xl/normal
                                 </Typography>
@@ -501,7 +499,7 @@ export default function TypographyPageClient() {
                                   disableCopyButton
                                 />
                               </div>
-                              <div className="bg-card space-y-4 border p-4">
+                              <div className="space-y-4 border bg-card p-4">
                                 <Typography variant="sm/extrabold">
                                   Typography: sm/extrabold
                                 </Typography>
@@ -513,7 +511,7 @@ export default function TypographyPageClient() {
                                   disableCopyButton
                                 />
                               </div>
-                              <div className="bg-card space-y-4 border p-4">
+                              <div className="space-y-4 border bg-card p-4">
                                 <Typography variant="2xl/medium" as="h2">
                                   Typography: 2xl/medium as h2
                                 </Typography>
@@ -531,7 +529,7 @@ export default function TypographyPageClient() {
                           <div className="space-y-4">
                             <p>
                               Use{" "}
-                              <code className="bg-accent rounded px-1 py-0.5">
+                              <code className="rounded bg-accent px-1 py-0.5">
                                 Typography
                               </code>{" "}
                               as your default text component to ensure your site
@@ -558,5 +556,5 @@ export default function TypographyPageClient() {
         </div>
       </div>
     </div>
-  );
+  )
 }

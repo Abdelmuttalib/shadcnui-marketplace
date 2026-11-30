@@ -1,7 +1,7 @@
 import {
   Marker,
   MarkerContent,
-} from "@/registry/bases/base/styles/default/ui/marker";
+} from "@/registry/bases/base/styles/default/ui/marker"
 
 export function MarkerVariantsDemo() {
   return (
@@ -16,5 +16,5 @@ export function MarkerVariantsDemo() {
         <MarkerContent>A border marker for row boundaries.</MarkerContent>
       </Marker>
     </div>
-  );
+  )
 }

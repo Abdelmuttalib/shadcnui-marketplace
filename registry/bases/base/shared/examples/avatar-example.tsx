@@ -1,10 +1,10 @@
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function AvatarExample() {
   return (
@@ -17,11 +17,11 @@ export default function AvatarExample() {
       <AvatarGroupWithIconCount />
       <AvatarInEmpty />
     </ExampleWrapper>
-  );
+  )
 }
 
 function AvatarSizes() {
-  const { Avatar, AvatarFallback, AvatarImage } = useDesignSystem();
+  const { Avatar, AvatarFallback, AvatarImage } = useDesignSystem()
   return (
     <Example title="Sizes">
       <div className="flex flex-wrap items-center gap-2">
@@ -50,12 +50,11 @@ function AvatarSizes() {
         </Avatar>
       </div>
     </Example>
-  );
+  )
 }
 
 function AvatarWithBadge() {
-  const { Avatar, AvatarBadge, AvatarFallback, AvatarImage } =
-    useDesignSystem();
+  const { Avatar, AvatarBadge, AvatarFallback, AvatarImage } = useDesignSystem()
 
   return (
     <Example title="Badge">
@@ -100,12 +99,11 @@ function AvatarWithBadge() {
         </Avatar>
       </div>
     </Example>
-  );
+  )
 }
 
 function AvatarWithBadgeIcon() {
-  const { Avatar, AvatarBadge, AvatarFallback, AvatarImage } =
-    useDesignSystem();
+  const { Avatar, AvatarBadge, AvatarFallback, AvatarImage } = useDesignSystem()
 
   return (
     <Example title="Badge with Icon">
@@ -198,12 +196,12 @@ function AvatarWithBadgeIcon() {
         </Avatar>
       </div>
     </Example>
-  );
+  )
 }
 
 function AvatarGroupExample() {
   const { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Group">
@@ -268,12 +266,12 @@ function AvatarGroupExample() {
         </Avatar>
       </AvatarGroup>
     </Example>
-  );
+  )
 }
 
 function AvatarGroupWithCount() {
   const { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Group with Count">
@@ -341,12 +339,12 @@ function AvatarGroupWithCount() {
         <AvatarGroupCount>+3</AvatarGroupCount>
       </AvatarGroup>
     </Example>
-  );
+  )
 }
 
 function AvatarGroupWithIconCount() {
   const { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Group with Icon Count">
@@ -444,7 +442,7 @@ function AvatarGroupWithIconCount() {
         </AvatarGroupCount>
       </AvatarGroup>
     </Example>
-  );
+  )
 }
 
 function AvatarInEmpty() {
@@ -461,7 +459,7 @@ function AvatarInEmpty() {
     EmptyMedia,
     EmptyTitle,
     Button,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="In Empty">
@@ -523,5 +521,5 @@ function AvatarInEmpty() {
         </EmptyContent>
       </Empty>
     </Example>
-  );
+  )
 }

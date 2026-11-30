@@ -1,16 +1,16 @@
-"use client";
+"use client"
 
-import { useStyleStore } from "@/hooks/use-style-store";
-import { cn } from "@/lib/utils";
-import { StyleName } from "@/registry/styles";
+import { cn } from "@/lib/utils"
+import { useStyleStore } from "@/hooks/use-style-store"
+import { StyleName } from "@/registry/styles"
 import {
   getStyleBackgroundClassname,
   getStyleFontClassname,
-} from "@/registry/styles-components";
+} from "@/registry/styles-components"
 
 type StyleFontWrapperProps = React.ComponentPropsWithoutRef<"div"> & {
-  sStyle?: StyleName;
-};
+  sStyle?: StyleName
+}
 
 export function StyleFontWrapper({
   children,
@@ -18,7 +18,7 @@ export function StyleFontWrapper({
   sStyle,
   ...props
 }: StyleFontWrapperProps) {
-  const { style } = useStyleStore();
+  const { style } = useStyleStore()
 
   return (
     <div
@@ -27,7 +27,7 @@ export function StyleFontWrapper({
     >
       {children}
     </div>
-  );
+  )
 }
 
 export function StyleCssWrapper({
@@ -35,11 +35,11 @@ export function StyleCssWrapper({
   className,
   style,
 }: Readonly<{
-  children: React.ReactNode;
-  className?: string;
-  style?: StyleName;
+  children: React.ReactNode
+  className?: string
+  style?: StyleName
 }>) {
-  const { style: _style } = useStyleStore();
+  const { style: _style } = useStyleStore()
 
   return (
     <div
@@ -47,5 +47,5 @@ export function StyleCssWrapper({
     >
       {children}
     </div>
-  );
+  )
 }

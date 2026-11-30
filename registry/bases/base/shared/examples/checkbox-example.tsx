@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function CheckboxExample() {
   return (
@@ -20,11 +20,11 @@ export default function CheckboxExample() {
       <CheckboxInTable />
       <CheckboxGroup />
     </ExampleWrapper>
-  );
+  )
 }
 
 function CheckboxBasic() {
-  const { Checkbox, Field, FieldLabel } = useDesignSystem();
+  const { Checkbox, Field, FieldLabel } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -33,12 +33,12 @@ function CheckboxBasic() {
         <FieldLabel htmlFor="terms">Accept terms and conditions</FieldLabel>
       </Field>
     </Example>
-  );
+  )
 }
 
 function CheckboxWithDescription() {
   const { Checkbox, Field, FieldContent, FieldDescription, FieldLabel } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="With Description">
@@ -52,11 +52,11 @@ function CheckboxWithDescription() {
         </FieldContent>
       </Field>
     </Example>
-  );
+  )
 }
 
 function CheckboxInvalid() {
-  const { Checkbox, Field, FieldLabel } = useDesignSystem();
+  const { Checkbox, Field, FieldLabel } = useDesignSystem()
 
   return (
     <Example title="Invalid">
@@ -65,11 +65,11 @@ function CheckboxInvalid() {
         <FieldLabel htmlFor="terms-3">Accept terms and conditions</FieldLabel>
       </Field>
     </Example>
-  );
+  )
 }
 
 function CheckboxDisabled() {
-  const { Checkbox, Field, FieldLabel } = useDesignSystem();
+  const { Checkbox, Field, FieldLabel } = useDesignSystem()
 
   return (
     <Example title="Disabled">
@@ -78,7 +78,7 @@ function CheckboxDisabled() {
         <FieldLabel htmlFor="toggle">Enable notifications</FieldLabel>
       </Field>
     </Example>
-  );
+  )
 }
 
 function CheckboxWithTitle() {
@@ -90,7 +90,7 @@ function CheckboxWithTitle() {
     FieldGroup,
     FieldLabel,
     FieldTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Title">
@@ -119,7 +119,7 @@ function CheckboxWithTitle() {
         </FieldLabel>
       </FieldGroup>
     </Example>
-  );
+  )
 }
 
 const tableData = [
@@ -147,32 +147,32 @@ const tableData = [
     email: "david.kim@example.com",
     role: "Editor",
   },
-];
+]
 
 function CheckboxInTable() {
   const [selectedRows, setSelectedRows] = React.useState<Set<string>>(
     new Set(["1"])
-  );
+  )
 
-  const selectAll = selectedRows.size === tableData.length;
+  const selectAll = selectedRows.size === tableData.length
 
   const handleSelectAll = (checked: boolean) => {
     if (checked) {
-      setSelectedRows(new Set(tableData.map((row) => row.id)));
+      setSelectedRows(new Set(tableData.map((row) => row.id)))
     } else {
-      setSelectedRows(new Set());
+      setSelectedRows(new Set())
     }
-  };
+  }
 
   const handleSelectRow = (id: string, checked: boolean) => {
-    const newSelected = new Set(selectedRows);
+    const newSelected = new Set(selectedRows)
     if (checked) {
-      newSelected.add(id);
+      newSelected.add(id)
     } else {
-      newSelected.delete(id);
+      newSelected.delete(id)
     }
-    setSelectedRows(newSelected);
-  };
+    setSelectedRows(newSelected)
+  }
 
   const {
     Checkbox,
@@ -182,7 +182,7 @@ function CheckboxInTable() {
     TableHead,
     TableHeader,
     TableRow,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="In Table">
@@ -224,11 +224,11 @@ function CheckboxInTable() {
         </TableBody>
       </Table>
     </Example>
-  );
+  )
 }
 
 function CheckboxGroup() {
-  const { Checkbox, Field, FieldLabel } = useDesignSystem();
+  const { Checkbox, Field, FieldLabel } = useDesignSystem()
 
   return (
     <Example title="Group">
@@ -272,5 +272,5 @@ function CheckboxGroup() {
         </Field>
       </Field>
     </Example>
-  );
+  )
 }

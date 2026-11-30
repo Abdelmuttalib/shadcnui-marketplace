@@ -1,35 +1,33 @@
 #!/usr/bin/env node
-
-import fs from "node:fs";
-import path from "node:path";
-
-import { createTwoFilesPatch, diffLines } from "diff";
+import fs from "node:fs"
+import path from "node:path"
+import { createTwoFilesPatch, diffLines } from "diff"
 
 // ============================================================
 // CONFIGURATION
 // ============================================================
 
-const ROOT = process.cwd();
+const ROOT = process.cwd()
 
 // const BASE_DIR = path.join(ROOT, "registry/bases/base");
-const BASE_DIR = path.join(ROOT, "registry/bases/base/styles");
-const BASELINE_STYLE = "default";
-const BASELINE_UI = path.join(BASE_DIR, BASELINE_STYLE, "ui");
+const BASE_DIR = path.join(ROOT, "registry/bases/base/styles")
+const BASELINE_STYLE = "default"
+const BASELINE_UI = path.join(BASE_DIR, BASELINE_STYLE, "ui")
 
 // const REPORT_DIR = path.join(ROOT, "reports/registry-ui-diffs");
-const REPORT_DIR = path.join(ROOT, "reports/v4");
-const INDEX_PATH = path.join(REPORT_DIR, "index.html");
+const REPORT_DIR = path.join(ROOT, "reports/v4")
+const INDEX_PATH = path.join(REPORT_DIR, "index.html")
 
-const IGNORED_STYLES = new Set([]);
-const IGNORE = new Set([".DS_Store"]);
+const IGNORED_STYLES = new Set([])
+const IGNORE = new Set([".DS_Store"])
 
-const CHANGE_CONTEXT_LINES = 2;
+const CHANGE_CONTEXT_LINES = 2
 
 const USE_COLOR =
   process.env.FORCE_COLOR === "1" ||
   (process.stdout.isTTY &&
     process.env.NO_COLOR === undefined &&
-    process.env.TERM !== "dumb");
+    process.env.TERM !== "dumb")
 
 const ANSI = {
   reset: "\x1b[0m",
@@ -41,14 +39,14 @@ const ANSI = {
   blue: "\x1b[34m",
   cyan: "\x1b[36m",
   gray: "\x1b[90m",
-};
+}
 
 function paint(value, ...styles) {
-  const text = String(value);
+  const text = String(value)
 
-  if (!USE_COLOR) return text;
+  if (!USE_COLOR) return text
 
-  return styles.map((style) => ANSI[style]).join("") + text + ANSI.reset;
+  return styles.map((style) => ANSI[style]).join("") + text + ANSI.reset
 }
 
 const color = {
@@ -61,7 +59,7 @@ const color = {
   cyan: (v) => paint(v, "cyan"),
   gray: (v) => paint(v, "gray"),
   error: (v) => paint(v, "red", "bold"),
-};
+}
 
 // ============================================================
 // FILE SYSTEM HELPERS
@@ -69,41 +67,41 @@ const color = {
 
 function assertDirectory(dir) {
   if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
-    throw new Error(`Directory not found: ${dir}`);
+    throw new Error(`Directory not found: ${dir}`)
   }
 }
 
 function listFiles(dir, base = dir) {
-  const files = new Map();
+  const files = new Map()
 
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (IGNORE.has(entry.name)) continue;
+    if (IGNORE.has(entry.name)) continue
 
-    const fullPath = path.join(dir, entry.name);
-    const relativePath = path.relative(base, fullPath);
+    const fullPath = path.join(dir, entry.name)
+    const relativePath = path.relative(base, fullPath)
 
     if (entry.isDirectory()) {
       for (const [name, filePath] of listFiles(fullPath, base)) {
-        files.set(name, filePath);
+        files.set(name, filePath)
       }
     } else if (entry.isFile()) {
-      files.set(relativePath, fullPath);
+      files.set(relativePath, fullPath)
     }
   }
 
-  return files;
+  return files
 }
 
 function read(file) {
-  return fs.readFileSync(file, "utf8");
+  return fs.readFileSync(file, "utf8")
 }
 
 function writeJson(file, data) {
-  fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n", "utf8");
+  fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n", "utf8")
 }
 
 function toRelativePath(file) {
-  return path.relative(ROOT, file);
+  return path.relative(ROOT, file)
 }
 
 function escapeHtml(value) {
@@ -112,43 +110,43 @@ function escapeHtml(value) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+    .replace(/'/g, "&#39;")
 }
 
 function splitLines(content) {
-  if (content === "") return [];
+  if (content === "") return []
 
-  const lines = content.split(/\r\n|\n|\r/);
+  const lines = content.split(/\r\n|\n|\r/)
 
   if (lines[lines.length - 1] === "") {
-    lines.pop();
+    lines.pop()
   }
 
-  return lines;
+  return lines
 }
 
 function numberLines(content) {
   return splitLines(content).map((content, index) => ({
     lineNumber: index + 1,
     content,
-  }));
+  }))
 }
 
 function getLineRange(lines) {
-  if (!lines.length) return null;
+  if (!lines.length) return null
 
   return {
     start: lines[0].lineNumber,
     end: lines[lines.length - 1].lineNumber,
-  };
+  }
 }
 
 function formatLineRange(range) {
-  if (!range) return "N/A";
+  if (!range) return "N/A"
 
   return range.start === range.end
     ? String(range.start)
-    : `${range.start}-${range.end}`;
+    : `${range.start}-${range.end}`
 }
 
 function statusClass(status) {
@@ -160,7 +158,7 @@ function statusClass(status) {
       REMOVED: "missing",
       IDENTICAL: "identical",
     }[status] || "identical"
-  );
+  )
 }
 
 // ============================================================
@@ -168,59 +166,59 @@ function statusClass(status) {
 // ============================================================
 
 const TOKEN_REGEX =
-  /(?:[A-Za-z0-9_$-]*\[[^\]\r\n]+\][A-Za-z0-9_$:/!%#.,-]*|[A-Za-z0-9_$-]+(?:\/[A-Za-z0-9_$.-]+)?(?::[A-Za-z0-9_$./!%#,[\]-]+)*(?:\([^()\r\n]*\))?)/g;
+  /(?:[A-Za-z0-9_$-]*\[[^\]\r\n]+\][A-Za-z0-9_$:/!%#.,-]*|[A-Za-z0-9_$-]+(?:\/[A-Za-z0-9_$.-]+)?(?::[A-Za-z0-9_$./!%#,[\]-]+)*(?:\([^()\r\n]*\))?)/g
 
 function extractTokens(value) {
-  return (String(value).match(TOKEN_REGEX) || []).filter(Boolean);
+  return (String(value).match(TOKEN_REGEX) || []).filter(Boolean)
 }
 
 function uniqueTokens(lines) {
-  const tokens = new Set();
+  const tokens = new Set()
 
   for (const line of lines) {
     for (const token of extractTokens(line.content)) {
-      tokens.add(token);
+      tokens.add(token)
     }
   }
 
-  return tokens;
+  return tokens
 }
 
 function extractTokenChanges(removedLines, addedLines) {
-  const removedTokens = uniqueTokens(removedLines);
-  const addedTokens = uniqueTokens(addedLines);
+  const removedTokens = uniqueTokens(removedLines)
+  const addedTokens = uniqueTokens(addedLines)
 
-  const changes = [];
+  const changes = []
 
   for (const [type, tokens, sourceLines, otherTokens] of [
     ["REMOVED", removedTokens, removedLines, addedTokens],
     ["ADDED", addedTokens, addedLines, removedTokens],
   ]) {
     for (const token of tokens) {
-      if (otherTokens.has(token)) continue;
+      if (otherTokens.has(token)) continue
 
       const occurrences = sourceLines
         .filter((line) => extractTokens(line.content).includes(token))
         .map((line) => ({
           lineNumber: line.lineNumber,
           content: line.content,
-        }));
+        }))
 
       changes.push({
         type,
         token,
         occurrences,
-      });
+      })
     }
   }
 
   return changes.sort((a, b) => {
     if (a.type !== b.type) {
-      return a.type === "REMOVED" ? -1 : 1;
+      return a.type === "REMOVED" ? -1 : 1
     }
 
-    return a.token.localeCompare(b.token);
-  });
+    return a.token.localeCompare(b.token)
+  })
 }
 
 // ============================================================
@@ -228,21 +226,21 @@ function extractTokenChanges(removedLines, addedLines) {
 // ============================================================
 
 function extractLineChanges(baseline, styled) {
-  const changes = [];
-  const parts = diffLines(baseline, styled);
+  const changes = []
+  const parts = diffLines(baseline, styled)
 
-  let oldLineNumber = 1;
-  let newLineNumber = 1;
-  let current = null;
+  let oldLineNumber = 1
+  let newLineNumber = 1
+  let current = null
 
   function flushChange() {
-    if (!current) return;
+    if (!current) return
 
-    const removedLines = current.removedLines;
-    const addedLines = current.addedLines;
+    const removedLines = current.removedLines
+    const addedLines = current.addedLines
 
     if (removedLines.length || addedLines.length) {
-      const tokenChanges = extractTokenChanges(removedLines, addedLines);
+      const tokenChanges = extractTokenChanges(removedLines, addedLines)
 
       changes.push({
         changeNumber: changes.length + 1,
@@ -270,56 +268,56 @@ function extractLineChanges(baseline, styled) {
             .filter((item) => item.type === "REMOVED")
             .map((item) => item.token),
         },
-      });
+      })
     }
 
-    current = null;
+    current = null
   }
 
   for (const part of parts) {
-    const lines = splitLines(part.value);
+    const lines = splitLines(part.value)
 
     if (part.removed) {
       current ||= {
         removedLines: [],
         addedLines: [],
-      };
+      }
 
       for (const content of lines) {
         current.removedLines.push({
           lineNumber: oldLineNumber++,
           content,
-        });
+        })
       }
 
-      continue;
+      continue
     }
 
     if (part.added) {
       current ||= {
         removedLines: [],
         addedLines: [],
-      };
+      }
 
       for (const content of lines) {
         current.addedLines.push({
           lineNumber: newLineNumber++,
           content,
-        });
+        })
       }
 
-      continue;
+      continue
     }
 
-    flushChange();
+    flushChange()
 
-    oldLineNumber += lines.length;
-    newLineNumber += lines.length;
+    oldLineNumber += lines.length
+    newLineNumber += lines.length
   }
 
-  flushChange();
+  flushChange()
 
-  return changes;
+  return changes
 }
 
 // ============================================================
@@ -327,87 +325,87 @@ function extractLineChanges(baseline, styled) {
 // ============================================================
 
 function getContextLines(sourceLines, start, end) {
-  if (!sourceLines.length) return [];
+  if (!sourceLines.length) return []
 
-  const first = Math.max(1, start - CHANGE_CONTEXT_LINES);
-  const last = Math.min(sourceLines.length, end + CHANGE_CONTEXT_LINES);
+  const first = Math.max(1, start - CHANGE_CONTEXT_LINES)
+  const last = Math.min(sourceLines.length, end + CHANGE_CONTEXT_LINES)
 
   return sourceLines.slice(first - 1, last).map((line) => ({
     ...line,
     changed: line.lineNumber >= start && line.lineNumber <= end,
-  }));
+  }))
 }
 
 function highlightLineTokens(content, tokens) {
   const relevantTokens = [...new Set(tokens)]
     .filter(Boolean)
-    .sort((a, b) => b.length - a.length);
+    .sort((a, b) => b.length - a.length)
 
   if (!relevantTokens.length) {
-    return [{ type: "UNCHANGED", text: content }];
+    return [{ type: "UNCHANGED", text: content }]
   }
 
-  const segments = [];
-  let cursor = 0;
+  const segments = []
+  let cursor = 0
 
   while (cursor < content.length) {
-    let match = null;
+    let match = null
 
     for (const token of relevantTokens) {
-      if (!content.startsWith(token, cursor)) continue;
+      if (!content.startsWith(token, cursor)) continue
 
-      const before = cursor > 0 ? content[cursor - 1] : "";
-      const afterIndex = cursor + token.length;
-      const after = afterIndex < content.length ? content[afterIndex] : "";
+      const before = cursor > 0 ? content[cursor - 1] : ""
+      const afterIndex = cursor + token.length
+      const after = afterIndex < content.length ? content[afterIndex] : ""
 
       const isWord = (character) =>
-        Boolean(character) && /[A-Za-z0-9_$-]/.test(character);
+        Boolean(character) && /[A-Za-z0-9_$-]/.test(character)
 
-      if (isWord(before) || isWord(after)) continue;
+      if (isWord(before) || isWord(after)) continue
 
-      match = token;
-      break;
+      match = token
+      break
     }
 
     if (match) {
       segments.push({
         type: "CHANGED",
         text: match,
-      });
+      })
 
-      cursor += match.length;
-      continue;
+      cursor += match.length
+      continue
     }
 
     const nextPositions = relevantTokens
       .map((token) => content.indexOf(token, cursor))
-      .filter((position) => position >= 0);
+      .filter((position) => position >= 0)
 
-    const nextPosition = nextPositions.length ? Math.min(...nextPositions) : -1;
+    const nextPosition = nextPositions.length ? Math.min(...nextPositions) : -1
 
     if (nextPosition > cursor) {
       segments.push({
         type: "UNCHANGED",
         text: content.slice(cursor, nextPosition),
-      });
+      })
 
-      cursor = nextPosition;
+      cursor = nextPosition
     } else {
       segments.push({
         type: "UNCHANGED",
         text: content[cursor],
-      });
+      })
 
-      cursor++;
+      cursor++
     }
   }
 
-  return segments;
+  return segments
 }
 
 function buildHighlightedContext(baseline, styled, changes) {
-  const baselineLines = numberLines(baseline);
-  const styledLines = numberLines(styled);
+  const baselineLines = numberLines(baseline)
+  const styledLines = numberLines(styled)
 
   return changes.map((change) => {
     const baselineStart =
@@ -415,26 +413,26 @@ function buildHighlightedContext(baseline, styled, changes) {
       Math.max(
         1,
         (change.styledLineRange?.start ?? 1) - change.addedLines.length
-      );
+      )
 
-    const baselineEnd = change.baselineLineRange?.end ?? baselineStart;
+    const baselineEnd = change.baselineLineRange?.end ?? baselineStart
 
     const styledStart =
       change.styledLineRange?.start ??
       Math.max(
         1,
         (change.baselineLineRange?.start ?? 1) - change.removedLines.length
-      );
+      )
 
-    const styledEnd = change.styledLineRange?.end ?? styledStart;
+    const styledEnd = change.styledLineRange?.end ?? styledStart
 
     const baselineContext = getContextLines(
       baselineLines,
       baselineStart,
       baselineEnd
-    );
+    )
 
-    const styledContext = getContextLines(styledLines, styledStart, styledEnd);
+    const styledContext = getContextLines(styledLines, styledStart, styledEnd)
 
     return {
       changeNumber: change.changeNumber,
@@ -461,8 +459,8 @@ function buildHighlightedContext(baseline, styled, changes) {
 
       tokenSummary: change.tokenSummary,
       tokenChanges: change.tokenChanges,
-    };
-  });
+    }
+  })
 }
 
 // ============================================================
@@ -470,14 +468,14 @@ function buildHighlightedContext(baseline, styled, changes) {
 // ============================================================
 
 function diffFile(relativePath, baselineFile, styleFile, styleName) {
-  const baseline = baselineFile ? read(baselineFile) : "";
-  const styled = styleFile ? read(styleFile) : "";
+  const baseline = baselineFile ? read(baselineFile) : ""
+  const styled = styleFile ? read(styleFile) : ""
 
-  let status = "IDENTICAL";
-  let patch = "";
+  let status = "IDENTICAL"
+  let patch = ""
 
   if (!baselineFile) {
-    status = "ADDED";
+    status = "ADDED"
 
     patch = createTwoFilesPatch(
       "/dev/null",
@@ -486,9 +484,9 @@ function diffFile(relativePath, baselineFile, styleFile, styleName) {
       styled,
       "default",
       styleName
-    );
+    )
   } else if (!styleFile) {
-    status = "MISSING";
+    status = "MISSING"
 
     patch = createTwoFilesPatch(
       `default/ui/${relativePath}`,
@@ -497,9 +495,9 @@ function diffFile(relativePath, baselineFile, styleFile, styleName) {
       "",
       "default",
       styleName
-    );
+    )
   } else if (baseline !== styled) {
-    status = "MODIFIED";
+    status = "MODIFIED"
 
     patch = createTwoFilesPatch(
       `default/ui/${relativePath}`,
@@ -509,17 +507,17 @@ function diffFile(relativePath, baselineFile, styleFile, styleName) {
       "default",
       styleName,
       { context: 3 }
-    );
+    )
   }
 
   const lineChanges =
-    status === "IDENTICAL" ? [] : extractLineChanges(baseline, styled);
+    status === "IDENTICAL" ? [] : extractLineChanges(baseline, styled)
 
   const highlightedChanges = buildHighlightedContext(
     baseline,
     styled,
     lineChanges
-  );
+  )
 
   return {
     path: relativePath,
@@ -535,7 +533,7 @@ function diffFile(relativePath, baselineFile, styleFile, styleName) {
     patch,
     lineChanges,
     highlightedChanges,
-  };
+  }
 }
 
 // ============================================================
@@ -545,17 +543,17 @@ function diffFile(relativePath, baselineFile, styleFile, styleName) {
 function discoverStyles() {
   const directories = fs.readdirSync(BASE_DIR, {
     withFileTypes: true,
-  });
+  })
 
   const availableStyles = directories
     .filter((entry) => entry.isDirectory())
     .filter((entry) => {
-      const uiDir = path.join(BASE_DIR, entry.name, "ui");
+      const uiDir = path.join(BASE_DIR, entry.name, "ui")
 
-      return fs.existsSync(uiDir) && fs.statSync(uiDir).isDirectory();
+      return fs.existsSync(uiDir) && fs.statSync(uiDir).isDirectory()
     })
     .map((entry) => entry.name)
-    .sort();
+    .sort()
 
   return {
     availableStyles,
@@ -565,7 +563,7 @@ function discoverStyles() {
     ),
 
     ignoredStyles: availableStyles.filter((style) => IGNORED_STYLES.has(style)),
-  };
+  }
 }
 
 function countStatuses(results) {
@@ -577,32 +575,32 @@ function countStatuses(results) {
     missing: results.filter((result) => result.status === "MISSING").length,
 
     identical: results.filter((result) => result.status === "IDENTICAL").length,
-  };
+  }
 }
 
 function printHeader() {
-  console.log("");
+  console.log("")
   console.log(
     color.bold("============================================================")
-  );
-  console.log(color.bold("              REGISTRY UI COMPONENT DIFF"));
+  )
+  console.log(color.bold("              REGISTRY UI COMPONENT DIFF"))
   console.log(
     color.bold("============================================================")
-  );
-  console.log("");
+  )
+  console.log("")
 }
 
 function printLegend() {
-  console.log(color.bold("LEGEND"));
+  console.log(color.bold("LEGEND"))
 
   console.log(
     `  ${color.green("+ Added")}       ` +
       `${color.red("- Missing")}       ` +
       `${color.yellow("~ Modified")}       ` +
       `${color.gray("= Identical")}`
-  );
+  )
 
-  console.log("");
+  console.log("")
 }
 
 function printStyleSummary(style, counts, changeCount) {
@@ -613,7 +611,7 @@ function printStyleSummary(style, counts, changeCount) {
       `${color.red(`Missing: ${String(counts.missing).padStart(3)}`)}  ` +
       `${color.gray(`Identical: ${String(counts.identical).padStart(3)}`)}  ` +
       `${color.cyan(`Change groups: ${changeCount}`)}`
-  );
+  )
 }
 
 // ============================================================
@@ -640,7 +638,7 @@ function createChangeMetadata(style, result, change) {
 
     tokens: change.tokenChanges,
     tokenSummary: change.tokenSummary,
-  };
+  }
 }
 
 function getExtractedChanges(style, results) {
@@ -648,7 +646,7 @@ function getExtractedChanges(style, results) {
     result.lineChanges.map((change) =>
       createChangeMetadata(style, result, change)
     )
-  );
+  )
 }
 
 function getHighlightedChanges(style, results) {
@@ -663,7 +661,7 @@ function getHighlightedChanges(style, results) {
 
       ...change,
     }))
-  );
+  )
 }
 
 // ============================================================
@@ -676,19 +674,19 @@ function renderCodeLine(line, kind) {
       <span class="line-number">${line.lineNumber}</span>
       <code>${escapeHtml(line.content) || " "}</code>
     </div>
-  `;
+  `
 }
 
 function renderTokenChanges(tokenChanges) {
   if (!tokenChanges.length) {
-    return `<p class="muted">No token-level changes detected.</p>`;
+    return `<p class="muted">No token-level changes detected.</p>`
   }
 
   return `
     <div class="token-list">
       ${tokenChanges
         .map((item) => {
-          const added = item.type === "ADDED";
+          const added = item.type === "ADDED"
 
           return `
           <div class="token-item ${added ? "token-added" : "token-removed"}">
@@ -711,23 +709,23 @@ function renderTokenChanges(tokenChanges) {
                 .join("")}
             </div>
           </div>
-        `;
+        `
         })
         .join("")}
     </div>
-  `;
+  `
 }
 
 function renderHighlightedSegments(segments) {
   return segments
     .map((segment) => {
-      const escaped = escapeHtml(segment.text);
+      const escaped = escapeHtml(segment.text)
 
       return segment.type === "CHANGED"
         ? `<mark class="inline-highlight">${escaped}</mark>`
-        : escaped;
+        : escaped
     })
-    .join("");
+    .join("")
 }
 
 function renderContextSide(lines, title, kind) {
@@ -756,12 +754,12 @@ function renderContextSide(lines, title, kind) {
         }
       </div>
     </div>
-  `;
+  `
 }
 
 function renderChangeSummary(tokenSummary) {
-  const removed = tokenSummary.removed || [];
-  const added = tokenSummary.added || [];
+  const removed = tokenSummary.removed || []
+  const added = tokenSummary.added || []
 
   if (!removed.length && !added.length) {
     return `
@@ -771,13 +769,13 @@ function renderChangeSummary(tokenSummary) {
           See Exact Changes for the full source-line comparison.
         </span>
       </div>
-    `;
+    `
   }
 
   const items = [
     ...removed.map((token) => ({ type: "REMOVED", token })),
     ...added.map((token) => ({ type: "ADDED", token })),
-  ];
+  ]
 
   return `
     <div class="change-summary">
@@ -800,12 +798,12 @@ function renderChangeSummary(tokenSummary) {
           .join("")}
       </div>
     </div>
-  `;
+  `
 }
 
 function renderHighlightedContext(changes) {
   if (!changes.length) {
-    return `<p class="muted">No highlighted context available.</p>`;
+    return `<p class="muted">No highlighted context available.</p>`
   }
 
   return `
@@ -854,12 +852,12 @@ function renderHighlightedContext(changes) {
         )
         .join("")}
     </div>
-  `;
+  `
 }
 
 function renderExtractedChanges(changes) {
   if (!changes.length) {
-    return `<p class="muted">No extracted changes.</p>`;
+    return `<p class="muted">No extracted changes.</p>`
   }
 
   return changes
@@ -921,7 +919,7 @@ function renderExtractedChanges(changes) {
     </section>
   `
     )
-    .join("");
+    .join("")
 }
 
 // ============================================================
@@ -1531,7 +1529,7 @@ function getReportStyles() {
         padding: 12px;
       }
     }
-  `;
+  `
 }
 
 // ============================================================
@@ -1540,32 +1538,32 @@ function getReportStyles() {
 
 function renderUnifiedDiff(patch) {
   if (!patch) {
-    return `<p class="muted">No differences. The files are identical.</p>`;
+    return `<p class="muted">No differences. The files are identical.</p>`
   }
 
-  const lines = patch.split("\n");
+  const lines = patch.split("\n")
 
   return `
     <div class="diff">${lines
       .map((line) => {
-        let className = "context";
+        let className = "context"
 
         if (line.startsWith("+++") || line.startsWith("---")) {
-          className = "file-header";
+          className = "file-header"
         } else if (line.startsWith("@@")) {
-          className = "hunk";
+          className = "hunk"
         } else if (line.startsWith("+")) {
-          className = "addition";
+          className = "addition"
         } else if (line.startsWith("-")) {
-          className = "deletion";
+          className = "deletion"
         }
 
         return `
           <div class="diff-line ${className}">${escapeHtml(line) || " "}</div>
-        `;
+        `
       })
       .join("")}</div>
-  `;
+  `
 }
 
 // ============================================================
@@ -1573,22 +1571,22 @@ function renderUnifiedDiff(patch) {
 // ============================================================
 
 function generateHtmlReport(style, styleUI, results, counts) {
-  const changed = results.filter((result) => result.status !== "IDENTICAL");
+  const changed = results.filter((result) => result.status !== "IDENTICAL")
 
-  const extractedChanges = getExtractedChanges(style, results);
-  const highlightedChanges = getHighlightedChanges(style, results);
+  const extractedChanges = getExtractedChanges(style, results)
+  const highlightedChanges = getHighlightedChanges(style, results)
 
   const totalAddedTokens = extractedChanges.reduce(
     (total, change) =>
       total + change.tokens.filter((token) => token.type === "ADDED").length,
     0
-  );
+  )
 
   const totalRemovedTokens = extractedChanges.reduce(
     (total, change) =>
       total + change.tokens.filter((token) => token.type === "REMOVED").length,
     0
-  );
+  )
 
   /*
    * Changed Files now includes unchanged files as well.
@@ -1610,7 +1608,7 @@ function generateHtmlReport(style, styleUI, results, counts) {
       `
         )
         .join("")
-    : "<li>No files found.</li>";
+    : "<li>No files found.</li>"
 
   const fileDetails = results
     .map((result, index) => {
@@ -1619,11 +1617,11 @@ function generateHtmlReport(style, styleUI, results, counts) {
         styledFile: result.styledFile,
         baselineLineCount: result.baselineLineCount,
         styledLineCount: result.styledLineCount,
-      };
+      }
 
       const exactChanges = result.lineChanges.map((change) =>
         createChangeMetadata(style, result, change)
-      );
+      )
 
       return `
       <section
@@ -1716,9 +1714,9 @@ function generateHtmlReport(style, styleUI, results, counts) {
         <a class="back-link" href="#top">Back to top ↑</a>
         <a class="back-link" href="index.html">Global index ↗</a>
       </section>
-    `;
+    `
     })
-    .join("");
+    .join("")
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -1813,13 +1811,13 @@ function generateHtmlReport(style, styleUI, results, counts) {
   </main>
 </body>
 </html>
-`;
+`
 
-  const reportPath = path.join(REPORT_DIR, `${style}.diff.html`);
+  const reportPath = path.join(REPORT_DIR, `${style}.diff.html`)
 
-  fs.writeFileSync(reportPath, html, "utf8");
+  fs.writeFileSync(reportPath, html, "utf8")
 
-  return reportPath;
+  return reportPath
 }
 
 // ============================================================
@@ -1828,78 +1826,78 @@ function generateHtmlReport(style, styleUI, results, counts) {
 
 function formatTokenChanges(tokenChanges) {
   if (!tokenChanges.length) {
-    return "  No token-level changes detected.";
+    return "  No token-level changes detected."
   }
 
   return tokenChanges
     .map((item) => {
-      const symbol = item.type === "ADDED" ? "+" : "-";
+      const symbol = item.type === "ADDED" ? "+" : "-"
 
       const locations = item.occurrences
         .map((occurrence) => `line ${occurrence.lineNumber}`)
-        .join(", ");
+        .join(", ")
 
-      return `  ${symbol} ${item.token}` + (locations ? ` (${locations})` : "");
+      return `  ${symbol} ${item.token}` + (locations ? ` (${locations})` : "")
     })
-    .join("\n");
+    .join("\n")
 }
 
 function formatHighlightedContext(changes) {
   if (!changes.length) {
-    return "No highlighted context available.";
+    return "No highlighted context available."
   }
 
-  const output = [];
+  const output = []
 
   for (const change of changes) {
-    output.push("");
-    output.push(`Change #${change.changeNumber}: ${change.type}`);
+    output.push("")
+    output.push(`Change #${change.changeNumber}: ${change.type}`)
 
     output.push(
       `  Baseline lines: ${formatLineRange(change.baselineLineRange)}`
-    );
+    )
 
-    output.push(`  Styled lines:   ${formatLineRange(change.styledLineRange)}`);
+    output.push(`  Styled lines:   ${formatLineRange(change.styledLineRange)}`)
 
-    output.push("");
-    output.push("  Baseline context:");
+    output.push("")
+    output.push("  Baseline context:")
 
     for (const line of change.baselineContext) {
-      const marker = line.changed ? "-" : " ";
+      const marker = line.changed ? "-" : " "
 
       output.push(
         `  ${marker} ${String(line.lineNumber).padStart(4)} | ${line.content}`
-      );
+      )
     }
 
-    output.push("");
-    output.push("  Styled context:");
+    output.push("")
+    output.push("  Styled context:")
 
     for (const line of change.styledContext) {
-      const marker = line.changed ? "+" : " ";
+      const marker = line.changed ? "+" : " "
 
       output.push(
         `  ${marker} ${String(line.lineNumber).padStart(4)} | ${line.content}`
-      );
+      )
     }
 
-    output.push("");
-    output.push("  Token summary:");
+    output.push("")
+    output.push("  Token summary:")
 
     for (const token of change.tokenSummary.removed) {
-      output.push(`    REMOVED ${token}`);
+      output.push(`    REMOVED ${token}`)
     }
 
     for (const token of change.tokenSummary.added) {
-      output.push(`    ADDED   ${token}`);
+      output.push(`    ADDED   ${token}`)
     }
   }
 
-  return output.join("\n");
+  return output.join("\n")
 }
 
 function generateTextReport(style, styleUI, results, counts) {
-  const changed = results.filter((result) => result.status !== "IDENTICAL");
+  const changed = results.filter((result) => result.status !== "IDENTICAL")
 
   const output = [
     `UI DIFF REPORT — ${style}`,
@@ -1940,75 +1938,75 @@ function generateTextReport(style, styleUI, results, counts) {
     "",
     "HIGHLIGHTED CONTEXT DIFFS",
     "-------------------------",
-  ];
+  ]
 
   for (const result of changed) {
-    output.push("");
-    output.push(`### ${result.path}`);
+    output.push("")
+    output.push(`### ${result.path}`)
 
-    output.push(formatHighlightedContext(result.highlightedChanges));
+    output.push(formatHighlightedContext(result.highlightedChanges))
   }
 
-  output.push("");
-  output.push("EXACT CHANGES");
-  output.push("-------------");
+  output.push("")
+  output.push("EXACT CHANGES")
+  output.push("-------------")
 
   for (const result of changed) {
-    output.push("");
-    output.push(`### ${result.path}`);
+    output.push("")
+    output.push(`### ${result.path}`)
 
     if (!result.lineChanges.length) {
-      output.push("No extracted changes.");
-      continue;
+      output.push("No extracted changes.")
+      continue
     }
 
     for (const change of result.lineChanges) {
-      output.push("");
-      output.push(`Change #${change.changeNumber}: ${change.type}`);
+      output.push("")
+      output.push(`Change #${change.changeNumber}: ${change.type}`)
 
       output.push(
         `  Baseline lines: ${formatLineRange(change.baselineLineRange)}`
-      );
+      )
 
       output.push(
         `  Styled lines:   ${formatLineRange(change.styledLineRange)}`
-      );
+      )
 
-      output.push("");
-      output.push("  Original lines:");
+      output.push("")
+      output.push("  Original lines:")
 
       if (change.removedLines.length) {
         for (const line of change.removedLines) {
-          output.push(`  - [${line.lineNumber}] ${line.content}`);
+          output.push(`  - [${line.lineNumber}] ${line.content}`)
         }
       } else {
-        output.push("  (none)");
+        output.push("  (none)")
       }
 
-      output.push("");
-      output.push("  Updated lines:");
+      output.push("")
+      output.push("  Updated lines:")
 
       if (change.addedLines.length) {
         for (const line of change.addedLines) {
-          output.push(`  + [${line.lineNumber}] ${line.content}`);
+          output.push(`  + [${line.lineNumber}] ${line.content}`)
         }
       } else {
-        output.push("  (none)");
+        output.push("  (none)")
       }
 
-      output.push("");
-      output.push("  Token changes:");
-      output.push(formatTokenChanges(change.tokenChanges));
+      output.push("")
+      output.push("  Token changes:")
+      output.push(formatTokenChanges(change.tokenChanges))
     }
   }
 
-  output.push("");
+  output.push("")
 
-  const reportPath = path.join(REPORT_DIR, `${style}.diff.txt`);
+  const reportPath = path.join(REPORT_DIR, `${style}.diff.txt`)
 
-  fs.writeFileSync(reportPath, output.join("\n") + "\n", "utf8");
+  fs.writeFileSync(reportPath, output.join("\n") + "\n", "utf8")
 
-  return reportPath;
+  return reportPath
 }
 
 // ============================================================
@@ -2016,16 +2014,16 @@ function generateTextReport(style, styleUI, results, counts) {
 // ============================================================
 
 function generateReport(style, styleUI, results, counts) {
-  const changed = results.filter((result) => result.status !== "IDENTICAL");
+  const changed = results.filter((result) => result.status !== "IDENTICAL")
 
-  const textReportPath = generateTextReport(style, styleUI, results, counts);
+  const textReportPath = generateTextReport(style, styleUI, results, counts)
 
-  const htmlReportPath = generateHtmlReport(style, styleUI, results, counts);
+  const htmlReportPath = generateHtmlReport(style, styleUI, results, counts)
 
-  const extractedChanges = getExtractedChanges(style, results);
-  const highlightedChanges = getHighlightedChanges(style, results);
+  const extractedChanges = getExtractedChanges(style, results)
+  const highlightedChanges = getHighlightedChanges(style, results)
 
-  const changesJsonPath = path.join(REPORT_DIR, `${style}.changes.json`);
+  const changesJsonPath = path.join(REPORT_DIR, `${style}.changes.json`)
 
   const changesDocument = {
     metadata: {
@@ -2078,9 +2076,9 @@ function generateReport(style, styleUI, results, counts) {
 
     changes: extractedChanges,
     highlightedChanges,
-  };
+  }
 
-  writeJson(changesJsonPath, changesDocument);
+  writeJson(changesJsonPath, changesDocument)
 
   return {
     changed,
@@ -2089,7 +2087,7 @@ function generateReport(style, styleUI, results, counts) {
     changesJsonPath,
     extractedChanges,
     highlightedChanges,
-  };
+  }
 }
 
 // ============================================================
@@ -2109,15 +2107,15 @@ function generateReport(style, styleUI, results, counts) {
 function generateGlobalIndex(summary, generatedStyles) {
   const totals = summary.reduce(
     (acc, entry) => {
-      acc.modified += entry.modified;
-      acc.added += entry.added;
-      acc.missing += entry.missing;
-      acc.identical += entry.identical;
-      acc.changed += entry.changed;
-      acc.totalFiles += entry.total;
-      acc.changeGroups += entry.extractedChangeGroups;
+      acc.modified += entry.modified
+      acc.added += entry.added
+      acc.missing += entry.missing
+      acc.identical += entry.identical
+      acc.changed += entry.changed
+      acc.totalFiles += entry.total
+      acc.changeGroups += entry.extractedChangeGroups
 
-      return acc;
+      return acc
     },
     {
       modified: 0,
@@ -2128,16 +2126,16 @@ function generateGlobalIndex(summary, generatedStyles) {
       totalFiles: 0,
       changeGroups: 0,
     }
-  );
+  )
 
   const styleSections = generatedStyles
     .map(({ style, results }) => {
-      const entry = summary.find((item) => item.style === style);
+      const entry = summary.find((item) => item.style === style)
 
       const fileItems = results
         .map((result, index) => {
-          const reportUrl = `${encodeURIComponent(style)}.diff.html`;
-          const fileAnchor = `file-${index}`;
+          const reportUrl = `${encodeURIComponent(style)}.diff.html`
+          const fileAnchor = `file-${index}`
 
           return `
         <li
@@ -2166,9 +2164,9 @@ function generateGlobalIndex(summary, generatedStyles) {
             }
           </span>
         </li>
-      `;
+      `
         })
-        .join("");
+        .join("")
 
       return `
       <section
@@ -2233,9 +2231,9 @@ function generateGlobalIndex(summary, generatedStyles) {
           </ul>
         </div>
       </section>
-    `;
+    `
     })
-    .join("");
+    .join("")
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -2537,11 +2535,11 @@ function generateGlobalIndex(summary, generatedStyles) {
   </script>
 </body>
 </html>
-`;
+`
 
-  fs.writeFileSync(INDEX_PATH, html, "utf8");
+  fs.writeFileSync(INDEX_PATH, html, "utf8")
 
-  return INDEX_PATH;
+  return INDEX_PATH
 }
 
 // ============================================================
@@ -2549,60 +2547,60 @@ function generateGlobalIndex(summary, generatedStyles) {
 // ============================================================
 
 function main() {
-  assertDirectory(BASE_DIR);
-  assertDirectory(BASELINE_UI);
+  assertDirectory(BASE_DIR)
+  assertDirectory(BASELINE_UI)
 
-  const baselineFiles = listFiles(BASELINE_UI);
+  const baselineFiles = listFiles(BASELINE_UI)
 
-  const { styles, ignoredStyles, availableStyles } = discoverStyles();
+  const { styles, ignoredStyles, availableStyles } = discoverStyles()
 
   if (!styles.length) {
-    throw new Error(`No styles available for comparison under ${BASE_DIR}`);
+    throw new Error(`No styles available for comparison under ${BASE_DIR}`)
   }
 
-  fs.mkdirSync(REPORT_DIR, { recursive: true });
+  fs.mkdirSync(REPORT_DIR, { recursive: true })
 
-  printHeader();
+  printHeader()
 
-  console.log(`${color.gray("Baseline:")} ${BASELINE_UI}`);
-  console.log(`${color.gray("Styles found:")} ${availableStyles.length}`);
-  console.log(`${color.gray("Styles to compare:")} ${styles.length}`);
-  console.log(`${color.gray("Styles ignored:")} ${ignoredStyles.length}`);
-  console.log(`${color.gray("Baseline files:")} ${baselineFiles.size}`);
-  console.log("");
+  console.log(`${color.gray("Baseline:")} ${BASELINE_UI}`)
+  console.log(`${color.gray("Styles found:")} ${availableStyles.length}`)
+  console.log(`${color.gray("Styles to compare:")} ${styles.length}`)
+  console.log(`${color.gray("Styles ignored:")} ${ignoredStyles.length}`)
+  console.log(`${color.gray("Baseline files:")} ${baselineFiles.size}`)
+  console.log("")
 
   if (ignoredStyles.length) {
     console.log(
       `${color.gray("Ignored:")} ` +
         ignoredStyles.map((style) => color.dim(style)).join(", ")
-    );
+    )
 
-    console.log("");
+    console.log("")
   }
 
-  printLegend();
+  printLegend()
 
-  console.log(color.bold("STYLE COMPARISON"));
-  console.log("-".repeat(110));
-  console.log("");
+  console.log(color.bold("STYLE COMPARISON"))
+  console.log("-".repeat(110))
+  console.log("")
 
-  const summary = [];
-  const allChanges = [];
-  const allHighlightedChanges = [];
+  const summary = []
+  const allChanges = []
+  const allHighlightedChanges = []
 
   /*
    * Retain each style's results so the global index can list every
    * component and create direct links to its corresponding HTML page.
    */
-  const generatedStyles = [];
+  const generatedStyles = []
 
   for (const style of styles) {
-    const styleUI = path.join(BASE_DIR, style, "ui");
-    const styleFiles = listFiles(styleUI);
+    const styleUI = path.join(BASE_DIR, style, "ui")
+    const styleFiles = listFiles(styleUI)
 
     const allPaths = [
       ...new Set([...baselineFiles.keys(), ...styleFiles.keys()]),
-    ].sort();
+    ].sort()
 
     const results = allPaths.map((relativePath) =>
       diffFile(
@@ -2611,9 +2609,9 @@ function main() {
         styleFiles.get(relativePath),
         style
       )
-    );
+    )
 
-    const counts = countStatuses(results);
+    const counts = countStatuses(results)
 
     const {
       changed,
@@ -2622,10 +2620,10 @@ function main() {
       changesJsonPath,
       extractedChanges,
       highlightedChanges,
-    } = generateReport(style, styleUI, results, counts);
+    } = generateReport(style, styleUI, results, counts)
 
-    allChanges.push(...extractedChanges);
-    allHighlightedChanges.push(...highlightedChanges);
+    allChanges.push(...extractedChanges)
+    allHighlightedChanges.push(...highlightedChanges)
 
     const entry = {
       style,
@@ -2655,23 +2653,23 @@ function main() {
       report: toRelativePath(textReportPath),
       htmlReport: toRelativePath(htmlReportPath),
       changesReport: toRelativePath(changesJsonPath),
-    };
+    }
 
-    summary.push(entry);
+    summary.push(entry)
 
     generatedStyles.push({
       style,
       results,
-    });
+    })
 
-    printStyleSummary(style, counts, extractedChanges.length);
+    printStyleSummary(style, counts, extractedChanges.length)
   }
 
   // ==========================================================
   // AGGREGATED JSON REPORT
   // ==========================================================
 
-  const aggregateChangesPath = path.join(REPORT_DIR, "changes.json");
+  const aggregateChangesPath = path.join(REPORT_DIR, "changes.json")
 
   writeJson(aggregateChangesPath, {
     metadata: {
@@ -2705,21 +2703,21 @@ function main() {
 
     changes: allChanges,
     highlightedChanges: allHighlightedChanges,
-  });
+  })
 
   // ==========================================================
   // JSON SUMMARY
   // ==========================================================
 
-  const summaryPath = path.join(REPORT_DIR, "summary.json");
+  const summaryPath = path.join(REPORT_DIR, "summary.json")
 
-  writeJson(summaryPath, summary);
+  writeJson(summaryPath, summary)
 
   // ==========================================================
   // GLOBAL INDEX
   // ==========================================================
 
-  const globalIndexPath = generateGlobalIndex(summary, generatedStyles);
+  const globalIndexPath = generateGlobalIndex(summary, generatedStyles)
 
   // ==========================================================
   // FINAL SUMMARY
@@ -2727,19 +2725,19 @@ function main() {
 
   const totals = summary.reduce(
     (acc, entry) => {
-      acc.modified += entry.modified;
-      acc.added += entry.added;
-      acc.missing += entry.missing;
-      acc.identical += entry.identical;
-      acc.changed += entry.changed;
+      acc.modified += entry.modified
+      acc.added += entry.added
+      acc.missing += entry.missing
+      acc.identical += entry.identical
+      acc.changed += entry.changed
 
-      acc.changeGroups += entry.extractedChangeGroups;
-      acc.highlightedChangeGroups += entry.highlightedChangeGroups;
+      acc.changeGroups += entry.extractedChangeGroups
+      acc.highlightedChangeGroups += entry.highlightedChangeGroups
 
-      acc.addedTokens += entry.addedTokens;
-      acc.removedTokens += entry.removedTokens;
+      acc.addedTokens += entry.addedTokens
+      acc.removedTokens += entry.removedTokens
 
-      return acc;
+      return acc
     },
     {
       modified: 0,
@@ -2754,50 +2752,50 @@ function main() {
       addedTokens: 0,
       removedTokens: 0,
     }
-  );
+  )
 
-  console.log("");
+  console.log("")
 
   console.log(
     color.bold("============================================================")
-  );
+  )
 
-  console.log(color.bold("FINAL SUMMARY"));
-  console.log("");
+  console.log(color.bold("FINAL SUMMARY"))
+  console.log("")
 
-  console.log(`Styles compared:           ${color.cyan(styles.length)}`);
-  console.log(`Styles ignored:            ${color.gray(ignoredStyles.length)}`);
-  console.log(`Modified files:            ${color.yellow(totals.modified)}`);
-  console.log(`Added files:               ${color.green(totals.added)}`);
-  console.log(`Missing files:             ${color.red(totals.missing)}`);
-  console.log(`Identical files:           ${color.gray(totals.identical)}`);
-  console.log(`Total changed files:       ${color.bold(totals.changed)}`);
-  console.log(`Change groups:             ${color.cyan(totals.changeGroups)}`);
+  console.log(`Styles compared:           ${color.cyan(styles.length)}`)
+  console.log(`Styles ignored:            ${color.gray(ignoredStyles.length)}`)
+  console.log(`Modified files:            ${color.yellow(totals.modified)}`)
+  console.log(`Added files:               ${color.green(totals.added)}`)
+  console.log(`Missing files:             ${color.red(totals.missing)}`)
+  console.log(`Identical files:           ${color.gray(totals.identical)}`)
+  console.log(`Total changed files:       ${color.bold(totals.changed)}`)
+  console.log(`Change groups:             ${color.cyan(totals.changeGroups)}`)
 
   console.log(
     `Highlighted change groups: ${color.cyan(totals.highlightedChangeGroups)}`
-  );
+  )
 
-  console.log(`Added tokens:              ${color.green(totals.addedTokens)}`);
-  console.log(`Removed tokens:            ${color.red(totals.removedTokens)}`);
+  console.log(`Added tokens:              ${color.green(totals.addedTokens)}`)
+  console.log(`Removed tokens:            ${color.red(totals.removedTokens)}`)
 
-  console.log("");
+  console.log("")
 
-  console.log(`${color.green("Reports directory:")} ${REPORT_DIR}`);
-  console.log(`${color.green("Global HTML index:")} ${globalIndexPath}`);
-  console.log(`${color.green("Summary:")} ${summaryPath}`);
+  console.log(`${color.green("Reports directory:")} ${REPORT_DIR}`)
+  console.log(`${color.green("Global HTML index:")} ${globalIndexPath}`)
+  console.log(`${color.green("Summary:")} ${summaryPath}`)
 
   console.log(
     `${color.green("All extracted changes:")} ${aggregateChangesPath}`
-  );
+  )
 
-  console.log("");
+  console.log("")
 
   console.log(
     color.bold("============================================================")
-  );
+  )
 
-  console.log("");
+  console.log("")
 }
 
 // ============================================================
@@ -2805,9 +2803,9 @@ function main() {
 // ============================================================
 
 try {
-  main();
+  main()
 } catch (error) {
-  console.error(color.error(`Error: ${error.stack || error.message}`));
+  console.error(color.error(`Error: ${error.stack || error.message}`))
 
-  process.exitCode = 1;
+  process.exitCode = 1
 }

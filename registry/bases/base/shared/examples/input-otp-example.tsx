@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
-import * as React from "react";
+import * as React from "react"
+import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function InputOTPExample() {
   return (
@@ -23,7 +23,7 @@ export default function InputOTPExample() {
       <InputOTPFourDigits />
       <InputOTPInvalid />
     </ExampleWrapper>
-  );
+  )
 }
 
 function InputOTPSimple() {
@@ -34,7 +34,7 @@ function InputOTPSimple() {
     InputOTPGroup,
     InputOTPSeparator,
     InputOTPSlot,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Simple">
@@ -55,12 +55,12 @@ function InputOTPSimple() {
         </InputOTP>
       </Field>
     </Example>
-  );
+  )
 }
 
 function InputOTPPattern() {
   const { Field, FieldLabel, InputOTP, InputOTPGroup, InputOTPSlot } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Digits Only">
@@ -78,11 +78,11 @@ function InputOTPPattern() {
         </InputOTP>
       </Field>
     </Example>
-  );
+  )
 }
 
 function InputOTPWithSeparator() {
-  const [value, setValue] = React.useState("123456");
+  const [value, setValue] = React.useState("123456")
 
   const {
     Field,
@@ -91,7 +91,7 @@ function InputOTPWithSeparator() {
     InputOTPGroup,
     InputOTPSeparator,
     InputOTPSlot,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Separator">
@@ -120,7 +120,7 @@ function InputOTPWithSeparator() {
         </InputOTP>
       </Field>
     </Example>
-  );
+  )
 }
 
 function InputOTPAlphanumeric() {
@@ -132,7 +132,7 @@ function InputOTPAlphanumeric() {
     InputOTPGroup,
     InputOTPSeparator,
     InputOTPSlot,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Alphanumeric">
@@ -158,7 +158,7 @@ function InputOTPAlphanumeric() {
         </InputOTP>
       </Field>
     </Example>
-  );
+  )
 }
 
 function InputOTPDisabled() {
@@ -169,7 +169,7 @@ function InputOTPDisabled() {
     InputOTPGroup,
     InputOTPSeparator,
     InputOTPSlot,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Disabled">
@@ -190,7 +190,7 @@ function InputOTPDisabled() {
         </InputOTP>
       </Field>
     </Example>
-  );
+  )
 }
 
 function InputOTPFourDigits() {
@@ -201,7 +201,7 @@ function InputOTPFourDigits() {
     InputOTP,
     InputOTPGroup,
     InputOTPSlot,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="4 Digits">
@@ -218,11 +218,11 @@ function InputOTPFourDigits() {
         </InputOTP>
       </Field>
     </Example>
-  );
+  )
 }
 
 function InputOTPInvalid() {
-  const [value, setValue] = React.useState("000000");
+  const [value, setValue] = React.useState("000000")
 
   const {
     Field,
@@ -233,7 +233,7 @@ function InputOTPInvalid() {
     InputOTPGroup,
     InputOTPSeparator,
     InputOTPSlot,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Invalid State">
@@ -261,7 +261,7 @@ function InputOTPInvalid() {
         <FieldError errors={[{ message: "Invalid code. Please try again." }]} />
       </Field>
     </Example>
-  );
+  )
 }
 
 function InputOTPForm() {
@@ -280,7 +280,7 @@ function InputOTPForm() {
     InputOTPGroup,
     InputOTPSeparator,
     InputOTPSlot,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Form">
@@ -334,11 +334,11 @@ function InputOTPForm() {
           <Button type="submit" className="w-full">
             Verify
           </Button>
-          <div className="text-muted-foreground text-sm">
+          <div className="text-sm text-muted-foreground">
             Having trouble signing in?{" "}
             <a
               href="#"
-              className="hover:text-primary underline underline-offset-4 transition-colors"
+              className="underline underline-offset-4 transition-colors hover:text-primary"
             >
               Contact support
             </a>
@@ -346,5 +346,5 @@ function InputOTPForm() {
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }

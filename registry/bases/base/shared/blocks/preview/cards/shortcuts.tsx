@@ -1,6 +1,6 @@
-import * as React from "react";
+import * as React from "react"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const shortcuts = [
   { label: "Search", keys: ["⌘", "K"] },
@@ -8,7 +8,7 @@ const shortcuts = [
   { label: "New File", keys: ["⌘", "N"] },
   { label: "Save", keys: ["⌘", "S"] },
   { label: "Toggle Sidebar", keys: ["⌘", "B"] },
-] as const;
+] as const
 
 export function Shortcuts() {
   const {
@@ -21,14 +21,14 @@ export function Shortcuts() {
     ItemSeparator,
     ItemTitle,
     Kbd,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
       <CardContent>
         <div className="flex flex-col gap-3">
           <div className="text-sm font-medium">Shortcuts</div>
-          <ItemGroup className="text-muted-foreground gap-2" data-size="xs">
+          <ItemGroup className="gap-2 text-muted-foreground" data-size="xs">
             {shortcuts.map(({ label, keys }, i) => (
               <React.Fragment key={label}>
                 {i > 0 && <ItemSeparator />}
@@ -54,5 +54,5 @@ export function Shortcuts() {
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }

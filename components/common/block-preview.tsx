@@ -1,17 +1,17 @@
-"use client";
+"use client"
 
-import { Cuboid } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import React from "react";
+import React from "react"
+import Image from "next/image"
+import Link from "next/link"
+import { Cuboid } from "lucide-react"
 
-import { StyleSelect } from "@/components/common/style-select";
-import { Button } from "@/components/ui/button";
-import { RichBadge } from "@/components/ui/rich-badge";
-import { Typography } from "@/components/ui/typography";
-import { BlockPlan } from "@/config/types";
-import { RegistryItemPlan } from "@/registry/registry-blocks";
-import { cn } from "@/lib/utils";
+import { BlockPlan } from "@/config/types"
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { RichBadge } from "@/components/ui/rich-badge"
+import { Typography } from "@/components/ui/typography"
+import { StyleSelect } from "@/components/common/style-select"
+import { RegistryItemPlan } from "@/registry/registry-blocks"
 
 export function BlockPreview({
   id,
@@ -23,17 +23,17 @@ export function BlockPreview({
   fileName,
   children,
 }: {
-  id: string;
-  title: string;
-  description?: string;
-  plan?: RegistryItemPlan;
-  category: string;
-  component: string;
-  fileName: string;
-  children?: React.ReactNode;
+  id: string
+  title: string
+  description?: string
+  plan?: RegistryItemPlan
+  category: string
+  component: string
+  fileName: string
+  children?: React.ReactNode
 }) {
-  const [preview, setPreview] = React.useState(true);
-  const [breakpoint, setBreakpoint] = React.useState("lg");
+  const [preview, setPreview] = React.useState(true)
+  const [breakpoint, setBreakpoint] = React.useState("lg")
 
   const breakpoints = [
     {
@@ -98,31 +98,31 @@ export function BlockPreview({
       ),
       onClick: (b: string) => setBreakpoint(b),
     },
-  ];
+  ]
 
   function getPlanBadge() {
     switch (plan) {
       case BlockPlan.Free:
-        return "green";
+        return "green"
       case BlockPlan.Basic:
-        return "default";
+        return "default"
       case BlockPlan.Pro:
-        return "blue";
+        return "blue"
       default:
-        return "neutral";
+        return "neutral"
     }
   }
 
-  const [isFullScreen, setIsFullScreen] = React.useState(false);
+  const [isFullScreen, setIsFullScreen] = React.useState(false)
 
   function onFullScreen() {
-    setIsFullScreen((current) => !current);
+    setIsFullScreen((current) => !current)
   }
 
   function formatString(input: string) {
     // Use a regular expression to find numbers and prepend '#' to them
     // instead make numbers as 01, 02, 03, ..., 11, 12, 13, ...
-    return input.replace(/\b(\d)\b/g, "0$1");
+    return input.replace(/\b(\d)\b/g, "0$1")
     // return input.replace(/\d+/g, "#$&");
   }
 
@@ -145,7 +145,7 @@ export function BlockPreview({
       </div>
       <div
         className={cn("relative mb-6", "overflow-hidden", {
-          "bg-background fixed inset-0 z-50 h-screen w-screen": isFullScreen,
+          "fixed inset-0 z-50 h-screen w-screen bg-background": isFullScreen,
         })}
       >
         <div className="relative z-10 flex max-w-full flex-col justify-between gap-1 overflow-hidden">
@@ -154,7 +154,7 @@ export function BlockPreview({
               <div className="flex gap-0.5 outline-none">
                 <Button
                   className={cn("rounded-lg bg-transparent", {
-                    "text-muted-foreground border-transparent": !preview,
+                    "border-transparent text-muted-foreground": !preview,
                   })}
                   variant={preview ? "outline" : "ghost"}
                   onClick={() => setPreview(true)}
@@ -165,7 +165,7 @@ export function BlockPreview({
                 </Button>
                 <Button
                   className={cn("rounded-lg bg-transparent", {
-                    "text-muted-foreground border-transparent": preview,
+                    "border-transparent text-muted-foreground": preview,
                   })}
                   variant={!preview ? "outline" : "ghost"}
                   onClick={() => setPreview(false)}
@@ -190,7 +190,7 @@ export function BlockPreview({
                 </Button>
               </div>
               <div className="flex items-center gap-2">
-                <div className="border-input hidden gap-0.5 md:flex md:items-center">
+                <div className="hidden gap-0.5 border-input md:flex md:items-center">
                   {breakpoints.map((bp) => (
                     <Button
                       key={bp.label}
@@ -265,5 +265,5 @@ export function BlockPreview({
         </div>
       </div>
     </div>
-  );
+  )
 }

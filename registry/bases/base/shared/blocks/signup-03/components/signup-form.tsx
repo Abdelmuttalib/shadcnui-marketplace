@@ -1,6 +1,6 @@
-import { cn } from "cn";
+import { cn } from "cn"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function SignupForm({
   className,
@@ -18,7 +18,7 @@ export function SignupForm({
     FieldGroup,
     FieldLabel,
     Input,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
@@ -77,5 +77,5 @@ export function SignupForm({
         and <a href="#">Privacy Policy</a>.
       </FieldDescription>
     </div>
-  );
+  )
 }

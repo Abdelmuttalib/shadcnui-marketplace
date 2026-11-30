@@ -1,15 +1,15 @@
-import { SearchIcon } from "lucide-react";
+import { SearchIcon } from "lucide-react"
 
 import {
   Field,
   FieldDescription,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/registry/bases/base/styles/default/ui/input-group";
+} from "@/registry/bases/base/styles/default/ui/input-group"
 
 export function InputGroupInlineStart() {
   return (
@@ -23,5 +23,5 @@ export function InputGroupInlineStart() {
       </InputGroup>
       <FieldDescription>Icon positioned at the start.</FieldDescription>
     </Field>
-  );
+  )
 }

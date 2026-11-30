@@ -1,25 +1,24 @@
-"use client";
+"use client"
 
-import { type ReactTable, type RowData } from "@tanstack/react-table";
-import { X } from "lucide-react";
+import { type ReactTable, type RowData } from "@tanstack/react-table"
+import { X } from "lucide-react"
 
-import { DataTableViewOptions } from "./data-table-view-options";
-
-import { priorities, statuses } from "../data/data";
-import { DataTableFacetedFilter } from "./data-table-faceted-filter";
-import { type TasksTableFeatures } from "./data-table-features";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
+import { priorities, statuses } from "../data/data"
+import { DataTableFacetedFilter } from "./data-table-faceted-filter"
+import { type TasksTableFeatures } from "./data-table-features"
+import { DataTableViewOptions } from "./data-table-view-options"
 
 interface DataTableToolbarProps<TData extends RowData> {
-  table: ReactTable<TasksTableFeatures, TData>;
+  table: ReactTable<TasksTableFeatures, TData>
 }
 
 export function DataTableToolbar<TData extends RowData>({
   table,
 }: DataTableToolbarProps<TData>) {
-  const isFiltered = table.state.columnFilters.length > 0;
+  const isFiltered = table.state.columnFilters.length > 0
 
-  const { Button, Input } = useDesignSystem();
+  const { Button, Input } = useDesignSystem()
 
   return (
     <div className="flex items-center justify-between">
@@ -62,5 +61,5 @@ export function DataTableToolbar<TData extends RowData>({
         <Button size="sm">Add Task</Button>
       </div>
     </div>
-  );
+  )
 }

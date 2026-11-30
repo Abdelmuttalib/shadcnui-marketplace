@@ -1,4 +1,4 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Dialog,
   DialogClose,
@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/registry/bases/base/styles/default/ui/dialog";
+} from "@/registry/bases/base/styles/default/ui/dialog"
 
 export function DialogNoCloseButton() {
   return (
@@ -26,5 +26,5 @@ export function DialogNoCloseButton() {
         </DialogHeader>
       </DialogContent>
     </Dialog>
-  );
+  )
 }

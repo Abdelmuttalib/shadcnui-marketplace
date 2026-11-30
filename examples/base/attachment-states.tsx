@@ -5,7 +5,7 @@ import {
   FileWarningIcon,
   RefreshCwIcon,
   XIcon,
-} from "lucide-react";
+} from "lucide-react"
 
 import {
   Attachment,
@@ -15,8 +15,8 @@ import {
   AttachmentDescription,
   AttachmentMedia,
   AttachmentTitle,
-} from "@/registry/bases/base/styles/default/ui/attachment";
-import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner";
+} from "@/registry/bases/base/styles/default/ui/attachment"
+import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner"
 
 export function AttachmentStates() {
   return (
@@ -97,5 +97,5 @@ export function AttachmentStates() {
         </AttachmentActions>
       </Attachment>
     </div>
-  );
+  )
 }

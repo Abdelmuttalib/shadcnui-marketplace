@@ -1,51 +1,53 @@
-"use client";
+"use client"
 
-import { AnimatePresence, motion } from "framer-motion";
-import { Search } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect } from "react";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { useEffect } from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { Menu02Icon, Moon02Icon, Sun03Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { AnimatePresence, motion } from "framer-motion"
+import { Search } from "lucide-react"
+import { useTheme } from "next-themes"
+
+import { siteConfig } from "@/config/site-config"
 import {
   setMobileNavigationView,
   useMobileNavigationView,
-} from "@/lib/mobile-navigation";
-import { cn } from "@/lib/utils";
-import { Icons } from "../icons";
+} from "@/lib/mobile-navigation"
+import { cn } from "@/lib/utils"
+import { ThemeToggle } from "@/components/theme-toggle"
+
+import { Icons } from "../icons"
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "../ui/accordion";
-import LogoContextMenu from "./logo-context-menu";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { Menu02Icon, Moon02Icon, Sun03Icon } from "@hugeicons/core-free-icons";
-import { useTheme } from "next-themes";
-import { siteConfig } from "@/config/site-config";
+} from "../ui/accordion"
+import LogoContextMenu from "./logo-context-menu"
 
 interface NavFileItem {
-  name: string;
-  href: string;
-  path?: string;
-  external?: boolean;
+  name: string
+  href: string
+  path?: string
+  external?: boolean
 }
 
 const navFiles: NavFileItem[] = [
   { name: "home", href: "/" },
   { name: "styles", href: "/styles" },
   { name: "colors", href: "/colors" },
-];
+]
 
 interface MobileMenuSection {
-  name: string;
-  href?: string;
-  children?: NavFileItem[];
+  name: string
+  href?: string
+  children?: NavFileItem[]
 }
 
 const mobileMenuSections: MobileMenuSection[] = [
   { name: "blocks", href: "/blocks" },
-];
+]
 
 /* -------------------------------------------------------------------------- */
 /*                                Glass styles                               */
@@ -80,8 +82,8 @@ const glassIsland = cn(
   "dark:border-white/10 dark:bg-black/35",
 
   "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px",
-  "before:via-foreground/15 before:bg-linear-to-r before:from-transparent before:to-transparent"
-);
+  "before:bg-linear-to-r before:from-transparent before:via-foreground/15 before:to-transparent"
+)
 
 const glassButton = cn(
   "group relative flex items-center justify-center",
@@ -91,12 +93,12 @@ const glassButton = cn(
   "text-muted-foreground",
   "transition-all duration-200",
   "hover:bg-accent/40 hover:text-accent-foreground",
-  "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
+  "focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none",
   "active:bg-accent/80"
-);
+)
 
 const activeGlassButton = cn(
-  "text-foreground font-medium",
+  "font-medium text-foreground",
 
   "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-1",
   "before:bg-gradient-to-r before:from-transparent before:via-foreground/15 before:to-transparent"
@@ -105,7 +107,7 @@ const activeGlassButton = cn(
   // "dark:border-foreground/25"
 
   // "border-primary/20 bg-primary/[0.08] text-foreground dark:border-primary/25"
-);
+)
 
 // const glassIsland = cn(
 //   "relative isolate",
@@ -135,56 +137,56 @@ const activeGlassButton = cn(
 /* -------------------------------------------------------------------------- */
 
 export function StaggeredNavFiles() {
-  const pathname = usePathname() || "/";
-  const mobileNavigationView = useMobileNavigationView();
+  const pathname = usePathname() || "/"
+  const mobileNavigationView = useMobileNavigationView()
 
-  const { resolvedTheme, setTheme } = useTheme();
-  const isDark = resolvedTheme === "dark";
+  const { resolvedTheme, setTheme } = useTheme()
+  const isDark = resolvedTheme === "dark"
 
-  const isActive = (href: string) => pathname === href;
+  const isActive = (href: string) => pathname === href
 
   const isActivePrefix = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`);
+    pathname === href || pathname.startsWith(`${href}/`)
 
   /* ------------------------------------------------------------------------ */
   /*                              Mobile behavior                             */
   /* ------------------------------------------------------------------------ */
 
   useEffect(() => {
-    setMobileNavigationView("closed");
-  }, [pathname]);
+    setMobileNavigationView("closed")
+  }, [pathname])
 
   useEffect(() => {
     document.body.style.overflow =
-      mobileNavigationView === "closed" ? "" : "hidden";
+      mobileNavigationView === "closed" ? "" : "hidden"
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setMobileNavigationView("closed");
+        setMobileNavigationView("closed")
       }
     }
 
-    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("keydown", onKeyDown)
 
     return () => {
-      document.body.style.overflow = "";
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [mobileNavigationView]);
+      document.body.style.overflow = ""
+      document.removeEventListener("keydown", onKeyDown)
+    }
+  }, [mobileNavigationView])
 
   useEffect(() => {
-    const mql = window.matchMedia("(min-width: 1024px)");
+    const mql = window.matchMedia("(min-width: 1024px)")
 
     const handler = () => {
       if (mql.matches) {
-        setMobileNavigationView("closed");
+        setMobileNavigationView("closed")
       }
-    };
+    }
 
-    mql.addEventListener("change", handler);
+    mql.addEventListener("change", handler)
 
-    return () => mql.removeEventListener("change", handler);
-  }, []);
+    return () => mql.removeEventListener("change", handler)
+  }, [])
 
   return (
     <>
@@ -242,7 +244,7 @@ export function StaggeredNavFiles() {
             {/* README and STYLES */}
 
             {navFiles.map((item, index) => {
-              const active = isActive(item.path || item.href);
+              const active = isActive(item.path || item.href)
 
               return (
                 <motion.div
@@ -269,7 +271,7 @@ export function StaggeredNavFiles() {
                     {item.name}
                   </Link>
                 </motion.div>
-              );
+              )
             })}
 
             {/* Blocks */}
@@ -288,7 +290,7 @@ export function StaggeredNavFiles() {
 
             {/* Divider */}
 
-            <div className="bg-border mx-1 h-5 w-px" />
+            <div className="mx-1 h-5 w-px bg-border" />
 
             {/* Theme toggle */}
 
@@ -301,7 +303,7 @@ export function StaggeredNavFiles() {
                 "text-muted-foreground",
                 "transition-all duration-200",
                 "hover:bg-accent hover:text-accent-foreground",
-                "focus-visible:ring-ring focus-visible:ring-1 focus-visible:outline-none"
+                "focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
               )}
             >
               <HugeiconsIcon
@@ -322,7 +324,7 @@ export function StaggeredNavFiles() {
                 "text-muted-foreground",
                 "transition-all duration-200",
                 "hover:bg-accent hover:text-accent-foreground",
-                "focus-visible:ring-ring focus-visible:ring-1 focus-visible:outline-none"
+                "focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
               )}
             >
               <Icons.gitHub className="size-4" />
@@ -339,7 +341,7 @@ export function StaggeredNavFiles() {
                 "text-muted-foreground",
                 "transition-all duration-200",
                 "hover:bg-accent hover:text-accent-foreground",
-                "focus-visible:ring-ring focus-visible:ring-1 focus-visible:outline-none"
+                "focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
               )}
             >
               <Icons.xtwitter className="size-3.5" />
@@ -351,10 +353,10 @@ export function StaggeredNavFiles() {
             href="/customize"
             className={cn(
               "group flex h-10 items-center gap-2 px-4",
-              "text-foreground text-[12px] font-medium",
+              "text-[12px] font-medium text-foreground",
               "transition-all duration-200",
               "hover:border-primary/30 hover:bg-accent",
-              "focus-visible:ring-ring focus-visible:ring-1 focus-visible:outline-none",
+              "focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none",
               isActivePrefix("/customize") && activeGlassButton
             )}
           >
@@ -363,7 +365,7 @@ export function StaggeredNavFiles() {
             </span>
 
             <svg
-              className="text-muted-foreground group-hover:text-foreground size-2.5 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              className="size-2.5 text-muted-foreground transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
               viewBox="0 0 10 10"
               fill="none"
               aria-hidden="true"
@@ -395,9 +397,9 @@ export function StaggeredNavFiles() {
         className={cn(
           "fixed top-0 right-0 left-0 z-101",
           "flex h-(--landing-topbar-height) items-center justify-between",
-          "border-border border-b",
+          "border-b border-border",
           "bg-background/95 backdrop-blur-xl",
-          "shadow-foreground/3 shadow-sm",
+          "shadow-sm shadow-foreground/3",
           "lg:hidden"
         )}
       >
@@ -437,14 +439,14 @@ export function StaggeredNavFiles() {
             onClick={() => {
               setMobileNavigationView(
                 mobileNavigationView === "closed" ? "site" : "closed"
-              );
+              )
             }}
             className={cn(
               "flex size-9 items-center justify-center",
               "rounded-md",
               "text-foreground",
               "hover:bg-accent hover:text-accent-foreground",
-              "focus-visible:ring-ring focus-visible:ring-1 focus-visible:outline-none"
+              "focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
             )}
           >
             {mobileNavigationView !== "closed" ? (
@@ -500,7 +502,7 @@ export function StaggeredNavFiles() {
                 {/* Main navigation links */}
 
                 {navFiles.map((item) => {
-                  const active = isActive(item.path || item.href);
+                  const active = isActive(item.path || item.href)
 
                   return (
                     <Link
@@ -509,7 +511,7 @@ export function StaggeredNavFiles() {
                       onClick={() => setMobileNavigationView("closed")}
                       className={cn(
                         "flex items-center gap-2.5",
-                        "border-border border-b",
+                        "border-b border-border",
                         "px-5 py-4",
                         "font-mono text-sm tracking-wider uppercase",
                         "transition-colors duration-200",
@@ -520,7 +522,7 @@ export function StaggeredNavFiles() {
                     >
                       {item.name}
                     </Link>
-                  );
+                  )
                 })}
 
                 {/* Blocks */}
@@ -530,7 +532,7 @@ export function StaggeredNavFiles() {
                   onClick={() => setMobileNavigationView("closed")}
                   className={cn(
                     "flex items-center gap-2.5",
-                    "border-border border-b",
+                    "border-b border-border",
                     "px-5 py-4",
                     "font-mono text-sm tracking-wider uppercase",
                     "transition-colors duration-200",
@@ -630,7 +632,7 @@ export function StaggeredNavFiles() {
 
               <div
                 className={cn(
-                  "border-border shrink-0 border-t",
+                  "shrink-0 border-t border-border",
                   "bg-card/90 px-5 py-4",
                   "backdrop-blur-xl"
                 )}
@@ -640,7 +642,7 @@ export function StaggeredNavFiles() {
                   onClick={() => setMobileNavigationView("closed")}
                   className={cn(
                     "flex w-full items-center justify-center gap-2",
-                    "border-primary border",
+                    "border border-primary",
                     "bg-primary text-primary-foreground",
                     "py-3.5",
                     "font-mono text-xs tracking-wider uppercase",
@@ -668,7 +670,7 @@ export function StaggeredNavFiles() {
         )}
       </AnimatePresence>
     </>
-  );
+  )
 }
 
 // "use client";

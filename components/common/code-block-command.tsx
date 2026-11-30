@@ -1,50 +1,50 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { Terminal } from "lucide-react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Check, Copy } from "lucide-react";
+import * as React from "react"
+import { Check, Copy, Terminal } from "lucide-react"
 
-import { Button } from "@/components/ui/button";
-import { copyToClipboardWithMeta } from "@/components/copy-button";
+import { usePackageManagerConfig } from "@/lib/config/package-manager-config"
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { copyToClipboardWithMeta } from "@/components/copy-button"
 import {
   PACKAGE_MANAGERS,
   type PackageManager,
-} from "@/registry/package-managers";
-import { usePackageManagerConfig } from "@/lib/config/package-manager-config";
-import { CodeBlock } from "./code-block";
-import { cn } from "@/lib/utils";
+} from "@/registry/package-managers"
+
+import { CodeBlock } from "./code-block"
 
 type CodeBlockCommandProps = {
-  commands: Partial<Record<PackageManager, string>>;
-  className?: string;
-};
+  commands: Partial<Record<PackageManager, string>>
+  className?: string
+}
 
 export function CodeBlockCommand({
   commands,
   className,
 }: CodeBlockCommandProps) {
-  const [config, setConfig] = usePackageManagerConfig();
+  const [config, setConfig] = usePackageManagerConfig()
 
   const availableManagers = React.useMemo(
     () => PACKAGE_MANAGERS.filter((manager) => Boolean(commands[manager])),
     [commands]
-  );
+  )
 
   const activeManager = availableManagers.includes(config.packageManager)
     ? config.packageManager
-    : availableManagers[0];
+    : availableManagers[0]
 
   React.useEffect(() => {
     if (activeManager && activeManager !== config.packageManager) {
       setConfig({
         packageManager: activeManager,
-      });
+      })
     }
-  }, [activeManager, config.packageManager, setConfig]);
+  }, [activeManager, config.packageManager, setConfig])
 
   if (!activeManager) {
-    return null;
+    return null
   }
 
   return (
@@ -55,14 +55,14 @@ export function CodeBlockCommand({
           setConfig((prev) => ({
             ...prev,
             packageManager: value as PackageManager,
-          }));
+          }))
         }
       }}
-      className={cn("bg-card gap-0", className)}
+      className={cn("gap-0 bg-card", className)}
     >
-      <div className="bg-card flex items-center gap-2 px-3 py-1">
-        <div className="bg-foreground/80 flex size-4 shrink-0 items-center justify-center">
-          <Terminal className="text-background size-3" />
+      <div className="flex items-center gap-2 bg-card px-3 py-1">
+        <div className="flex size-4 shrink-0 items-center justify-center bg-foreground/80">
+          <Terminal className="size-3 text-background" />
         </div>
 
         <TabsList className="h-auto bg-transparent p-0">
@@ -70,7 +70,7 @@ export function CodeBlockCommand({
             <TabsTrigger
               key={manager}
               value={manager}
-              className="data-[state=active]:border-input data-[state=active]:bg-background! h-7 border border-transparent px-2 pt-0.5 font-mono text-xs shadow-none!"
+              className="h-7 border border-transparent px-2 pt-0.5 font-mono text-xs shadow-none! data-[state=active]:border-input data-[state=active]:bg-background!"
             >
               {manager}
             </TabsTrigger>
@@ -84,5 +84,5 @@ export function CodeBlockCommand({
         </TabsContent>
       ))}
     </Tabs>
-  );
+  )
 }

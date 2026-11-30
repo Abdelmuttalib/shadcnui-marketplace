@@ -1,4 +1,4 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Sheet,
   SheetContent,
@@ -6,7 +6,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/registry/bases/base/styles/default/ui/sheet";
+} from "@/registry/bases/base/styles/default/ui/sheet"
 
 export default function SheetNoCloseButton() {
   return (
@@ -24,5 +24,5 @@ export default function SheetNoCloseButton() {
         </SheetHeader>
       </SheetContent>
     </Sheet>
-  );
+  )
 }

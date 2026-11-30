@@ -1,51 +1,51 @@
-import "server-only";
+import "server-only"
 
-import { registryItemSchema } from "shadcn/schema";
+import { registryItemSchema } from "shadcn/schema"
 
+import { BASES, getThemesForBaseColor, type BaseName } from "@/registry/config"
+import { DEFAULT_STYLE, Style } from "@/registry/styles"
 import {
   ALLOWED_ITEM_TYPES,
   EXCLUDED_ITEMS,
-} from "@/app/(www)/customize/lib/constants";
-import { type BaseName, BASES, getThemesForBaseColor } from "@/registry/config";
-import { DEFAULT_STYLE, Style } from "@/registry/styles";
+} from "@/app/(www)/customize/lib/constants"
 
-const defaultStyle = DEFAULT_STYLE;
+const defaultStyle = DEFAULT_STYLE
 
 export async function getItemsForBase(
   base: BaseName,
   styleName: Style["name"] = defaultStyle.name
 ) {
-  const style = defaultStyle;
-  const { Index } = await import(`@/registry/bases/__index__`);
-  const index = Index[base][styleName];
+  const style = defaultStyle
+  const { Index } = await import(`@/registry/bases/__index__`)
+  const index = Index[base][styleName]
 
   if (!index) {
-    return [];
+    return []
   }
 
   return Object.values(index).filter(
     (item) =>
       ALLOWED_ITEM_TYPES.includes(item.type) &&
       !EXCLUDED_ITEMS.includes(item.name)
-  );
+  )
 }
 
 export async function getStyleItemsForBase(
   base: BaseName,
   styleName: Style["name"]
 ) {
-  const { Index } = await import(`@/registry/bases/__index__`);
-  const index = Index[base][styleName];
+  const { Index } = await import(`@/registry/bases/__index__`)
+  const index = Index[base][styleName]
 
   if (!index) {
-    return [];
+    return []
   }
 
   return Object.values(index).filter(
     (item) =>
       ALLOWED_ITEM_TYPES.includes(item.type) &&
       !EXCLUDED_ITEMS.includes(item.name)
-  );
+  )
 }
 
 export async function getBaseItem(
@@ -53,14 +53,14 @@ export async function getBaseItem(
   base: BaseName,
   styleName: Style["name"] = defaultStyle.name
 ) {
-  const { Index } = await import("@/registry/bases/__index__");
-  const index = Index[base][styleName];
+  const { Index } = await import("@/registry/bases/__index__")
+  const index = Index[base][styleName]
 
   if (!index?.[name] || EXCLUDED_ITEMS.includes(name)) {
-    return null;
+    return null
   }
 
-  return registryItemSchema.parse(index[name]);
+  return registryItemSchema.parse(index[name])
 }
 
 // export async function getBaseComponent(
@@ -85,13 +85,13 @@ export async function getBaseStyleSinkPage(
 ) {
   const { Index } = await import(
     `@/registry/bases/${base}/styles/${styleName}/internal/sink`
-  );
-  const SinkPage = Index.default;
+  )
+  const SinkPage = Index.default
 
   if (!SinkPage) {
-    return null;
+    return null
   }
-  return SinkPage;
+  return SinkPage
 }
 
 export async function getBaseComponent(
@@ -99,41 +99,41 @@ export async function getBaseComponent(
   base: BaseName,
   styleName: Style["name"] = defaultStyle.name
 ) {
-  const { Index } = await import("@/registry/bases/__index__");
+  const { Index } = await import("@/registry/bases/__index__")
 
-  const index = Index[base]?.[styleName];
+  const index = Index[base]?.[styleName]
 
   if (!index?.[name] || EXCLUDED_ITEMS.includes(name)) {
-    return null;
+    return null
   }
 
-  const { getComponent } = await import("@/registry/bases/__components__");
+  const { getComponent } = await import("@/registry/bases/__components__")
 
-  return getComponent(`${base}/${styleName}`, name) ?? null;
+  return getComponent(`${base}/${styleName}`, name) ?? null
 }
 
 export async function getAllItems() {
   const entries = await Promise.all(
     BASES.map(async (base) => {
-      const items = await getItemsForBase(base.name as BaseName);
+      const items = await getItemsForBase(base.name as BaseName)
       const filtered: Pick<
         NonNullable<(typeof items)[number]>,
         "name" | "title" | "type"
-      >[] = [];
+      >[] = []
       for (const item of items) {
         if (item !== null && !/\d+$/.test(item.name)) {
           filtered.push({
             name: item.name,
             title: item.title,
             type: item.type,
-          });
+          })
         }
       }
-      return [base.name, filtered] as const;
+      return [base.name, filtered] as const
     })
-  );
-  return Object.fromEntries(entries);
+  )
+  return Object.fromEntries(entries)
 }
 
 // Re-export for server-side use.
-export { getThemesForBaseColor };
+export { getThemesForBaseColor }

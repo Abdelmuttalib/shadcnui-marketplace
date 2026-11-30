@@ -2,7 +2,7 @@ import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from "@/registry/bases/base/styles/default/ui/resizable";
+} from "@/registry/bases/base/styles/default/ui/resizable"
 
 export default function ResizableHandleDemo() {
   return (
@@ -22,5 +22,5 @@ export default function ResizableHandleDemo() {
         </div>
       </ResizablePanel>
     </ResizablePanelGroup>
-  );
+  )
 }

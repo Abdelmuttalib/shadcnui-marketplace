@@ -1,21 +1,21 @@
-import { ArrowRight, CheckCircle } from "lucide-react";
-import type React from "react";
+import type React from "react"
+import { ArrowRight, CheckCircle } from "lucide-react"
 
-import { Button } from "@/components/ui/button";
-import { Typography } from "@/components/ui/typography";
+import { Button } from "@/components/ui/button"
+import { Typography } from "@/components/ui/typography"
 
 export default function HeroSection() {
   return (
     <main>
-      <div className="bg-linear-to-br from-background to-accent/60 relative min-h-screen overflow-hidden">
-        <div className="container relative mx-auto px-4 py-20 sm:px-6 lg:px-8 lg:py-32">
+      <div className="relative min-h-screen overflow-hidden bg-linear-to-br from-background to-accent/60">
+        <div className="relative container mx-auto px-4 py-20 sm:px-6 lg:px-8 lg:py-32">
           <div className="lg:grid lg:gap-x-16 xl:gap-x-24">
             {/* Text Content */}
             <div className="mx-auto max-w-3xl text-center">
               <Typography as="h1" variant="7xl/bold" className="tracking-tight">
                 Revolutionize Your{" "}
                 <span className="relative whitespace-nowrap">
-                  <span className="bg-linear-to-r relative from-indigo-400 to-purple-400 bg-clip-text text-transparent">
+                  <span className="relative bg-linear-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
                     {" "}
                     Workflow
                   </span>
@@ -25,7 +25,7 @@ export default function HeroSection() {
               <Typography
                 as="p"
                 variant="xl/normal"
-                className="text-muted-foreground mt-6 leading-8"
+                className="mt-6 leading-8 text-muted-foreground"
               >
                 Empower your team with AI-driven insights and seamless
                 collaboration. Boost productivity and make data-driven decisions
@@ -57,9 +57,9 @@ export default function HeroSection() {
                 ].map((feature) => (
                   <li
                     key={feature}
-                    className="bg-card flex items-center rounded-md border p-2"
+                    className="flex items-center rounded-md border bg-card p-2"
                   >
-                    <CheckCircle className="text-primary mr-3 size-5" />
+                    <CheckCircle className="mr-3 size-5 text-primary" />
                     <Typography as="span" variant="md/normal">
                       {feature}
                     </Typography>
@@ -71,5 +71,5 @@ export default function HeroSection() {
         </div>
       </div>
     </main>
-  );
+  )
 }

@@ -1,10 +1,10 @@
-import { BellIcon, EyeNoneIcon, PersonIcon } from "@radix-ui/react-icons";
+import { BellIcon, EyeNoneIcon, PersonIcon } from "@radix-ui/react-icons"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function DemoNotifications() {
   const { Card, CardContent, CardDescription, CardHeader, CardTitle } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Card>
@@ -15,34 +15,34 @@ export function DemoNotifications() {
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-1">
-        <div className="hover:bg-accent hover:text-accent-foreground -mx-2 flex items-start space-x-4 rounded-md p-2 transition-all">
+        <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
           <BellIcon className="mt-px h-5 w-5" />
           <div className="space-y-1">
             <p className="text-sm leading-none font-medium">Everything</p>
-            <p className="text-muted-foreground text-sm">
+            <p className="text-sm text-muted-foreground">
               Email digest, mentions & all activity.
             </p>
           </div>
         </div>
-        <div className="bg-accent text-accent-foreground -mx-2 flex items-start space-x-4 rounded-md p-2 transition-all">
+        <div className="-mx-2 flex items-start space-x-4 rounded-md bg-accent p-2 text-accent-foreground transition-all">
           <PersonIcon className="mt-px h-5 w-5" />
           <div className="space-y-1">
             <p className="text-sm leading-none font-medium">Available</p>
-            <p className="text-muted-foreground text-sm">
+            <p className="text-sm text-muted-foreground">
               Only mentions and comments.
             </p>
           </div>
         </div>
-        <div className="hover:bg-accent hover:text-accent-foreground -mx-2 flex items-start space-x-4 rounded-md p-2 transition-all">
+        <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
           <EyeNoneIcon className="mt-px h-5 w-5" />
           <div className="space-y-1">
             <p className="text-sm leading-none font-medium">Ignoring</p>
-            <p className="text-muted-foreground text-sm">
+            <p className="text-sm text-muted-foreground">
               Turn off all notifications.
             </p>
           </div>
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }

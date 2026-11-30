@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function ReportBug() {
   const {
@@ -22,7 +22,7 @@ export function ReportBug() {
     SelectTrigger,
     SelectValue,
     Textarea,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -111,5 +111,5 @@ export function ReportBug() {
         </Field>
       </CardFooter>
     </Card>
-  );
+  )
 }

@@ -1,4 +1,4 @@
-"use client";
+"use client"
 
 import {
   CSSProperties,
@@ -8,37 +8,35 @@ import {
   useMemo,
   useRef,
   useState,
-} from "react";
-import { useTheme } from "next-themes";
+} from "react"
+import { cn } from "cn"
+import { useTheme } from "next-themes"
 
-import { getDesignSystemClasses } from "./design-system-utils";
+import { getResolvedTheme } from "@/lib/registry"
+import { getStyleThemeCss } from "@/lib/styles-palette"
+import { StyleName } from "@/registry/styles"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
-import { cn } from "cn";
-
+import { DesignSystemPortalContext } from "./design-system-context"
 import {
   DesignSystemTheme,
-  DesignSystemThemeMode as ThemeMode,
+  getDesignSystemClasses,
   getDesignSystemVariables,
-} from "./design-system-utils";
-
-import { DesignSystemPortalContext } from "./design-system-context";
-import { StyleName } from "@/registry/styles";
-import { getResolvedTheme } from "@/lib/registry";
-import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
-import { getStyleThemeCss } from "@/lib/styles-palette";
+  DesignSystemThemeMode as ThemeMode,
+} from "./design-system-utils"
 
 interface DesignSystemEnvironmentProps {
-  children: ReactNode;
+  children: ReactNode
 
-  style: StyleName;
+  style: StyleName
 
-  theme?: DesignSystemTheme;
+  theme?: DesignSystemTheme
 
-  radius?: string;
+  radius?: string
 
-  themeMode?: ThemeMode;
+  themeMode?: ThemeMode
 
-  className?: string;
+  className?: string
 }
 
 function applyEnvironmentAttributes(
@@ -47,26 +45,26 @@ function applyEnvironmentAttributes(
   themeMode: ThemeMode,
   variables: Record<string, string>
 ) {
-  element.dataset.designSystem = style;
-  element.dataset.theme = themeMode;
+  element.dataset.designSystem = style
+  element.dataset.theme = themeMode
 
-  element.classList.toggle("dark", themeMode === "dark");
-  element.classList.toggle("light", themeMode === "light");
+  element.classList.toggle("dark", themeMode === "dark")
+  element.classList.toggle("light", themeMode === "light")
 
   // Remove previously applied environment variables.
   const previousVariables =
-    element.dataset.environmentVariables?.split(" ").filter(Boolean) ?? [];
+    element.dataset.environmentVariables?.split(" ").filter(Boolean) ?? []
 
   previousVariables.forEach((variable) => {
-    element.style.removeProperty(variable);
-  });
+    element.style.removeProperty(variable)
+  })
 
   // Apply current variables.
   Object.entries(variables).forEach(([key, value]) => {
-    element.style.setProperty(key, value);
-  });
+    element.style.setProperty(key, value)
+  })
 
-  element.dataset.environmentVariables = Object.keys(variables).join(" ");
+  element.dataset.environmentVariables = Object.keys(variables).join(" ")
 }
 
 export function DesignSystemEnvironment({
@@ -77,7 +75,7 @@ export function DesignSystemEnvironment({
   themeMode: themeProp,
   className,
 }: DesignSystemEnvironmentProps) {
-  const { resolvedTheme } = useTheme();
+  const { resolvedTheme } = useTheme()
 
   // Explicit theme prop takes priority.
   // Otherwise, use next-themes resolvedTheme.
@@ -89,21 +87,21 @@ export function DesignSystemEnvironment({
 
   const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(
     null
-  );
+  )
 
-  const portalContainerRef = useRef<HTMLElement | null>(null);
+  const portalContainerRef = useRef<HTMLElement | null>(null)
 
-  const [params] = useDesignSystemSearchParams();
+  const [params] = useDesignSystemSearchParams()
 
-  const activeTheme = params.theme;
+  const activeTheme = params.theme
 
-  const activeRadius = params.radius;
+  const activeRadius = params.radius
 
   // Props from ExampleRenderer are authoritative.
-  const selectedTheme = theme ?? activeTheme;
-  const selectedRadius = radius ?? activeRadius;
+  const selectedTheme = theme ?? activeTheme
+  const selectedRadius = radius ?? activeRadius
 
-  const themeMode: ThemeMode = themeProp ?? getResolvedTheme(resolvedTheme);
+  const themeMode: ThemeMode = themeProp ?? getResolvedTheme(resolvedTheme)
 
   // Regular design system variables.
   // const variables = useMemo(
@@ -125,43 +123,43 @@ export function DesignSystemEnvironment({
         themeMode,
       }),
     [style, selectedTheme, selectedRadius, themeMode]
-  );
+  )
 
   // Create a dedicated portal root for this environment.
   useEffect(() => {
-    const element = document.createElement("div");
+    const element = document.createElement("div")
 
     element.className = cn(
       "design-system-portal-root",
       getDesignSystemClasses(style)
-    );
+    )
 
-    document.body.appendChild(element);
+    document.body.appendChild(element)
 
-    portalContainerRef.current = element;
+    portalContainerRef.current = element
 
-    setPortalContainer(element);
+    setPortalContainer(element)
 
     return () => {
-      element.remove();
+      element.remove()
 
-      portalContainerRef.current = null;
+      portalContainerRef.current = null
 
-      setPortalContainer(null);
-    };
-  }, []);
+      setPortalContainer(null)
+    }
+  }, [])
 
   // Keep portal root classes synchronized with the design system.
   useEffect(() => {
-    const element = portalContainerRef.current;
+    const element = portalContainerRef.current
 
-    if (!element) return;
+    if (!element) return
 
     element.className = cn(
       "design-system-portal-root",
       getDesignSystemClasses(style)
-    );
-  }, [style]);
+    )
+  }, [style])
 
   // const environmentVariables = useMemo(
   //   () => ({
@@ -212,19 +210,19 @@ export function DesignSystemEnvironment({
   // }, [style, selectedTheme]);
 
   const themeCss = useMemo(() => {
-    if (!selectedTheme) return "";
+    if (!selectedTheme) return ""
 
     const themeCss = getStyleThemeCss({
       style,
       theme: selectedTheme,
       selector: ".design-system-environment",
-    });
-    console.log("paletteVariables", themeCss, "selectedTheme", selectedTheme);
+    })
+    console.log("paletteVariables", themeCss, "selectedTheme", selectedTheme)
 
-    return themeCss;
-  }, [style, selectedTheme]);
+    return themeCss
+  }, [style, selectedTheme])
 
-  const environmentVariables = variables;
+  const environmentVariables = variables
 
   // const environmentVariables = useMemo(
   //   () => ({
@@ -345,21 +343,21 @@ export function DesignSystemEnvironment({
 
   // Keep the portal root synchronized with the environment.
   useLayoutEffect(() => {
-    const element = portalContainerRef.current;
+    const element = portalContainerRef.current
 
-    if (!element) return;
+    if (!element) return
 
-    applyEnvironmentAttributes(element, style, themeMode, environmentVariables);
+    applyEnvironmentAttributes(element, style, themeMode, environmentVariables)
 
-    element.style.colorScheme = themeMode;
-  }, [style, themeMode, environmentVariables]);
+    element.style.colorScheme = themeMode
+  }, [style, themeMode, environmentVariables])
 
   // const environmentStyle = {
   //   ...environmentVariables,
   //   colorScheme: theme,
   // } as CSSProperties;
 
-  const c = `style-${style}`;
+  const c = `style-${style}`
 
   return (
     <>
@@ -391,5 +389,5 @@ export function DesignSystemEnvironment({
         </DesignSystemPortalContext.Provider>
       </div>
     </>
-  );
+  )
 }

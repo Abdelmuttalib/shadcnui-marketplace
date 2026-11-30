@@ -1,20 +1,20 @@
-"use client";
+"use client"
 
-import { useChat } from "@ai-sdk/react";
+import * as React from "react"
+import { useChat } from "@ai-sdk/react"
 import {
   lastAssistantMessageIsCompleteWithApprovalResponses,
   type UIDataTypes,
   type UIMessage,
-} from "ai";
-import { CircleCheckIcon, LoaderCircleIcon, TerminalIcon } from "lucide-react";
-import * as React from "react";
+} from "ai"
+import { CircleCheckIcon, LoaderCircleIcon, TerminalIcon } from "lucide-react"
 
-import { createChat, getMessageText } from "@/lib/ai";
+import { createChat, getMessageText } from "@/lib/ai"
 import {
   Bubble,
   BubbleContent,
-} from "@/registry/bases/base/styles/default/ui/bubble";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+} from "@/registry/bases/base/styles/default/ui/bubble"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Item,
   ItemActions,
@@ -22,11 +22,11 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
-} from "@/registry/bases/base/styles/default/ui/item";
+} from "@/registry/bases/base/styles/default/ui/item"
 import {
   Message,
   MessageContent,
-} from "@/registry/bases/base/styles/default/ui/message";
+} from "@/registry/bases/base/styles/default/ui/message"
 import {
   Trace,
   TraceCollapsible,
@@ -35,18 +35,18 @@ import {
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from "@/registry/bases/base/styles/default/ui/trace";
+} from "@/registry/bases/base/styles/default/ui/trace"
 
 type ChatMessage = UIMessage<
   unknown,
   UIDataTypes,
   {
     runCommand: {
-      input: { command: string };
-      output: { stdout: string };
-    };
+      input: { command: string }
+      output: { stdout: string }
+    }
   }
->;
+>
 
 const chat = createChat<ChatMessage>()
   .user("Clean up the build folder.")
@@ -54,25 +54,25 @@ const chat = createChat<ChatMessage>()
   .assistant(({ writer }) => {
     writer.reasoning(
       "The build output lives in dist. Deleting it cannot be undone, so I should ask before I run the command."
-    );
-    writer.sleep(400);
+    )
+    writer.sleep(400)
     writer.tool("runCommand", {
       input: { command: "rm -rf dist" },
       needsApproval: true,
       output: { stdout: "" },
-    });
+    })
   })
   .assistant(({ writer, toolCall }) => {
-    writer.sleep(600);
+    writer.sleep(600)
     writer.text(
       toolCall?.approved
         ? "Removed the dist folder."
         : "Okay, I left the dist folder in place."
-    );
-  });
+    )
+  })
 
-const initialMessages = chat.get(0);
-const transport = chat.transport({ delayMs: 20 });
+const initialMessages = chat.get(0)
+const transport = chat.transport({ delayMs: 20 })
 
 export function ConfirmationDemo() {
   const {
@@ -85,9 +85,9 @@ export function ConfirmationDemo() {
     messages: initialMessages,
     transport,
     sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,
-  });
-  const nextMessage = chat.next(messages);
-  const busy = status === "submitted" || status === "streaming";
+  })
+  const nextMessage = chat.next(messages)
+  const busy = status === "submitted" || status === "streaming"
 
   return (
     <div className="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
@@ -101,7 +101,7 @@ export function ConfirmationDemo() {
                 </Bubble>
               </MessageContent>
             </Message>
-          );
+          )
         }
 
         return (
@@ -109,7 +109,7 @@ export function ConfirmationDemo() {
             <MessageContent className="gap-4">
               {message.parts.map((part, index) => {
                 if (part.type === "text") {
-                  return <p key={index}>{part.text}</p>;
+                  return <p key={index}>{part.text}</p>
                 }
 
                 if (part.type === "reasoning") {
@@ -120,11 +120,11 @@ export function ConfirmationDemo() {
                         running={part.state === "streaming"}
                       />
                     </Trace>
-                  );
+                  )
                 }
 
                 if (part.type !== "tool-runCommand") {
-                  return null;
+                  return null
                 }
 
                 // A pending approval is a prompt, not activity, so it sits outside Trace.
@@ -166,13 +166,13 @@ export function ConfirmationDemo() {
                         </Button>
                       </ItemActions>
                     </Item>
-                  );
+                  )
                 }
 
                 const denied =
                   part.state === "output-denied" ||
                   (part.state === "approval-responded" &&
-                    !part.approval.approved);
+                    !part.approval.approved)
 
                 return (
                   <Trace key={part.toolCallId}>
@@ -196,11 +196,11 @@ export function ConfirmationDemo() {
                       </TraceTitle>
                     </TraceLine>
                   </Trace>
-                );
+                )
               })}
             </MessageContent>
           </Message>
-        );
+        )
       })}
       {!busy && (
         <Button
@@ -217,11 +217,11 @@ export function ConfirmationDemo() {
         </Button>
       )}
     </div>
-  );
+  )
 }
 
 function ReasoningRow({ text, running }: { text: string; running: boolean }) {
-  const [open, setOpen] = React.useState<boolean>();
+  const [open, setOpen] = React.useState<boolean>()
 
   return (
     <TraceCollapsible open={open ?? running} onOpenChange={setOpen}>
@@ -241,5 +241,5 @@ function ReasoningRow({ text, running }: { text: string; running: boolean }) {
         {text}
       </TraceCollapsibleContent>
     </TraceCollapsible>
-  );
+  )
 }

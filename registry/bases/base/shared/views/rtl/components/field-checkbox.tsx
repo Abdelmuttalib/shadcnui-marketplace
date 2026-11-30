@@ -1,7 +1,8 @@
-"use client";
+"use client"
 
-import { useLanguageContext } from "@/components/language-selector";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useLanguageContext } from "@/components/language-selector"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const translations = {
   ar: {
@@ -12,14 +13,14 @@ const translations = {
     dir: "rtl" as const,
     terms: "אני מסכים לתנאים וההגבלות",
   },
-};
+}
 
 export function FieldCheckbox() {
-  const context = useLanguageContext();
-  const lang = context?.language === "he" ? "he" : "ar";
-  const { dir, terms } = translations[lang];
+  const context = useLanguageContext()
+  const lang = context?.language === "he" ? "he" : "ar"
+  const { dir, terms } = translations[lang]
 
-  const { Checkbox, Field, FieldLabel } = useDesignSystem();
+  const { Checkbox, Field, FieldLabel } = useDesignSystem()
 
   return (
     <div dir={dir}>
@@ -32,5 +33,5 @@ export function FieldCheckbox() {
         </Field>
       </FieldLabel>
     </div>
-  );
+  )
 }

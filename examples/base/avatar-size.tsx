@@ -2,7 +2,7 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/bases/base/styles/default/ui/avatar";
+} from "@/registry/bases/base/styles/default/ui/avatar"
 
 export function AvatarSizeExample() {
   return (
@@ -20,5 +20,5 @@ export function AvatarSizeExample() {
         <AvatarFallback>CN</AvatarFallback>
       </Avatar>
     </div>
-  );
+  )
 }

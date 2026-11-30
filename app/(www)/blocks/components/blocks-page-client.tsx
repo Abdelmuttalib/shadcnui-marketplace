@@ -1,19 +1,20 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import { cn } from "@/lib/utils";
-import Image from "next/image";
+import Image from "next/image"
+import Link from "next/link"
 
-import { LineFieldBackground } from "@/components/landing/line-field-bg";
-import { blocksData } from "./data";
+import { cn } from "@/lib/utils"
+import { LineFieldBackground } from "@/components/landing/line-field-bg"
+
+import { blocksData } from "./data"
 
 export function BlocksPageClient() {
   return (
     <div className="relative min-h-dvh pt-14 lg:pt-0">
-      <div className="text-foreground relative">
+      <div className="relative text-foreground">
         <div className="flex flex-col lg:flex-row">
           {/* Left side — Community hero */}
-          <div className="border-foreground/6 relative hidden w-full shrink-0 overflow-clip border-b px-5 sm:px-6 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-[30%] lg:border-r lg:border-b-0 lg:px-10">
+          <div className="relative hidden w-full shrink-0 overflow-clip border-b border-foreground/6 px-5 sm:px-6 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-[30%] lg:border-r lg:border-b-0 lg:px-10">
             <div className="hidden lg:block">
               <LineFieldBackground />
             </div>
@@ -22,14 +23,14 @@ export function BlocksPageClient() {
                 <div className="space-y-2">
                   <div className="flex items-center gap-1.5">
                     {/* <UsersIcon className="text-foreground/60 h-4 w-4" /> */}
-                    <span className="text-foreground/60 text-sm">Blocks</span>
+                    <span className="text-sm text-foreground/60">Blocks</span>
                   </div>
                   <h1 className="text-2xl leading-tight tracking-tight text-neutral-800 md:text-3xl xl:text-4xl dark:text-neutral-200">
                     Block
                     <br />
                     <span className="text-foreground/50">Collection.</span>
                   </h1>
-                  <p className="text-foreground/70 dark:text-foreground/50 max-w-[260px] text-sm leading-relaxed">
+                  <p className="max-w-[260px] text-sm leading-relaxed text-foreground/70 dark:text-foreground/50">
                     Explore a collection of beautifully crafted shadcn/ui
                     blocks.
                   </p>
@@ -39,16 +40,16 @@ export function BlocksPageClient() {
           </div>
 
           {/* Right side — Stats & platforms */}
-          <div className="no-scrollbar relative w-full overflow-x-hidden lg:w-[70%]">
+          <div className="relative no-scrollbar w-full overflow-x-hidden lg:w-[70%]">
             <div className="space-y-8 px-5 lg:p-8">
               {/* Mobile header */}
-              <div className="border-foreground/6 relative -mx-5 mb-5 overflow-hidden border-b px-5 sm:-mx-6 sm:px-6 lg:hidden">
+              <div className="relative -mx-5 mb-5 overflow-hidden border-b border-foreground/6 px-5 sm:-mx-6 sm:px-6 lg:hidden">
                 <div className="relative space-y-2 py-16">
                   <h1 className="text-2xl leading-tight tracking-tight text-neutral-800 md:text-3xl xl:text-4xl dark:text-neutral-200">
                     Block{" "}
                     <span className="text-foreground/50">Collection.</span>
                   </h1>
-                  <p className="text-foreground/70 dark:text-foreground/50 text-sm leading-relaxed">
+                  <p className="text-sm leading-relaxed text-foreground/70 dark:text-foreground/50">
                     Explore a collection of beautifully crafted shadcn/ui
                     blocks.
                   </p>
@@ -57,11 +58,11 @@ export function BlocksPageClient() {
 
               <h2 className="mb-4 flex items-center gap-3 font-mono text-sm text-neutral-900 sm:mb-5 sm:text-[15px] dark:text-neutral-100">
                 Blocks
-                <span className="bg-foreground/15 h-px flex-1" />
+                <span className="h-px flex-1 bg-foreground/15" />
               </h2>
 
               {blocksData.length > 0 ? (
-                <div className="border-foreground/8 relative mb-2 grid grid-cols-1 overflow-hidden border md:grid-cols-2 2xl:grid-cols-3">
+                <div className="relative mb-2 grid grid-cols-1 overflow-hidden border border-foreground/8 md:grid-cols-2 2xl:grid-cols-3">
                   {blocksData?.map((block, i) => (
                     <>
                       <Link
@@ -71,7 +72,7 @@ export function BlocksPageClient() {
                       >
                         <div
                           className={cn(
-                            "group/card border-foreground/8 hover:bg-foreground/2 relative h-full min-h-[100px] p-4 transition-all duration-200 hover:z-10 hover:shadow-[inset_0_1px_0_0_rgba(128,128,128,0.1)] lg:p-5",
+                            "group/card relative h-full min-h-[100px] border-foreground/8 p-4 transition-all duration-200 hover:z-10 hover:bg-foreground/2 hover:shadow-[inset_0_1px_0_0_rgba(128,128,128,0.1)] lg:p-5",
                             // Bottom border: all except last; 3-col last row starts at 6
                             i < 8 && "border-b",
                             i >= 6 && "md:border-b-0",
@@ -102,24 +103,24 @@ export function BlocksPageClient() {
                             </svg>
                           </span>
                           <div className="mb-1 space-y-1">
-                            <div className="text-foreground/80 text-[13px] font-medium capitalize transition-colors duration-200 dark:text-neutral-100">
+                            <div className="text-[13px] font-medium text-foreground/80 capitalize transition-colors duration-200 dark:text-neutral-100">
                               {block.name}
                             </div>
-                            <div className="text-foreground/45 dark:text-foreground/30 group-hover/card:text-foreground/60 dark:group-hover/card:text-foreground/40 font-mono text-[12px] tracking-wider transition-colors duration-200">
+                            <div className="font-mono text-[12px] tracking-wider text-foreground/45 transition-colors duration-200 group-hover/card:text-foreground/60 dark:text-foreground/30 dark:group-hover/card:text-foreground/40">
                               {block.count}{" "}
                               {block.count > 1 ? `Blocks` : `Block`}
                               {/* {String(i + 1).padStart(2, "0")} */}
                             </div>
                           </div>
 
-                          <div className="bg-foreground/1.5 mt-4 flex items-center gap-1">
+                          <div className="mt-4 flex items-center gap-1 bg-foreground/1.5">
                             <Image
                               src={`${block.image}-light.png`}
                               width={1919 / 2}
                               height={963 / 2}
                               quality={100}
                               alt={block.name}
-                              className="shadow-foreground/5 block border dark:hidden"
+                              className="block border shadow-foreground/5 dark:hidden"
                             />
                             <Image
                               src={`${block.image}-dark.png`}
@@ -127,30 +128,30 @@ export function BlocksPageClient() {
                               height={963 / 2}
                               quality={100}
                               alt={block.name}
-                              className="shadow-foreground/5 hidden border dark:block"
+                              className="hidden border shadow-foreground/5 dark:block"
                             />
                           </div>
                         </div>
                       </Link>
 
                       {/* + marks at grid intersections */}
-                      <span className="text-foreground/35 dark:text-foreground/20 absolute top-1/3 left-1/3 z-10 -mt-[1px] -ml-[.5px] hidden -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] select-none md:block">
+                      <span className="absolute top-1/3 left-1/3 z-10 -mt-[1px] -ml-[.5px] hidden -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] text-foreground/35 select-none md:block dark:text-foreground/20">
                         +
                       </span>
-                      <span className="text-foreground/35 dark:text-foreground/20 absolute top-1/3 left-2/3 z-10 -mt-[1px] -ml-[.5px] hidden -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] select-none md:block">
+                      <span className="absolute top-1/3 left-2/3 z-10 -mt-[1px] -ml-[.5px] hidden -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] text-foreground/35 select-none md:block dark:text-foreground/20">
                         +
                       </span>
-                      <span className="text-foreground/35 dark:text-foreground/20 absolute top-2/3 left-1/3 z-10 -mt-[1px] -ml-[.5px] hidden -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] select-none md:block">
+                      <span className="absolute top-2/3 left-1/3 z-10 -mt-[1px] -ml-[.5px] hidden -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] text-foreground/35 select-none md:block dark:text-foreground/20">
                         +
                       </span>
-                      <span className="text-foreground/35 dark:text-foreground/20 absolute top-2/3 left-2/3 z-10 -mt-[1px] -ml-[.5px] hidden -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] select-none md:block">
+                      <span className="absolute top-2/3 left-2/3 z-10 -mt-[1px] -ml-[.5px] hidden -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] text-foreground/35 select-none md:block dark:text-foreground/20">
                         +
                       </span>
                     </>
                   ))}
                 </div>
               ) : (
-                <div className="border-foreground/6 bg-foreground/1.5 text-muted-foreground flex h-6 w-fit items-center gap-1 border px-2.5 font-mono text-xs">
+                <div className="flex h-6 w-fit items-center gap-1 border border-foreground/6 bg-foreground/1.5 px-2.5 font-mono text-xs text-muted-foreground">
                   <p>0 Categories found</p>
                 </div>
               )}
@@ -159,5 +160,5 @@ export function BlocksPageClient() {
         </div>
       </div>
     </div>
-  );
+  )
 }

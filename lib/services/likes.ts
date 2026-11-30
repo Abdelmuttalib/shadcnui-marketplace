@@ -1,6 +1,6 @@
 // import { and, asc, desc, eq, gt, lt, or, sql } from "drizzle-orm";
 // import { db } from "@/lib/db/client";
-import type { PresetSummary } from "@/lib/services/presets";
+import type { PresetSummary } from "@/lib/services/presets"
 
 export async function isLiked(userId: string, presetId: string) {
   // const rows = await db
@@ -9,12 +9,12 @@ export async function isLiked(userId: string, presetId: string) {
   //   .where(and(eq(like.userId, userId), eq(like.presetId, presetId)))
   //   .limit(1);
   // return rows.length > 0;
-  return false;
+  return false
 }
 
 export async function toggleLike(input: {
-  userId: string;
-  presetId: string;
+  userId: string
+  presetId: string
 }): Promise<{ liked: boolean; likesCount: number }> {
   // const existing = await db
   //   .select()
@@ -49,10 +49,10 @@ export async function toggleLike(input: {
   //     .returning({ count: preset.likesCount }),
   // ]);
   // return { liked: true, likesCount: updated[0]?.count ?? 0 };
-  return { liked: false, likesCount: 0 };
+  return { liked: false, likesCount: 0 }
 }
 
-const LIKES_PAGE_SIZE = 24;
+const LIKES_PAGE_SIZE = 24
 
 function decodeLikesCursor(
   cursor: string
@@ -62,13 +62,13 @@ function decodeLikesCursor(
   // const likedAt = new Date(cursor.slice(0, idx));
   // if (Number.isNaN(likedAt.getTime())) return null;
   // return { likedAt, presetId: cursor.slice(idx + 1) };
-  return null;
+  return null
 }
 
 export async function listLikedByUser(input: {
-  userId: string;
-  cursor?: string;
-  limit?: number;
+  userId: string
+  cursor?: string
+  limit?: number
 }): Promise<{ items: PresetSummary[]; nextCursor: string | null }> {
   // const limit = input.limit ?? LIKES_PAGE_SIZE;
   // const decoded = input.cursor ? decodeLikesCursor(input.cursor) : null;
@@ -113,7 +113,7 @@ export async function listLikedByUser(input: {
   // const items: PresetSummary[] = page.map(
   //   ({ likedAt: _likedAt, ...rest }) => rest
   // );
-  return { items: [], nextCursor: null };
+  return { items: [], nextCursor: null }
 }
 
 export async function getRandomLikedCode(
@@ -133,7 +133,7 @@ export async function getRandomLikedCode(
   //   .orderBy(sql`random()`)
   //   .limit(1);
   // return rows[0]?.code ?? null;
-  return null;
+  return null
 }
 
 export async function getAdjacentLikedCodes(
@@ -180,7 +180,7 @@ export async function getAdjacentLikedCodes(
   //   .limit(1);
 
   // return { prev: prevRow?.code ?? null, next: nextRow?.code ?? null };
-  return { prev: null, next: null };
+  return { prev: null, next: null }
 }
 
 export async function likedPresetIdsByUser(
@@ -198,5 +198,5 @@ export async function likedPresetIdsByUser(
   //     )
   //   );
   // return new Set(rows.map((r) => r.presetId));
-  return new Set();
+  return new Set()
 }

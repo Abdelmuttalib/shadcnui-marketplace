@@ -1,3 +1,3 @@
-import { atom } from "jotai";
+import { atom } from "jotai"
 
-export const submitModalOpenAtom = atom(false);
+export const submitModalOpenAtom = atom(false)

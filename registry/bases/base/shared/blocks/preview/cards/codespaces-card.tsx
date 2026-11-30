@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function CodespacesCard() {
-  const [isCreatingCodespace, setIsCreatingCodespace] = React.useState(false);
+  const [isCreatingCodespace, setIsCreatingCodespace] = React.useState(false)
 
   const {
     Button,
@@ -47,7 +47,7 @@ export function CodespacesCard() {
     Tooltip,
     TooltipContent,
     TooltipTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -184,10 +184,10 @@ export function CodespacesCard() {
                 <Button
                   size="sm"
                   onClick={() => {
-                    setIsCreatingCodespace(true);
+                    setIsCreatingCodespace(true)
                     setTimeout(() => {
-                      setIsCreatingCodespace(false);
-                    }, 2000);
+                      setIsCreatingCodespace(false)
+                    }, 2000)
                   }}
                   disabled={isCreatingCodespace}
                 >
@@ -200,14 +200,14 @@ export function CodespacesCard() {
                 </Button>
                 <a
                   href="#learn-more"
-                  className="text-muted-foreground text-xs underline underline-offset-4"
+                  className="text-xs text-muted-foreground underline underline-offset-4"
                 >
                   Learn more about codespaces
                 </a>
               </EmptyContent>
             </Empty>
             <Separator className="-mx-2 my-2 w-auto!" />
-            <div className="text-muted-foreground p-1.5 text-xs">
+            <div className="p-1.5 text-xs text-muted-foreground">
               Codespace usage for this repository is paid for by{" "}
               <span className="font-medium">shadcn</span>.
             </div>
@@ -255,7 +255,7 @@ export function CodespacesCard() {
                 <TabsTrigger value="ssh">SSH</TabsTrigger>
                 <TabsTrigger value="cli">GitHub CLI</TabsTrigger>
               </TabsList>
-              <div className="bg-muted/30 rounded-md border p-2">
+              <div className="rounded-md border bg-muted/30 p-2">
                 <TabsContent value="https">
                   <Field className="gap-2">
                     <FieldLabel htmlFor="https-url" className="sr-only">
@@ -380,5 +380,5 @@ export function CodespacesCard() {
         </Tabs>
       </CardContent>
     </Card>
-  );
+  )
 }

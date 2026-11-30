@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import { useChat } from "@ai-sdk/react";
-import { createChat } from "@shadcn/helpers/ai-sdk";
+import { useChat } from "@ai-sdk/react"
+import { createChat } from "@shadcn/helpers/ai-sdk"
 import {
   ArrowUpIcon,
   GlobeIcon,
@@ -11,11 +11,11 @@ import {
   PlusIcon,
   RotateCwIcon,
   TelescopeIcon,
-} from "lucide-react";
+} from "lucide-react"
 
-import { MessageAnimated } from "@/components/message-animated";
-import { getMessageText } from "@/lib/ai";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { getMessageText } from "@/lib/ai"
+import { MessageAnimated } from "@/components/message-animated"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardAction,
@@ -24,39 +24,39 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/dropdown-menu";
+} from "@/registry/bases/base/styles/default/ui/dropdown-menu"
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/registry/bases/base/styles/default/ui/empty";
+} from "@/registry/bases/base/styles/default/ui/empty"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupTextarea,
-} from "@/registry/bases/base/styles/default/ui/input-group";
+} from "@/registry/bases/base/styles/default/ui/input-group"
 import {
   MessageScroller,
   MessageScrollerButton,
   MessageScrollerContent,
   MessageScrollerProvider,
   MessageScrollerViewport,
-} from "@/registry/bases/base/styles/default/ui/message-scroller";
+} from "@/registry/bases/base/styles/default/ui/message-scroller"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/bases/base/styles/default/ui/tooltip";
+} from "@/registry/bases/base/styles/default/ui/tooltip"
 
 const chat = createChat()
   .user(
@@ -66,11 +66,11 @@ const chat = createChat()
   .assistant(({ writer }) => {
     writer.reasoning(
       "They are describing a streaming transcript that keeps taking control of the viewport. I should explain when auto-scroll follows and when it stops."
-    );
-    writer.sleep(1000);
+    )
+    writer.sleep(1000)
     writer.text(
       "That's the classic streaming scroll problem. Wrap your message list in `MessageScroller` and turn on `autoScroll` — the viewport pins to the bottom as tokens arrive, so users always see the latest text land in place.\n\nThe important part: it only auto-scrolls while the reader is already at the bottom. The moment they scroll up to read something earlier, auto-scroll backs off and their position is preserved. You get smooth streaming without fighting the user's intent."
-    );
+    )
   })
   .user(
     "Okay, but when someone sends a new message the view still feels jarring — like the whole conversation reloads from the top."
@@ -90,17 +90,17 @@ const chat = createChat()
   .sleep(1000)
   .assistant(
     '`MessageScrollerContent` sets `role="log"` and `aria-relevant="additions"` by default, so screen readers announce new messages as they stream in.\n\nThe scroll button is a real `<button>` with an sr-only label, and it\'s removed from the tab order when you\'re already at the bottom — no ghost focus stops.'
-  );
-const initialMessages = chat.get(0);
-const transport = chat.transport({ delayMs: 20 });
+  )
+const initialMessages = chat.get(0)
+const transport = chat.transport({ delayMs: 20 })
 
 export function AiSdkHelperDemo() {
   const { messages, sendMessage, status, setMessages } = useChat({
     messages: initialMessages,
     transport,
-  });
-  const nextMessage = chat.next(messages);
-  const isBusy = status === "submitted" || status === "streaming";
+  })
+  const nextMessage = chat.next(messages)
+  const isBusy = status === "submitted" || status === "streaming"
 
   return (
     <MessageScrollerProvider>
@@ -167,11 +167,11 @@ export function AiSdkHelperDemo() {
           <CardFooter className="flex-col gap-2">
             <form
               onSubmit={(e) => {
-                e.preventDefault();
+                e.preventDefault()
                 if (!nextMessage || isBusy) {
-                  return;
+                  return
                 }
-                void sendMessage(nextMessage);
+                void sendMessage(nextMessage)
               }}
               className="w-full"
             >
@@ -237,10 +237,10 @@ export function AiSdkHelperDemo() {
             </form>
           </CardFooter>
         </Card>
-        <div className="text-muted-foreground px-0.5 text-center text-xs">
+        <div className="px-0.5 text-center text-xs text-muted-foreground">
           Demo is read only. Press send to send messages.
         </div>
       </div>
     </MessageScrollerProvider>
-  );
+  )
 }

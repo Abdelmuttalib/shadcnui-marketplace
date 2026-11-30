@@ -1,11 +1,11 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
-import { Label } from "@/registry/bases/base/styles/default/ui/label";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
+import { Label } from "@/registry/bases/base/styles/default/ui/label"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/registry/bases/base/styles/default/ui/popover";
+} from "@/registry/bases/base/styles/default/ui/popover"
 
 export default function PopoverDemo() {
   return (
@@ -17,7 +17,7 @@ export default function PopoverDemo() {
         <div className="grid gap-4">
           <div className="space-y-2">
             <h4 className="leading-none font-medium">Dimensions</h4>
-            <p className="text-muted-foreground text-sm">
+            <p className="text-sm text-muted-foreground">
               Set the dimensions for the layer.
             </p>
           </div>
@@ -58,5 +58,5 @@ export default function PopoverDemo() {
         </div>
       </PopoverContent>
     </Popover>
-  );
+  )
 }

@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function UpcomingPayments() {
   const {
@@ -18,9 +18,9 @@ export function UpcomingPayments() {
     ItemDescription,
     ItemGroup,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
-  const [date, setDate] = React.useState<Date | undefined>(new Date());
+  const [date, setDate] = React.useState<Date | undefined>(new Date())
 
   return (
     <Card>
@@ -64,5 +64,5 @@ export function UpcomingPayments() {
         </ItemGroup>
       </CardContent>
     </Card>
-  );
+  )
 }

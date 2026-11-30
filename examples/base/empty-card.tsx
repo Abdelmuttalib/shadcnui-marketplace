@@ -1,6 +1,6 @@
-import { ArrowUpRightIcon, FolderIcon } from "lucide-react";
+import { ArrowUpRightIcon, FolderIcon } from "lucide-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Empty,
   EmptyContent,
@@ -8,7 +8,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/registry/bases/base/styles/default/ui/empty";
+} from "@/registry/bases/base/styles/default/ui/empty"
 
 export function EmptyInCard() {
   return (
@@ -40,5 +40,5 @@ export function EmptyInCard() {
         </Button>
       </EmptyContent>
     </Empty>
-  );
+  )
 }

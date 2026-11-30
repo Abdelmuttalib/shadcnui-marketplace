@@ -1,4 +1,4 @@
-import { useDesignSystem } from "@/registry/bases/base/shared/components/design-system-provider";
+import { useDesignSystem } from "@/registry/bases/base/shared/components/design-system-provider"
 
 export function Menu() {
   const {
@@ -17,7 +17,7 @@ export function Menu() {
     MenubarSubContent,
     MenubarSubTrigger,
     MenubarTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Menubar className="rounded-none border-b border-none px-2 lg:px-4">
       <MenubarMenu>
@@ -209,5 +209,5 @@ export function Menu() {
         </MenubarContent>
       </MenubarMenu>
     </Menubar>
-  );
+  )
 }

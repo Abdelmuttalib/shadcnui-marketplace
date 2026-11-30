@@ -1,24 +1,24 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"
 
-import { useLoadComponents } from "@/hooks/use-load-component";
-import { loadComponent } from "@/lib/component-loader";
+import { loadComponent } from "@/lib/component-loader"
+import { useLoadComponents } from "@/hooks/use-load-component"
 
 // type Components = {
 
 // }
 
 export function ComponentLoader({ style }: { style: string }) {
-  const [components, setComponents] = useState<any>({});
+  const [components, setComponents] = useState<any>({})
 
   useEffect(() => {
     const loadComponents = async () => {
-      const Badge = await loadComponent(style, "Badge");
-      const Button = await loadComponent(style, "Button");
-      const Switch = await loadComponent(style, "Switch");
+      const Badge = await loadComponent(style, "Badge")
+      const Button = await loadComponent(style, "Button")
+      const Switch = await loadComponent(style, "Switch")
       // const Tabs = await loadComponent(style, "Tabs");
       // const TabsList = await loadComponent(style, "TabsList");
       // const TabsTrigger = await loadComponent(style, "TabsTrigger");
-      const Checkbox = await loadComponent(style, "Checkbox");
+      const Checkbox = await loadComponent(style, "Checkbox")
 
       setComponents({
         Badge,
@@ -28,14 +28,14 @@ export function ComponentLoader({ style }: { style: string }) {
         // TabsList,
         // TabsTrigger,
         Checkbox,
-      });
-    };
+      })
+    }
 
-    loadComponents();
-  }, [style]);
+    loadComponents()
+  }, [style])
 
   if (!components.Badge || !components.Button) {
-    return <div>Loading components...</div>;
+    return <div>Loading components...</div>
   }
 
   return (
@@ -52,20 +52,20 @@ export function ComponentLoader({ style }: { style: string }) {
       </components.Tabs> */}
       <components.Checkbox />
     </div>
-  );
+  )
 }
 
 export function ComponentLoad({
   style,
   _components,
 }: {
-  style: string;
-  _components: any[];
+  style: string
+  _components: any[]
 }) {
-  const loadedComponents = useLoadComponents(style, _components);
+  const loadedComponents = useLoadComponents(style, _components)
 
   if (!loadedComponents) {
-    return <div>Loading components...</div>;
+    return <div>Loading components...</div>
   }
 
   return (
@@ -87,7 +87,7 @@ export function ComponentLoad({
         );
       })} */}
     </div>
-  );
+  )
 
   // return (
   //   <div>

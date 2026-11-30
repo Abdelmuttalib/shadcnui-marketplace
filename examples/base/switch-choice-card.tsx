@@ -5,8 +5,8 @@ import {
   FieldGroup,
   FieldLabel,
   FieldTitle,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Switch } from "@/registry/bases/base/styles/default/ui/switch";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Switch } from "@/registry/bases/base/styles/default/ui/switch"
 
 export function SwitchChoiceCard() {
   return (
@@ -35,5 +35,5 @@ export function SwitchChoiceCard() {
         </Field>
       </FieldLabel>
     </FieldGroup>
-  );
+  )
 }

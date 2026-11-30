@@ -1,8 +1,8 @@
-import React from "react";
+import React from "react"
 
 interface GrainOverlayProps {
-  opacity?: number;
-  id?: string;
+  opacity?: number
+  id?: string
 }
 
 export function GrainOverlay({
@@ -28,5 +28,5 @@ export function GrainOverlay({
         <rect width="100%" height="100%" filter={`url(#${id})`} />
       </svg>
     </div>
-  );
+  )
 }

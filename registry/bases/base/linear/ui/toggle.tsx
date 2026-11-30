@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import * as TogglePrimitive from "@radix-ui/react-toggle";
-import { cva, type VariantProps } from "class-variance-authority";
-import * as React from "react";
+import * as React from "react"
+import * as TogglePrimitive from "@radix-ui/react-toggle"
+import { cva, type VariantProps } from "class-variance-authority"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
 const toggleVariants = cva(
-  "inline-flex items-center justify-center rounded-linear-md text-sm font-medium ring-offset-linear-background transition-colors hover:bg-linear-muted hover:text-linear-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-linear-ring  disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-linear-accent data-[state=on]:text-linear-accent-foreground [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 gap-2",
+  "inline-flex items-center justify-center gap-2 rounded-linear-md text-sm font-medium ring-offset-linear-background transition-colors hover:bg-linear-muted hover:text-linear-muted-foreground focus-visible:ring-2 focus-visible:ring-linear-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-linear-accent data-[state=on]:text-linear-accent-foreground [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -16,9 +16,9 @@ const toggleVariants = cva(
           "border border-linear-input bg-transparent hover:bg-linear-accent hover:text-linear-accent-foreground",
       },
       size: {
-        default: "h-9 px-2.5 min-w-9",
-        sm: "h-8 px-2 min-w-8",
-        lg: "h-10 px-3 min-w-10",
+        default: "h-9 min-w-9 px-2.5",
+        sm: "h-8 min-w-8 px-2",
+        lg: "h-10 min-w-10 px-3",
       },
     },
     defaultVariants: {
@@ -26,7 +26,7 @@ const toggleVariants = cva(
       size: "default",
     },
   }
-);
+)
 
 const Toggle = React.forwardRef<
   React.ElementRef<typeof TogglePrimitive.Root>,
@@ -38,8 +38,8 @@ const Toggle = React.forwardRef<
     className={cn(toggleVariants({ variant, size, className }))}
     {...props}
   />
-));
+))
 
-Toggle.displayName = TogglePrimitive.Root.displayName;
+Toggle.displayName = TogglePrimitive.Root.displayName
 
-export { Toggle, toggleVariants };
+export { Toggle, toggleVariants }

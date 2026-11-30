@@ -1,6 +1,6 @@
-import { cn } from "cn";
+import { cn } from "cn"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function LoginForm({
   className,
@@ -14,14 +14,14 @@ export function LoginForm({
     FieldGroup,
     FieldLabel,
     Input,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <form className={cn("flex flex-col gap-6", className)} {...props}>
       <FieldGroup>
         <div className="flex flex-col items-center gap-1 text-center">
           <h1 className="text-2xl font-bold">Login to your account</h1>
-          <p className="text-muted-foreground text-sm text-balance">
+          <p className="text-sm text-balance text-muted-foreground">
             Enter your email below to login to your account
           </p>
         </div>
@@ -64,5 +64,5 @@ export function LoginForm({
         </Field>
       </FieldGroup>
     </form>
-  );
+  )
 }

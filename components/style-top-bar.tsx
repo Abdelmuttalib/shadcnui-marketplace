@@ -1,31 +1,32 @@
-import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-import Link from "next/link";
-import { Suspense } from "react";
-import { StyleActions } from "@/components/preset-actions";
-import { PresetContextSync } from "@/components/preset-context-sync";
-import { PresetLikeSlot } from "@/components/preset-like-slot";
-import { PresetNav } from "@/components/preset-nav";
-import { PresetSidebarToggle } from "@/components/preset-sidebar-toggle";
-import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { Style } from "@/registry/styles";
-import { ShareCustomizationButton } from "@/app/(www)/customize/components/share-customization-button";
-import { WallpaperIcon } from "lucide-react";
+import { Suspense } from "react"
+import Link from "next/link"
+import { ArrowLeft01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { WallpaperIcon } from "lucide-react"
+
+import { cn } from "@/lib/utils"
+import { Badge } from "@/components/ui/badge"
+import { Button, buttonVariants } from "@/components/ui/button"
+import { StyleActions } from "@/components/preset-actions"
+import { PresetContextSync } from "@/components/preset-context-sync"
+import { PresetLikeSlot } from "@/components/preset-like-slot"
+import { PresetNav } from "@/components/preset-nav"
+import { PresetSidebarToggle } from "@/components/preset-sidebar-toggle"
+import { Style } from "@/registry/styles"
+import { ShareCustomizationButton } from "@/app/(www)/customize/components/share-customization-button"
 
 type Props = {
-  style: Style;
-  prev: string | null;
-  next: string | null;
-};
+  style: Style
+  prev: string | null
+  next: string | null
+}
 
-const SHADCN_PREVIEW_BASE = "https://ui.shadcn.com/preview/radix/preview-02";
+const SHADCN_PREVIEW_BASE = "https://ui.shadcn.com/preview/radix/preview-02"
 const previewHref = (code: string) =>
-  `${SHADCN_PREVIEW_BASE}?preset=${encodeURIComponent(code)}`;
+  `${SHADCN_PREVIEW_BASE}?preset=${encodeURIComponent(code)}`
 
 export function StyleTopBar({ style, prev, next }: Props) {
-  const displayName = style.title;
+  const displayName = style.title
 
   return (
     <header className="sticky top-0 z-10 flex items-center gap-2 border-b bg-transparent/30 px-3 py-1.5 backdrop-blur-xl">
@@ -74,5 +75,5 @@ export function StyleTopBar({ style, prev, next }: Props) {
         </div>
       </Suspense>
     </header>
-  );
+  )
 }

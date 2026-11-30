@@ -1,31 +1,31 @@
-"use client";
+"use client"
 
-import { useState } from "react";
+import { useState } from "react"
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button"
 
 export function ShareCustomizationButton() {
-  const [copied, setCopied] = useState(false);
-  const [error, setError] = useState(false);
+  const [copied, setCopied] = useState(false)
+  const [error, setError] = useState(false)
 
   async function handleShare() {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(window.location.href)
 
-      setCopied(true);
-      setError(false);
+      setCopied(true)
+      setError(false)
 
       window.setTimeout(() => {
-        setCopied(false);
-      }, 2000);
+        setCopied(false)
+      }, 2000)
     } catch (error) {
-      console.error("Failed to copy customization URL:", error);
+      console.error("Failed to copy customization URL:", error)
 
-      setError(true);
+      setError(true)
 
       window.setTimeout(() => {
-        setError(false);
-      }, 2000);
+        setError(false)
+      }, 2000)
     }
   }
 
@@ -33,5 +33,5 @@ export function ShareCustomizationButton() {
     <Button variant="ghost" size="sm" onClick={handleShare}>
       {copied ? "Copied!" : error ? "Couldn't copy" : "Share"}
     </Button>
-  );
+  )
 }

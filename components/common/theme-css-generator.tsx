@@ -1,54 +1,53 @@
-"use client";
+"use client"
 
-import copy from "copy-to-clipboard";
-import { CheckIcon, CopyIcon } from "lucide-react";
-import React from "react";
+import React from "react"
+import copy from "copy-to-clipboard"
+import { CheckIcon, CopyIcon } from "lucide-react"
 
-import { useStyleStore } from "@/hooks/use-style-store";
-import { registryThemes as themes } from "@/registry/registry-themes";
-
-import { Button } from "@/components/ui/button";
-import { StyleName, stylesData } from "@/registry/styles";
-import { useThemePaletteStore } from "@/lib/use-theme-palette-store";
+import { useThemePaletteStore } from "@/lib/use-theme-palette-store"
+import { useStyleStore } from "@/hooks/use-style-store"
+import { Button } from "@/components/ui/button"
+import { registryThemes as themes } from "@/registry/registry-themes"
+import { StyleName, stylesData } from "@/registry/styles"
 
 export function ThemeCSSGenerator() {
-  const { style } = useStyleStore();
-  const { activePalette, activeRadius } = useThemePaletteStore();
-  const theme = themes[activePalette as keyof typeof themes];
+  const { style } = useStyleStore()
+  const { activePalette, activeRadius } = useThemePaletteStore()
+  const theme = themes[activePalette as keyof typeof themes]
 
-  const [copied, setCopied] = React.useState(false);
+  const [copied, setCopied] = React.useState(false)
 
   function onCopy(content: string) {
-    copy(content);
+    copy(content)
     // copy(typeof code === "string" ? code.trim() : "");
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000); // Reset after 2 seconds
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000) // Reset after 2 seconds
   }
 
   function getStyleDefaultRadius(style: StyleName) {
-    return stylesData[style]?.defaultRadius || "0.6rem";
+    return stylesData[style]?.defaultRadius || "0.6rem"
   }
 
   function generateCSS() {
-    if (!theme) return "";
+    if (!theme) return ""
 
     const lightVars = Object.entries(theme.light)
       .map(([key, value]) => {
         // Skip radius as it's handled separately
-        if (key === "radius") return "";
-        return `    --${key}: ${value}; /* oklch(${value}) */`;
+        if (key === "radius") return ""
+        return `    --${key}: ${value}; /* oklch(${value}) */`
       })
       .filter(Boolean)
-      .join("\n");
+      .join("\n")
 
     const darkVars = Object.entries(theme.dark)
       .map(([key, value]) => {
         // Skip radius as it's handled separately
-        if (key === "radius") return "";
-        return `    --${key}: ${value}; /* oklch(${value}) */`;
+        if (key === "radius") return ""
+        return `    --${key}: ${value}; /* oklch(${value}) */`
       })
       .filter(Boolean)
-      .join("\n");
+      .join("\n")
 
     return `@tailwind base;
 @tailwind components;
@@ -71,10 +70,10 @@ ${darkVars}
   body {
     @apply bg-background text-foreground;
   }
-}`;
+}`
   }
 
-  const cssCode = generateCSS();
+  const cssCode = generateCSS()
 
   return (
     <div className="space-y-4">
@@ -92,10 +91,10 @@ ${darkVars}
       </div>
       <div className="relative">
         {/* <StringCode c={cssCode} /> */}
-        <pre className="bg-muted max-h-[500px] overflow-auto rounded-lg border p-4 text-sm">
+        <pre className="max-h-[500px] overflow-auto rounded-lg border bg-muted p-4 text-sm">
           <code>{cssCode}</code>
         </pre>
       </div>
     </div>
-  );
+  )
 }

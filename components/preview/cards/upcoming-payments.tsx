@@ -1,26 +1,26 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { Badge } from "@/registry/bases/base/styles/default/ui/badge";
-import { Calendar } from "@/registry/bases/base/styles/default/ui/calendar";
+import { Badge } from "@/registry/bases/base/styles/default/ui/badge"
+import { Calendar } from "@/registry/bases/base/styles/default/ui/calendar"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   Item,
   ItemContent,
   ItemDescription,
   ItemGroup,
   ItemTitle,
-} from "@/registry/bases/base/styles/default/ui/item";
+} from "@/registry/bases/base/styles/default/ui/item"
 
 export function UpcomingPayments() {
-  const [date, setDate] = React.useState<Date | undefined>(new Date());
+  const [date, setDate] = React.useState<Date | undefined>(new Date())
 
   return (
     <Card>
@@ -64,5 +64,5 @@ export function UpcomingPayments() {
         </ItemGroup>
       </CardContent>
     </Card>
-  );
+  )
 }

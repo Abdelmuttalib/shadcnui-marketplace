@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function ContextMenuExample() {
   return (
@@ -25,7 +25,7 @@ export default function ContextMenuExample() {
       <ContextMenuInDialog />
       <ContextMenuWithInset />
     </ExampleWrapper>
-  );
+  )
 }
 
 function ContextMenuBasic() {
@@ -35,7 +35,7 @@ function ContextMenuBasic() {
     ContextMenuGroup,
     ContextMenuItem,
     ContextMenuTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -52,7 +52,7 @@ function ContextMenuBasic() {
         </ContextMenuContent>
       </ContextMenu>
     </Example>
-  );
+  )
 }
 
 function ContextMenuWithIcons() {
@@ -63,7 +63,7 @@ function ContextMenuWithIcons() {
     ContextMenuItem,
     ContextMenuTrigger,
     ContextMenuSeparator,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Icons">
@@ -120,7 +120,7 @@ function ContextMenuWithIcons() {
         </ContextMenuContent>
       </ContextMenu>
     </Example>
-  );
+  )
 }
 
 function ContextMenuWithShortcuts() {
@@ -132,7 +132,7 @@ function ContextMenuWithShortcuts() {
     ContextMenuTrigger,
     ContextMenuSeparator,
     ContextMenuShortcut,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Shortcuts">
@@ -169,7 +169,7 @@ function ContextMenuWithShortcuts() {
         </ContextMenuContent>
       </ContextMenu>
     </Example>
-  );
+  )
 }
 
 function ContextMenuWithSubmenu() {
@@ -184,7 +184,7 @@ function ContextMenuWithSubmenu() {
     ContextMenuSubTrigger,
     ContextMenuSubContent,
     ContextMenuShortcut,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Submenu">
@@ -224,7 +224,7 @@ function ContextMenuWithSubmenu() {
         </ContextMenuContent>
       </ContextMenu>
     </Example>
-  );
+  )
 }
 
 function ContextMenuWithGroups() {
@@ -237,7 +237,7 @@ function ContextMenuWithGroups() {
     ContextMenuSeparator,
     ContextMenuLabel,
     ContextMenuShortcut,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Groups, Labels & Separators">
@@ -298,7 +298,7 @@ function ContextMenuWithGroups() {
         </ContextMenuContent>
       </ContextMenu>
     </Example>
-  );
+  )
 }
 
 function ContextMenuWithCheckboxes() {
@@ -308,7 +308,7 @@ function ContextMenuWithCheckboxes() {
     ContextMenuGroup,
     ContextMenuTrigger,
     ContextMenuCheckboxItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Checkboxes">
@@ -329,12 +329,12 @@ function ContextMenuWithCheckboxes() {
         </ContextMenuContent>
       </ContextMenu>
     </Example>
-  );
+  )
 }
 
 function ContextMenuWithRadio() {
-  const [user, setUser] = React.useState("pedro");
-  const [theme, setTheme] = React.useState("light");
+  const [user, setUser] = React.useState("pedro")
+  const [theme, setTheme] = React.useState("light")
 
   const {
     ContextMenu,
@@ -345,7 +345,7 @@ function ContextMenuWithRadio() {
     ContextMenuLabel,
     ContextMenuRadioGroup,
     ContextMenuRadioItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Radio Group">
@@ -377,7 +377,7 @@ function ContextMenuWithRadio() {
         </ContextMenuContent>
       </ContextMenu>
     </Example>
-  );
+  )
 }
 
 function ContextMenuWithDestructive() {
@@ -388,7 +388,7 @@ function ContextMenuWithDestructive() {
     ContextMenuItem,
     ContextMenuTrigger,
     ContextMenuSeparator,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Destructive Items">
@@ -445,7 +445,7 @@ function ContextMenuWithDestructive() {
         </ContextMenuContent>
       </ContextMenu>
     </Example>
-  );
+  )
 }
 
 function ContextMenuWithSides() {
@@ -455,7 +455,7 @@ function ContextMenuWithSides() {
     ContextMenuGroup,
     ContextMenuItem,
     ContextMenuTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Sides" containerClassName="col-span-2">
@@ -485,7 +485,7 @@ function ContextMenuWithSides() {
         ))}
       </div>
     </Example>
-  );
+  )
 }
 
 function ContextMenuInDialog() {
@@ -506,7 +506,7 @@ function ContextMenuInDialog() {
     DialogHeader,
     DialogTitle,
     DialogDescription,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="In Dialog">
@@ -591,13 +591,13 @@ function ContextMenuInDialog() {
         </DialogContent>
       </Dialog>
     </Example>
-  );
+  )
 }
 
 function ContextMenuWithInset() {
-  const [showBookmarks, setShowBookmarks] = React.useState(true);
-  const [showUrls, setShowUrls] = React.useState(false);
-  const [theme, setTheme] = React.useState("system");
+  const [showBookmarks, setShowBookmarks] = React.useState(true)
+  const [showUrls, setShowUrls] = React.useState(false)
+  const [theme, setTheme] = React.useState("system")
 
   const {
     ContextMenu,
@@ -613,7 +613,7 @@ function ContextMenuWithInset() {
     ContextMenuSub,
     ContextMenuSubTrigger,
     ContextMenuSubContent,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Inset">
@@ -692,5 +692,5 @@ function ContextMenuWithInset() {
         </ContextMenuContent>
       </ContextMenu>
     </Example>
-  );
+  )
 }

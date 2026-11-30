@@ -1,5 +1,6 @@
-"use client";
+"use client"
 
+import * as React from "react"
 import {
   Calculator,
   Calendar,
@@ -7,13 +8,12 @@ import {
   Settings,
   Smile,
   User,
-} from "lucide-react";
-import * as React from "react";
+} from "lucide-react"
 
 import {
-  type Translations,
   useTranslation,
-} from "@/components/language-selector";
+  type Translations,
+} from "@/components/language-selector"
 import {
   Command,
   CommandEmpty,
@@ -23,7 +23,7 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut,
-} from "@/registry/bases/base/styles/default/ui/command";
+} from "@/registry/bases/base/styles/default/ui/command"
 
 const translations: Translations = {
   en: {
@@ -68,10 +68,10 @@ const translations: Translations = {
       billing: "חיוב",
     },
   },
-};
+}
 
 export function CommandRtl() {
-  const { dir, t } = useTranslation(translations, "ar");
+  const { dir, t } = useTranslation(translations, "ar")
 
   return (
     <Command className="max-w-sm rounded-lg border" dir={dir}>
@@ -112,5 +112,5 @@ export function CommandRtl() {
         </CommandGroup>
       </CommandList>
     </Command>
-  );
+  )
 }

@@ -1,3 +1,4 @@
+import Link from "next/link"
 import {
   Activity,
   ArrowUpRight,
@@ -8,23 +9,22 @@ import {
   Package2,
   Search,
   Users,
-} from "lucide-react";
-import Link from "next/link";
+} from "lucide-react"
 
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/bases/base/linear/ui/avatar";
-import { Badge } from "@/registry/bases/base/linear/ui/badge";
-import { Button } from "@/registry/bases/base/linear/ui/button";
+} from "@/registry/bases/base/linear/ui/avatar"
+import { Badge } from "@/registry/bases/base/linear/ui/badge"
+import { Button } from "@/registry/bases/base/linear/ui/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/linear/ui/card";
+} from "@/registry/bases/base/linear/ui/card"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -32,13 +32,13 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/linear/ui/dropdown-menu";
-import { Input } from "@/registry/bases/base/linear/ui/input";
+} from "@/registry/bases/base/linear/ui/dropdown-menu"
+import { Input } from "@/registry/bases/base/linear/ui/input"
 import {
   Sheet,
   SheetContent,
   SheetTrigger,
-} from "@/registry/bases/base/linear/ui/sheet";
+} from "@/registry/bases/base/linear/ui/sheet"
 import {
   Table,
   TableBody,
@@ -46,19 +46,19 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/registry/bases/base/linear/ui/table";
+} from "@/registry/bases/base/linear/ui/table"
 
 export const description =
-  "An application shell with a header and main content area. The header has a navbar, a search input and and a user nav dropdown. The user nav is toggled by a button with an avatar image. The main content area is divided into two rows. The first row has a grid of cards with statistics. The second row has a grid of cards with a table of recent transactions and a list of recent sales.";
+  "An application shell with a header and main content area. The header has a navbar, a search input and and a user nav dropdown. The user nav is toggled by a button with an avatar image. The main content area is divided into two rows. The first row has a grid of cards with statistics. The second row has a grid of cards with a table of recent transactions and a list of recent sales."
 
-export const iframeHeight = "730px";
+export const iframeHeight = "730px"
 
-export const containerClassName = "w-full h-full";
+export const containerClassName = "w-full h-full"
 
 export default function Dashboard() {
   return (
     <div className="flex min-h-screen w-full flex-col">
-      <header className="bg-linear-background sticky top-0 flex h-16 items-center gap-4 border-b px-4 md:px-6">
+      <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-linear-background px-4 md:px-6">
         <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
           <Link
             href="#"
@@ -69,31 +69,31 @@ export default function Dashboard() {
           </Link>
           <Link
             href="#"
-            className="text-linear-foreground hover:text-linear-foreground transition-colors"
+            className="text-linear-foreground transition-colors hover:text-linear-foreground"
           >
             Dashboard
           </Link>
           <Link
             href="#"
-            className="text-linear-muted-foreground hover:text-linear-foreground transition-colors"
+            className="text-linear-muted-foreground transition-colors hover:text-linear-foreground"
           >
             Orders
           </Link>
           <Link
             href="#"
-            className="text-linear-muted-foreground hover:text-linear-foreground transition-colors"
+            className="text-linear-muted-foreground transition-colors hover:text-linear-foreground"
           >
             Products
           </Link>
           <Link
             href="#"
-            className="text-linear-muted-foreground hover:text-linear-foreground transition-colors"
+            className="text-linear-muted-foreground transition-colors hover:text-linear-foreground"
           >
             Customers
           </Link>
           <Link
             href="#"
-            className="text-linear-muted-foreground hover:text-linear-foreground transition-colors"
+            className="text-linear-muted-foreground transition-colors hover:text-linear-foreground"
           >
             Analytics
           </Link>
@@ -151,7 +151,7 @@ export default function Dashboard() {
         <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
           <form className="ml-auto flex-1 sm:flex-initial">
             <div className="relative">
-              <Search className="text-linear-muted-foreground absolute left-2.5 top-2.5 h-4 w-4" />
+              <Search className="absolute top-2.5 left-2.5 h-4 w-4 text-linear-muted-foreground" />
               <Input
                 type="search"
                 placeholder="Search products..."
@@ -184,11 +184,11 @@ export default function Dashboard() {
               <CardTitle className="text-sm font-medium">
                 Total Revenue
               </CardTitle>
-              <DollarSign className="text-linear-muted-foreground h-4 w-4" />
+              <DollarSign className="h-4 w-4 text-linear-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">$45,231.89</div>
-              <p className="text-linear-muted-foreground text-xs">
+              <p className="text-xs text-linear-muted-foreground">
                 +20.1% from last month
               </p>
             </CardContent>
@@ -198,11 +198,11 @@ export default function Dashboard() {
               <CardTitle className="text-sm font-medium">
                 Subscriptions
               </CardTitle>
-              <Users className="text-linear-muted-foreground h-4 w-4" />
+              <Users className="h-4 w-4 text-linear-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">+2350</div>
-              <p className="text-linear-muted-foreground text-xs">
+              <p className="text-xs text-linear-muted-foreground">
                 +180.1% from last month
               </p>
             </CardContent>
@@ -210,11 +210,11 @@ export default function Dashboard() {
           <Card x-chunk="A card showing the total sales and the percentage difference from last month.">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Sales</CardTitle>
-              <CreditCard className="text-linear-muted-foreground h-4 w-4" />
+              <CreditCard className="h-4 w-4 text-linear-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">+12,234</div>
-              <p className="text-linear-muted-foreground text-xs">
+              <p className="text-xs text-linear-muted-foreground">
                 +19% from last month
               </p>
             </CardContent>
@@ -222,11 +222,11 @@ export default function Dashboard() {
           <Card x-chunk="A card showing the total active users and the percentage difference from last hour.">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Active Now</CardTitle>
-              <Activity className="text-linear-muted-foreground h-4 w-4" />
+              <Activity className="h-4 w-4 text-linear-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">+573</div>
-              <p className="text-linear-muted-foreground text-xs">
+              <p className="text-xs text-linear-muted-foreground">
                 +201 since last hour
               </p>
             </CardContent>
@@ -272,7 +272,7 @@ export default function Dashboard() {
                   <TableRow>
                     <TableCell>
                       <div className="font-medium">Liam Johnson</div>
-                      <div className="text-linear-muted-foreground hidden text-sm md:inline">
+                      <div className="hidden text-sm text-linear-muted-foreground md:inline">
                         liam@example.com
                       </div>
                     </TableCell>
@@ -292,7 +292,7 @@ export default function Dashboard() {
                   <TableRow>
                     <TableCell>
                       <div className="font-medium">Olivia Smith</div>
-                      <div className="text-linear-muted-foreground hidden text-sm md:inline">
+                      <div className="hidden text-sm text-linear-muted-foreground md:inline">
                         olivia@example.com
                       </div>
                     </TableCell>
@@ -312,7 +312,7 @@ export default function Dashboard() {
                   <TableRow>
                     <TableCell>
                       <div className="font-medium">Noah Williams</div>
-                      <div className="text-linear-muted-foreground hidden text-sm md:inline">
+                      <div className="hidden text-sm text-linear-muted-foreground md:inline">
                         noah@example.com
                       </div>
                     </TableCell>
@@ -332,7 +332,7 @@ export default function Dashboard() {
                   <TableRow>
                     <TableCell>
                       <div className="font-medium">Emma Brown</div>
-                      <div className="text-linear-muted-foreground hidden text-sm md:inline">
+                      <div className="hidden text-sm text-linear-muted-foreground md:inline">
                         emma@example.com
                       </div>
                     </TableCell>
@@ -352,7 +352,7 @@ export default function Dashboard() {
                   <TableRow>
                     <TableCell>
                       <div className="font-medium">Liam Johnson</div>
-                      <div className="text-linear-muted-foreground hidden text-sm md:inline">
+                      <div className="hidden text-sm text-linear-muted-foreground md:inline">
                         liam@example.com
                       </div>
                     </TableCell>
@@ -384,10 +384,10 @@ export default function Dashboard() {
                   <AvatarFallback>OM</AvatarFallback>
                 </Avatar>
                 <div className="grid gap-1">
-                  <p className="text-sm font-medium leading-none">
+                  <p className="text-sm leading-none font-medium">
                     Olivia Martin
                   </p>
-                  <p className="text-linear-muted-foreground text-sm">
+                  <p className="text-sm text-linear-muted-foreground">
                     olivia.martin@email.com
                   </p>
                 </div>
@@ -399,10 +399,10 @@ export default function Dashboard() {
                   <AvatarFallback>JL</AvatarFallback>
                 </Avatar>
                 <div className="grid gap-1">
-                  <p className="text-sm font-medium leading-none">
+                  <p className="text-sm leading-none font-medium">
                     Jackson Lee
                   </p>
-                  <p className="text-linear-muted-foreground text-sm">
+                  <p className="text-sm text-linear-muted-foreground">
                     jackson.lee@email.com
                   </p>
                 </div>
@@ -414,10 +414,10 @@ export default function Dashboard() {
                   <AvatarFallback>IN</AvatarFallback>
                 </Avatar>
                 <div className="grid gap-1">
-                  <p className="text-sm font-medium leading-none">
+                  <p className="text-sm leading-none font-medium">
                     Isabella Nguyen
                   </p>
-                  <p className="text-linear-muted-foreground text-sm">
+                  <p className="text-sm text-linear-muted-foreground">
                     isabella.nguyen@email.com
                   </p>
                 </div>
@@ -429,10 +429,10 @@ export default function Dashboard() {
                   <AvatarFallback>WK</AvatarFallback>
                 </Avatar>
                 <div className="grid gap-1">
-                  <p className="text-sm font-medium leading-none">
+                  <p className="text-sm leading-none font-medium">
                     William Kim
                   </p>
-                  <p className="text-linear-muted-foreground text-sm">
+                  <p className="text-sm text-linear-muted-foreground">
                     will@email.com
                   </p>
                 </div>
@@ -444,10 +444,10 @@ export default function Dashboard() {
                   <AvatarFallback>SD</AvatarFallback>
                 </Avatar>
                 <div className="grid gap-1">
-                  <p className="text-sm font-medium leading-none">
+                  <p className="text-sm leading-none font-medium">
                     Sofia Davis
                   </p>
-                  <p className="text-linear-muted-foreground text-sm">
+                  <p className="text-sm text-linear-muted-foreground">
                     sofia.davis@email.com
                   </p>
                 </div>
@@ -458,5 +458,5 @@ export default function Dashboard() {
         </div>
       </main>
     </div>
-  );
+  )
 }

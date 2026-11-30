@@ -2,12 +2,12 @@ import {
   Field,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 import {
   InputGroup,
   InputGroupInput,
-} from "@/registry/bases/base/styles/default/ui/input-group";
+} from "@/registry/bases/base/styles/default/ui/input-group"
 
 export function InputGroupBasic() {
   return (
@@ -45,5 +45,5 @@ export function InputGroupBasic() {
         </InputGroup>
       </Field>
     </FieldGroup>
-  );
+  )
 }

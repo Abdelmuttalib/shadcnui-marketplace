@@ -1,21 +1,21 @@
-"use client";
+"use client"
 
-import { ArrowRight, CalendarDays, Clock } from "lucide-react";
-import Link from "next/link";
-import React from "react";
+import React from "react"
+import Link from "next/link"
+import { ArrowRight, CalendarDays, Clock } from "lucide-react"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { Typography } from "@/components/ui/typography";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardFooter } from "@/components/ui/card"
+import { Typography } from "@/components/ui/typography"
 
 function formatDate(dateString: string): string {
   const options: Intl.DateTimeFormatOptions = {
     year: "numeric",
     month: "long",
     day: "numeric",
-  };
-  return new Date(dateString).toLocaleDateString("en-US", options);
+  }
+  return new Date(dateString).toLocaleDateString("en-US", options)
 }
 
 const blogPosts = [
@@ -90,16 +90,16 @@ const blogPosts = [
     imageUrl: "/placeholder.svg?height=600&width=800",
     slug: "power-webassembly-web-performance",
   },
-];
+]
 
 export default function BlogSectionPage() {
-  const [visiblePosts, setVisiblePosts] = React.useState(3);
+  const [visiblePosts, setVisiblePosts] = React.useState(3)
 
   const loadMore = () => {
     setVisiblePosts((prevVisible) =>
       Math.min(prevVisible + 3, blogPosts.length)
-    );
-  };
+    )
+  }
 
   return (
     <main>
@@ -113,11 +113,11 @@ export default function BlogSectionPage() {
             >
               Insights for the Modern Developer
             </Typography>
-            <div className="bg-primary mx-auto h-1 w-24" />
+            <div className="mx-auto h-1 w-24 bg-primary" />
             <Typography
               as="h2"
               variant="xl/normal"
-              className="text-muted-foreground mx-auto mt-6 max-w-2xl"
+              className="mx-auto mt-6 max-w-2xl text-muted-foreground"
             >
               Explore the latest trends, techniques, and insights in web
               development and design.
@@ -138,21 +138,21 @@ export default function BlogSectionPage() {
         </div>
       </section>
     </main>
-  );
+  )
 }
 
 interface BlogCardProps {
-  title: string;
-  excerpt: string;
-  date: string;
-  readTime: string;
+  title: string
+  excerpt: string
+  date: string
+  readTime: string
   author: {
-    name: string;
-    avatar: string;
-  };
-  category: string;
-  imageUrl: string;
-  slug: string;
+    name: string
+    avatar: string
+  }
+  category: string
+  imageUrl: string
+  slug: string
 }
 
 export function BlogCard({
@@ -175,8 +175,8 @@ export function BlogCard({
             fill
             className="object-cover transition-transform duration-300 hover:scale-105"
           /> */}
-          <div className="bg-linear-to-t absolute inset-0 from-black/60 to-transparent" />
-          <span className="bg-card text-foreground absolute bottom-4 left-4 rounded-full border px-3 py-1 text-sm font-medium">
+          <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
+          <span className="absolute bottom-4 left-4 rounded-full border bg-card px-3 py-1 text-sm font-medium text-foreground">
             {category}
           </span>
         </div>
@@ -188,14 +188,14 @@ export function BlogCard({
         <Typography
           as="h3"
           variant="xl/bold"
-          className="group-hover:decoration-primary mb-2 group-hover:underline"
+          className="mb-2 group-hover:underline group-hover:decoration-primary"
         >
           {title}
         </Typography>
         <Typography
           as="p"
           variant="sm/normal"
-          className="text-muted-foreground mb-4 line-clamp-2"
+          className="mb-4 line-clamp-2 text-muted-foreground"
         >
           {excerpt}
         </Typography>
@@ -212,7 +212,7 @@ export function BlogCard({
               <Typography as="p" variant="md/medium">
                 {author.name}
               </Typography>
-              <div className="text-muted-foreground flex items-center text-xs">
+              <div className="flex items-center text-xs text-muted-foreground">
                 <CalendarDays className="mr-1 h-3 w-3" />
                 <time dateTime={date}>{formatDate(date)}</time>
                 <span className="mx-1">•</span>
@@ -226,12 +226,12 @@ export function BlogCard({
       <CardFooter className="border-t p-6">
         <Link
           href={`#`}
-          className="text-primary hover:text-primary/80 group inline-flex items-center text-sm font-medium transition-colors"
+          className="group inline-flex items-center text-sm font-medium text-primary transition-colors hover:text-primary/80"
         >
           Read Article
           <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
         </Link>
       </CardFooter>
     </Card>
-  );
+  )
 }

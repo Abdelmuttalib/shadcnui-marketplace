@@ -1,13 +1,14 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function MenubarExample() {
   return (
@@ -25,7 +26,7 @@ export default function MenubarExample() {
       <MenubarInDialog />
       <MenubarWithInset />
     </ExampleWrapper>
-  );
+  )
 }
 
 function MenubarBasic() {
@@ -37,7 +38,7 @@ function MenubarBasic() {
     MenubarSeparator,
     MenubarShortcut,
     MenubarTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -75,7 +76,7 @@ function MenubarBasic() {
         </MenubarMenu>
       </Menubar>
     </Example>
-  );
+  )
 }
 
 function MenubarSides() {
@@ -86,7 +87,7 @@ function MenubarSides() {
     MenubarItem,
     MenubarMenu,
     MenubarTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Sides" containerClassName="col-span-2">
@@ -118,7 +119,7 @@ function MenubarSides() {
         ))}
       </div>
     </Example>
-  );
+  )
 }
 
 function MenubarWithSubmenu() {
@@ -133,7 +134,7 @@ function MenubarWithSubmenu() {
     MenubarSubContent,
     MenubarSubTrigger,
     MenubarTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Submenu">
@@ -181,7 +182,7 @@ function MenubarWithSubmenu() {
         </MenubarMenu>
       </Menubar>
     </Example>
-  );
+  )
 }
 
 function MenubarWithCheckboxes() {
@@ -194,7 +195,7 @@ function MenubarWithCheckboxes() {
     MenubarSeparator,
     MenubarShortcut,
     MenubarTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Checkboxes">
@@ -225,12 +226,12 @@ function MenubarWithCheckboxes() {
         </MenubarMenu>
       </Menubar>
     </Example>
-  );
+  )
 }
 
 function MenubarWithRadio() {
-  const [user, setUser] = React.useState("benoit");
-  const [theme, setTheme] = React.useState("system");
+  const [user, setUser] = React.useState("benoit")
+  const [theme, setTheme] = React.useState("system")
 
   const {
     Menubar,
@@ -241,7 +242,7 @@ function MenubarWithRadio() {
     MenubarRadioItem,
     MenubarSeparator,
     MenubarTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Radio">
@@ -271,7 +272,7 @@ function MenubarWithRadio() {
         </MenubarMenu>
       </Menubar>
     </Example>
-  );
+  )
 }
 
 function MenubarWithIcons() {
@@ -284,7 +285,7 @@ function MenubarWithIcons() {
     MenubarSeparator,
     MenubarShortcut,
     MenubarTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Icons">
@@ -365,7 +366,7 @@ function MenubarWithIcons() {
         </MenubarMenu>
       </Menubar>
     </Example>
-  );
+  )
 }
 
 function MenubarWithShortcuts() {
@@ -377,7 +378,7 @@ function MenubarWithShortcuts() {
     MenubarSeparator,
     MenubarShortcut,
     MenubarTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Shortcuts">
@@ -419,7 +420,7 @@ function MenubarWithShortcuts() {
         </MenubarMenu>
       </Menubar>
     </Example>
-  );
+  )
 }
 
 function MenubarFormat() {
@@ -432,7 +433,7 @@ function MenubarFormat() {
     MenubarSeparator,
     MenubarShortcut,
     MenubarTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Format">
@@ -487,7 +488,7 @@ function MenubarFormat() {
         </MenubarMenu>
       </Menubar>
     </Example>
-  );
+  )
 }
 
 function MenubarInsert() {
@@ -502,7 +503,7 @@ function MenubarInsert() {
     MenubarSubContent,
     MenubarSubTrigger,
     MenubarTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Insert">
@@ -577,7 +578,7 @@ function MenubarInsert() {
         </MenubarMenu>
       </Menubar>
     </Example>
-  );
+  )
 }
 
 function MenubarDestructive() {
@@ -589,7 +590,7 @@ function MenubarDestructive() {
     MenubarSeparator,
     MenubarShortcut,
     MenubarTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Destructive">
@@ -679,7 +680,7 @@ function MenubarDestructive() {
         </MenubarMenu>
       </Menubar>
     </Example>
-  );
+  )
 }
 
 function MenubarInDialog() {
@@ -701,7 +702,7 @@ function MenubarInDialog() {
     MenubarSubContent,
     MenubarSubTrigger,
     MenubarTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="In Dialog">
@@ -789,13 +790,13 @@ function MenubarInDialog() {
         </DialogContent>
       </Dialog>
     </Example>
-  );
+  )
 }
 
 function MenubarWithInset() {
-  const [showBookmarks, setShowBookmarks] = React.useState(true);
-  const [showUrls, setShowUrls] = React.useState(false);
-  const [theme, setTheme] = React.useState("system");
+  const [showBookmarks, setShowBookmarks] = React.useState(true)
+  const [showUrls, setShowUrls] = React.useState(false)
+  const [theme, setTheme] = React.useState("system")
 
   const {
     Menubar,
@@ -812,7 +813,7 @@ function MenubarWithInset() {
     MenubarSubContent,
     MenubarSubTrigger,
     MenubarTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Inset">
@@ -891,5 +892,5 @@ function MenubarWithInset() {
         </MenubarMenu>
       </Menubar>
     </Example>
-  );
+  )
 }

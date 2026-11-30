@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "next/link"
 import {
   Activity,
   ArrowUpRight,
@@ -9,7 +9,7 @@ import {
   Layers3,
   Palette,
   ShieldCheck,
-} from "lucide-react";
+} from "lucide-react"
 
 const sections = [
   {
@@ -141,20 +141,20 @@ const sections = [
       },
     ],
   },
-];
+]
 
 export default function AuditLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: React.ReactNode
 }) {
   return (
-    <div className="bg-background text-foreground min-h-screen">
+    <div className="min-h-screen bg-background text-foreground">
       {/* Top navigation */}
-      <header className="border-border bg-background/95 sticky top-0 z-40 border-b backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
         <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link href="/audit" className="flex min-w-0 items-center gap-3">
-            <div className="bg-primary text-primary-foreground flex size-9 shrink-0 items-center justify-center rounded-lg">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <Layers3 className="size-5" />
             </div>
 
@@ -162,21 +162,21 @@ export default function AuditLayout({
               <p className="truncate text-sm font-semibold tracking-tight">
                 Audit Explorer
               </p>
-              <p className="text-muted-foreground text-xs">
+              <p className="text-xs text-muted-foreground">
                 Project documentation
               </p>
             </div>
           </Link>
 
           <div className="flex items-center gap-3">
-            <div className="border-border text-muted-foreground hidden items-center gap-2 rounded-md border px-3 py-1.5 text-xs sm:flex">
+            <div className="hidden items-center gap-2 rounded-md border border-border px-3 py-1.5 text-xs text-muted-foreground sm:flex">
               <Palette className="size-3.5" />
               <span>Design system audits</span>
             </div>
 
             <Link
               href="/"
-              className="text-muted-foreground hover:bg-accent hover:text-accent-foreground inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
             >
               <span className="hidden sm:inline">Back to website</span>
               <ArrowUpRight className="size-4" />
@@ -187,24 +187,24 @@ export default function AuditLayout({
 
       <div className="mx-auto min-h-[calc(100vh-4rem)] max-w-[1800px] md:grid md:grid-cols-[250px_minmax(0,1fr)]">
         {/* Sidebar */}
-        <aside className="border-border bg-muted/20 hidden border-r md:block">
+        <aside className="hidden border-r border-border bg-muted/20 md:block">
           <nav className="sticky top-16 flex max-h-[calc(100vh-4rem)] flex-col gap-8 overflow-y-auto px-4 py-7">
             {sections.map((section) => (
               <section key={section.title}>
-                <h2 className="text-muted-foreground mb-3 px-3 text-[11px] font-semibold tracking-wider">
+                <h2 className="mb-3 px-3 text-[11px] font-semibold tracking-wider text-muted-foreground">
                   {section.title}
                 </h2>
 
                 <div className="space-y-1">
                   {section.links.map((item) => {
-                    const Icon = item.icon;
+                    const Icon = item.icon
 
                     return (
                       <Link
                         key={item.href}
                         href={item.href}
                         title={item.label}
-                        className="group text-muted-foreground hover:bg-accent hover:text-accent-foreground flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors"
+                        className="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
                       >
                         <Icon className="size-4 shrink-0" />
 
@@ -212,24 +212,24 @@ export default function AuditLayout({
 
                         <ArrowUpRight className="size-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-60" />
                       </Link>
-                    );
+                    )
                   })}
                 </div>
               </section>
             ))}
 
             {/* Source information */}
-            <div className="border-border bg-card mt-auto rounded-xl border p-4">
+            <div className="mt-auto rounded-xl border border-border bg-card p-4">
               <div className="flex items-center gap-2">
-                <FileSearch className="text-muted-foreground size-4" />
+                <FileSearch className="size-4 text-muted-foreground" />
                 <p className="text-sm font-medium">Documentation source</p>
               </div>
 
-              <p className="text-muted-foreground mt-3 font-mono text-xs leading-5 break-all">
+              <p className="mt-3 font-mono text-xs leading-5 break-all text-muted-foreground">
                 docs/project-audit/
               </p>
 
-              <p className="text-muted-foreground mt-3 text-xs leading-5">
+              <p className="mt-3 text-xs leading-5 text-muted-foreground">
                 Markdown reports are rendered directly from your repository.
               </p>
             </div>
@@ -240,5 +240,5 @@ export default function AuditLayout({
         <div className="min-w-0">{children}</div>
       </div>
     </div>
-  );
+  )
 }

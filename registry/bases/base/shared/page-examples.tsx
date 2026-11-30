@@ -1,6 +1,7 @@
-import { examples } from "./examples-registry";
-import { ExampleRenderer } from "./example-renderer";
-import { StyleName } from "@/registry/styles";
+import { StyleName } from "@/registry/styles"
+
+import { ExampleRenderer } from "./example-renderer"
+import { examples } from "./examples-registry"
 
 export function PageExamplesList({ style }: { style: StyleName }) {
   return (
@@ -13,7 +14,7 @@ export function PageExamplesList({ style }: { style: StyleName }) {
         </div>
       ))}
     </div>
-  );
+  )
 }
 
 export const getPageExamples = (style: StyleName) => {
@@ -34,5 +35,5 @@ export const getPageExamples = (style: StyleName) => {
     <ExampleRenderer key="music" style={style as any} name="music" />,
     <ExampleRenderer key="playground" style={style as any} name="playground" />,
     // <ExampleRenderer key="task" style={style as any} name="task" />,
-  ];
-};
+  ]
+}

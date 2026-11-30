@@ -1,30 +1,30 @@
-"use client";
+"use client"
 
-import { MaximizeIcon, MinimizeIcon } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { MaximizeIcon, MinimizeIcon } from "lucide-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/registry/bases/base/styles/default/ui/collapsible";
+} from "@/registry/bases/base/styles/default/ui/collapsible"
 import {
   Field,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 
 export function CollapsibleSettings() {
-  const [isOpen, setIsOpen] = React.useState(false);
+  const [isOpen, setIsOpen] = React.useState(false)
 
   return (
     <Card className="mx-auto w-full max-w-xs" size="sm">
@@ -72,5 +72,5 @@ export function CollapsibleSettings() {
         </Collapsible>
       </CardContent>
     </Card>
-  );
+  )
 }

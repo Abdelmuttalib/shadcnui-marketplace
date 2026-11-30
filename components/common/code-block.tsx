@@ -1,18 +1,18 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { Check, Copy } from "lucide-react";
+import * as React from "react"
+import { Check, Copy } from "lucide-react"
 
-import { Button } from "@/components/ui/button";
-import { copyToClipboardWithMeta } from "@/components/copy-button";
-import { highlightCode } from "@/lib/shiki";
+import { highlightCode } from "@/lib/shiki"
+import { Button } from "@/components/ui/button"
+import { copyToClipboardWithMeta } from "@/components/copy-button"
 
 type CodeBlockProps = {
-  code: string;
-  language?: string;
-  theme?: string;
-  showCopyButton?: boolean;
-};
+  code: string
+  language?: string
+  theme?: string
+  showCopyButton?: boolean
+}
 
 export function CodeBlock({
   code,
@@ -20,11 +20,11 @@ export function CodeBlock({
   theme = "vesper",
   showCopyButton = true,
 }: CodeBlockProps) {
-  const [hasCopied, setHasCopied] = React.useState(false);
-  const [highlightedCode, setHighlightedCode] = React.useState("");
+  const [hasCopied, setHasCopied] = React.useState(false)
+  const [highlightedCode, setHighlightedCode] = React.useState("")
 
   React.useEffect(() => {
-    let cancelled = false;
+    let cancelled = false
 
     async function highlight() {
       try {
@@ -32,41 +32,41 @@ export function CodeBlock({
           code,
           language,
           theme,
-        });
+        })
 
         if (!cancelled) {
-          setHighlightedCode(html);
+          setHighlightedCode(html)
         }
       } catch {
         if (!cancelled) {
-          setHighlightedCode("");
+          setHighlightedCode("")
         }
       }
     }
 
-    setHighlightedCode("");
-    highlight();
+    setHighlightedCode("")
+    highlight()
 
     return () => {
-      cancelled = true;
-    };
-  }, [code, language, theme]);
+      cancelled = true
+    }
+  }, [code, language, theme])
 
   React.useEffect(() => {
-    if (!hasCopied) return;
+    if (!hasCopied) return
 
-    const timer = setTimeout(() => setHasCopied(false), 2000);
+    const timer = setTimeout(() => setHasCopied(false), 2000)
 
-    return () => clearTimeout(timer);
-  }, [hasCopied]);
+    return () => clearTimeout(timer)
+  }, [hasCopied])
 
   const handleCopy = React.useCallback(async () => {
-    await copyToClipboardWithMeta(code);
-    setHasCopied(true);
-  }, [code]);
+    await copyToClipboardWithMeta(code)
+    setHasCopied(true)
+  }, [code])
 
   return (
-    <div className="bg-popover dark relative min-w-0">
+    <div className="dark relative min-w-0 bg-popover">
       <div className="no-scrollbar overflow-x-auto px-4 py-3.5 pr-12">
         {highlightedCode ? (
           <div
@@ -101,7 +101,7 @@ export function CodeBlock({
         </Button>
       )}
     </div>
-  );
+  )
 }
 
 // "use client";

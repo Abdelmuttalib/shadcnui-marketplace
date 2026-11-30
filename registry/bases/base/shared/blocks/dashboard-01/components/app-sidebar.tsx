@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { NavDocuments } from "@/registry/bases/base/shared/blocks/dashboard-01/components/nav-documents";
-import { NavMain } from "@/registry/bases/base/shared/blocks/dashboard-01/components/nav-main";
-import { NavSecondary } from "@/registry/bases/base/shared/blocks/dashboard-01/components/nav-secondary";
-import { NavUser } from "@/registry/bases/base/shared/blocks/dashboard-01/components/nav-user";
+import { NavDocuments } from "@/registry/bases/base/shared/blocks/dashboard-01/components/nav-documents"
+import { NavMain } from "@/registry/bases/base/shared/blocks/dashboard-01/components/nav-main"
+import { NavSecondary } from "@/registry/bases/base/shared/blocks/dashboard-01/components/nav-secondary"
+import { NavUser } from "@/registry/bases/base/shared/blocks/dashboard-01/components/nav-user"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const data = {
   user: {
@@ -237,7 +237,7 @@ const data = {
       ),
     },
   ],
-};
+}
 
 export function AppSidebar({ ...props }: React.ComponentProps<any>) {
   const {
@@ -248,7 +248,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Sidebar collapsible="offcanvas" {...props}>
@@ -281,5 +281,5 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
         <NavUser user={data.user} />
       </SidebarFooter>
     </Sidebar>
-  );
+  )
 }

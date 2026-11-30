@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 const spacingOptions = [
   {
@@ -31,7 +31,7 @@ const spacingOptions = [
     label: "32px",
     value: "8",
   },
-];
+]
 
 export default function CardExample() {
   return (
@@ -49,7 +49,7 @@ export default function CardExample() {
       <CardLogin />
       <CardMeetingNotes />
     </ExampleWrapper>
-  );
+  )
 }
 
 function CardContentEdgeToEdge() {
@@ -61,7 +61,7 @@ function CardContentEdgeToEdge() {
     CardFooter,
     CardHeader,
     CardTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Content Edge to Edge">
@@ -73,7 +73,7 @@ function CardContentEdgeToEdge() {
           </CardDescription>
         </CardHeader>
         <CardContent className="-mb-(--card-spacing) px-0">
-          <div className="bg-muted/50 max-h-48 space-y-4 overflow-y-scroll border-t px-(--card-spacing) py-4 text-sm leading-relaxed">
+          <div className="max-h-48 space-y-4 overflow-y-scroll border-t bg-muted/50 px-(--card-spacing) py-4 text-sm leading-relaxed">
             <p>
               These terms govern your use of the workspace, including access to
               shared documents, project files, and collaboration tools.
@@ -99,14 +99,14 @@ function CardContentEdgeToEdge() {
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CardCustomSpacing() {
-  const [spacing, setSpacing] = React.useState("4");
+  const [spacing, setSpacing] = React.useState("4")
   const selectedSpacing = spacingOptions.find(
     (option) => option.value === spacing
-  );
+  )
 
   const {
     Card,
@@ -116,7 +116,7 @@ function CardCustomSpacing() {
     CardTitle,
     ToggleGroup,
     ToggleGroupItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Custom Spacing">
@@ -125,7 +125,7 @@ function CardCustomSpacing() {
           value={[spacing]}
           onValueChange={(value: any) => {
             if (value[0]) {
-              setSpacing(value[0]);
+              setSpacing(value[0])
             }
           }}
           variant="outline"
@@ -146,7 +146,7 @@ function CardCustomSpacing() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="bg-muted/50 style-lyra:rounded-none style-sera:rounded-none grid gap-2 rounded-lg p-3 text-sm">
+            <div className="style-lyra:rounded-none style-sera:rounded-none grid gap-2 rounded-lg bg-muted/50 p-3 text-sm">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-muted-foreground">Checks passed</span>
                 <span className="font-medium">24 / 26</span>
@@ -160,7 +160,7 @@ function CardCustomSpacing() {
         </Card>
       </div>
     </Example>
-  );
+  )
 }
 
 function CardLogin() {
@@ -176,7 +176,7 @@ function CardLogin() {
     Field,
     FieldLabel,
     Input,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Login">
@@ -230,7 +230,7 @@ function CardLogin() {
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CardMeetingNotes() {
@@ -248,7 +248,7 @@ function CardMeetingNotes() {
     AvatarGroup,
     AvatarGroupCount,
     AvatarImage,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Meeting Notes">
@@ -310,17 +310,17 @@ function CardMeetingNotes() {
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CardWithImage() {
   const { Card, CardDescription, CardHeader, CardTitle, CardFooter, Button } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="With Image">
       <Card size="default" className="relative mx-auto w-full max-w-sm pt-0">
-        <div className="bg-primary absolute inset-0 z-30 aspect-video opacity-50 mix-blend-color" />
+        <div className="absolute inset-0 z-30 aspect-video bg-primary opacity-50 mix-blend-color" />
         <img
           src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
           alt="Photo by mymind on Unsplash"
@@ -348,7 +348,7 @@ function CardWithImage() {
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CardWithImageSmall() {
@@ -360,12 +360,12 @@ function CardWithImageSmall() {
     CardTitle,
     CardFooter,
     Button,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Image (Small)">
       <Card size="sm" className="relative mx-auto w-full max-w-sm pt-0">
-        <div className="bg-primary absolute inset-0 z-30 aspect-video opacity-50 mix-blend-color" />
+        <div className="absolute inset-0 z-30 aspect-video bg-primary opacity-50 mix-blend-color" />
         <img
           src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
           alt="Photo by mymind on Unsplash"
@@ -393,12 +393,12 @@ function CardWithImageSmall() {
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CardHeaderWithBorder() {
   const { Card, CardContent, CardDescription, CardHeader, CardTitle } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Header with Border">
@@ -417,11 +417,11 @@ function CardHeaderWithBorder() {
         </CardContent>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CardFooterWithBorder() {
-  const { Card, CardContent, CardFooter, Button } = useDesignSystem();
+  const { Card, CardContent, CardFooter, Button } = useDesignSystem()
 
   return (
     <Example title="Footer with Border">
@@ -439,7 +439,7 @@ function CardFooterWithBorder() {
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CardDefault() {
@@ -451,7 +451,7 @@ function CardDefault() {
     CardTitle,
     CardFooter,
     Button,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Default Size">
@@ -475,7 +475,7 @@ function CardDefault() {
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CardSmall() {
@@ -487,7 +487,7 @@ function CardSmall() {
     CardTitle,
     CardFooter,
     Button,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Small Size">
@@ -511,12 +511,12 @@ function CardSmall() {
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CardHeaderWithBorderSmall() {
   const { Card, CardContent, CardDescription, CardHeader, CardTitle } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Header with Border (Small)">
@@ -535,11 +535,11 @@ function CardHeaderWithBorderSmall() {
         </CardContent>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CardFooterWithBorderSmall() {
-  const { Button, Card, CardContent, CardFooter } = useDesignSystem();
+  const { Button, Card, CardContent, CardFooter } = useDesignSystem()
 
   return (
     <Example title="Footer with Border (Small)">
@@ -557,5 +557,5 @@ function CardFooterWithBorderSmall() {
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }

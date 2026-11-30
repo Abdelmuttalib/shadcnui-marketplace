@@ -1,4 +1,4 @@
-import { ArrowUpIcon } from "lucide-react";
+import { ArrowUpIcon } from "lucide-react"
 
 import {
   InputGroup,
@@ -6,8 +6,8 @@ import {
   InputGroupButton,
   InputGroupInput,
   InputGroupTextarea,
-} from "@/registry/bases/base/styles/default/ui/input-group";
-import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner";
+} from "@/registry/bases/base/styles/default/ui/input-group"
+import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner"
 
 export function SpinnerInputGroup() {
   return (
@@ -29,5 +29,5 @@ export function SpinnerInputGroup() {
         </InputGroupAddon>
       </InputGroup>
     </div>
-  );
+  )
 }

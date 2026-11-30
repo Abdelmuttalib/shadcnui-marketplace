@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function SkeletonLoading() {
   const {
@@ -8,7 +8,7 @@ export function SkeletonLoading() {
 
     CardContent,
     Skeleton,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -31,5 +31,5 @@ export function SkeletonLoading() {
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }

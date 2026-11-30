@@ -1,22 +1,22 @@
-import Image from "next/image";
-import Link from "next/link";
+import Image from "next/image"
+import Link from "next/link"
 
-import { Button } from "@/components/ui/button";
-import { Typography } from "@/components/ui/typography";
+import { Button } from "@/components/ui/button"
+import { Typography } from "@/components/ui/typography"
 
 export default function HeroSectionPage() {
-  const appName = "Acme";
+  const appName = "Acme"
   const heroTitle =
-    "Driven by innovative and research, a smart building solution provider";
+    "Driven by innovative and research, a smart building solution provider"
 
   const heroDescription =
-    "In the context of new infrastructure, Creative Technology applies cutting-edge sensing technologies, intelligent algorithms, 5G networks and other technologies to scenarios closely related to the development of construction and infrastructure, helping the construction industry to transform and upgrade and create smarter, more comfortable and more ecological future cities.";
+    "In the context of new infrastructure, Creative Technology applies cutting-edge sensing technologies, intelligent algorithms, 5G networks and other technologies to scenarios closely related to the development of construction and infrastructure, helping the construction industry to transform and upgrade and create smarter, more comfortable and more ecological future cities."
 
   const navItems = [
     { name: "Features", href: "#" },
     { name: "Pricing", href: "#" },
     { name: "Contact", href: "#" },
-  ];
+  ]
 
   return (
     <>
@@ -25,7 +25,7 @@ export default function HeroSectionPage() {
           <Link href="/" className="flex items-center gap-x-1">
             <p className="text-2xl font-semibold tracking-tight text-white/90 uppercase">
               {appName}
-              <span className="text-muted-foreground ml-1 font-normal lowercase">
+              <span className="ml-1 font-normal text-muted-foreground lowercase">
                 tech
               </span>
             </p>
@@ -85,5 +85,5 @@ export default function HeroSectionPage() {
         </div>
       </section>
     </>
-  );
+  )
 }

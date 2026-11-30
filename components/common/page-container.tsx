@@ -1,9 +1,9 @@
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
 // div props
 type PageContainerProps = React.HTMLAttributes<HTMLDivElement> & {
-  size?: "default" | "xl" | "full" | "sm" | "xs";
-};
+  size?: "default" | "xl" | "full" | "sm" | "xs"
+}
 
 export function PageContainer({
   size = "default",
@@ -25,5 +25,5 @@ export function PageContainer({
     >
       {children}
     </div>
-  );
+  )
 }

@@ -1,16 +1,17 @@
-"use client";
+"use client"
 
-import { Badge } from "@/registry/bases/base/styles/default/ui/badge";
+import { IconPlaceholder } from "@/components/icon-placeholder"
+import { Badge } from "@/registry/bases/base/styles/default/ui/badge"
 import {
   Card,
   CardContent,
   CardHeader,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/registry/bases/base/styles/default/ui/input-group";
+} from "@/registry/bases/base/styles/default/ui/input-group"
 import {
   Item,
   ItemContent,
@@ -18,12 +19,11 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
-} from "@/registry/bases/base/styles/default/ui/item";
+} from "@/registry/bases/base/styles/default/ui/item"
 import {
   ToggleGroup,
   ToggleGroupItem,
-} from "@/registry/bases/base/styles/default/ui/toggle-group";
-import { IconPlaceholder } from "@/components/icon-placeholder";
+} from "@/registry/bases/base/styles/default/ui/toggle-group"
 
 const HOLDINGS = [
   {
@@ -58,7 +58,7 @@ const HOLDINGS = [
     shares: "320",
     value: "$15,136.59",
   },
-];
+]
 
 export function ReleaseCatalog() {
   return (
@@ -102,7 +102,7 @@ export function ReleaseCatalog() {
               <div className="flex shrink-0 items-center gap-6">
                 <Badge variant="outline">{holding.type}</Badge>
                 <div className="flex flex-col items-end gap-0.5">
-                  <span className="text-muted-foreground text-xs tracking-wider uppercase">
+                  <span className="text-xs tracking-wider text-muted-foreground uppercase">
                     Value
                   </span>
                   <span className="font-medium tabular-nums">
@@ -115,5 +115,5 @@ export function ReleaseCatalog() {
         </ItemGroup>
       </CardContent>
     </Card>
-  );
+  )
 }

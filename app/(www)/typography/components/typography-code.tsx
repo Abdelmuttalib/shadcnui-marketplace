@@ -114,4 +114,4 @@ export {
   type TypographyVariant,
 };
 
-`;
+`

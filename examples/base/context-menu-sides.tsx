@@ -4,7 +4,7 @@ import {
   ContextMenuGroup,
   ContextMenuItem,
   ContextMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/context-menu";
+} from "@/registry/bases/base/styles/default/ui/context-menu"
 
 export function ContextMenuSides() {
   return (
@@ -78,5 +78,5 @@ export function ContextMenuSides() {
         </ContextMenuContent>
       </ContextMenu>
     </div>
-  );
+  )
 }

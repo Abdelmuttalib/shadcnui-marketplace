@@ -1,9 +1,10 @@
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function EmptyExample() {
   return (
@@ -15,7 +16,7 @@ export default function EmptyExample() {
       <EmptyWithMutedBackgroundAlt />
       <EmptyInCard />
     </ExampleWrapper>
-  );
+  )
 }
 
 function EmptyBasic() {
@@ -26,7 +27,7 @@ function EmptyBasic() {
     EmptyDescription,
     EmptyHeader,
     EmptyTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -63,7 +64,7 @@ function EmptyBasic() {
         </EmptyContent>
       </Empty>
     </Example>
-  );
+  )
 }
 
 function EmptyWithMutedBackground() {
@@ -74,7 +75,7 @@ function EmptyWithMutedBackground() {
     EmptyDescription,
     EmptyHeader,
     EmptyTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Muted Background">
@@ -105,7 +106,7 @@ function EmptyWithMutedBackground() {
         </EmptyContent>
       </Empty>
     </Example>
-  );
+  )
 }
 
 function EmptyWithBorder() {
@@ -119,7 +120,7 @@ function EmptyWithBorder() {
     InputGroupAddon,
     InputGroupInput,
     Kbd,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Border">
@@ -153,7 +154,7 @@ function EmptyWithBorder() {
         </EmptyContent>
       </Empty>
     </Example>
-  );
+  )
 }
 
 function EmptyWithIcon() {
@@ -165,7 +166,7 @@ function EmptyWithIcon() {
     EmptyHeader,
     EmptyMedia,
     EmptyTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Icon">
@@ -201,7 +202,7 @@ function EmptyWithIcon() {
         </EmptyContent>
       </Empty>
     </Example>
-  );
+  )
 }
 
 function EmptyWithMutedBackgroundAlt() {
@@ -215,7 +216,7 @@ function EmptyWithMutedBackgroundAlt() {
     InputGroupAddon,
     InputGroupInput,
     Kbd,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Muted Background Alt">
@@ -249,7 +250,7 @@ function EmptyWithMutedBackgroundAlt() {
         </EmptyContent>
       </Empty>
     </Example>
-  );
+  )
 }
 
 function EmptyInCard() {
@@ -261,7 +262,7 @@ function EmptyInCard() {
     EmptyHeader,
     EmptyMedia,
     EmptyTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="In Card">
@@ -307,5 +308,5 @@ function EmptyInCard() {
         </EmptyContent>
       </Empty>
     </Example>
-  );
+  )
 }

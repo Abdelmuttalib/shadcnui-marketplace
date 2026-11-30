@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import { GalleryVerticalEnd } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { GalleryVerticalEnd } from "lucide-react"
 
 import {
   Breadcrumb,
@@ -10,8 +10,8 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/registry/bases/base/linear/ui/breadcrumb";
-import { Separator } from "@/registry/bases/base/linear/ui/separator";
+} from "@/registry/bases/base/linear/ui/breadcrumb"
+import { Separator } from "@/registry/bases/base/linear/ui/separator"
 import {
   Sidebar,
   SidebarContent,
@@ -26,11 +26,11 @@ import {
   SidebarMenuSubItem,
   SidebarProvider,
   SidebarTrigger,
-} from "@/registry/bases/base/linear/ui/sidebar";
+} from "@/registry/bases/base/linear/ui/sidebar"
 
-export const iframeHeight = "800px";
+export const iframeHeight = "800px"
 
-export const description = "A floating sidebar with submenus.";
+export const description = "A floating sidebar with submenus."
 
 // This is sample data.
 const data = {
@@ -171,7 +171,7 @@ const data = {
       ],
     },
   ],
-};
+}
 
 export default function Component() {
   return (
@@ -188,7 +188,7 @@ export default function Component() {
             <SidebarMenuItem>
               <SidebarMenuButton size="lg" asChild>
                 <a href="#">
-                  <div className="size-8 bg-linear-sidebar-primary text-sidebar-primary-foreground flex aspect-square items-center justify-center rounded-lg">
+                  <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-linear-sidebar-primary text-sidebar-primary-foreground">
                     <GalleryVerticalEnd className="size-4" />
                   </div>
                   <div className="flex flex-col gap-0.5 leading-none">
@@ -250,13 +250,13 @@ export default function Component() {
         </header>
         <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
           <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-            <div className="bg-linear-muted/50 aspect-video rounded-xl" />
-            <div className="bg-linear-muted/50 aspect-video rounded-xl" />
-            <div className="bg-linear-muted/50 aspect-video rounded-xl" />
+            <div className="aspect-video rounded-xl bg-linear-muted/50" />
+            <div className="aspect-video rounded-xl bg-linear-muted/50" />
+            <div className="aspect-video rounded-xl bg-linear-muted/50" />
           </div>
-          <div className="bg-linear-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+          <div className="min-h-[100vh] flex-1 rounded-xl bg-linear-muted/50 md:min-h-min" />
         </div>
       </SidebarInset>
     </SidebarProvider>
-  );
+  )
 }

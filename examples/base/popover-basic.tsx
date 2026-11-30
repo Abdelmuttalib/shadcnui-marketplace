@@ -1,4 +1,4 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Popover,
   PopoverContent,
@@ -6,7 +6,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from "@/registry/bases/base/styles/default/ui/popover";
+} from "@/registry/bases/base/styles/default/ui/popover"
 
 export function PopoverBasic() {
   return (
@@ -25,5 +25,5 @@ export function PopoverBasic() {
         </PopoverContent>
       </Popover>
     </>
-  );
+  )
 }

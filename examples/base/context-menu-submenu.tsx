@@ -9,7 +9,7 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/context-menu";
+} from "@/registry/bases/base/styles/default/ui/context-menu"
 
 export function ContextMenuSubmenu() {
   return (
@@ -53,5 +53,5 @@ export function ContextMenuSubmenu() {
         </ContextMenuSub>
       </ContextMenuContent>
     </ContextMenu>
-  );
+  )
 }

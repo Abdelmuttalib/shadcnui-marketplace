@@ -1,8 +1,9 @@
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function InputExample() {
   return (
@@ -18,31 +19,31 @@ export default function InputExample() {
       <InputWithNativeSelect />
       <InputForm />
     </ExampleWrapper>
-  );
+  )
 }
 
 function InputBasic() {
-  const { Input } = useDesignSystem();
+  const { Input } = useDesignSystem()
 
   return (
     <Example title="Basic">
       <Input type="email" placeholder="Email" />
     </Example>
-  );
+  )
 }
 
 function InputInvalid() {
-  const { Input } = useDesignSystem();
+  const { Input } = useDesignSystem()
 
   return (
     <Example title="Invalid">
       <Input type="text" placeholder="Error" aria-invalid="true" />
     </Example>
-  );
+  )
 }
 
 function InputWithLabel() {
-  const { Field, FieldLabel, Input } = useDesignSystem();
+  const { Field, FieldLabel, Input } = useDesignSystem()
 
   return (
     <Example title="With Label">
@@ -55,11 +56,11 @@ function InputWithLabel() {
         />
       </Field>
     </Example>
-  );
+  )
 }
 
 function InputWithDescription() {
-  const { Field, FieldDescription, FieldLabel, Input } = useDesignSystem();
+  const { Field, FieldDescription, FieldLabel, Input } = useDesignSystem()
 
   return (
     <Example title="With Description">
@@ -75,11 +76,11 @@ function InputWithDescription() {
         </FieldDescription>
       </Field>
     </Example>
-  );
+  )
 }
 
 function InputDisabled() {
-  const { Field, FieldLabel, Input } = useDesignSystem();
+  const { Field, FieldLabel, Input } = useDesignSystem()
 
   return (
     <Example title="Disabled">
@@ -93,11 +94,11 @@ function InputDisabled() {
         />
       </Field>
     </Example>
-  );
+  )
 }
 
 function InputTypes() {
-  const { Field, FieldLabel, Input } = useDesignSystem();
+  const { Field, FieldLabel, Input } = useDesignSystem()
 
   return (
     <Example title="Input Types">
@@ -148,7 +149,7 @@ function InputTypes() {
         </Field>
       </div>
     </Example>
-  );
+  )
 }
 
 function InputWithSelect() {
@@ -160,7 +161,7 @@ function InputWithSelect() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="With Select">
       <div className="flex w-full gap-2">
@@ -179,11 +180,11 @@ function InputWithSelect() {
         </Select>
       </div>
     </Example>
-  );
+  )
 }
 
 function InputWithButton() {
-  const { Button, Input } = useDesignSystem();
+  const { Button, Input } = useDesignSystem()
   return (
     <Example title="With Button">
       <div className="flex w-full gap-2">
@@ -191,11 +192,11 @@ function InputWithButton() {
         <Button>Search</Button>
       </div>
     </Example>
-  );
+  )
 }
 
 function InputWithNativeSelect() {
-  const { Input, NativeSelect, NativeSelectOption } = useDesignSystem();
+  const { Input, NativeSelect, NativeSelectOption } = useDesignSystem()
 
   return (
     <Example title="With Native Select">
@@ -208,7 +209,7 @@ function InputWithNativeSelect() {
         </NativeSelect>
       </div>
     </Example>
-  );
+  )
 }
 
 function InputForm() {
@@ -225,7 +226,7 @@ function InputForm() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Form">
@@ -284,5 +285,5 @@ function InputForm() {
         </FieldGroup>
       </form>
     </Example>
-  );
+  )
 }

@@ -1,6 +1,6 @@
-import { BlockCategory } from "@/registry/registry-blocks";
+import { BlockCategory } from "@/registry/registry-blocks"
 
-import { blocksRegistry } from "./blocks-registry";
+import { blocksRegistry } from "./blocks-registry"
 
 export const blocksPreviewImagesData = Object.keys(blocksRegistry).map(
   (block) => ({
@@ -10,4 +10,4 @@ export const blocksPreviewImagesData = Object.keys(blocksRegistry).map(
     imageSrc: `/images/blocks/${block}-preview`,
     blocksCount: blocksRegistry[block as BlockCategory]?.length,
   })
-);
+)

@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import { toast } from "@/registry/bases/base/styles/default/ui/toast";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { toast } from "@/registry/bases/base/styles/default/ui/toast"
 
 export function ToastDemo() {
   function showToast() {
@@ -11,15 +11,15 @@ export function ToastDemo() {
       actionProps: {
         children: "Undo",
         onClick() {
-          toast.close(id);
+          toast.close(id)
         },
       },
-    });
+    })
   }
 
   return (
     <Button variant="outline" onClick={showToast}>
       Show Toast
     </Button>
-  );
+  )
 }

@@ -1,11 +1,12 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function SelectExample() {
   return (
@@ -26,7 +27,7 @@ export default function SelectExample() {
       <SelectDisabled />
       <SelectInDialog />
     </ExampleWrapper>
-  );
+  )
 }
 
 function SelectBasic() {
@@ -37,7 +38,7 @@ function SelectBasic() {
     { label: "Blueberry", value: "blueberry" },
     { label: "Grapes", value: "grapes" },
     { label: "Pineapple", value: "pineapple" },
-  ];
+  ]
 
   const {
     Select,
@@ -46,7 +47,7 @@ function SelectBasic() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -65,7 +66,7 @@ function SelectBasic() {
         </SelectContent>
       </Select>
     </Example>
-  );
+  )
 }
 
 function SelectSides() {
@@ -74,7 +75,7 @@ function SelectSides() {
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
     { label: "Blueberry", value: "blueberry" },
-  ];
+  ]
 
   const {
     Select,
@@ -83,7 +84,7 @@ function SelectSides() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Sides" containerClassName="col-span-2">
@@ -115,7 +116,7 @@ function SelectSides() {
         ))}
       </div>
     </Example>
-  );
+  )
 }
 
 function SelectWithIcons() {
@@ -180,7 +181,7 @@ function SelectWithIcons() {
       ),
       value: "pie",
     },
-  ];
+  ]
 
   const {
     Select,
@@ -189,7 +190,7 @@ function SelectWithIcons() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Icons">
@@ -224,7 +225,7 @@ function SelectWithIcons() {
         </Select>
       </div>
     </Example>
-  );
+  )
 }
 
 function SelectWithGroups() {
@@ -232,17 +233,17 @@ function SelectWithGroups() {
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
     { label: "Blueberry", value: "blueberry" },
-  ];
+  ]
   const vegetables = [
     { label: "Carrot", value: "carrot" },
     { label: "Broccoli", value: "broccoli" },
     { label: "Spinach", value: "spinach" },
-  ];
+  ]
   const allItems = [
     { label: "Select a fruit", value: null },
     ...fruits,
     ...vegetables,
-  ];
+  ]
 
   const {
     Select,
@@ -253,7 +254,7 @@ function SelectWithGroups() {
     SelectSeparator,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Groups & Labels">
@@ -282,7 +283,7 @@ function SelectWithGroups() {
         </SelectContent>
       </Select>
     </Example>
-  );
+  )
 }
 
 function SelectLargeList() {
@@ -292,7 +293,7 @@ function SelectLargeList() {
       label: `Item ${i}`,
       value: `item-${i}`,
     })),
-  ];
+  ]
 
   const {
     Select,
@@ -301,7 +302,7 @@ function SelectLargeList() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Large List">
@@ -320,7 +321,7 @@ function SelectLargeList() {
         </SelectContent>
       </Select>
     </Example>
-  );
+  )
 }
 
 function SelectSizes() {
@@ -329,7 +330,7 @@ function SelectSizes() {
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
     { label: "Blueberry", value: "blueberry" },
-  ];
+  ]
 
   const {
     Select,
@@ -338,7 +339,7 @@ function SelectSizes() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Sizes">
@@ -373,7 +374,7 @@ function SelectSizes() {
         </Select>
       </div>
     </Example>
-  );
+  )
 }
 
 function SelectWithButton() {
@@ -382,7 +383,7 @@ function SelectWithButton() {
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
     { label: "Blueberry", value: "blueberry" },
-  ];
+  ]
 
   const {
     Button,
@@ -392,7 +393,7 @@ function SelectWithButton() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Button">
@@ -435,7 +436,7 @@ function SelectWithButton() {
         </div>
       </div>
     </Example>
-  );
+  )
 }
 
 function SelectItemAligned() {
@@ -446,7 +447,7 @@ function SelectItemAligned() {
     { label: "Blueberry", value: "blueberry" },
     { label: "Grapes", value: "grapes", disabled: true },
     { label: "Pineapple", value: "pineapple" },
-  ];
+  ]
 
   const {
     Select,
@@ -455,7 +456,7 @@ function SelectItemAligned() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Item Aligned">
@@ -478,7 +479,7 @@ function SelectItemAligned() {
         </SelectContent>
       </Select>
     </Example>
-  );
+  )
 }
 
 function SelectWithField() {
@@ -489,7 +490,7 @@ function SelectWithField() {
     { label: "Blueberry", value: "blueberry" },
     { label: "Grapes", value: "grapes" },
     { label: "Pineapple", value: "pineapple" },
-  ];
+  ]
 
   const {
     Field,
@@ -501,7 +502,7 @@ function SelectWithField() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Field">
@@ -526,7 +527,7 @@ function SelectWithField() {
         </FieldDescription>
       </Field>
     </Example>
-  );
+  )
 }
 
 function SelectInvalid() {
@@ -537,7 +538,7 @@ function SelectInvalid() {
     { label: "Blueberry", value: "blueberry" },
     { label: "Grapes", value: "grapes" },
     { label: "Pineapple", value: "pineapple" },
-  ];
+  ]
 
   const {
     Field,
@@ -549,7 +550,7 @@ function SelectInvalid() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Invalid">
@@ -588,7 +589,7 @@ function SelectInvalid() {
         </Field>
       </div>
     </Example>
-  );
+  )
 }
 
 function SelectInline() {
@@ -597,7 +598,7 @@ function SelectInline() {
     { label: "All", value: "all" },
     { label: "Active", value: "active" },
     { label: "Inactive", value: "inactive" },
-  ];
+  ]
 
   const {
     Input,
@@ -609,7 +610,7 @@ function SelectInline() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Inline with Input & NativeSelect">
@@ -637,7 +638,7 @@ function SelectInline() {
         </NativeSelect>
       </div>
     </Example>
-  );
+  )
 }
 
 function SelectDisabled() {
@@ -648,7 +649,7 @@ function SelectDisabled() {
     { label: "Blueberry", value: "blueberry" },
     { label: "Grapes", value: "grapes", disabled: true },
     { label: "Pineapple", value: "pineapple" },
-  ];
+  ]
 
   const {
     Select,
@@ -657,7 +658,7 @@ function SelectDisabled() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Disabled">
@@ -680,7 +681,7 @@ function SelectDisabled() {
         </SelectContent>
       </Select>
     </Example>
-  );
+  )
 }
 
 const plans = [
@@ -696,7 +697,7 @@ const plans = [
     name: "Enterprise",
     description: "Advanced features for large organizations.",
   },
-];
+]
 
 function SelectPlan() {
   const {
@@ -706,7 +707,7 @@ function SelectPlan() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Subscription Plan">
@@ -730,11 +731,11 @@ function SelectPlan() {
         </SelectContent>
       </Select>
     </Example>
-  );
+  )
 }
 
 function SelectPlanItem({ plan }: { plan: (typeof plans)[number] }) {
-  const { Item, ItemContent, ItemDescription, ItemTitle } = useDesignSystem();
+  const { Item, ItemContent, ItemDescription, ItemTitle } = useDesignSystem()
 
   return (
     <Item size="xs" className="w-full p-0">
@@ -745,7 +746,7 @@ function SelectPlanItem({ plan }: { plan: (typeof plans)[number] }) {
         </ItemDescription>
       </ItemContent>
     </Item>
-  );
+  )
 }
 
 function SelectMultiple() {
@@ -757,7 +758,7 @@ function SelectMultiple() {
     { label: "Pineapple", value: "pineapple" },
     { label: "Strawberry", value: "strawberry" },
     { label: "Watermelon", value: "watermelon" },
-  ];
+  ]
 
   const {
     Select,
@@ -766,7 +767,7 @@ function SelectMultiple() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Multiple Selection">
@@ -775,12 +776,12 @@ function SelectMultiple() {
           <SelectValue>
             {(value: string[]) => {
               if (value.length === 0) {
-                return "Select fruits";
+                return "Select fruits"
               }
               if (value.length === 1) {
-                return items.find((item) => item.value === value[0])?.label;
+                return items.find((item) => item.value === value[0])?.label
               }
-              return `${value.length} fruits selected`;
+              return `${value.length} fruits selected`
             }}
           </SelectValue>
         </SelectTrigger>
@@ -795,7 +796,7 @@ function SelectMultiple() {
         </SelectContent>
       </Select>
     </Example>
-  );
+  )
 }
 
 function SelectInDialog() {
@@ -806,7 +807,7 @@ function SelectInDialog() {
     { label: "Blueberry", value: "blueberry" },
     { label: "Grapes", value: "grapes" },
     { label: "Pineapple", value: "pineapple" },
-  ];
+  ]
 
   const {
     Button,
@@ -822,7 +823,7 @@ function SelectInDialog() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="In Dialog">
@@ -854,5 +855,5 @@ function SelectInDialog() {
         </DialogContent>
       </Dialog>
     </Example>
-  );
+  )
 }

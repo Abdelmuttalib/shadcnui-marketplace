@@ -1,17 +1,17 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
-  type Translations,
   useTranslation,
-} from "@/components/language-selector";
+  type Translations,
+} from "@/components/language-selector"
 import {
   Field,
   FieldDescription,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 
 const translations: Translations = {
   en: {
@@ -38,10 +38,10 @@ const translations: Translations = {
       description: "מפתח ה-API שלך מוצפן ונשמר בצורה מאובטחת.",
     },
   },
-};
+}
 
 export function InputRtl() {
-  const { dir, t } = useTranslation(translations, "ar");
+  const { dir, t } = useTranslation(translations, "ar")
 
   return (
     <Field dir={dir}>
@@ -54,5 +54,5 @@ export function InputRtl() {
       />
       <FieldDescription>{t.description}</FieldDescription>
     </Field>
-  );
+  )
 }

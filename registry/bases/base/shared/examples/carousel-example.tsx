@@ -1,8 +1,9 @@
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function CarouselExample() {
   return (
@@ -11,7 +12,7 @@ export default function CarouselExample() {
       <CarouselMultiple />
       <CarouselWithGap />
     </ExampleWrapper>
-  );
+  )
 }
 
 function CarouselBasic() {
@@ -23,7 +24,7 @@ function CarouselBasic() {
     CarouselItem,
     CarouselNext,
     CarouselPrevious,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="Basic">
       <Carousel className="mx-auto max-w-xs sm:max-w-sm">
@@ -44,7 +45,7 @@ function CarouselBasic() {
         <CarouselNext className="hidden sm:inline-flex" />
       </Carousel>
     </Example>
-  );
+  )
 }
 
 function CarouselMultiple() {
@@ -56,7 +57,7 @@ function CarouselMultiple() {
     CarouselItem,
     CarouselNext,
     CarouselPrevious,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Multiple">
@@ -83,7 +84,7 @@ function CarouselMultiple() {
         <CarouselNext className="hidden sm:inline-flex" />
       </Carousel>
     </Example>
-  );
+  )
 }
 
 function CarouselWithGap() {
@@ -95,7 +96,7 @@ function CarouselWithGap() {
     CarouselItem,
     CarouselNext,
     CarouselPrevious,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Gap">
@@ -117,5 +118,5 @@ function CarouselWithGap() {
         <CarouselNext className="hidden sm:inline-flex" />
       </Carousel>
     </Example>
-  );
+  )
 }

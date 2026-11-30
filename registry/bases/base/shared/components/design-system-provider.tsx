@@ -1,25 +1,26 @@
-"use client";
+"use client"
 
-import { StyleName } from "@/registry/styles";
-import * as React from "react";
+import * as React from "react"
+
+import { StyleName } from "@/registry/styles"
 
 // export type DesignSystemComponents = Record<string, React.ComponentType<any>>;
-export type DesignSystemComponents = Record<string, any>;
+export type DesignSystemComponents = Record<string, any>
 
 interface DesignSystemContextValue<TComponents extends DesignSystemComponents> {
-  components: TComponents;
-  style: StyleName;
+  components: TComponents
+  style: StyleName
 }
 
 const DesignSystemContext =
-  React.createContext<DesignSystemContextValue<any> | null>(null);
+  React.createContext<DesignSystemContextValue<any> | null>(null)
 
 interface DesignSystemProviderProps<
   TComponents extends DesignSystemComponents,
 > {
-  components: TComponents;
-  style: StyleName;
-  children: React.ReactNode;
+  components: TComponents
+  style: StyleName
+  children: React.ReactNode
 }
 
 export function DesignSystemProvider<
@@ -28,26 +29,26 @@ export function DesignSystemProvider<
   const value = React.useMemo(
     () => ({ components, style }),
     [components, style]
-  );
+  )
 
   return (
     <DesignSystemContext.Provider value={value}>
       {children}
     </DesignSystemContext.Provider>
-  );
+  )
 }
 
 export function useDesignSystem() {
-  const context = React.useContext(DesignSystemContext);
+  const context = React.useContext(DesignSystemContext)
 
   if (!context) {
-    throw new Error("useDesignSystem must be used inside DesignSystemProvider");
+    throw new Error("useDesignSystem must be used inside DesignSystemProvider")
   }
 
   return {
     ...context.components,
     style: context.style,
-  };
+  }
 }
 
 // "use client";

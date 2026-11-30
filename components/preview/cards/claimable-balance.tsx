@@ -1,4 +1,4 @@
-import { Badge } from "@/registry/bases/base/styles/default/ui/badge";
+import { Badge } from "@/registry/bases/base/styles/default/ui/badge"
 import {
   Card,
   CardContent,
@@ -6,12 +6,9 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
-import {
-  Item,
-  ItemContent,
-} from "@/registry/bases/base/styles/default/ui/item";
-import { Separator } from "@/registry/bases/base/styles/default/ui/separator";
+} from "@/registry/bases/base/styles/default/ui/card"
+import { Item, ItemContent } from "@/registry/bases/base/styles/default/ui/item"
+import { Separator } from "@/registry/bases/base/styles/default/ui/separator"
 
 export function ClaimableBalance() {
   return (
@@ -28,20 +25,20 @@ export function ClaimableBalance() {
         <Item variant="muted" className="flex-col items-stretch">
           <ItemContent className="gap-3">
             <div className="flex items-center justify-between">
-              <span className="text-muted-foreground text-sm">
+              <span className="text-sm text-muted-foreground">
                 Net Royalties
               </span>
               <span className="text-sm font-medium tabular-nums">$0.00</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-muted-foreground text-sm">
+              <span className="text-sm text-muted-foreground">
                 Processing Fee
               </span>
               <span className="text-sm font-medium tabular-nums">-$0.00</span>
             </div>
             <Separator />
             <div className="flex items-center justify-between">
-              <span className="text-muted-foreground text-sm">
+              <span className="text-sm text-muted-foreground">
                 Total Ready to Claim
               </span>
               <span className="text-sm font-semibold tabular-nums">
@@ -58,5 +55,5 @@ export function ClaimableBalance() {
         </CardDescription>
       </CardFooter>
     </Card>
-  );
+  )
 }

@@ -1,9 +1,9 @@
-import { TerminalIcon } from "lucide-react";
+import { TerminalIcon } from "lucide-react"
 
 import {
   CodeBlock,
   CodeBlockContent,
-} from "@/registry/bases/base/styles/default/ui/code-block";
+} from "@/registry/bases/base/styles/default/ui/code-block"
 import {
   Trace,
   TraceCollapsible,
@@ -12,7 +12,7 @@ import {
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from "@/registry/bases/base/styles/default/ui/trace";
+} from "@/registry/bases/base/styles/default/ui/trace"
 
 const LINT_OUTPUT = `> acme-chat@0.1.0 lint
 > eslint .
@@ -25,7 +25,7 @@ components/chat.tsx
 
 ✖ 2 problems (2 errors, 0 warnings)
 
- ELIFECYCLE  Command failed with exit code 1.`;
+ ELIFECYCLE  Command failed with exit code 1.`
 
 export function TerminalError() {
   return (
@@ -54,5 +54,5 @@ export function TerminalError() {
         </TraceCollapsibleContent>
       </TraceCollapsible>
     </Trace>
-  );
+  )
 }

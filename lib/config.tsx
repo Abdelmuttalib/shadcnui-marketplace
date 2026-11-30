@@ -23,10 +23,10 @@ const mainLinks = [
     label: "Typography",
     href: "/typography",
   },
-];
+]
 
 // multiple domains can be added here
-export const BASE_SITE_URL = "https://shadcnmarketplace.com";
+export const BASE_SITE_URL = "https://shadcnmarketplace.com"
 
 export const siteConfig = {
   name: "shadcn ui marketplace",
@@ -89,4 +89,4 @@ export const siteConfig = {
         "We offer a 14-day money-back guarantee if you're not satisfied with your purchase. Simply contact our support team within 14 days of your purchase, and we'll process your refund.",
     },
   ],
-};
+}

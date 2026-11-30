@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { SignupForm } from "@/registry/bases/base/shared/blocks/signup-02/components/signup-form";
+import { SignupForm } from "@/registry/bases/base/shared/blocks/signup-02/components/signup-form"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
 export default function SignupPage() {
   return (
@@ -9,7 +9,7 @@ export default function SignupPage() {
       <div className="flex flex-col gap-4 p-6 md:p-10">
         <div className="flex justify-center gap-2 md:justify-start">
           <a href="#" className="flex items-center gap-2 font-medium">
-            <div className="bg-primary text-primary-foreground flex size-6 items-center justify-center rounded-md">
+            <div className="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
               <IconPlaceholder
                 lucide="GalleryVerticalEndIcon"
                 tabler="IconLayoutRows"
@@ -28,7 +28,7 @@ export default function SignupPage() {
           </div>
         </div>
       </div>
-      <div className="bg-muted relative hidden lg:block">
+      <div className="relative hidden bg-muted lg:block">
         <img
           src="/placeholder.svg"
           alt="Image"
@@ -36,5 +36,5 @@ export default function SignupPage() {
         />
       </div>
     </div>
-  );
+  )
 }

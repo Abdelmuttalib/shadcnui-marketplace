@@ -1,7 +1,7 @@
 import {
   NativeSelect,
   NativeSelectOption,
-} from "@/registry/bases/base/styles/default/ui/native-select";
+} from "@/registry/bases/base/styles/default/ui/native-select"
 
 export function NativeSelectDisabled() {
   return (
@@ -11,5 +11,5 @@ export function NativeSelectDisabled() {
       <NativeSelectOption value="banana">Banana</NativeSelectOption>
       <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
     </NativeSelect>
-  );
+  )
 }

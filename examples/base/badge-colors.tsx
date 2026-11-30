@@ -1,4 +1,4 @@
-import { Badge } from "@/registry/bases/base/styles/default/ui/badge";
+import { Badge } from "@/registry/bases/base/styles/default/ui/badge"
 
 export function BadgeCustomColors() {
   return (
@@ -19,5 +19,5 @@ export function BadgeCustomColors() {
         Red
       </Badge>
     </div>
-  );
+  )
 }

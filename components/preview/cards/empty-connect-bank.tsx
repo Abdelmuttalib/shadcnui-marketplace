@@ -1,8 +1,6 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import {
-  Card,
-  CardContent,
-} from "@/registry/bases/base/styles/default/ui/card";
+import { IconPlaceholder } from "@/components/icon-placeholder"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { Card, CardContent } from "@/registry/bases/base/styles/default/ui/card"
 import {
   Empty,
   EmptyContent,
@@ -10,8 +8,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/registry/bases/base/styles/default/ui/empty";
-import { IconPlaceholder } from "@/components/icon-placeholder";
+} from "@/registry/bases/base/styles/default/ui/empty"
 
 export function EmptyConnectBank() {
   return (
@@ -40,5 +37,5 @@ export function EmptyConnectBank() {
         </Empty>
       </CardContent>
     </Card>
-  );
+  )
 }

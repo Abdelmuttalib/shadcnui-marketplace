@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function NoTeamMembers() {
   const {
@@ -19,7 +19,7 @@ export function NoTeamMembers() {
     AvatarFallback,
     AvatarGroup,
     AvatarImage,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -62,5 +62,5 @@ export function NoTeamMembers() {
         </Empty>
       </CardContent>
     </Card>
-  );
+  )
 }

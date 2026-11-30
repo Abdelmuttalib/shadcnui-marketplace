@@ -1,11 +1,12 @@
-"use client";
+"use client"
 
-import { useAtomValue } from "jotai";
-import { sidebarHiddenAtom } from "@/lib/atoms/preset-ui";
-import { cn } from "@/lib/utils";
+import { useAtomValue } from "jotai"
+
+import { sidebarHiddenAtom } from "@/lib/atoms/preset-ui"
+import { cn } from "@/lib/utils"
 
 export function FeedAside({ children }: { children: React.ReactNode }) {
-  const hidden = useAtomValue(sidebarHiddenAtom);
+  const hidden = useAtomValue(sidebarHiddenAtom)
 
   return (
     <aside
@@ -21,5 +22,5 @@ export function FeedAside({ children }: { children: React.ReactNode }) {
     >
       <div className="h-full w-80">{children}</div>
     </aside>
-  );
+  )
 }

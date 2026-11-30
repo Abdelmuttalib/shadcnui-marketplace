@@ -1,10 +1,10 @@
-import { BookOpenCheck, GitBranchIcon, SearchIcon } from "lucide-react";
+import { BookOpenCheck, GitBranchIcon, SearchIcon } from "lucide-react"
 
 import {
   Marker,
   MarkerContent,
   MarkerIcon,
-} from "@/registry/bases/base/styles/default/ui/marker";
+} from "@/registry/bases/base/styles/default/ui/marker"
 
 export function MarkerIconDemo() {
   return (
@@ -28,5 +28,5 @@ export function MarkerIconDemo() {
         <MarkerContent>Syncing completed</MarkerContent>
       </Marker>
     </div>
-  );
+  )
 }

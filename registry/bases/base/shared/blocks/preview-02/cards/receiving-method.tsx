@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function ReceivingMethod() {
   const {
@@ -25,7 +25,7 @@ export function ReceivingMethod() {
     FieldSet,
     FieldTitle,
     Input,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -95,5 +95,5 @@ export function ReceivingMethod() {
         </Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

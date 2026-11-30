@@ -1,13 +1,14 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function CollapsibleExample() {
   return (
@@ -15,10 +16,10 @@ export default function CollapsibleExample() {
       <CollapsibleFileTree />
       <CollapsibleSettings />
     </ExampleWrapper>
-  );
+  )
 }
 
-type FileTreeItem = { name: string } | { name: string; items: FileTreeItem[] };
+type FileTreeItem = { name: string } | { name: string; items: FileTreeItem[] }
 
 function CollapsibleFileTree() {
   const fileTree: FileTreeItem[] = [
@@ -71,7 +72,7 @@ function CollapsibleFileTree() {
     { name: "tsconfig.json" },
     { name: "README.md" },
     { name: ".gitignore" },
-  ];
+  ]
 
   const {
     Button,
@@ -85,7 +86,7 @@ function CollapsibleFileTree() {
     Tabs,
     TabsList,
     TabsTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   const renderItem = (fileItem: FileTreeItem) => {
     if ("items" in fileItem) {
@@ -96,7 +97,7 @@ function CollapsibleFileTree() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="hover:bg-accent hover:text-accent-foreground group w-full justify-start transition-none"
+                className="group w-full justify-start transition-none hover:bg-accent hover:text-accent-foreground"
               />
             }
           >
@@ -123,14 +124,14 @@ function CollapsibleFileTree() {
             </div>
           </CollapsibleContent>
         </Collapsible>
-      );
+      )
     }
     return (
       <Button
         key={fileItem.name}
         variant="link"
         size="sm"
-        className="text-foreground w-full justify-start gap-2"
+        className="w-full justify-start gap-2 text-foreground"
       >
         <IconPlaceholder
           lucide="FileIcon"
@@ -141,8 +142,8 @@ function CollapsibleFileTree() {
         />
         <span>{fileItem.name}</span>
       </Button>
-    );
-  };
+    )
+  }
 
   return (
     <Example title="File Tree" className="items-center">
@@ -162,11 +163,11 @@ function CollapsibleFileTree() {
         </CardContent>
       </Card>
     </Example>
-  );
+  )
 }
 
 function CollapsibleSettings() {
-  const [isOpen, setIsOpen] = React.useState(false);
+  const [isOpen, setIsOpen] = React.useState(false)
 
   const {
     Button,
@@ -182,7 +183,7 @@ function CollapsibleSettings() {
     FieldGroup,
     FieldLabel,
     Input,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Settings" className="items-center">
@@ -252,5 +253,5 @@ function CollapsibleSettings() {
         </CardContent>
       </Card>
     </Example>
-  );
+  )
 }

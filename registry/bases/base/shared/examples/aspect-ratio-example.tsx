@@ -1,10 +1,11 @@
-import Image from "next/image";
+import Image from "next/image"
 
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function AspectRatioExample() {
   return (
@@ -14,17 +15,17 @@ export default function AspectRatioExample() {
       <AspectRatio1x1 />
       <AspectRatio9x16 />
     </ExampleWrapper>
-  );
+  )
 }
 
 function AspectRatio16x9() {
-  const { AspectRatio } = useDesignSystem();
+  const { AspectRatio } = useDesignSystem()
 
   return (
     <Example title="16:9" className="items-center justify-center">
       <AspectRatio
         ratio={16 / 9}
-        className="bg-muted style-luma:rounded-3xl rounded-lg"
+        className="style-luma:rounded-3xl rounded-lg bg-muted"
       >
         <Image
           src="https://avatar.vercel.sh/shadcn1"
@@ -34,17 +35,17 @@ function AspectRatio16x9() {
         />
       </AspectRatio>
     </Example>
-  );
+  )
 }
 
 function AspectRatio1x1() {
-  const { AspectRatio } = useDesignSystem();
+  const { AspectRatio } = useDesignSystem()
 
   return (
     <Example title="1:1" className="items-start">
       <AspectRatio
         ratio={1 / 1}
-        className="bg-muted style-luma:rounded-3xl rounded-lg"
+        className="style-luma:rounded-3xl rounded-lg bg-muted"
       >
         <Image
           src="https://avatar.vercel.sh/shadcn1"
@@ -54,17 +55,17 @@ function AspectRatio1x1() {
         />
       </AspectRatio>
     </Example>
-  );
+  )
 }
 
 function AspectRatio9x16() {
-  const { AspectRatio } = useDesignSystem();
+  const { AspectRatio } = useDesignSystem()
 
   return (
     <Example title="9:16" className="items-center justify-center">
       <AspectRatio
         ratio={9 / 16}
-        className="bg-muted style-luma:rounded-3xl rounded-lg"
+        className="style-luma:rounded-3xl rounded-lg bg-muted"
       >
         <Image
           src="https://avatar.vercel.sh/shadcn1"
@@ -74,17 +75,17 @@ function AspectRatio9x16() {
         />
       </AspectRatio>
     </Example>
-  );
+  )
 }
 
 function AspectRatio21x9() {
-  const { AspectRatio } = useDesignSystem();
+  const { AspectRatio } = useDesignSystem()
 
   return (
     <Example title="21:9" className="items-center justify-center">
       <AspectRatio
         ratio={21 / 9}
-        className="bg-muted style-luma:rounded-3xl rounded-lg"
+        className="style-luma:rounded-3xl rounded-lg bg-muted"
       >
         <Image
           src="https://avatar.vercel.sh/shadcn1"
@@ -94,5 +95,5 @@ function AspectRatio21x9() {
         />
       </AspectRatio>
     </Example>
-  );
+  )
 }

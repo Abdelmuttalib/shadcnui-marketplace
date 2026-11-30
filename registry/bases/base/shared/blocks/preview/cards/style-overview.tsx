@@ -1,16 +1,16 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
+import { getStyleByName } from "@/lib/services/presets"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
-import { getStyleByName } from "@/lib/services/presets";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function StyleOverview() {
-  const { Card, CardContent, style } = useDesignSystem();
+  const { Card, CardContent, style } = useDesignSystem()
 
-  const [params] = useDesignSystemSearchParams();
+  const [params] = useDesignSystemSearchParams()
 
   // const currentFont = React.useMemo(
   //   () => FONTS.find((font) => font.value === params.font),
@@ -27,24 +27,24 @@ export function StyleOverview() {
   //   [style]
   // );
 
-  const currentStyle = React.useMemo(() => getStyleByName(style), [style]);
+  const currentStyle = React.useMemo(() => getStyleByName(style), [style])
   const currentFont = React.useMemo(() => {
-    const s = getStyleByName(style);
+    const s = getStyleByName(style)
     if (s) {
       return {
         name: s.font,
-      };
+      }
     }
-  }, [style]);
+  }, [style])
 
   const currentFontHeading = React.useMemo(() => {
-    const s = getStyleByName(style);
+    const s = getStyleByName(style)
     if (s) {
       return {
         name: (s.fontHeading as any) !== "inherit" ? s.fontHeading : s.font,
-      };
+      }
     }
-  }, [style, currentFont]);
+  }, [style, currentFont])
 
   return (
     <Card>
@@ -57,7 +57,7 @@ export function StyleOverview() {
               ? currentFontHeading.name
               : currentFont?.name}
           </div>
-          <div className="text-muted-foreground style-lyra:text-sm style-mira:text-sm style-sera:text-sm style-sera:leading-relaxed line-clamp-2 text-base">
+          <div className="style-lyra:text-sm style-mira:text-sm style-sera:text-sm style-sera:leading-relaxed line-clamp-2 text-base text-muted-foreground">
             Designers love packing quirky glyphs into test phrases. This is a
             preview of the typography styles.
           </div>
@@ -82,7 +82,7 @@ export function StyleOverview() {
               className="flex flex-col flex-wrap items-center gap-2"
             >
               <div
-                className="after:border-border style-sera:rounded-none style-sera:after:rounded-none relative aspect-square w-full rounded-lg bg-(--color) after:absolute after:inset-0 after:rounded-lg after:border after:mix-blend-darken dark:after:mix-blend-lighten"
+                className="style-sera:rounded-none style-sera:after:rounded-none relative aspect-square w-full rounded-lg bg-(--color) after:absolute after:inset-0 after:rounded-lg after:border after:border-border after:mix-blend-darken dark:after:mix-blend-lighten"
                 style={
                   {
                     "--color": `var(${variant.replace("--", `--${currentStyle?.cssPrefix}-`)})`,
@@ -97,5 +97,5 @@ export function StyleOverview() {
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }

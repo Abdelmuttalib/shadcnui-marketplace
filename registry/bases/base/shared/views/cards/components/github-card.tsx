@@ -3,9 +3,9 @@ import {
   CircleIcon,
   PlusIcon,
   StarIcon,
-} from "@radix-ui/react-icons";
+} from "@radix-ui/react-icons"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function DemoGithub() {
   const {
@@ -26,7 +26,7 @@ export function DemoGithub() {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -38,7 +38,7 @@ export function DemoGithub() {
             your apps. Accessible. Customizable. Open Source.
           </CardDescription>
         </div>
-        <div className="bg-secondary text-secondary-foreground flex items-center space-x-1 rounded-md">
+        <div className="flex items-center space-x-1 rounded-md bg-secondary text-secondary-foreground">
           <Button variant="secondary" className="px-2 shadow-none">
             <StarIcon className="mr-2 h-4 w-4" />
             Star
@@ -47,7 +47,7 @@ export function DemoGithub() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="secondary" className="px-2 shadow-none">
-                <ChevronDownIcon className="text-secondary-foreground h-4 w-4" />
+                <ChevronDownIcon className="h-4 w-4 text-secondary-foreground" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent
@@ -72,7 +72,7 @@ export function DemoGithub() {
         </div>
       </CardHeader>
       <CardContent>
-        <div className="text-muted-foreground flex space-x-4 text-sm">
+        <div className="flex space-x-4 text-sm text-muted-foreground">
           <div className="flex items-center">
             <CircleIcon className="mr-1 h-3 w-3 fill-sky-400 text-sky-400" />
             TypeScript
@@ -85,5 +85,5 @@ export function DemoGithub() {
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }

@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
 import {
   Folder,
   Forward,
-  type LucideIcon,
   MoreHorizontal,
   Trash2,
-} from "lucide-react";
+  type LucideIcon,
+} from "lucide-react"
 
 import {
   DropdownMenu,
@@ -14,7 +14,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/linear/ui/dropdown-menu";
+} from "@/registry/bases/base/linear/ui/dropdown-menu"
 import {
   SidebarGroup,
   SidebarGroupLabel,
@@ -23,18 +23,18 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@/registry/bases/base/linear/ui/sidebar";
+} from "@/registry/bases/base/linear/ui/sidebar"
 
 export function NavProjects({
   projects,
 }: {
   projects: {
-    name: string;
-    url: string;
-    icon: LucideIcon;
-  }[];
+    name: string
+    url: string
+    icon: LucideIcon
+  }[]
 }) {
-  const { isMobile } = useSidebar();
+  const { isMobile } = useSidebar()
 
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
@@ -56,7 +56,7 @@ export function NavProjects({
                 </SidebarMenuAction>
               </DropdownMenuTrigger>
               <DropdownMenuContent
-                className="rounded-cb-lg w-48"
+                className="w-48 rounded-cb-lg"
                 side={isMobile ? "bottom" : "right"}
                 align={isMobile ? "end" : "start"}
               >
@@ -85,5 +85,5 @@ export function NavProjects({
         </SidebarMenuItem>
       </SidebarMenu>
     </SidebarGroup>
-  );
+  )
 }

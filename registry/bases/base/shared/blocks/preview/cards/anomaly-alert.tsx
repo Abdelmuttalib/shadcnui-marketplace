@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function AnomalyAlert() {
   const {
@@ -13,7 +13,7 @@ export function AnomalyAlert() {
     EmptyDescription,
     EmptyHeader,
     EmptyTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -32,5 +32,5 @@ export function AnomalyAlert() {
         </Empty>
       </CardContent>
     </Card>
-  );
+  )
 }

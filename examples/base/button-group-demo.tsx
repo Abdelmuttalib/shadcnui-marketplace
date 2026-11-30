@@ -1,5 +1,6 @@
-"use client";
+"use client"
 
+import * as React from "react"
 import {
   ArchiveIcon,
   ArrowLeftIcon,
@@ -10,11 +11,10 @@ import {
   MoreHorizontalIcon,
   TagIcon,
   Trash2Icon,
-} from "lucide-react";
-import * as React from "react";
+} from "lucide-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import { ButtonGroup } from "@/registry/bases/base/styles/default/ui/button-group";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { ButtonGroup } from "@/registry/bases/base/styles/default/ui/button-group"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,10 +27,10 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/dropdown-menu";
+} from "@/registry/bases/base/styles/default/ui/dropdown-menu"
 
 export default function ButtonGroupDemo() {
-  const [label, setLabel] = React.useState("personal");
+  const [label, setLabel] = React.useState("personal")
 
   return (
     <ButtonGroup>
@@ -112,5 +112,5 @@ export default function ButtonGroupDemo() {
         </DropdownMenu>
       </ButtonGroup>
     </ButtonGroup>
-  );
+  )
 }

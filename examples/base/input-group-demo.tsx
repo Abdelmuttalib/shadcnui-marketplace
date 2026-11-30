@@ -1,10 +1,10 @@
-import { Search } from "lucide-react";
+import { Search } from "lucide-react"
 
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/registry/bases/base/styles/default/ui/input-group";
+} from "@/registry/bases/base/styles/default/ui/input-group"
 
 export function InputGroupDemo() {
   return (
@@ -15,5 +15,5 @@ export function InputGroupDemo() {
       </InputGroupAddon>
       <InputGroupAddon align="inline-end">12 results</InputGroupAddon>
     </InputGroup>
-  );
+  )
 }

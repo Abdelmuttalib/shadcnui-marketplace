@@ -1,27 +1,27 @@
-"use client";
+"use client"
 
-import { ArrowRightIcon } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { ArrowRightIcon } from "lucide-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import { ButtonGroup } from "@/registry/bases/base/styles/default/ui/button-group";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { ButtonGroup } from "@/registry/bases/base/styles/default/ui/button-group"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 import {
   Select,
   SelectContent,
   SelectGroup,
   SelectItem,
   SelectTrigger,
-} from "@/registry/bases/base/styles/default/ui/select";
+} from "@/registry/bases/base/styles/default/ui/select"
 
 const CURRENCIES = [
   { label: "US Dollar", value: "$" },
   { label: "Euro", value: "€" },
   { label: "British Pound", value: "£" },
-];
+]
 
 export default function ButtonGroupSelect() {
-  const [currency, setCurrency] = React.useState("$");
+  const [currency, setCurrency] = React.useState("$")
 
   return (
     <ButtonGroup>
@@ -51,5 +51,5 @@ export default function ButtonGroupSelect() {
         </Button>
       </ButtonGroup>
     </ButtonGroup>
-  );
+  )
 }

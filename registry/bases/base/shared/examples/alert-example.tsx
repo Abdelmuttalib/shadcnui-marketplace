@@ -1,9 +1,10 @@
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function AlertExample() {
   return (
@@ -13,11 +14,11 @@ export default function AlertExample() {
       <AlertExample3 />
       <AlertExample4 />
     </ExampleWrapper>
-  );
+  )
 }
 
 function AlertExample1() {
-  const { Alert, AlertDescription, AlertTitle } = useDesignSystem();
+  const { Alert, AlertDescription, AlertTitle } = useDesignSystem()
   return (
     <Example title="Basic">
       <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
@@ -37,11 +38,11 @@ function AlertExample1() {
         </Alert>
       </div>
     </Example>
-  );
+  )
 }
 
 function AlertExample2() {
-  const { Alert, AlertDescription, AlertTitle } = useDesignSystem();
+  const { Alert, AlertDescription, AlertTitle } = useDesignSystem()
 
   return (
     <Example title="With Icons">
@@ -137,11 +138,11 @@ function AlertExample2() {
         </Alert>
       </div>
     </Example>
-  );
+  )
 }
 
 function AlertExample3() {
-  const { Alert, AlertDescription, AlertTitle } = useDesignSystem();
+  const { Alert, AlertDescription, AlertTitle } = useDesignSystem()
 
   return (
     <Example title="Destructive">
@@ -182,12 +183,12 @@ function AlertExample3() {
         </Alert>
       </div>
     </Example>
-  );
+  )
 }
 
 function AlertExample4() {
   const { Alert, AlertAction, AlertDescription, AlertTitle, Badge, Button } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="With Actions">
@@ -224,5 +225,5 @@ function AlertExample4() {
         </Alert>
       </div>
     </Example>
-  );
+  )
 }

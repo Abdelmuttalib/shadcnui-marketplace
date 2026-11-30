@@ -1,5 +1,6 @@
-"use client";
+"use client"
 
+import * as React from "react"
 import {
   BellIcon,
   CreditCardIcon,
@@ -26,10 +27,9 @@ import {
   ShieldIcon,
   SunIcon,
   UserIcon,
-} from "lucide-react";
-import * as React from "react";
+} from "lucide-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -46,15 +46,15 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/dropdown-menu";
+} from "@/registry/bases/base/styles/default/ui/dropdown-menu"
 
 export function DropdownMenuComplex() {
   const [notifications, setNotifications] = React.useState({
     email: true,
     sms: false,
     push: true,
-  });
-  const [theme, setTheme] = React.useState("light");
+  })
+  const [theme, setTheme] = React.useState("light")
 
   return (
     <DropdownMenu>
@@ -285,5 +285,5 @@ export function DropdownMenuComplex() {
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
-  );
+  )
 }

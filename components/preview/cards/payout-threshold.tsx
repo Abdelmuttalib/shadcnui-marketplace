@@ -1,8 +1,9 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { IconPlaceholder } from "@/components/icon-placeholder"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardAction,
@@ -11,13 +12,13 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 import {
   Select,
   SelectContent,
@@ -25,20 +26,19 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/bases/base/styles/default/ui/select";
-import { Slider } from "@/registry/bases/base/styles/default/ui/slider";
-import { Textarea } from "@/registry/bases/base/styles/default/ui/textarea";
-import { IconPlaceholder } from "@/components/icon-placeholder";
+} from "@/registry/bases/base/styles/default/ui/select"
+import { Slider } from "@/registry/bases/base/styles/default/ui/slider"
+import { Textarea } from "@/registry/bases/base/styles/default/ui/textarea"
 
 const CURRENCIES = [
   { label: "USD — United States Dollar", value: "usd" },
   { label: "EUR — Euro", value: "eur" },
   { label: "GBP — British Pound", value: "gbp" },
   { label: "JPY — Japanese Yen", value: "jpy" },
-];
+]
 
 export function PayoutThreshold() {
-  const [amount, setAmount] = React.useState([2500]);
+  const [amount, setAmount] = React.useState([2500])
 
   return (
     <Card>
@@ -118,5 +118,5 @@ export function PayoutThreshold() {
         <Button className="w-full">Save Threshold</Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

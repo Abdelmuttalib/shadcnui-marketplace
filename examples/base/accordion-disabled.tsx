@@ -3,7 +3,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/registry/bases/base/styles/default/ui/accordion";
+} from "@/registry/bases/base/styles/default/ui/accordion"
 
 export default function AccordionDisabled() {
   return (
@@ -32,5 +32,5 @@ export default function AccordionDisabled() {
         </AccordionContent>
       </AccordionItem>
     </Accordion>
-  );
+  )
 }

@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
 export function LogoSvg({ className, ...props }: any) {
   return (
@@ -38,5 +38,5 @@ export function LogoSvg({ className, ...props }: any) {
         className="stroke-background dark:stroke-black"
       ></line>
     </svg>
-  );
+  )
 }

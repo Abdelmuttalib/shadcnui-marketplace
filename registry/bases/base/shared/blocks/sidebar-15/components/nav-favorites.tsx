@@ -1,16 +1,17 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function NavFavorites({
   favorites,
 }: {
   favorites: {
-    name: string;
-    url: string;
-    emoji: string;
-  }[];
+    name: string
+    url: string
+    emoji: string
+  }[]
 }) {
   const {
     SidebarGroup,
@@ -25,9 +26,9 @@ export function NavFavorites({
     DropdownMenuItem,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
-  const { isMobile } = useSidebar();
+  const { isMobile } = useSidebar()
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
       <SidebarGroupLabel>Favorites</SidebarGroupLabel>
@@ -125,5 +126,5 @@ export function NavFavorites({
         </SidebarMenuItem>
       </SidebarMenu>
     </SidebarGroup>
-  );
+  )
 }

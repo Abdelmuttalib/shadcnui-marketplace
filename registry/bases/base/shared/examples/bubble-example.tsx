@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { toast } from "sonner";
+import * as React from "react"
+import { toast } from "sonner"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function BubbleExample() {
   return (
@@ -23,11 +23,11 @@ export default function BubbleExample() {
       <BubbleWithReactions />
       <BubbleReactionsButtons />
     </ExampleWrapper>
-  );
+  )
 }
 
 function BubbleVariants() {
-  const { Bubble, BubbleContent } = useDesignSystem();
+  const { Bubble, BubbleContent } = useDesignSystem()
 
   return (
     <Example title="Variants">
@@ -81,11 +81,11 @@ Ghost bubbles are full width and can take the full width of the container.
         </Bubble>
       </div>
     </Example>
-  );
+  )
 }
 
 function BubbleSizes() {
-  const { Bubble, BubbleContent } = useDesignSystem();
+  const { Bubble, BubbleContent } = useDesignSystem()
 
   return (
     <Example title="Sizes">
@@ -111,11 +111,11 @@ function BubbleSizes() {
         </Bubble>
       </div>
     </Example>
-  );
+  )
 }
 
 function BubbleGrouped() {
-  const { Bubble, BubbleContent, BubbleGroup } = useDesignSystem();
+  const { Bubble, BubbleContent, BubbleGroup } = useDesignSystem()
 
   return (
     <Example title="Grouped">
@@ -143,7 +143,7 @@ function BubbleGrouped() {
         </BubbleGroup>
       </div>
     </Example>
-  );
+  )
 }
 
 const text = `The accessibility review found two focus states that were visually too subtle in dark mode.
@@ -152,17 +152,17 @@ I checked the dialog, menu, and drawer paths because each one renders focusable 
 
 The dialog and drawer are fine. The menu needs the hover and focus tokens split so keyboard focus stays visible when the pointer is not involved.
 
-I also recommend keeping the change in the style file instead of the primitive so the other themes can choose their own focus treatment later.`;
+I also recommend keeping the change in the style file instead of the primitive so the other themes can choose their own focus treatment later.`
 
-const previewLength = 180;
+const previewLength = 180
 
 function BubbleCollapsible() {
-  const [open, setOpen] = React.useState(false);
-  const isLong = text.length > previewLength;
-  const preview = `${text.slice(0, previewLength)}...`;
+  const [open, setOpen] = React.useState(false)
+  const isLong = text.length > previewLength
+  const preview = `${text.slice(0, previewLength)}...`
 
   const { Bubble, BubbleContent, Button, Collapsible, CollapsibleTrigger } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Collapsible">
@@ -176,7 +176,7 @@ function BubbleCollapsible() {
                   render={
                     <Button
                       variant="link"
-                      className="text-muted-foreground gap-1 p-0"
+                      className="gap-1 p-0 text-muted-foreground"
                     />
                   }
                 >
@@ -208,12 +208,12 @@ Use this for content that needs the whole row.`}
         </Bubble>
       </div>
     </Example>
-  );
+  )
 }
 
 function BubbleWithReactions() {
   const { Bubble, BubbleContent, BubbleReactions, Marker, MarkerContent } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Reaction Placement">
@@ -360,11 +360,11 @@ function BubbleWithReactions() {
         </Bubble>
       </div>
     </Example>
-  );
+  )
 }
 
 function BubbleReactionsButtons() {
-  const { Bubble, BubbleContent, BubbleReactions, Button } = useDesignSystem();
+  const { Bubble, BubbleContent, BubbleReactions, Button } = useDesignSystem()
 
   return (
     <Example title="Reactions Buttons">
@@ -399,7 +399,7 @@ function BubbleReactionsButtons() {
           <BubbleContent>
             We are going to the movies first then dinner. Are you in?
           </BubbleContent>
-          <BubbleReactions className="bg-background gap-1">
+          <BubbleReactions className="gap-1 bg-background">
             <Button
               variant="secondary"
               size="icon-xs"
@@ -432,11 +432,11 @@ function BubbleReactionsButtons() {
         </Bubble>
       </div>
     </Example>
-  );
+  )
 }
 
 function BubbleAlignment() {
-  const { Bubble, BubbleContent } = useDesignSystem();
+  const { Bubble, BubbleContent } = useDesignSystem()
 
   return (
     <Example title="Alignment">
@@ -462,7 +462,7 @@ function BubbleAlignment() {
         </Bubble>
       </div>
     </Example>
-  );
+  )
 }
 
 const quickReplies = [
@@ -479,11 +479,11 @@ const quickReplies = [
       "I have another question. I'd like to talk to a human. Can you help me?",
     message: "I have another question.",
   },
-];
+]
 
 function BubbleButtonLinks() {
   const { Bubble, BubbleContent, BubbleGroup, Marker, MarkerContent } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Button & Links">
@@ -513,7 +513,7 @@ function BubbleButtonLinks() {
           {quickReplies.map((reply) => (
             <Bubble key={reply.label} variant="outline" align="end">
               <BubbleContent
-                className="border-primary border-dashed"
+                className="border-dashed border-primary"
                 render={
                   <button type="button" onClick={() => toast(reply.message)} />
                 }
@@ -525,5 +525,5 @@ function BubbleButtonLinks() {
         </BubbleGroup>
       </div>
     </Example>
-  );
+  )
 }

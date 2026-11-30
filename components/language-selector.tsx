@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import { cn } from "cn";
-import * as React from "react";
+import * as React from "react"
+import { cn } from "cn"
 
 import {
   Select,
@@ -10,77 +10,77 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "@/components/ui/select"
 
-export type Language = "en" | "ar" | "he";
+export type Language = "en" | "ar" | "he"
 
-export type Direction = "ltr" | "rtl";
+export type Direction = "ltr" | "rtl"
 
 export type Translations<
   T extends Record<string, string> = Record<string, string>,
 > = Record<
   Language,
   {
-    dir: Direction;
-    locale?: string;
-    values: T;
+    dir: Direction
+    locale?: string
+    values: T
   }
->;
+>
 
 export const languageOptions = [
   { value: "en", label: "English" },
   { value: "ar", label: "Arabic (العربية)" },
   { value: "he", label: "Hebrew (עברית)" },
-] as const;
+] as const
 
 type LanguageContextType = {
-  language: Language;
-  setLanguage: (language: Language) => void;
-};
+  language: Language
+  setLanguage: (language: Language) => void
+}
 
 const LanguageContext = React.createContext<LanguageContextType | undefined>(
   undefined
-);
+)
 
 export function LanguageProvider({
   children,
   defaultLanguage = "ar",
 }: {
-  children: React.ReactNode;
-  defaultLanguage?: Language;
+  children: React.ReactNode
+  defaultLanguage?: Language
 }) {
-  const [language, setLanguage] = React.useState<Language>(defaultLanguage);
+  const [language, setLanguage] = React.useState<Language>(defaultLanguage)
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage }}>
       {children}
     </LanguageContext.Provider>
-  );
+  )
 }
 
 export function useLanguageContext() {
-  const context = React.useContext(LanguageContext);
-  return context;
+  const context = React.useContext(LanguageContext)
+  return context
 }
 
 export function useTranslation<T extends Record<string, string>>(
   translations: Translations<T>,
   defaultLanguage: Language = "ar"
 ) {
-  const context = useLanguageContext();
+  const context = useLanguageContext()
   const [localLanguage, setLocalLanguage] =
-    React.useState<Language>(defaultLanguage);
+    React.useState<Language>(defaultLanguage)
 
-  const language = context?.language ?? localLanguage;
-  const setLanguage = context?.setLanguage ?? setLocalLanguage;
+  const language = context?.language ?? localLanguage
+  const setLanguage = context?.setLanguage ?? setLocalLanguage
 
-  const { dir, locale, values: t } = translations[language];
-  return { language, setLanguage, dir, locale, t };
+  const { dir, locale, values: t } = translations[language]
+  return { language, setLanguage, dir, locale, t }
 }
 
 export interface LanguageSelectorProps {
-  value: Language;
-  onValueChange: (value: Language) => void;
+  value: Language
+  onValueChange: (value: Language) => void
 }
 
 export function LanguageSelector({
@@ -89,8 +89,8 @@ export function LanguageSelector({
   className,
   languages = ["en", "ar", "he"],
 }: LanguageSelectorProps & {
-  className?: string;
-  languages?: Language[];
+  className?: string
+  languages?: Language[]
 }) {
   return (
     <Select
@@ -108,7 +108,7 @@ export function LanguageSelector({
       </SelectTrigger>
       <SelectContent
         dir="ltr"
-        className="data-closed:animate-none data-open:animate-none"
+        className="data-open:animate-none data-closed:animate-none"
       >
         <SelectGroup>
           {languageOptions
@@ -121,5 +121,5 @@ export function LanguageSelector({
         </SelectGroup>
       </SelectContent>
     </Select>
-  );
+  )
 }

@@ -1,4 +1,4 @@
-import { CopyIcon, FileSearchIcon, XIcon } from "lucide-react";
+import { CopyIcon, FileSearchIcon, XIcon } from "lucide-react"
 
 import {
   Attachment,
@@ -9,7 +9,7 @@ import {
   AttachmentMedia,
   AttachmentTitle,
   AttachmentTrigger,
-} from "@/registry/bases/base/styles/default/ui/attachment";
+} from "@/registry/bases/base/styles/default/ui/attachment"
 import {
   Dialog,
   DialogContent,
@@ -17,7 +17,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/registry/bases/base/styles/default/ui/dialog";
+} from "@/registry/bases/base/styles/default/ui/dialog"
 
 export function AttachmentTriggerDemo() {
   return (
@@ -56,5 +56,5 @@ export function AttachmentTriggerDemo() {
         </DialogContent>
       </Dialog>
     </div>
-  );
+  )
 }

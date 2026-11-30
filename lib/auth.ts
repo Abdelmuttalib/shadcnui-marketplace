@@ -1,14 +1,15 @@
-import { betterAuth } from "better-auth";
-import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { db } from "@/lib/db/client";
-import * as schema from "@/lib/db/schema";
+import { betterAuth } from "better-auth"
+import { drizzleAdapter } from "better-auth/adapters/drizzle"
+
+import { db } from "@/lib/db/client"
+import * as schema from "@/lib/db/schema"
 
 function envOrThrow(name: string): string {
-  const value = process.env[name];
+  const value = process.env[name]
   if (!value) {
-    throw new Error(`${name} is not set`);
+    throw new Error(`${name} is not set`)
   }
-  return value;
+  return value
 }
 
 export const auth = betterAuth({
@@ -32,6 +33,6 @@ export const auth = betterAuth({
     expiresIn: 60 * 60 * 24 * 30,
     updateAge: 60 * 60 * 24,
   },
-});
+})
 
-export type Auth = typeof auth;
+export type Auth = typeof auth

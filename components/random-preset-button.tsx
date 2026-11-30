@@ -1,26 +1,27 @@
-"use client";
+"use client"
 
-import { ShuffleIcon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { useRouter } from "next/navigation";
-import { useTransition } from "react";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { getRandomStyleName } from "@/lib/services/presets";
-import { StyleName } from "@/registry/styles";
+import { useTransition } from "react"
+import { useRouter } from "next/navigation"
+import { ShuffleIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 
-type ButtonProps = React.ComponentProps<typeof Button>;
+import { getRandomStyleName } from "@/lib/services/presets"
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { StyleName } from "@/registry/styles"
+
+type ButtonProps = React.ComponentProps<typeof Button>
 
 type Props = Omit<ButtonProps, "onClick" | "disabled" | "children"> & {
-  children?: React.ReactNode;
-  iconSize?: number;
-  hideIcon?: boolean;
-};
+  children?: React.ReactNode
+  iconSize?: number
+  hideIcon?: boolean
+}
 
 export function pickRandomStyleNameAction(
   input: { exclude?: string } = {}
 ): StyleName | null {
-  return getRandomStyleName({ exclude: input.exclude });
+  return getRandomStyleName({ exclude: input.exclude })
 }
 
 export function RandomPresetButton({
@@ -30,17 +31,17 @@ export function RandomPresetButton({
   hideIcon = false,
   ...props
 }: Props) {
-  const router = useRouter();
-  const [isPending, startTransition] = useTransition();
+  const router = useRouter()
+  const [isPending, startTransition] = useTransition()
 
   const go = () => {
     startTransition(() => {
       const styleName = pickRandomStyleNameAction({
         exclude: undefined,
-      });
-      if (styleName) router.push(`/customize/${styleName}`);
-    });
-  };
+      })
+      if (styleName) router.push(`/customize/${styleName}`)
+    })
+  }
 
   return (
     <Button
@@ -59,5 +60,5 @@ export function RandomPresetButton({
       ) : null}
       {children}
     </Button>
-  );
+  )
 }

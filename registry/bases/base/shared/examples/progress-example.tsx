@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function ProgressExample() {
   return (
@@ -18,11 +18,11 @@ export default function ProgressExample() {
       <ProgressControlled />
       <FileUploadList />
     </ExampleWrapper>
-  );
+  )
 }
 
 function ProgressValues() {
-  const { Progress } = useDesignSystem();
+  const { Progress } = useDesignSystem()
 
   return (
     <Example title="Progress Bar">
@@ -34,11 +34,11 @@ function ProgressValues() {
         <Progress value={100} />
       </div>
     </Example>
-  );
+  )
 }
 
 function ProgressWithLabel() {
-  const { Progress, ProgressLabel, ProgressValue } = useDesignSystem();
+  const { Progress, ProgressLabel, ProgressValue } = useDesignSystem()
 
   return (
     <Example title="With Label">
@@ -47,13 +47,13 @@ function ProgressWithLabel() {
         <ProgressValue />
       </Progress>
     </Example>
-  );
+  )
 }
 
 function ProgressControlled() {
-  const [value, setValue] = React.useState(50);
+  const [value, setValue] = React.useState(50)
 
-  const { Progress, Slider } = useDesignSystem();
+  const { Progress, Slider } = useDesignSystem()
 
   return (
     <Example title="Controlled">
@@ -68,7 +68,7 @@ function ProgressControlled() {
         />
       </div>
     </Example>
-  );
+  )
 }
 
 function FileUploadList() {
@@ -100,7 +100,7 @@ function FileUploadList() {
       },
     ],
     []
-  );
+  )
 
   const {
     Item,
@@ -110,7 +110,7 @@ function FileUploadList() {
     ItemMedia,
     ItemTitle,
     Progress,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="File Upload List">
@@ -134,7 +134,7 @@ function FileUploadList() {
               <Progress value={file.progress} className="w-32" />
             </ItemContent>
             <ItemActions className="w-16 justify-end">
-              <span className="text-muted-foreground text-sm">
+              <span className="text-sm text-muted-foreground">
                 {file.timeRemaining}
               </span>
             </ItemActions>
@@ -142,5 +142,5 @@ function FileUploadList() {
         ))}
       </ItemGroup>
     </Example>
-  );
+  )
 }

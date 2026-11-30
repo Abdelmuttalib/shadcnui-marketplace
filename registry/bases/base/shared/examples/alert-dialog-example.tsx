@@ -1,10 +1,10 @@
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function AlertDialogExample() {
   return (
@@ -16,7 +16,7 @@ export default function AlertDialogExample() {
       <AlertDialogDestructive />
       <AlertDialogInDialog />
     </ExampleWrapper>
-  );
+  )
 }
 
 function AlertDialogBasic() {
@@ -32,7 +32,7 @@ function AlertDialogBasic() {
     AlertDialogTrigger,
 
     Button,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Basic" className="items-center">
@@ -55,7 +55,7 @@ function AlertDialogBasic() {
         </AlertDialogContent>
       </AlertDialog>
     </Example>
-  );
+  )
 }
 
 function AlertDialogSmall() {
@@ -71,7 +71,7 @@ function AlertDialogSmall() {
     AlertDialogTrigger,
 
     Button,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Small" className="items-center">
@@ -91,7 +91,7 @@ function AlertDialogSmall() {
         </AlertDialogContent>
       </AlertDialog>
     </Example>
-  );
+  )
 }
 
 function AlertDialogWithMedia() {
@@ -107,7 +107,7 @@ function AlertDialogWithMedia() {
     AlertDialogTitle,
     AlertDialogTrigger,
     Button,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Media" className="items-center">
@@ -139,7 +139,7 @@ function AlertDialogWithMedia() {
         </AlertDialogContent>
       </AlertDialog>
     </Example>
-  );
+  )
 }
 
 function AlertDialogSmallWithMedia() {
@@ -156,7 +156,7 @@ function AlertDialogSmallWithMedia() {
     AlertDialogTrigger,
 
     Button,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Small With Media" className="items-center">
@@ -188,7 +188,7 @@ function AlertDialogSmallWithMedia() {
         </AlertDialogContent>
       </AlertDialog>
     </Example>
-  );
+  )
 }
 
 function AlertDialogDestructive() {
@@ -205,7 +205,7 @@ function AlertDialogDestructive() {
     AlertDialogTrigger,
 
     Button,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Destructive" className="items-center">
@@ -238,7 +238,7 @@ function AlertDialogDestructive() {
         </AlertDialogContent>
       </AlertDialog>
     </Example>
-  );
+  )
 }
 
 function AlertDialogInDialog() {
@@ -262,7 +262,7 @@ function AlertDialogInDialog() {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="In Dialog" className="items-center">
@@ -300,5 +300,5 @@ function AlertDialogInDialog() {
         </DialogContent>
       </Dialog>
     </Example>
-  );
+  )
 }

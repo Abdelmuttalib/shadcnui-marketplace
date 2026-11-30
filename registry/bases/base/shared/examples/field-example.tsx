@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import { REGEXP_ONLY_DIGITS } from "input-otp";
-import { useState } from "react";
+import { useState } from "react"
+import { REGEXP_ONLY_DIGITS } from "input-otp"
 
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function FieldExample() {
   return (
@@ -24,12 +24,12 @@ export default function FieldExample() {
       <InputOTPFields />
       <HorizontalFields />
     </ExampleWrapper>
-  );
+  )
 }
 
 function InputFields() {
   const { Badge, Field, FieldDescription, FieldGroup, FieldLabel, Input } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Input Fields">
@@ -101,12 +101,12 @@ function InputFields() {
         </Field>
       </FieldGroup>
     </Example>
-  );
+  )
 }
 
 function TextareaFields() {
   const { Field, FieldDescription, FieldGroup, FieldLabel, Textarea } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Textarea Fields">
@@ -166,7 +166,7 @@ function TextareaFields() {
         </Field>
       </FieldGroup>
     </Example>
-  );
+  )
 }
 
 function SelectFields() {
@@ -175,31 +175,31 @@ function SelectFields() {
     { label: "Option 1", value: "option1" },
     { label: "Option 2", value: "option2" },
     { label: "Option 3", value: "option3" },
-  ];
+  ]
   const countryItems = [
     { label: "Select your country", value: null },
     { label: "United States", value: "us" },
     { label: "United Kingdom", value: "uk" },
     { label: "Canada", value: "ca" },
-  ];
+  ]
   const timezoneItems = [
     { label: "Select timezone", value: null },
     { label: "UTC", value: "utc" },
     { label: "Eastern Time", value: "est" },
     { label: "Pacific Time", value: "pst" },
-  ];
+  ]
   const invalidItems = [
     { label: "This field has an error", value: null },
     { label: "Option 1", value: "option1" },
     { label: "Option 2", value: "option2" },
     { label: "Option 3", value: "option3" },
-  ];
+  ]
   const disabledItems = [
     { label: "Cannot select", value: null },
     { label: "Option 1", value: "option1" },
     { label: "Option 2", value: "option2" },
     { label: "Option 3", value: "option3" },
-  ];
+  ]
 
   const {
     Field,
@@ -212,7 +212,7 @@ function SelectFields() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Select Fields">
@@ -316,7 +316,7 @@ function SelectFields() {
         </Field>
       </FieldGroup>
     </Example>
-  );
+  )
 }
 
 function NativeSelectFields() {
@@ -328,7 +328,7 @@ function NativeSelectFields() {
     NativeSelect,
     NativeSelectOptGroup,
     NativeSelectOption,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Native Select Fields">
@@ -421,7 +421,7 @@ function NativeSelectFields() {
         </Field>
       </FieldGroup>
     </Example>
-  );
+  )
 }
 
 function CheckboxFields() {
@@ -435,7 +435,7 @@ function CheckboxFields() {
     FieldLegend,
     FieldSet,
     FieldTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Checkbox Fields">
@@ -508,7 +508,7 @@ function CheckboxFields() {
         </Field>
       </FieldGroup>
     </Example>
-  );
+  )
 }
 
 function RadioFields() {
@@ -523,7 +523,7 @@ function RadioFields() {
     FieldTitle,
     RadioGroup,
     RadioGroupItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Radio Fields">
@@ -641,7 +641,7 @@ function RadioFields() {
         </FieldSet>
       </FieldGroup>
     </Example>
-  );
+  )
 }
 
 function SwitchFields() {
@@ -652,7 +652,7 @@ function SwitchFields() {
     FieldGroup,
     FieldLabel,
     Switch,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Switch Fields">
@@ -717,18 +717,18 @@ function SwitchFields() {
         </Field>
       </FieldGroup>
     </Example>
-  );
+  )
 }
 
 function SliderFields() {
-  const [volume, setVolume] = useState([50]);
-  const [brightness, setBrightness] = useState([75]);
-  const [temperature, setTemperature] = useState([0.3, 0.7]);
-  const [priceRange, setPriceRange] = useState([25, 75]);
-  const [colorBalance, setColorBalance] = useState([10, 20, 70]);
+  const [volume, setVolume] = useState([50])
+  const [brightness, setBrightness] = useState([75])
+  const [temperature, setTemperature] = useState([0.3, 0.7])
+  const [priceRange, setPriceRange] = useState([25, 75])
+  const [colorBalance, setColorBalance] = useState([10, 20, 70])
 
   const { Field, FieldDescription, FieldGroup, FieldLabel, Slider } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Slider Fields">
@@ -840,12 +840,12 @@ function SliderFields() {
         </Field>
       </FieldGroup>
     </Example>
-  );
+  )
 }
 
 function InputOTPFields() {
-  const [value, setValue] = useState("");
-  const [pinValue, setPinValue] = useState("");
+  const [value, setValue] = useState("")
+  const [pinValue, setPinValue] = useState("")
 
   const {
     Field,
@@ -856,7 +856,7 @@ function InputOTPFields() {
     InputOTPGroup,
     InputOTPSeparator,
     InputOTPSlot,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="OTP Input Fields">
@@ -970,7 +970,7 @@ function InputOTPFields() {
         </Field>
       </FieldGroup>
     </Example>
-  );
+  )
 }
 
 function HorizontalFields() {
@@ -979,7 +979,7 @@ function HorizontalFields() {
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
     { label: "Orange", value: "orange" },
-  ];
+  ]
 
   const {
     Field,
@@ -999,7 +999,7 @@ function HorizontalFields() {
     Slider,
     Switch,
     Textarea,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Horizontal Fields">
@@ -1075,5 +1075,5 @@ function HorizontalFields() {
         </Field>
       </FieldGroup>
     </Example>
-  );
+  )
 }

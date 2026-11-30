@@ -1,4 +1,4 @@
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function PresetSave() {
   const {
@@ -13,7 +13,7 @@ export function PresetSave() {
     DialogTitle,
     DialogTrigger,
     Label,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -42,5 +42,5 @@ export function PresetSave() {
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  );
+  )
 }

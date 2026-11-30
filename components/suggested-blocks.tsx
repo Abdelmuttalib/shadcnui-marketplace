@@ -1,15 +1,16 @@
-import { Typography } from "@/components/ui/typography";
-import { blocksPreviewImagesData } from "@/config/blocks-preview-images";
-import { cn } from "@/lib/utils";
-import Image from "next/image";
-import Link from "next/link";
+import Image from "next/image"
+import Link from "next/link"
+
+import { blocksPreviewImagesData } from "@/config/blocks-preview-images"
+import { cn } from "@/lib/utils"
+import { Typography } from "@/components/ui/typography"
 
 export function SuggestedBlocks({ exclude }: { exclude?: string }) {
-  const excluded = exclude || "";
+  const excluded = exclude || ""
 
   const suggestedBlocks = blocksPreviewImagesData.filter(
     (block) => block.title !== excluded
-  );
+  )
 
   return (
     <div className="mb-24 space-y-2 lg:mt-72">
@@ -19,7 +20,7 @@ export function SuggestedBlocks({ exclude }: { exclude?: string }) {
         </Typography>
       </div>
       <nav className="py-4">
-        <ul className="border-foreground/8 relative mb-2 grid grid-cols-1 overflow-hidden border md:grid-cols-2 2xl:grid-cols-3">
+        <ul className="relative mb-2 grid grid-cols-1 overflow-hidden border border-foreground/8 md:grid-cols-2 2xl:grid-cols-3">
           {suggestedBlocks.map((block, i) => {
             return (
               <div key={block.title + block.blocksCount} className="relative">
@@ -29,7 +30,7 @@ export function SuggestedBlocks({ exclude }: { exclude?: string }) {
                 >
                   <div
                     className={cn(
-                      "group/card border-foreground/8 hover:bg-foreground/2 relative h-full min-h-[100px] p-4 transition-all duration-200 hover:z-10 hover:shadow-[inset_0_1px_0_0_rgba(128,128,128,0.1)] lg:p-5",
+                      "group/card relative h-full min-h-[100px] border-foreground/8 p-4 transition-all duration-200 hover:z-10 hover:bg-foreground/2 hover:shadow-[inset_0_1px_0_0_rgba(128,128,128,0.1)] lg:p-5",
                       // Bottom border: all except last; 3-col last row starts at 6
                       i < 8 && "border-b",
                       i >= 6 && "md:border-b-0",
@@ -60,24 +61,24 @@ export function SuggestedBlocks({ exclude }: { exclude?: string }) {
                       </svg>
                     </span>
                     <div className="mb-1 space-y-1">
-                      <div className="text-foreground/80 text-[13px] font-medium capitalize transition-colors duration-200 dark:text-neutral-100">
+                      <div className="text-[13px] font-medium text-foreground/80 capitalize transition-colors duration-200 dark:text-neutral-100">
                         {block.title}
                       </div>
-                      <div className="text-foreground/45 dark:text-foreground/30 group-hover/card:text-foreground/60 dark:group-hover/card:text-foreground/40 font-mono text-[12px] tracking-wider transition-colors duration-200">
+                      <div className="font-mono text-[12px] tracking-wider text-foreground/45 transition-colors duration-200 group-hover/card:text-foreground/60 dark:text-foreground/30 dark:group-hover/card:text-foreground/40">
                         {block.blocksCount}{" "}
                         {block.blocksCount > 1 ? `Blocks` : `Block`}
                         {/* {String(i + 1).padStart(2, "0")} */}
                       </div>
                     </div>
 
-                    <div className="bg-foreground/1.5 mt-4 flex items-center gap-1">
+                    <div className="mt-4 flex items-center gap-1 bg-foreground/1.5">
                       <Image
                         src={`${block.imageSrc}-light.png`}
                         width={1919 / 2}
                         height={963 / 2}
                         quality={100}
                         alt={block.title}
-                        className="shadow-foreground/5 block border dark:hidden"
+                        className="block border shadow-foreground/5 dark:hidden"
                       />
                       <Image
                         src={`${block.imageSrc}-dark.png`}
@@ -85,23 +86,23 @@ export function SuggestedBlocks({ exclude }: { exclude?: string }) {
                         height={963 / 2}
                         quality={100}
                         alt={block.title}
-                        className="shadow-foreground/5 hidden border dark:block"
+                        className="hidden border shadow-foreground/5 dark:block"
                       />
                     </div>
                   </div>
                 </Link>
 
                 {/* + marks at grid intersections */}
-                <span className="text-foreground/35 dark:text-foreground/20 absolute top-1/3 left-1/3 z-10 -mt-[1px] -ml-[.5px] hidden -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] select-none md:block">
+                <span className="absolute top-1/3 left-1/3 z-10 -mt-[1px] -ml-[.5px] hidden -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] text-foreground/35 select-none md:block dark:text-foreground/20">
                   +
                 </span>
-                <span className="text-foreground/35 dark:text-foreground/20 absolute top-1/3 left-2/3 z-10 -mt-[1px] -ml-[.5px] hidden -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] select-none md:block">
+                <span className="absolute top-1/3 left-2/3 z-10 -mt-[1px] -ml-[.5px] hidden -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] text-foreground/35 select-none md:block dark:text-foreground/20">
                   +
                 </span>
-                <span className="text-foreground/35 dark:text-foreground/20 absolute top-2/3 left-1/3 z-10 -mt-[1px] -ml-[.5px] hidden -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] select-none md:block">
+                <span className="absolute top-2/3 left-1/3 z-10 -mt-[1px] -ml-[.5px] hidden -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] text-foreground/35 select-none md:block dark:text-foreground/20">
                   +
                 </span>
-                <span className="text-foreground/35 dark:text-foreground/20 absolute top-2/3 left-2/3 z-10 -mt-[1px] -ml-[.5px] hidden -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] select-none md:block">
+                <span className="absolute top-2/3 left-2/3 z-10 -mt-[1px] -ml-[.5px] hidden -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] text-foreground/35 select-none md:block dark:text-foreground/20">
                   +
                 </span>
 
@@ -115,10 +116,10 @@ export function SuggestedBlocks({ exclude }: { exclude?: string }) {
                   }}
                 /> */}
               </div>
-            );
+            )
           })}
         </ul>
       </nav>
     </div>
-  );
+  )
 }

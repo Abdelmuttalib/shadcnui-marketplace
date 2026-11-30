@@ -3,7 +3,7 @@ import {
   BubbleContent,
   BubbleGroup,
   BubbleReactions,
-} from "@/registry/bases/base/styles/default/ui/bubble";
+} from "@/registry/bases/base/styles/default/ui/bubble"
 
 export function BubbleGroupDemo() {
   return (
@@ -32,5 +32,5 @@ export function BubbleGroupDemo() {
         </BubbleContent>
       </Bubble>
     </div>
-  );
+  )
 }

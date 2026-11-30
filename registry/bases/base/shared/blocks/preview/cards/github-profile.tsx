@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function GithubProfile() {
   const {
@@ -21,7 +21,7 @@ export function GithubProfile() {
     NativeSelectOption,
 
     Textarea,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card className="mx-auto w-full max-w-md">
@@ -75,5 +75,5 @@ export function GithubProfile() {
         </Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

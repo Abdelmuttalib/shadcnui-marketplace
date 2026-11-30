@@ -1,8 +1,8 @@
-import { type RegistryItem } from "shadcn/schema";
-import { type PresetConfig } from "shadcn/preset";
+import { type PresetConfig } from "shadcn/preset"
+import { type RegistryItem } from "shadcn/schema"
 
-import { FONT_DEFINITIONS, type FontDefinition } from "@/lib/font-definitions";
-import { Style } from "@/registry/styles";
+import { FONT_DEFINITIONS, type FontDefinition } from "@/lib/font-definitions"
+import { Style } from "@/registry/styles"
 
 function createFontItem(definition: FontDefinition, role: "body" | "heading") {
   return {
@@ -22,33 +22,33 @@ function createFontItem(definition: FontDefinition, role: "body" | "heading") {
       import: definition.import,
       dependency: definition.dependency,
     },
-  } satisfies RegistryItem;
+  } satisfies RegistryItem
 }
 
 export const bodyFonts = FONT_DEFINITIONS.map((definition) =>
   createFontItem(definition, "body")
-) satisfies RegistryItem[];
+) satisfies RegistryItem[]
 
 export const headingFonts = FONT_DEFINITIONS.map((definition) =>
   createFontItem(definition, "heading")
-) satisfies RegistryItem[];
+) satisfies RegistryItem[]
 
-export const fonts = [...bodyFonts, ...headingFonts] satisfies RegistryItem[];
+export const fonts = [...bodyFonts, ...headingFonts] satisfies RegistryItem[]
 
 export const fontValues = bodyFonts.map((f) => f.name.replace("font-", "")) as [
   string,
   ...string[],
-];
-export const fontHeadingValues = ["inherit", ...fontValues] as const;
+]
+export const fontHeadingValues = ["inherit", ...fontValues] as const
 
 export type StyleFonts = {
-  sans: string;
-  heading: string;
-};
+  sans: string
+  heading: string
+}
 
 export function extractStyleFonts(style: Style): StyleFonts {
   return {
     sans: style.font,
     heading: style.fontHeading === "inherit" ? style.font : style.fontHeading,
-  };
+  }
 }

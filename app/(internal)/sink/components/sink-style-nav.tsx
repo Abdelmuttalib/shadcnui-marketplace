@@ -1,22 +1,22 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 
-import { styles } from "../lib/styles";
+import { styles } from "../lib/styles"
 
 export function SinkStyleNav() {
-  const pathname = usePathname();
+  const pathname = usePathname()
 
-  if (!pathname) return;
+  if (!pathname) return
 
-  const segments = pathname.split("/").filter(Boolean);
+  const segments = pathname.split("/").filter(Boolean)
 
-  const currentStyle = segments[1] ?? "";
-  const isLegacy = segments[2] === "legacy";
+  const currentStyle = segments[1] ?? ""
+  const isLegacy = segments[2] === "legacy"
 
   return (
-    <nav className="bg-background border-b">
+    <nav className="border-b bg-background">
       <div className="flex flex-wrap items-center gap-2 px-4 py-3">
         <Link
           href="/sink"
@@ -33,8 +33,8 @@ export function SinkStyleNav() {
         <div className="mx-1 hidden h-6 border-l sm:block" />
 
         {styles.map((style) => {
-          const href = `/sink/${style.name}`;
-          const isActive = currentStyle === style.name;
+          const href = `/sink/${style.name}`
+          const isActive = currentStyle === style.name
 
           return (
             <Link
@@ -50,13 +50,13 @@ export function SinkStyleNav() {
             >
               {style.label}
             </Link>
-          );
+          )
         })}
       </div>
 
       {currentStyle && (
         <div className="flex items-center gap-2 px-4 pb-3">
-          <span className="text-muted-foreground mr-2 text-xs">
+          <span className="mr-2 text-xs text-muted-foreground">
             Implementation
           </span>
 
@@ -88,5 +88,5 @@ export function SinkStyleNav() {
         </div>
       )}
     </nav>
-  );
+  )
 }

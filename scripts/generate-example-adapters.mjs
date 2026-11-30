@@ -1,7 +1,7 @@
-import fs from "node:fs";
-import path from "node:path";
+import fs from "node:fs"
+import path from "node:path"
 
-const ROOT = "registry/bases/base";
+const ROOT = "registry/bases/base"
 
 const styles = [
   "default",
@@ -16,7 +16,7 @@ const styles = [
   "lucid",
   "snow",
   "libelle",
-];
+]
 
 const components = [
   "accordion",
@@ -83,30 +83,30 @@ const components = [
   "toggle",
   "tooltip",
   "trace",
-];
+]
 
-const sharedAdapters = path.join(ROOT, "shared/adapters");
+const sharedAdapters = path.join(ROOT, "shared/adapters")
 
-fs.mkdirSync(sharedAdapters, { recursive: true });
+fs.mkdirSync(sharedAdapters, { recursive: true })
 
 function createStyleComponentsExport(style) {
-  const uiDirectory = path.join(ROOT, `styles/${style}/ui`);
+  const uiDirectory = path.join(ROOT, `styles/${style}/ui`)
 
   const exports = components
     .filter((component) =>
       fs.existsSync(path.join(uiDirectory, `${component}.tsx`))
     )
     .map((component) => `export * from "./ui/${component}";`)
-    .join("\n");
+    .join("\n")
 
   fs.writeFileSync(
     path.join(ROOT, `styles/${style}/components.ts`),
     `${exports}\n`
-  );
+  )
 }
 
 function createStyleComponentsAdapter(style) {
-  const styleCapitalized = style.charAt(0).toUpperCase() + style.slice(1);
+  const styleCapitalized = style.charAt(0).toUpperCase() + style.slice(1)
 
   const adapter = `"use client";
 
@@ -134,15 +134,15 @@ export function ${styleCapitalized}Adapter({ children, theme, radius, themeMode 
     </DesignSystemEnvironment>
   );
 }
-`;
+`
 
-  fs.writeFileSync(path.join(sharedAdapters, `${style}.tsx`), adapter);
+  fs.writeFileSync(path.join(sharedAdapters, `${style}.tsx`), adapter)
 }
 
 for (const style of styles) {
   // createStyleComponentsExport(style);
 
-  createStyleComponentsAdapter(style);
+  createStyleComponentsAdapter(style)
 }
 
-console.log("Generated component barrels and design-system adapters.");
+console.log("Generated component barrels and design-system adapters.")

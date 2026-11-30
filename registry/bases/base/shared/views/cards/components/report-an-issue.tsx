@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function DemoReportAnIssue() {
   const {
@@ -23,7 +23,7 @@ export function DemoReportAnIssue() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -82,5 +82,5 @@ export function DemoReportAnIssue() {
         <Button>Submit</Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

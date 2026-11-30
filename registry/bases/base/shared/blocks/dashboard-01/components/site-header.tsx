@@ -1,7 +1,7 @@
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function SiteHeader() {
-  const { Separator, SidebarTrigger } = useDesignSystem();
+  const { Separator, SidebarTrigger } = useDesignSystem()
 
   return (
     <header className="flex h-(--header-height) shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)">
@@ -14,5 +14,5 @@ export function SiteHeader() {
         <h1 className="text-base font-medium">Documents</h1>
       </div>
     </header>
-  );
+  )
 }

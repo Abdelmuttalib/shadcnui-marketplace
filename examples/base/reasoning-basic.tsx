@@ -1,4 +1,4 @@
-import { CircleCheckIcon } from "lucide-react";
+import { CircleCheckIcon } from "lucide-react"
 
 import {
   Trace,
@@ -8,7 +8,7 @@ import {
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from "@/registry/bases/base/styles/default/ui/trace";
+} from "@/registry/bases/base/styles/default/ui/trace"
 
 export function ReasoningBasic() {
   return (
@@ -28,5 +28,5 @@ export function ReasoningBasic() {
         </TraceCollapsibleContent>
       </TraceCollapsible>
     </Trace>
-  );
+  )
 }

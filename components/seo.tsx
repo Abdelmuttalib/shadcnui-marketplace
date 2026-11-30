@@ -66,7 +66,7 @@ export function Seo() {
         crossOrigin="anonymous"
       />
     </>
-  );
+  )
 }
 
 // <title>shadcn ui styles</title>

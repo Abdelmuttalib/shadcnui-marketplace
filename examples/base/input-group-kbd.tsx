@@ -1,11 +1,11 @@
-import { SearchIcon } from "lucide-react";
+import { SearchIcon } from "lucide-react"
 
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/registry/bases/base/styles/default/ui/input-group";
-import { Kbd } from "@/registry/bases/base/styles/default/ui/kbd";
+} from "@/registry/bases/base/styles/default/ui/input-group"
+import { Kbd } from "@/registry/bases/base/styles/default/ui/kbd"
 
 export function InputGroupKbd() {
   return (
@@ -18,5 +18,5 @@ export function InputGroupKbd() {
         <Kbd>⌘K</Kbd>
       </InputGroupAddon>
     </InputGroup>
-  );
+  )
 }

@@ -1,16 +1,16 @@
-import { HelpCircle, InfoIcon } from "lucide-react";
+import { HelpCircle, InfoIcon } from "lucide-react"
 
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@/registry/bases/base/styles/default/ui/input-group";
+} from "@/registry/bases/base/styles/default/ui/input-group"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/bases/base/styles/default/ui/tooltip";
+} from "@/registry/bases/base/styles/default/ui/tooltip"
 
 export default function InputGroupTooltip() {
   return (
@@ -71,5 +71,5 @@ export default function InputGroupTooltip() {
         </Tooltip>
       </InputGroup>
     </div>
-  );
+  )
 }

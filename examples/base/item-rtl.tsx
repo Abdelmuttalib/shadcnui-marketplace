@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import { BadgeCheckIcon, ChevronRightIcon } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { BadgeCheckIcon, ChevronRightIcon } from "lucide-react"
 
 import {
-  type Translations,
   useTranslation,
-} from "@/components/language-selector";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+  type Translations,
+} from "@/components/language-selector"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Item,
   ItemActions,
@@ -15,7 +15,7 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
-} from "@/registry/bases/base/styles/default/ui/item";
+} from "@/registry/bases/base/styles/default/ui/item"
 
 const translations: Translations = {
   en: {
@@ -45,10 +45,10 @@ const translations: Translations = {
       verifiedTitle: "הפרופיל שלך אומת.",
     },
   },
-};
+}
 
 export function ItemRtl() {
-  const { dir, t } = useTranslation(translations, "ar");
+  const { dir, t } = useTranslation(translations, "ar")
 
   return (
     <div className="flex w-full max-w-md flex-col gap-6" dir={dir}>
@@ -75,5 +75,5 @@ export function ItemRtl() {
         </ItemActions>
       </Item>
     </div>
-  );
+  )
 }

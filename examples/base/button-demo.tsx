@@ -1,6 +1,6 @@
-import { ArrowUpIcon } from "lucide-react";
+import { ArrowUpIcon } from "lucide-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 
 export default function ButtonDemo() {
   return (
@@ -10,5 +10,5 @@ export default function ButtonDemo() {
         <ArrowUpIcon />
       </Button>
     </div>
-  );
+  )
 }

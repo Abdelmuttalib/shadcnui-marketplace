@@ -1,15 +1,15 @@
-import Image, { type ImageProps } from "next/image";
+import Image, { type ImageProps } from "next/image"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
 interface ScreenshotProps {
-  srcLight: string;
-  srcDark?: string;
-  alt: string;
-  width: number;
-  height: number;
-  loading?: ImageProps["loading"];
-  className?: string;
+  srcLight: string
+  srcDark?: string
+  alt: string
+  width: number
+  height: number
+  loading?: ImageProps["loading"]
+  className?: string
 }
 
 export default function Screenshot({
@@ -32,7 +32,7 @@ export default function Screenshot({
         className={className}
         unoptimized={srcLight.endsWith(".svg")}
       />
-    );
+    )
   }
 
   return (
@@ -56,5 +56,5 @@ export default function Screenshot({
         unoptimized={srcDark.endsWith(".svg")}
       />
     </>
-  );
+  )
 }

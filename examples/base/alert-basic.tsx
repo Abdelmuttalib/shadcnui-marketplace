@@ -1,10 +1,10 @@
-import { CheckCircle2Icon } from "lucide-react";
+import { CheckCircle2Icon } from "lucide-react"
 
 import {
   Alert,
   AlertDescription,
   AlertTitle,
-} from "@/registry/bases/base/styles/default/ui/alert";
+} from "@/registry/bases/base/styles/default/ui/alert"
 
 export default function AlertBasic() {
   return (
@@ -16,5 +16,5 @@ export default function AlertBasic() {
         immediately.
       </AlertDescription>
     </Alert>
-  );
+  )
 }

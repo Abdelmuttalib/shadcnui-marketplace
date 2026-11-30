@@ -1,13 +1,13 @@
 import {
   Bubble,
   BubbleContent,
-} from "@/registry/bases/base/styles/default/ui/bubble";
+} from "@/registry/bases/base/styles/default/ui/bubble"
 import {
   Message,
   MessageContent,
   MessageFooter,
   MessageHeader,
-} from "@/registry/bases/base/styles/default/ui/message";
+} from "@/registry/bases/base/styles/default/ui/message"
 
 export function MessageHeaderFooterDemo() {
   return (
@@ -35,5 +35,5 @@ export function MessageHeaderFooterDemo() {
         </MessageContent>
       </Message>
     </div>
-  );
+  )
 }

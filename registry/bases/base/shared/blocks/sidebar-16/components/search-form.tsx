@@ -1,10 +1,11 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function SearchForm({ ...props }: React.ComponentProps<"form">) {
-  const { SidebarInput, Label } = useDesignSystem();
+  const { SidebarInput, Label } = useDesignSystem()
 
   return (
     <form {...props}>
@@ -27,5 +28,5 @@ export function SearchForm({ ...props }: React.ComponentProps<"form">) {
         />
       </div>
     </form>
-  );
+  )
 }

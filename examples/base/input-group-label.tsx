@@ -1,17 +1,17 @@
-import { InfoIcon } from "lucide-react";
+import { InfoIcon } from "lucide-react"
 
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@/registry/bases/base/styles/default/ui/input-group";
-import { Label } from "@/registry/bases/base/styles/default/ui/label";
+} from "@/registry/bases/base/styles/default/ui/input-group"
+import { Label } from "@/registry/bases/base/styles/default/ui/label"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/bases/base/styles/default/ui/tooltip";
+} from "@/registry/bases/base/styles/default/ui/tooltip"
 
 export default function InputGroupLabel() {
   return (
@@ -48,5 +48,5 @@ export default function InputGroupLabel() {
         </InputGroupAddon>
       </InputGroup>
     </div>
-  );
+  )
 }

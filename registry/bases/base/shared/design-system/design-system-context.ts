@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import { createContext, useContext } from "react";
+import { createContext, useContext } from "react"
 
 export const DesignSystemPortalContext = createContext<
   HTMLElement | null | undefined
->(undefined);
+>(undefined)
 
 export function useDesignSystemPortalContainer() {
-  return useContext(DesignSystemPortalContext);
+  return useContext(DesignSystemPortalContext)
 }

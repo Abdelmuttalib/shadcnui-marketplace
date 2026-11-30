@@ -2,8 +2,8 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/bases/base/styles/default/ui/avatar";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+} from "@/registry/bases/base/styles/default/ui/avatar"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Empty,
   EmptyContent,
@@ -11,7 +11,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/registry/bases/base/styles/default/ui/empty";
+} from "@/registry/bases/base/styles/default/ui/empty"
 
 export default function EmptyAvatar() {
   return (
@@ -36,5 +36,5 @@ export default function EmptyAvatar() {
         <Button size="sm">Leave Message</Button>
       </EmptyContent>
     </Empty>
-  );
+  )
 }

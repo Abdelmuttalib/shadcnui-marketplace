@@ -1,19 +1,20 @@
-"use client";
+"use client"
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { useState } from "react"
+
+import { cn } from "@/lib/utils"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 
 export function SimpleUICard() {
-  const [selectedSize, setSelectedSize] = useState("xs");
+  const [selectedSize, setSelectedSize] = useState("xs")
 
   function onSelectSize(size: string) {
-    setSelectedSize(size);
+    setSelectedSize(size)
   }
 
   return (
-    <div className="bg-background relative flex max-w-[39rem] flex-col overflow-hidden rounded leading-none shadow sm:flex-row">
+    <div className="relative flex max-w-[39rem] flex-col overflow-hidden rounded bg-background leading-none shadow sm:flex-row">
       {/* max-w-[223px] */}
       <div className="relative h-full max-h-96 w-full sm:max-w-48 lg:max-h-full">
         <img
@@ -26,10 +27,10 @@ export function SimpleUICard() {
       <div className="w-full space-y-6 p-6">
         <div className="flex flex-col gap-y-4">
           <div className="relative flex items-center justify-between">
-            <h2 className="text-foreground inline-flex text-lg font-semibold">
+            <h2 className="inline-flex text-lg font-semibold text-foreground">
               Classic Utility Jacket
             </h2>
-            <p className="text-foreground text-lg font-semibold">$110.00</p>
+            <p className="text-lg font-semibold text-foreground">$110.00</p>
           </div>
           <div>
             {/* <p className="text-sm text-muted-foreground font-medium">
@@ -89,11 +90,11 @@ export function SimpleUICard() {
           </div>
         </div>
         <div>
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             Free shipping on all continental US orders.
           </p>
         </div>
       </div>
     </div>
-  );
+  )
 }

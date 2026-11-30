@@ -1,18 +1,18 @@
-import { PlusCircledIcon } from "@radix-ui/react-icons";
-import { Metadata } from "next";
+import { Metadata } from "next"
+import { PlusCircledIcon } from "@radix-ui/react-icons"
 
-import { AlbumArtwork } from "./components/album-artwork";
-import { Menu } from "./components/menu";
-import { PodcastEmptyPlaceholder } from "./components/podcast-empty-placeholder";
-import { Sidebar } from "./components/sidebar";
-import { listenNowAlbums, madeForYouAlbums } from "./data/albums";
-import { playlists } from "./data/playlists";
-import { useDesignSystem } from "../../components/design-system-provider";
+import { useDesignSystem } from "../../components/design-system-provider"
+import { AlbumArtwork } from "./components/album-artwork"
+import { Menu } from "./components/menu"
+import { PodcastEmptyPlaceholder } from "./components/podcast-empty-placeholder"
+import { Sidebar } from "./components/sidebar"
+import { listenNowAlbums, madeForYouAlbums } from "./data/albums"
+import { playlists } from "./data/playlists"
 
 const metadata: Metadata = {
   title: "Music App",
   description: "Example music app using the components.",
-};
+}
 
 export default function MusicPage() {
   const {
@@ -24,16 +24,16 @@ export default function MusicPage() {
     TabsContent,
     TabsList,
     TabsTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <>
-      <div className="bg-background block">
+      <div className="block bg-background">
         <Menu />
-        <div className="border-t-border border-t">
+        <div className="border-t border-t-border">
           <div className="bg-background">
             <div className="grid grid-cols-3 lg:grid-cols-5">
               <Sidebar playlists={playlists} className="hidden lg:block" />
-              <div className="lg:border-l-border col-span-3 lg:col-span-4 lg:border-l">
+              <div className="col-span-3 lg:col-span-4 lg:border-l lg:border-l-border">
                 <div className="h-full px-4 py-6 lg:px-8">
                   <Tabs defaultValue="music" className="h-full space-y-6">
                     <div className="space-between flex items-center">
@@ -62,7 +62,7 @@ export default function MusicPage() {
                           <h2 className="text-2xl font-semibold tracking-tight">
                             Listen Now
                           </h2>
-                          <p className="text-muted-foreground text-sm">
+                          <p className="text-sm text-muted-foreground">
                             Top picks for you. Updated daily.
                           </p>
                         </div>
@@ -89,7 +89,7 @@ export default function MusicPage() {
                         <h2 className="text-2xl font-semibold tracking-tight">
                           Made for You
                         </h2>
-                        <p className="text-muted-foreground text-sm">
+                        <p className="text-sm text-muted-foreground">
                           Your personal playlists. Updated daily.
                         </p>
                       </div>
@@ -121,7 +121,7 @@ export default function MusicPage() {
                           <h2 className="text-2xl font-semibold tracking-tight">
                             New Episodes
                           </h2>
-                          <p className="text-muted-foreground text-sm">
+                          <p className="text-sm text-muted-foreground">
                             Your favorite podcasts. Updated daily.
                           </p>
                         </div>
@@ -137,5 +137,5 @@ export default function MusicPage() {
         </div>
       </div>
     </>
-  );
+  )
 }

@@ -1,15 +1,16 @@
-"use client";
+"use client"
 
 import {
   IconCheck,
   IconChevronDown,
   IconInfoCircle,
   IconPlus,
-} from "@tabler/icons-react";
-import { ArrowUpIcon, Search } from "lucide-react";
+} from "@tabler/icons-react"
+import { ArrowUpIcon, Search } from "lucide-react"
 
-import { useLanguageContext } from "@/components/language-selector";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useLanguageContext } from "@/components/language-selector"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const translations = {
   ar: {
@@ -40,12 +41,12 @@ const translations = {
     used: "52% בשימוש",
     send: "שלח",
   },
-};
+}
 
 export function InputGroupDemo() {
-  const context = useLanguageContext();
-  const lang = context?.language === "he" ? "he" : "ar";
-  const t = translations[lang];
+  const context = useLanguageContext()
+  const lang = context?.language === "he" ? "he" : "ar"
+  const t = translations[lang]
 
   const {
     DropdownMenu,
@@ -62,7 +63,7 @@ export function InputGroupDemo() {
     Tooltip,
     TooltipContent,
     TooltipTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <div dir={t.dir} className="grid w-full max-w-sm gap-6">
@@ -128,11 +129,11 @@ export function InputGroupDemo() {
       <InputGroup>
         <InputGroupInput placeholder="shadcn" />
         <InputGroupAddon align="inline-end">
-          <div className="bg-primary text-foreground flex size-4 items-center justify-center rounded-full">
+          <div className="flex size-4 items-center justify-center rounded-full bg-primary text-foreground">
             <IconCheck className="size-3 text-white" />
           </div>
         </InputGroupAddon>
       </InputGroup>
     </div>
-  );
+  )
 }

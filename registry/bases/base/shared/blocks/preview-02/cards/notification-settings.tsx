@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const NOTIFICATIONS = [
   {
@@ -29,7 +29,7 @@ const NOTIFICATIONS = [
     description: "Daily portfolio summary and price alerts.",
     defaultChecked: false,
   },
-];
+]
 
 export function NotificationSettings() {
   const {
@@ -46,22 +46,22 @@ export function NotificationSettings() {
     FieldGroup,
     FieldLabel,
     Checkbox,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   const [checked, setChecked] = React.useState<Record<string, boolean>>(
     Object.fromEntries(NOTIFICATIONS.map((n) => [n.id, n.defaultChecked]))
-  );
+  )
 
-  const allChecked = NOTIFICATIONS.every((n) => checked[n.id]);
-  const someChecked = NOTIFICATIONS.some((n) => checked[n.id]) && !allChecked;
+  const allChecked = NOTIFICATIONS.every((n) => checked[n.id])
+  const someChecked = NOTIFICATIONS.some((n) => checked[n.id]) && !allChecked
 
   const handleSelectAll = (value: boolean) => {
-    setChecked(Object.fromEntries(NOTIFICATIONS.map((n) => [n.id, value])));
-  };
+    setChecked(Object.fromEntries(NOTIFICATIONS.map((n) => [n.id, value])))
+  }
 
   const handleToggle = (id: string, value: boolean) => {
-    setChecked((prev) => ({ ...prev, [id]: value }));
-  };
+    setChecked((prev) => ({ ...prev, [id]: value }))
+  }
 
   return (
     <Card>
@@ -103,5 +103,5 @@ export function NotificationSettings() {
         <Button className="w-full">Save Preferences</Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

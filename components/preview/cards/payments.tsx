@@ -1,5 +1,6 @@
-"use client";
+"use client"
 
+import { IconPlaceholder } from "@/components/icon-placeholder"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -7,20 +8,20 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/registry/bases/base/styles/default/ui/breadcrumb";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+} from "@/registry/bases/base/styles/default/ui/breadcrumb"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardContent,
   CardHeader,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/dropdown-menu";
+} from "@/registry/bases/base/styles/default/ui/dropdown-menu"
 import {
   Item,
   ItemContent,
@@ -28,8 +29,7 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
-} from "@/registry/bases/base/styles/default/ui/item";
-import { IconPlaceholder } from "@/components/icon-placeholder";
+} from "@/registry/bases/base/styles/default/ui/item"
 
 export function Payments() {
   return (
@@ -95,7 +95,7 @@ export function Payments() {
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
-              className="text-muted-foreground size-4 shrink-0"
+              className="size-4 shrink-0 text-muted-foreground"
             />
           </Item>
           <Item variant="muted" render={<a href="#" />}>
@@ -120,7 +120,7 @@ export function Payments() {
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
-              className="text-muted-foreground size-4 shrink-0"
+              className="size-4 shrink-0 text-muted-foreground"
             />
           </Item>
           <Item variant="muted" render={<a href="#" />}>
@@ -145,7 +145,7 @@ export function Payments() {
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
-              className="text-muted-foreground size-4 shrink-0"
+              className="size-4 shrink-0 text-muted-foreground"
             />
           </Item>
           <Item variant="muted" render={<a href="#" />}>
@@ -170,11 +170,11 @@ export function Payments() {
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
-              className="text-muted-foreground size-4 shrink-0"
+              className="size-4 shrink-0 text-muted-foreground"
             />
           </Item>
         </ItemGroup>
       </CardContent>
     </Card>
-  );
+  )
 }

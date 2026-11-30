@@ -1,4 +1,4 @@
-"use client";
+"use client"
 
 import {
   forwardRef,
@@ -6,31 +6,31 @@ import {
   useEffect,
   useImperativeHandle,
   useRef,
-} from "react";
+} from "react"
 
-import type { StyleName } from "@/registry/styles";
-import type { ExampleName } from "@/registry/bases/base/shared/example-renderer";
-import { ThemeMode } from "@/lib/themes";
+import { ThemeMode } from "@/lib/themes"
+import type { ExampleName } from "@/registry/bases/base/shared/example-renderer"
+import type { StyleName } from "@/registry/styles"
 
 export interface PreviewConfig {
-  style: StyleName;
-  example: ExampleName;
-  theme?: string;
-  radius?: string;
-  themeMode?: ThemeMode;
+  style: StyleName
+  example: ExampleName
+  theme?: string
+  radius?: string
+  themeMode?: ThemeMode
 }
 
 export interface ExamplePreviewFrameHandle {
-  refresh: () => void;
-  postMessage: (message: unknown) => void;
+  refresh: () => void
+  postMessage: (message: unknown) => void
 }
 
 interface ExamplePreviewFrameProps {
-  src: string;
-  config: PreviewConfig;
-  className?: string;
-  style?: React.CSSProperties;
-  onLoad?: () => void;
+  src: string
+  config: PreviewConfig
+  className?: string
+  style?: React.CSSProperties
+  onLoad?: () => void
 }
 
 export const ExamplePreviewFrame = forwardRef<
@@ -40,15 +40,15 @@ export const ExamplePreviewFrame = forwardRef<
   { src, config, className, style, onLoad },
   forwardedRef
 ) {
-  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null)
 
-  const isLoadedRef = useRef(false);
+  const isLoadedRef = useRef(false)
 
-  const configRef = useRef(config);
-  configRef.current = config;
+  const configRef = useRef(config)
+  configRef.current = config
 
-  const onLoadRef = useRef(onLoad);
-  onLoadRef.current = onLoad;
+  const onLoadRef = useRef(onLoad)
+  onLoadRef.current = onLoad
 
   // --------------------------------------------------
   // Initial URL
@@ -57,26 +57,26 @@ export const ExamplePreviewFrame = forwardRef<
   // This URL is intentionally created only once.
   // Subsequent configuration changes must NOT navigate
   // the iframe.
-  const initialSrcRef = useRef<string | null>(null);
+  const initialSrcRef = useRef<string | null>(null)
 
   if (initialSrcRef.current === null) {
-    const url = new URL(src, "http://localhost");
+    const url = new URL(src, "http://localhost")
 
-    const initialConfig = configRef.current;
+    const initialConfig = configRef.current
 
     if (initialConfig.theme) {
-      url.searchParams.set("theme", initialConfig.theme);
+      url.searchParams.set("theme", initialConfig.theme)
     }
 
     if (initialConfig.radius) {
-      url.searchParams.set("radius", initialConfig.radius);
+      url.searchParams.set("radius", initialConfig.radius)
     }
 
     if (initialConfig.themeMode) {
-      url.searchParams.set("themeMode", initialConfig.themeMode);
+      url.searchParams.set("themeMode", initialConfig.themeMode)
     }
 
-    initialSrcRef.current = `${url.pathname}${url.search}`;
+    initialSrcRef.current = `${url.pathname}${url.search}`
   }
 
   // --------------------------------------------------
@@ -84,10 +84,10 @@ export const ExamplePreviewFrame = forwardRef<
   // --------------------------------------------------
 
   const sendConfig = useCallback(() => {
-    const iframe = iframeRef.current;
+    const iframe = iframeRef.current
 
     if (!iframe?.contentWindow || !isLoadedRef.current) {
-      return;
+      return
     }
 
     iframe.contentWindow.postMessage(
@@ -96,8 +96,8 @@ export const ExamplePreviewFrame = forwardRef<
         config: configRef.current,
       },
       window.location.origin
-    );
-  }, []);
+    )
+  }, [])
 
   // --------------------------------------------------
   // Imperative API
@@ -107,31 +107,31 @@ export const ExamplePreviewFrame = forwardRef<
     forwardedRef,
     () => ({
       refresh() {
-        const iframe = iframeRef.current;
+        const iframe = iframeRef.current
 
-        if (!iframe) return;
+        if (!iframe) return
 
-        isLoadedRef.current = false;
+        isLoadedRef.current = false
 
-        iframe.src = initialSrcRef.current!;
+        iframe.src = initialSrcRef.current!
       },
 
       postMessage(message) {
         iframeRef.current?.contentWindow?.postMessage(
           message,
           window.location.origin
-        );
+        )
       },
     }),
     []
-  );
+  )
 
   // --------------------------------------------------
   // Synchronize configuration
   // --------------------------------------------------
 
   useEffect(() => {
-    sendConfig();
+    sendConfig()
   }, [
     config.style,
     config.example,
@@ -139,22 +139,22 @@ export const ExamplePreviewFrame = forwardRef<
     config.radius,
     config.themeMode,
     sendConfig,
-  ]);
+  ])
 
   // --------------------------------------------------
   // Initial iframe load
   // --------------------------------------------------
 
   const handleLoad = () => {
-    isLoadedRef.current = true;
+    isLoadedRef.current = true
 
     // Send the latest configuration.
     // This also handles updates that happened while
     // the iframe was loading.
-    sendConfig();
+    sendConfig()
 
-    onLoadRef.current?.();
-  };
+    onLoadRef.current?.()
+  }
 
   return (
     <>
@@ -167,10 +167,10 @@ export const ExamplePreviewFrame = forwardRef<
         style={style}
       />
     </>
-  );
-});
+  )
+})
 
-ExamplePreviewFrame.displayName = "ExamplePreviewFrame";
+ExamplePreviewFrame.displayName = "ExamplePreviewFrame"
 
 // "use client";
 

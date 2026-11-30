@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { Area, AreaChart, XAxis } from "recharts";
+import { Area, AreaChart, XAxis } from "recharts"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const areaChartData = [
   { month: "January", desktop: 186 },
@@ -11,25 +11,23 @@ const areaChartData = [
   { month: "April", desktop: 73 },
   { month: "May", desktop: 209 },
   { month: "June", desktop: 214 },
-];
+]
 
 const areaChartConfig = {
   desktop: {
     label: "Desktop",
     color: "var(--chart-1)",
   },
-} satisfies any;
+} satisfies any
 
-const latestVisitors = areaChartData[areaChartData.length - 1]?.desktop ?? 0;
+const latestVisitors = areaChartData[areaChartData.length - 1]?.desktop ?? 0
 const previousVisitors =
-  areaChartData[areaChartData.length - 2]?.desktop ?? latestVisitors;
+  areaChartData[areaChartData.length - 2]?.desktop ?? latestVisitors
 const trendPercent =
   previousVisitors === 0
     ? 0
-    : Math.round(
-        ((latestVisitors - previousVisitors) / previousVisitors) * 100
-      );
-const trendPrefix = trendPercent > 0 ? "+" : "";
+    : Math.round(((latestVisitors - previousVisitors) / previousVisitors) * 100)
+const trendPrefix = trendPercent > 0 ? "+" : ""
 
 export function Visitors() {
   const {
@@ -43,7 +41,7 @@ export function Visitors() {
     ChartContainer,
     ChartTooltip,
     ChartTooltipContent,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card className="pb-0">
@@ -88,5 +86,5 @@ export function Visitors() {
         </ChartContainer>
       </CardContent>
     </Card>
-  );
+  )
 }

@@ -1,20 +1,20 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
-  type Translations,
   useTranslation,
-} from "@/components/language-selector";
+  type Translations,
+} from "@/components/language-selector"
 import {
   Field,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot,
-} from "@/registry/bases/base/styles/default/ui/input-otp";
+} from "@/registry/bases/base/styles/default/ui/input-otp"
 
 const translations: Translations = {
   en: {
@@ -35,10 +35,10 @@ const translations: Translations = {
       verificationCode: "קוד אימות",
     },
   },
-};
+}
 
 export function InputOTPRtl() {
-  const { dir, t } = useTranslation(translations, "ar");
+  const { dir, t } = useTranslation(translations, "ar")
 
   return (
     <Field className="mx-auto max-w-xs">
@@ -59,5 +59,5 @@ export function InputOTPRtl() {
         </InputOTPGroup>
       </InputOTP>
     </Field>
-  );
+  )
 }

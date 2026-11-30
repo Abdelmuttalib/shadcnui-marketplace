@@ -1,10 +1,10 @@
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function SpinnerExample() {
   return (
@@ -15,11 +15,11 @@ export default function SpinnerExample() {
       <SpinnerInInputGroup />
       <SpinnerInEmpty />
     </ExampleWrapper>
-  );
+  )
 }
 
 function SpinnerBasic() {
-  const { Spinner } = useDesignSystem();
+  const { Spinner } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -28,11 +28,11 @@ function SpinnerBasic() {
         <Spinner className="size-6" />
       </div>
     </Example>
-  );
+  )
 }
 
 function SpinnerInButtons() {
-  const { Button, Spinner } = useDesignSystem();
+  const { Button, Spinner } = useDesignSystem()
 
   return (
     <Example title="In Buttons">
@@ -52,11 +52,11 @@ function SpinnerInButtons() {
         </Button>
       </div>
     </Example>
-  );
+  )
 }
 
 function SpinnerInBadges() {
-  const { Badge, Spinner } = useDesignSystem();
+  const { Badge, Spinner } = useDesignSystem()
 
   return (
     <Example title="In Badges" className="items-center justify-center">
@@ -79,7 +79,7 @@ function SpinnerInBadges() {
         </Badge>
       </div>
     </Example>
-  );
+  )
 }
 
 function SpinnerInInputGroup() {
@@ -90,7 +90,7 @@ function SpinnerInInputGroup() {
     InputGroupAddon,
     InputGroupInput,
     Spinner,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="In Input Group">
@@ -104,7 +104,7 @@ function SpinnerInInputGroup() {
         </InputGroup>
       </Field>
     </Example>
-  );
+  )
 }
 
 function SpinnerInEmpty() {
@@ -117,7 +117,7 @@ function SpinnerInEmpty() {
     EmptyMedia,
     EmptyTitle,
     Spinner,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="In Empty State" containerClassName="lg:col-span-full">
@@ -157,5 +157,5 @@ function SpinnerInEmpty() {
         </EmptyContent>
       </Empty>
     </Example>
-  );
+  )
 }

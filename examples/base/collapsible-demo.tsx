@@ -1,17 +1,17 @@
-"use client";
+"use client"
 
-import { ChevronsUpDown } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { ChevronsUpDown } from "lucide-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/registry/bases/base/styles/default/ui/collapsible";
+} from "@/registry/bases/base/styles/default/ui/collapsible"
 
 export default function CollapsibleDemo() {
-  const [isOpen, setIsOpen] = React.useState(false);
+  const [isOpen, setIsOpen] = React.useState(false)
 
   return (
     <Collapsible
@@ -43,5 +43,5 @@ export default function CollapsibleDemo() {
         </div>
       </CollapsibleContent>
     </Collapsible>
-  );
+  )
 }

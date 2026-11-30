@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import QRCode from "react-qr-code";
+import QRCode from "react-qr-code"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardContent,
@@ -10,7 +10,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 
 export function QrConnect() {
   return (
@@ -36,5 +36,5 @@ export function QrConnect() {
         </Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

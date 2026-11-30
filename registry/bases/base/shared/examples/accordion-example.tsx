@@ -1,10 +1,10 @@
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function AccordionExample() {
   return (
@@ -15,12 +15,12 @@ export default function AccordionExample() {
       <AccordionInCard />
       <AccordionWithDisabled />
     </ExampleWrapper>
-  );
+  )
 }
 
 function AccordionBasic() {
   const { Accordion, AccordionContent, AccordionItem, AccordionTrigger } =
-    useDesignSystem();
+    useDesignSystem()
 
   const items = [
     {
@@ -40,7 +40,7 @@ function AccordionBasic() {
       content:
         "Yes. It's animated by default, but you can disable it if you prefer.",
     },
-  ];
+  ]
 
   return (
     <Example title="Basic">
@@ -53,7 +53,7 @@ function AccordionBasic() {
         ))}
       </Accordion>
     </Example>
-  );
+  )
 }
 
 function AccordionMultiple() {
@@ -72,10 +72,10 @@ function AccordionMultiple() {
       content:
         "Modern distributed systems employ various strategies to maintain data consistency across regions. This often involves using techniques like CRDT (Conflict-Free Replicated Data Types), vector clocks, and gossip protocols. Systems might implement event sourcing patterns, utilize message queues for asynchronous updates, and employ sophisticated conflict resolution strategies. Popular solutions like Amazon's DynamoDB and Google's Spanner demonstrate different approaches to solving these challenges, balancing between consistency, availability, and partition tolerance as described in the CAP theorem.",
     },
-  ];
+  ]
 
   const { Accordion, AccordionContent, AccordionItem, AccordionTrigger } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Multiple">
@@ -88,7 +88,7 @@ function AccordionMultiple() {
         ))}
       </Accordion>
     </Example>
-  );
+  )
 }
 
 function AccordionWithBorders() {
@@ -122,10 +122,10 @@ function AccordionWithBorders() {
         </>
       ),
     },
-  ];
+  ]
 
   const { Accordion, AccordionContent, AccordionItem, AccordionTrigger } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="With Borders">
@@ -139,14 +139,14 @@ function AccordionWithBorders() {
             <AccordionTrigger className="style-vega:px-4 style-vega:text-sm style-nova:px-2.5 style-nova:text-sm style-lyra:px-2 style-lyra:text-xs style-maia:text-sm style-mira:text-xs style-luma:text-sm font-medium">
               {item.trigger}
             </AccordionTrigger>
-            <AccordionContent className="text-muted-foreground style-vega:px-4 style-nova:px-2.5 style-nova:text-sm style-lyra:px-2 style-lyra:text-xs style-maia:px-0 style-mira:px-0 style-luma:px-0">
+            <AccordionContent className="style-vega:px-4 style-nova:px-2.5 style-nova:text-sm style-lyra:px-2 style-lyra:text-xs style-maia:px-0 style-mira:px-0 style-luma:px-0 text-muted-foreground">
               {item.content}
             </AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>
     </Example>
-  );
+  )
 }
 
 function AccordionInCard() {
@@ -163,7 +163,7 @@ function AccordionInCard() {
     CardTitle,
 
     Button,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   const items = [
     {
@@ -269,7 +269,7 @@ function AccordionInCard() {
         </>
       ),
     },
-  ];
+  ]
 
   return (
     <Example title="In Card">
@@ -296,7 +296,7 @@ function AccordionInCard() {
         </CardContent>
       </Card>
     </Example>
-  );
+  )
 }
 
 function AccordionWithDisabled() {
@@ -322,10 +322,10 @@ function AccordionWithDisabled() {
         "You can update your email address in your account settings. You'll receive a verification email at your new address to confirm the change.",
       disabled: false,
     },
-  ];
+  ]
 
   const { Accordion, AccordionContent, AccordionItem, AccordionTrigger } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="With Disabled">
@@ -335,7 +335,7 @@ function AccordionWithDisabled() {
             key={item.value}
             value={item.value}
             disabled={item.disabled}
-            className="data-open:bg-muted/50 p-1"
+            className="p-1 data-open:bg-muted/50"
           >
             <AccordionTrigger className="style-vega:px-4 style-nova:px-2.5 style-lyra:px-2">
               {item.trigger}
@@ -347,5 +347,5 @@ function AccordionWithDisabled() {
         ))}
       </Accordion>
     </Example>
-  );
+  )
 }

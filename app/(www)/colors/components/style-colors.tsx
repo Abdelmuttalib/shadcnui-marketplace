@@ -1,11 +1,10 @@
-"use client";
+"use client"
 
-import { useState } from "react";
+import { useState } from "react"
+import { converter, parse } from "culori"
 
-import { getStyleVariablesPrefix } from "@/registry/styles-components";
-
-import { converter, parse } from "culori";
-import { StyleName, STYLES } from "@/registry/styles";
+import { StyleName, STYLES } from "@/registry/styles"
+import { getStyleVariablesPrefix } from "@/registry/styles-components"
 
 export function StylesColors({ hideVariables }: { hideVariables?: boolean }) {
   return (
@@ -18,7 +17,7 @@ export function StylesColors({ hideVariables }: { hideVariables?: boolean }) {
         />
       ))}
     </>
-  );
+  )
 }
 
 function Subsection({
@@ -26,23 +25,23 @@ function Subsection({
   description,
   children,
 }: {
-  title: string;
-  description?: string;
-  children: React.ReactNode;
+  title: string
+  description?: string
+  children: React.ReactNode
 }) {
   return (
     <div className="space-y-4">
       <div className="space-y-1">
         <h3 className="text-lg capitalize lg:text-xl">{title}</h3>
         {description ? (
-          <p className="text-foreground/50 max-w-prose text-[13px] leading-relaxed">
+          <p className="max-w-prose text-[13px] leading-relaxed text-foreground/50">
             {description}
           </p>
         ) : null}
       </div>
       {children}
     </div>
-  );
+  )
 }
 
 // function ColorSwatch({ name, label }: { name: string; label: string }) {
@@ -81,8 +80,8 @@ function StyleColors({
   style,
   hideVariables,
 }: {
-  style: StyleName;
-  hideVariables?: boolean;
+  style: StyleName
+  hideVariables?: boolean
 }) {
   const cssVariablesKeys = [
     "background",
@@ -116,55 +115,55 @@ function StyleColors({
     "sidebar-accent",
     "sidebar-accent-foreground",
     "sidebar-border",
-  ];
+  ]
 
-  const stylePrefix = getStyleVariablesPrefix(style);
+  const stylePrefix = getStyleVariablesPrefix(style)
 
   const styleSpecificVariables = cssVariablesKeys.map(
     (key) => `--${stylePrefix}-${key}`
-  );
+  )
 
   const styleSpecificVariablesColors = styleSpecificVariables.map(
     (key) => `var(${key})`
-  );
+  )
 
-  const [copiedVariable, setCopiedVariable] = useState<string | null>(null);
+  const [copiedVariable, setCopiedVariable] = useState<string | null>(null)
 
-  const toOklch = converter("oklch");
+  const toOklch = converter("oklch")
 
   const copyColor = async (variable: string) => {
     const color = getComputedStyle(document.documentElement)
       .getPropertyValue(variable)
-      .trim();
+      .trim()
 
-    if (!color) return;
+    if (!color) return
 
     try {
-      const parsedColor = parse(color);
+      const parsedColor = parse(color)
 
-      if (!parsedColor) return;
+      if (!parsedColor) return
 
-      const oklchColor = toOklch(parsedColor);
+      const oklchColor = toOklch(parsedColor)
 
-      if (!oklchColor) return;
+      if (!oklchColor) return
 
-      const formattedColor = `oklch(${Number(oklchColor.l.toFixed(4))} ${Number(oklchColor.c.toFixed(4))} ${Number(oklchColor?.h?.toFixed(2))})`;
+      const formattedColor = `oklch(${Number(oklchColor.l.toFixed(4))} ${Number(oklchColor.c.toFixed(4))} ${Number(oklchColor?.h?.toFixed(2))})`
 
       // const formattedColor = `oklch(${oklchColor.l.toFixed(4)} ${oklchColor.c.toFixed(4)} ${oklchColor.h.toFixed(2)})`;
 
       // const formattedColor = formatCss(oklchColor);
 
-      await navigator.clipboard.writeText(formattedColor);
+      await navigator.clipboard.writeText(formattedColor)
 
-      setCopiedVariable(variable);
+      setCopiedVariable(variable)
 
       setTimeout(() => {
-        setCopiedVariable(null);
-      }, 1500);
+        setCopiedVariable(null)
+      }, 1500)
     } catch (error) {
-      console.error("Failed to copy color:", error);
+      console.error("Failed to copy color:", error)
     }
-  };
+  }
 
   //  const copyColor = async (variable: string) => {
   //   const color = getComputedStyle(document.documentElement)
@@ -185,24 +184,24 @@ function StyleColors({
           ))}
         </div> */}
 
-        <div className="bg-foreground/10 border-foreground/10 grid grid-cols-1 gap-px border md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-px border border-foreground/10 bg-foreground/10 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {styleSpecificVariables.map((variable) => {
-            const isCopied = copiedVariable === variable;
+            const isCopied = copiedVariable === variable
 
             const v = hideVariables
               ? variable.replace(`-${stylePrefix}`, "")
-              : variable;
+              : variable
 
             return (
               <button
                 key={variable}
                 type="button"
                 onClick={() => copyColor(variable)}
-                className="bg-background hover:bg-foreground/2 group grid gap-2 space-y-2 p-3 text-left transition-colors"
+                className="group grid gap-2 space-y-2 bg-background p-3 text-left transition-colors hover:bg-foreground/2"
                 title="Click to copy color"
               >
                 <div
-                  className="border-foreground/10 h-14 w-full border"
+                  className="h-14 w-full border border-foreground/10"
                   style={{ backgroundColor: `var(${variable})` }}
                 />
                 <div className="space-y-0.5">
@@ -214,15 +213,15 @@ function StyleColors({
                         {isCopied ? "Copied" : `var(${v})`}
                       </p> */}
                   </div>
-                  <p className="text-foreground/45 font-mono text-[10px]">
+                  <p className="font-mono text-[10px] text-foreground/45">
                     {isCopied ? "Copied" : v}
                   </p>
                 </div>
               </button>
-            );
+            )
           })}
         </div>
       </Subsection>
     </div>
-  );
+  )
 }

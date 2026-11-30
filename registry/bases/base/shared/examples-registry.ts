@@ -1,13 +1,13 @@
-import type { ExampleName } from "./example-renderer";
+import type { ExampleName } from "./example-renderer"
 
 export interface ExampleDefinition {
-  name: ExampleName;
-  title: string;
-  category: ExampleCategory;
+  name: ExampleName
+  title: string
+  category: ExampleCategory
 }
 
 export type ExampleCategory =
-  "General" | "Dashboard" | "Authentication" | "Preview" | "Sidebar" | "Signup";
+  "General" | "Dashboard" | "Authentication" | "Preview" | "Sidebar" | "Signup"
 
 export const examples: ExampleDefinition[] = [
   // General
@@ -59,29 +59,29 @@ export const examples: ExampleDefinition[] = [
   { name: "signup-03", title: "Signup 03", category: "Signup" },
   { name: "signup-04", title: "Signup 04", category: "Signup" },
   { name: "signup-05", title: "Signup 05", category: "Signup" },
-];
+]
 
 // All example names
-export const EXAMPLES = examples.map((example) => example.name);
+export const EXAMPLES = examples.map((example) => example.name)
 
 // Example lookup by name
 export const EXAMPLE_MAP = Object.fromEntries(
   examples.map((example) => [example.name, example])
-) as Record<ExampleName, ExampleDefinition>;
+) as Record<ExampleName, ExampleDefinition>
 
 // Unique categories
 export const EXAMPLE_CATEGORIES = [
   ...new Set(examples.map((example) => example.category)),
-];
+]
 
 // Group examples by category
 export const EXAMPLES_BY_CATEGORY = examples.reduce(
   (groups, example) => {
-    (groups[example.category] ??= []).push(example);
-    return groups;
+    ;(groups[example.category] ??= []).push(example)
+    return groups
   },
   {} as Record<ExampleCategory, ExampleDefinition[]>
-);
+)
 
 export const EXCLUDED_EXAMPLES = [
   "forms",
@@ -103,4 +103,4 @@ export const EXCLUDED_EXAMPLES = [
   "sidebar-14",
   "sidebar-15",
   "sidebar-16",
-];
+]

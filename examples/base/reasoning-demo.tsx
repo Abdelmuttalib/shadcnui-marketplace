@@ -1,18 +1,18 @@
-"use client";
+"use client"
 
-import { useChat } from "@ai-sdk/react";
-import * as React from "react";
+import * as React from "react"
+import { useChat } from "@ai-sdk/react"
 
-import { createChat, getMessageText } from "@/lib/ai";
+import { createChat, getMessageText } from "@/lib/ai"
 import {
   Bubble,
   BubbleContent,
-} from "@/registry/bases/base/styles/default/ui/bubble";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+} from "@/registry/bases/base/styles/default/ui/bubble"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Message,
   MessageContent,
-} from "@/registry/bases/base/styles/default/ui/message";
+} from "@/registry/bases/base/styles/default/ui/message"
 import {
   Trace,
   TraceCollapsible,
@@ -20,7 +20,7 @@ import {
   TraceCollapsibleTrigger,
   TraceLine,
   TraceTitle,
-} from "@/registry/bases/base/styles/default/ui/trace";
+} from "@/registry/bases/base/styles/default/ui/trace"
 
 const chat = createChat()
   .user("Why is the checkout deploy so slow?")
@@ -28,36 +28,36 @@ const chat = createChat()
     writer.reasoning(
       "The deploy log has three phases. Install takes 38s and next build takes 52s, both normal for this repo.\n\nImage optimization takes 3m 50s. It reruns on every deploy because its cache key includes the commit hash, so the cache never hits.",
       { delayMs: 40 }
-    );
-    writer.sleep(400);
+    )
+    writer.sleep(400)
     writer.text(
       "Image optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash, and the deploy should take under two minutes."
-    );
-  });
+    )
+  })
 
-const transcript = chat.get();
-const [question] = chat.get(1);
-const transport = chat.transport({ delayMs: 20 });
+const transcript = chat.get()
+const [question] = chat.get(1)
+const transport = chat.transport({ delayMs: 20 })
 
 function ReasoningRow({
   text,
   running,
   defaultOpen,
 }: {
-  text: string;
-  running: boolean;
-  defaultOpen?: boolean;
+  text: string
+  running: boolean
+  defaultOpen?: boolean
 }) {
-  const [open, setOpen] = React.useState(defaultOpen);
+  const [open, setOpen] = React.useState(defaultOpen)
 
   const line = (
     <TraceLine status={running ? "running" : undefined}>
       <TraceTitle>{running ? "Thinking" : "Thought for 5s"}</TraceTitle>
     </TraceLine>
-  );
+  )
 
   if (text.length === 0) {
-    return line;
+    return line
   }
 
   return (
@@ -67,15 +67,15 @@ function ReasoningRow({
         {text}
       </TraceCollapsibleContent>
     </TraceCollapsible>
-  );
+  )
 }
 
 export function ReasoningDemo() {
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,
     transport,
-  });
-  const busy = status === "submitted" || status === "streaming";
+  })
+  const busy = status === "submitted" || status === "streaming"
 
   return (
     <div className="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
@@ -89,14 +89,14 @@ export function ReasoningDemo() {
                 </Bubble>
               </MessageContent>
             </Message>
-          );
+          )
         }
 
-        const streaming = busy && message === messages.at(-1);
+        const streaming = busy && message === messages.at(-1)
         const reasoning = message.parts.filter(
           (part) => part.type === "reasoning"
-        );
-        const text = getMessageText(message);
+        )
+        const text = getMessageText(message)
 
         return (
           <Message key={message.id}>
@@ -116,7 +116,7 @@ export function ReasoningDemo() {
               {text && <p>{text}</p>}
             </MessageContent>
           </Message>
-        );
+        )
       })}
       {!busy && (
         <Button
@@ -124,13 +124,13 @@ export function ReasoningDemo() {
           size="sm"
           className="mt-auto self-start"
           onClick={() => {
-            setMessages([]);
-            sendMessage(question);
+            setMessages([])
+            sendMessage(question)
           }}
         >
           Replay
         </Button>
       )}
     </div>
-  );
+  )
 }

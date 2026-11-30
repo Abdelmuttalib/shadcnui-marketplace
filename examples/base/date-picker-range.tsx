@@ -1,27 +1,27 @@
-"use client";
+"use client"
 
-import { addDays, format } from "date-fns";
-import { CalendarIcon } from "lucide-react";
-import * as React from "react";
-import { type DateRange } from "react-day-picker";
+import * as React from "react"
+import { addDays, format } from "date-fns"
+import { CalendarIcon } from "lucide-react"
+import { type DateRange } from "react-day-picker"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import { Calendar } from "@/registry/bases/base/styles/default/ui/calendar";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { Calendar } from "@/registry/bases/base/styles/default/ui/calendar"
 import {
   Field,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/registry/bases/base/styles/default/ui/popover";
+} from "@/registry/bases/base/styles/default/ui/popover"
 
 export function DatePickerWithRange() {
   const [date, setDate] = React.useState<DateRange | undefined>({
     from: new Date(new Date().getFullYear(), 0, 20),
     to: addDays(new Date(new Date().getFullYear(), 0, 20), 20),
-  });
+  })
 
   return (
     <Field className="mx-auto w-60">
@@ -61,5 +61,5 @@ export function DatePickerWithRange() {
         </PopoverContent>
       </Popover>
     </Field>
-  );
+  )
 }

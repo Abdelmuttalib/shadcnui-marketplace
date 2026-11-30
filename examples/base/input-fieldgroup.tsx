@@ -1,11 +1,11 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 
 export function InputFieldgroup() {
   return (
@@ -32,5 +32,5 @@ export function InputFieldgroup() {
         <Button type="submit">Submit</Button>
       </Field>
     </FieldGroup>
-  );
+  )
 }

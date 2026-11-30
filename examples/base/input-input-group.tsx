@@ -1,15 +1,15 @@
-import { InfoIcon } from "lucide-react";
+import { InfoIcon } from "lucide-react"
 
 import {
   Field,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from "@/registry/bases/base/styles/default/ui/input-group";
+} from "@/registry/bases/base/styles/default/ui/input-group"
 
 export function InputInputGroup() {
   return (
@@ -25,5 +25,5 @@ export function InputInputGroup() {
         </InputGroupAddon>
       </InputGroup>
     </Field>
-  );
+  )
 }

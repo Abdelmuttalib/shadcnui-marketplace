@@ -1,12 +1,13 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { Calendars } from "@/registry/bases/base/shared/blocks/sidebar-12/components/calendars";
-import { DatePicker } from "@/registry/bases/base/shared/blocks/sidebar-12/components/date-picker";
-import { NavUser } from "@/registry/bases/base/shared/blocks/sidebar-12/components/nav-user";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { Calendars } from "@/registry/bases/base/shared/blocks/sidebar-12/components/calendars"
+import { DatePicker } from "@/registry/bases/base/shared/blocks/sidebar-12/components/date-picker"
+import { NavUser } from "@/registry/bases/base/shared/blocks/sidebar-12/components/nav-user"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 // This is sample data.
 const data = {
@@ -29,7 +30,7 @@ const data = {
       items: ["Travel", "Reminders", "Deadlines"],
     },
   ],
-};
+}
 
 export function AppSidebar({ ...props }: React.ComponentProps<any>) {
   const {
@@ -42,11 +43,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
     SidebarMenuItem,
     SidebarRail,
     SidebarSeparator,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Sidebar {...props}>
-      <SidebarHeader className="border-sidebar-border h-16 border-b">
+      <SidebarHeader className="h-16 border-b border-sidebar-border">
         <NavUser user={data.user} />
       </SidebarHeader>
       <SidebarContent>
@@ -72,5 +73,5 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
-  );
+  )
 }

@@ -1,12 +1,12 @@
-import { ArrowRightIcon } from "lucide-react";
-import Link from "next/link";
+import Link from "next/link"
+import { ArrowRightIcon } from "lucide-react"
 
-import { PageContainer } from "@/components/common/page-container";
-import { Badge } from "@/components/ui/badge";
-import { RichBadge } from "@/components/ui/rich-badge";
-import { Typography } from "@/components/ui/typography";
-import { siteConfig } from "@/config/site-config";
-import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/config/site-config"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { RichBadge } from "@/components/ui/rich-badge"
+import { Typography } from "@/components/ui/typography"
+import { PageContainer } from "@/components/common/page-container"
 
 export default function NotFoundPage() {
   return (
@@ -29,7 +29,7 @@ export default function NotFoundPage() {
                 <Typography
                   as="span"
                   variant="sm/medium"
-                  className="text-primary font-mono"
+                  className="font-mono text-primary"
                 >
                   404 error
                 </Typography>
@@ -38,7 +38,7 @@ export default function NotFoundPage() {
             <Typography
               as="p"
               variant="4xl/semibold"
-              className="text-foreground tracking-tight"
+              className="tracking-tight text-foreground"
             >
               Page not found
             </Typography>
@@ -56,15 +56,15 @@ export default function NotFoundPage() {
             {siteConfig.suggestedNotFoundLinks.map((link) => (
               <div
                 key={link.label}
-                className="group bg-card hover:border-primary relative flex flex-col gap-2 rounded-lg border p-3.5 py-2"
+                className="group relative flex flex-col gap-2 rounded-lg border bg-card p-3.5 py-2 hover:border-primary"
               >
                 <div className="flex items-center gap-4">
                   <div className="flex items-center gap-3">
-                    <h3 className="text-foreground font-medium">
+                    <h3 className="font-medium text-foreground">
                       {link.label}
                     </h3>
 
-                    <ArrowRightIcon className="text-muted-foreground/60 group-hover:text-primary size-4 -rotate-45" />
+                    <ArrowRightIcon className="size-4 -rotate-45 text-muted-foreground/60 group-hover:text-primary" />
                   </div>
                 </div>
 
@@ -80,7 +80,7 @@ export default function NotFoundPage() {
         </PageContainer>
       </section>
     </>
-  );
+  )
 }
 
 // import Link from "next/link";

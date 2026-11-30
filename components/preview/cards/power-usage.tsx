@@ -1,7 +1,8 @@
-"use client";
+"use client"
 
-import { Bar, BarChart, XAxis } from "recharts";
+import { Bar, BarChart, XAxis } from "recharts"
 
+import { useIsRounded } from "@/hooks/use-is-rounded"
 import {
   Card,
   CardContent,
@@ -9,16 +10,15 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/registry/bases/base/styles/default/ui/chart";
-import { Progress } from "@/registry/bases/base/styles/default/ui/progress";
-import { Separator } from "@/registry/bases/base/styles/default/ui/separator";
-import { useIsRounded } from "@/hooks/use-is-rounded";
+} from "@/registry/bases/base/styles/default/ui/chart"
+import { Progress } from "@/registry/bases/base/styles/default/ui/progress"
+import { Separator } from "@/registry/bases/base/styles/default/ui/separator"
 
 const chartData = [
   { hour: "6a", usage: 1.2 },
@@ -29,17 +29,17 @@ const chartData = [
   { hour: "4p", usage: 2.9 },
   { hour: "6p", usage: 3.8 },
   { hour: "8p", usage: 3.2 },
-];
+]
 
 const chartConfig = {
   usage: {
     label: "Usage (kW)",
     color: "var(--chart-2)",
   },
-} satisfies ChartConfig;
+} satisfies ChartConfig
 
 export function PowerUsage() {
-  const isRounded = useIsRounded();
+  const isRounded = useIsRounded()
 
   return (
     <Card>
@@ -74,26 +74,26 @@ export function PowerUsage() {
         <Separator />
         <div className="grid grid-cols-2 gap-4">
           <div className="flex flex-col gap-0.5">
-            <span className="text-muted-foreground text-sm">
+            <span className="text-sm text-muted-foreground">
               Currently Using
             </span>
             <span className="text-lg font-semibold tabular-nums">3.4 kW</span>
           </div>
           <div className="flex flex-col gap-0.5">
-            <span className="text-muted-foreground text-sm">Solar Gen</span>
-            <span className="text-chart-1 text-lg font-semibold tabular-nums">
+            <span className="text-sm text-muted-foreground">Solar Gen</span>
+            <span className="text-lg font-semibold text-chart-1 tabular-nums">
               +1.2 kW
             </span>
           </div>
         </div>
       </CardContent>
       <CardFooter className="flex-col items-start gap-1">
-        <span className="text-muted-foreground text-sm">Battery Level</span>
+        <span className="text-sm text-muted-foreground">Battery Level</span>
         <div className="flex w-full items-center gap-2">
           <Progress value={85} className="flex-1" />
           <span className="text-sm font-medium tabular-nums">85%</span>
         </div>
       </CardFooter>
     </Card>
-  );
+  )
 }

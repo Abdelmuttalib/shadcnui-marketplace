@@ -1,12 +1,10 @@
-"use client";
+"use client"
 
-import { useAtom } from "jotai";
-import { useState } from "react";
-import {
-  CodeBlockCommand,
-  convertNpmCommand,
-} from "@/components/code-block-command/code-block-command";
-import { Button } from "@/components/ui/button";
+import { useState } from "react"
+import { useAtom } from "jotai"
+
+import { installDialogOpenAtom } from "@/lib/atoms/preset-ui"
+import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogClose,
@@ -16,36 +14,39 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { installDialogOpenAtom } from "@/lib/atoms/preset-ui";
+} from "@/components/ui/dialog"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import {
+  CodeBlockCommand,
+  convertNpmCommand,
+} from "@/components/code-block-command/code-block-command"
 
-type ApplyMode = "full" | "theme" | "font" | "theme-font";
+type ApplyMode = "full" | "theme" | "font" | "theme-font"
 
 function buildApplyCommand(code: string, mode: ApplyMode) {
-  const base = `npx shadcn apply --preset ${code}`;
+  const base = `npx shadcn apply --preset ${code}`
   switch (mode) {
     case "full":
-      return base;
+      return base
     case "theme":
-      return `${base} --only theme`;
+      return `${base} --only theme`
     case "font":
-      return `${base} --only font`;
+      return `${base} --only font`
     case "theme-font":
-      return `${base} --only theme,font`;
+      return `${base} --only theme,font`
   }
 }
 
 function buildApplyPrompt(code: string, mode: ApplyMode) {
   switch (mode) {
     case "full":
-      return `Apply the preset ${code} to this shadcn project`;
+      return `Apply the preset ${code} to this shadcn project`
     case "theme":
-      return `Apply only the theme from preset ${code} to this shadcn project`;
+      return `Apply only the theme from preset ${code} to this shadcn project`
     case "font":
-      return `Apply only the fonts from preset ${code} to this shadcn project`;
+      return `Apply only the fonts from preset ${code} to this shadcn project`
     case "theme-font":
-      return `Apply the theme and fonts from preset ${code} to this shadcn project`;
+      return `Apply the theme and fonts from preset ${code} to this shadcn project`
   }
 }
 
@@ -53,19 +54,19 @@ export function InstallDialog({
   code,
   trigger,
 }: {
-  code: string;
-  trigger: React.ReactElement;
+  code: string
+  trigger: React.ReactElement
 }) {
-  const [open, setOpen] = useAtom(installDialogOpenAtom);
-  const [mode, setMode] = useState<ApplyMode>("full");
+  const [open, setOpen] = useAtom(installDialogOpenAtom)
+  const [mode, setMode] = useState<ApplyMode>("full")
 
   return (
     <Dialog
       open={open}
       onOpenChange={(next) => {
-        setOpen(next);
+        setOpen(next)
         if (!next) {
-          setMode("full");
+          setMode("full")
         }
       }}
     >
@@ -78,14 +79,14 @@ export function InstallDialog({
             shadcn project.
           </DialogDescription>
         </DialogHeader>
-        <div className="[--code:var(--popover)] flex min-w-0 flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-4 [--code:var(--popover)]">
           <div className="flex min-w-0 flex-col gap-2">
             <span className="text-xs font-medium text-foreground">
               Start a new project
             </span>
             <CodeBlockCommand
               {...convertNpmCommand(
-                `npx shadcn@latest init --preset ${code} --template next`,
+                `npx shadcn@latest init --preset ${code} --template next`
               )}
               prompt={`Scaffold a new Next.js shadcn project with preset ${code}`}
             />
@@ -100,9 +101,9 @@ export function InstallDialog({
               spacing={0}
               value={[mode]}
               onValueChange={(next) => {
-                const [picked] = next;
+                const [picked] = next
                 if (picked) {
-                  setMode(picked as ApplyMode);
+                  setMode(picked as ApplyMode)
                 }
               }}
               aria-label="What to apply"
@@ -140,5 +141,5 @@ export function InstallDialog({
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  );
+  )
 }

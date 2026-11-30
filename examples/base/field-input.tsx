@@ -4,8 +4,8 @@ import {
   FieldGroup,
   FieldLabel,
   FieldSet,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 
 export default function FieldInput() {
   return (
@@ -27,5 +27,5 @@ export default function FieldInput() {
         </Field>
       </FieldGroup>
     </FieldSet>
-  );
+  )
 }

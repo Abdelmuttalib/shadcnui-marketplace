@@ -1,44 +1,44 @@
-"use client";
+"use client"
 
-import { parseDate } from "chrono-node";
-import { CalendarIcon } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { parseDate } from "chrono-node"
+import { CalendarIcon } from "lucide-react"
 
-import { Calendar } from "@/registry/bases/base/styles/default/ui/calendar";
+import { Calendar } from "@/registry/bases/base/styles/default/ui/calendar"
 import {
   Field,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@/registry/bases/base/styles/default/ui/input-group";
+} from "@/registry/bases/base/styles/default/ui/input-group"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/registry/bases/base/styles/default/ui/popover";
+} from "@/registry/bases/base/styles/default/ui/popover"
 
 function formatDate(date: Date | undefined) {
   if (!date) {
-    return "";
+    return ""
   }
 
   return date.toLocaleDateString("en-US", {
     day: "2-digit",
     month: "long",
     year: "numeric",
-  });
+  })
 }
 
 export function DatePickerNaturalLanguage() {
-  const [open, setOpen] = React.useState(false);
-  const [value, setValue] = React.useState("In 2 days");
+  const [open, setOpen] = React.useState(false)
+  const [value, setValue] = React.useState("In 2 days")
   const [date, setDate] = React.useState<Date | undefined>(
     parseDate(value) || undefined
-  );
+  )
 
   return (
     <Field className="mx-auto max-w-xs">
@@ -49,16 +49,16 @@ export function DatePickerNaturalLanguage() {
           value={value}
           placeholder="Tomorrow or next week"
           onChange={(e) => {
-            setValue(e.target.value);
-            const date = parseDate(e.target.value);
+            setValue(e.target.value)
+            const date = parseDate(e.target.value)
             if (date) {
-              setDate(date);
+              setDate(date)
             }
           }}
           onKeyDown={(e) => {
             if (e.key === "ArrowDown") {
-              e.preventDefault();
-              setOpen(true);
+              e.preventDefault()
+              setOpen(true)
             }
           }}
         />
@@ -88,19 +88,19 @@ export function DatePickerNaturalLanguage() {
                 captionLayout="dropdown"
                 defaultMonth={date}
                 onSelect={(date) => {
-                  setDate(date);
-                  setValue(formatDate(date));
-                  setOpen(false);
+                  setDate(date)
+                  setValue(formatDate(date))
+                  setOpen(false)
                 }}
               />
             </PopoverContent>
           </Popover>
         </InputGroupAddon>
       </InputGroup>
-      <div className="text-muted-foreground px-1 text-sm">
+      <div className="px-1 text-sm text-muted-foreground">
         Your post will be published on{" "}
         <span className="font-medium">{formatDate(date)}</span>.
       </div>
     </Field>
-  );
+  )
 }

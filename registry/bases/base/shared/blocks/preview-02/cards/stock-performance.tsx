@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
+import * as React from "react"
+import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
-const TICKERS = ["VOO", "VIG", "AAPL", "MSFT", "GOOGL", "AMZN", "TSLA"];
+const TICKERS = ["VOO", "VIG", "AAPL", "MSFT", "GOOGL", "AMZN", "TSLA"]
 
 const CHART_DATA: Record<string, { month: string; price: number }[]> = {
   VOO: [
@@ -24,7 +24,7 @@ const CHART_DATA: Record<string, { month: string; price: number }[]> = {
     { month: "May", price: 178 },
     { month: "Jun", price: 215 },
   ],
-};
+}
 
 const DEFAULT_DATA = [
   { month: "Jan", price: 100 },
@@ -33,14 +33,14 @@ const DEFAULT_DATA = [
   { month: "Apr", price: 125 },
   { month: "May", price: 108 },
   { month: "Jun", price: 130 },
-];
+]
 
 const chartConfig = {
   price: {
     label: "Price",
     color: "var(--chart-1)",
   },
-} satisfies any;
+} satisfies any
 
 export function StockPerformance() {
   const {
@@ -62,11 +62,11 @@ export function StockPerformance() {
     FieldGroup,
     FieldLabel,
     Separator,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
-  const [ticker, setTicker] = React.useState("VOO");
+  const [ticker, setTicker] = React.useState("VOO")
 
-  const data = CHART_DATA[ticker] ?? DEFAULT_DATA;
+  const data = CHART_DATA[ticker] ?? DEFAULT_DATA
 
   return (
     <Card>
@@ -82,7 +82,7 @@ export function StockPerformance() {
               items={TICKERS}
               value={ticker}
               onValueChange={(value: any) => {
-                if (value !== null) setTicker(value);
+                if (value !== null) setTicker(value)
               }}
             >
               <ComboboxInput
@@ -139,5 +139,5 @@ export function StockPerformance() {
         </ChartContainer>
       </CardContent>
     </Card>
-  );
+  )
 }

@@ -1,16 +1,17 @@
-import type * as React from "react";
-import type { PresetConfig } from "shadcn/preset";
-import type { BuiltTheme } from "@/lib/domain/preset-css";
-import { flattenHexVars } from "@/app/(www)/customize/_og-colors";
+import type * as React from "react"
+import type { PresetConfig } from "shadcn/preset"
+
+import type { BuiltTheme } from "@/lib/domain/preset-css"
+import { flattenHexVars } from "@/app/(www)/customize/_og-colors"
 
 type Props = {
-  preset: PresetConfig;
-  theme: BuiltTheme;
-  fontSans: string;
-  fontHeading: string;
-  children: React.ReactNode;
-  style?: React.CSSProperties;
-};
+  preset: PresetConfig
+  theme: BuiltTheme
+  fontSans: string
+  fontHeading: string
+  children: React.ReactNode
+  style?: React.CSSProperties
+}
 
 export function DesignSystemProviderOG({
   theme,
@@ -19,14 +20,14 @@ export function DesignSystemProviderOG({
   children,
   style,
 }: Props) {
-  const vars = flattenHexVars(theme.cssVars);
+  const vars = flattenHexVars(theme.cssVars)
 
-  const cssVarStyle: Record<string, string> = {};
+  const cssVarStyle: Record<string, string> = {}
   for (const [key, value] of Object.entries(vars)) {
-    cssVarStyle[`--${key}`] = value;
+    cssVarStyle[`--${key}`] = value
   }
-  cssVarStyle["--font-sans"] = `"${fontSans}"`;
-  cssVarStyle["--font-heading"] = `"${fontHeading}"`;
+  cssVarStyle["--font-sans"] = `"${fontSans}"`
+  cssVarStyle["--font-heading"] = `"${fontHeading}"`
 
   return (
     <div
@@ -45,5 +46,5 @@ export function DesignSystemProviderOG({
     >
       {children}
     </div>
-  );
+  )
 }

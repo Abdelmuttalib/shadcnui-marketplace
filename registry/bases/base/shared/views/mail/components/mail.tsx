@@ -1,5 +1,6 @@
-"use client";
+"use client"
 
+import * as React from "react"
 import {
   AlertCircle,
   Archive,
@@ -12,29 +13,28 @@ import {
   ShoppingCart,
   Trash2,
   Users2,
-} from "lucide-react";
-import * as React from "react";
+} from "lucide-react"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
-import { type Mail } from "../data";
-import { useMail } from "../use-mail";
-import { AccountSwitcher } from "./account-switcher";
-import { MailDisplay } from "./mail-display";
-import { MailList } from "./mail-list";
-import { Nav } from "./nav";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
+import { type Mail } from "../data"
+import { useMail } from "../use-mail"
+import { AccountSwitcher } from "./account-switcher"
+import { MailDisplay } from "./mail-display"
+import { MailList } from "./mail-list"
+import { Nav } from "./nav"
 
 interface MailProps {
   accounts: {
-    label: string;
-    email: string;
-    icon: React.ReactNode;
-  }[];
-  mails: Mail[];
-  defaultLayout?: number[] | undefined;
-  defaultCollapsed?: boolean;
-  navCollapsedSize: number;
+    label: string
+    email: string
+    icon: React.ReactNode
+  }[]
+  mails: Mail[]
+  defaultLayout?: number[] | undefined
+  defaultCollapsed?: boolean
+  navCollapsedSize: number
 }
 
 export function Mail({
@@ -44,8 +44,8 @@ export function Mail({
   defaultCollapsed = false,
   navCollapsedSize,
 }: MailProps) {
-  const [isCollapsed, setIsCollapsed] = React.useState(defaultCollapsed);
-  const [mail] = useMail();
+  const [isCollapsed, setIsCollapsed] = React.useState(defaultCollapsed)
+  const [mail] = useMail()
 
   const {
     Tabs,
@@ -61,7 +61,7 @@ export function Mail({
     Separator,
 
     TooltipProvider,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <TooltipProvider delayDuration={0}>
@@ -77,7 +77,7 @@ export function Mail({
           minSize={"15%"}
           maxSize={"20%"}
           onResize={(size: any) => {
-            setIsCollapsed(size.asPercentage <= navCollapsedSize);
+            setIsCollapsed(size.asPercentage <= navCollapsedSize)
           }}
           className={cn(
             isCollapsed &&
@@ -182,10 +182,10 @@ export function Mail({
               </TabsList>
             </div>
             <Separator />
-            <div className="supports-backdrop-filter:bg-background/60 bg-background/95 p-4 backdrop-blur-sm">
+            <div className="bg-background/95 p-4 backdrop-blur-sm supports-backdrop-filter:bg-background/60">
               <form>
                 <div className="relative">
-                  <Search className="text-muted-foreground absolute top-2.5 left-2 h-4 w-4" />
+                  <Search className="absolute top-2.5 left-2 h-4 w-4 text-muted-foreground" />
                   <Input placeholder="Search" className="pl-8" />
                 </div>
               </form>
@@ -206,5 +206,5 @@ export function Mail({
         </ResizablePanel>
       </ResizablePanelGroup>
     </TooltipProvider>
-  );
+  )
 }

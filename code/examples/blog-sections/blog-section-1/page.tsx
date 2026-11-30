@@ -1,19 +1,19 @@
-import { ImageIcon } from "lucide-react";
-import Link from "next/link";
+import Link from "next/link"
+import { ImageIcon } from "lucide-react"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
-import { Typography, typographyVariants } from "@/components/ui/typography";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
+import { Card } from "@/components/ui/card"
+import { Typography, typographyVariants } from "@/components/ui/typography"
 
 function formatDate(dateString: string): string {
   const options: Intl.DateTimeFormatOptions = {
     year: "numeric",
     month: "long",
     day: "numeric",
-  };
-  return new Date(dateString).toLocaleDateString("en-US", options);
+  }
+  return new Date(dateString).toLocaleDateString("en-US", options)
 }
 
 const blogPosts = [
@@ -57,7 +57,7 @@ const blogPosts = [
     imageUrl: "/placeholder.svg",
     slug: "building-a-custom-react-hook",
   },
-];
+]
 
 export default function BlogSection() {
   return (
@@ -75,17 +75,17 @@ export default function BlogSection() {
         </div>
       </section>
     </main>
-  );
+  )
 }
 
 interface BlogCardProps {
-  title: string;
-  excerpt: string;
-  date: string;
-  author: string;
-  category: string;
-  imageUrl: string;
-  slug: string;
+  title: string
+  excerpt: string
+  date: string
+  author: string
+  category: string
+  imageUrl: string
+  slug: string
 }
 
 function BlogCard({
@@ -157,5 +157,5 @@ function BlogCard({
         </div>
       </Link>
     </Card>
-  );
+  )
 }

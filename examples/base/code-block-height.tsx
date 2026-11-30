@@ -5,7 +5,7 @@ import {
   CodeBlockCopyButton,
   CodeBlockHeader,
   CodeBlockTitle,
-} from "@/registry/bases/base/styles/default/ui/code-block";
+} from "@/registry/bases/base/styles/default/ui/code-block"
 
 const logs = Array.from(
   { length: 40 },
@@ -13,7 +13,7 @@ const logs = Array.from(
     `[${String(index + 1).padStart(2, "0")}] GET /api/chat 200 in ${
       12 + ((index * 7) % 40)
     }ms`
-).join("\n");
+).join("\n")
 
 export function CodeBlockHeight() {
   return (
@@ -25,10 +25,10 @@ export function CodeBlockHeight() {
             <CodeBlockCopyButton value={logs} />
           </CodeBlockActions>
         </CodeBlockHeader>
-        <CodeBlockContent className="scroll-fade-y max-h-48">
+        <CodeBlockContent className="max-h-48 scroll-fade-y">
           {logs}
         </CodeBlockContent>
       </CodeBlock>
     </div>
-  );
+  )
 }

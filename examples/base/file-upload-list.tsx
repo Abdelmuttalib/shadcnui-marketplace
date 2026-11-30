@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import { FileIcon } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { FileIcon } from "lucide-react"
 
 import {
   Item,
@@ -10,8 +10,8 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
-} from "@/registry/bases/base/styles/default/ui/item";
-import { Progress } from "@/registry/bases/base/styles/default/ui/progress";
+} from "@/registry/bases/base/styles/default/ui/item"
+import { Progress } from "@/registry/bases/base/styles/default/ui/progress"
 
 export function FileUploadList() {
   const files = React.useMemo(
@@ -42,7 +42,7 @@ export function FileUploadList() {
       },
     ],
     []
-  );
+  )
 
   return (
     <ItemGroup>
@@ -58,12 +58,12 @@ export function FileUploadList() {
             <Progress value={file.progress} className="w-32" />
           </ItemContent>
           <ItemActions className="w-16 justify-end">
-            <span className="text-muted-foreground text-sm">
+            <span className="text-sm text-muted-foreground">
               {file.timeRemaining}
             </span>
           </ItemActions>
         </Item>
       ))}
     </ItemGroup>
-  );
+  )
 }

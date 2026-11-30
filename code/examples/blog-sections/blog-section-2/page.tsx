@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import { ArrowRight, CalendarDays, Clock } from "lucide-react";
-import Link from "next/link";
-import React from "react";
+import React from "react"
+import Link from "next/link"
+import { ArrowRight, CalendarDays, Clock } from "lucide-react"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Typography } from "@/components/ui/typography";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { Typography } from "@/components/ui/typography"
 
 const blogPosts = [
   {
@@ -81,25 +81,25 @@ const blogPosts = [
     imageUrl: "/placeholder.svg?height=400&width=600",
     slug: "demystifying-graphql-guide-for-rest-developers",
   },
-];
+]
 
 function formatDate(dateString: string): string {
   const options: Intl.DateTimeFormatOptions = {
     year: "numeric",
     month: "long",
     day: "numeric",
-  };
-  return new Date(dateString).toLocaleDateString("en-US", options);
+  }
+  return new Date(dateString).toLocaleDateString("en-US", options)
 }
 
 export default function BlogSectionPage() {
-  const [visiblePosts, setVisiblePosts] = React.useState(3);
+  const [visiblePosts, setVisiblePosts] = React.useState(3)
 
   const loadMore = () => {
     setVisiblePosts((prevVisible) =>
       Math.min(prevVisible + 3, blogPosts.length)
-    );
-  };
+    )
+  }
 
   return (
     <main>
@@ -115,7 +115,7 @@ export default function BlogSectionPage() {
           <Typography
             as="p"
             variant="xl/normal"
-            className="text-muted-foreground mb-8"
+            className="mb-8 text-muted-foreground"
           >
             Stay updated with the newest design and development stories, case
             studies, and insights.
@@ -136,22 +136,22 @@ export default function BlogSectionPage() {
         </div>
       </section>
     </main>
-  );
+  )
 }
 
 interface BlogCardProps {
-  title: string;
-  excerpt: string;
-  date: string;
-  readTime: string;
+  title: string
+  excerpt: string
+  date: string
+  readTime: string
   author: {
-    name: string;
-    avatar: string;
-  };
-  category: string;
-  imageUrl: string;
-  slug: string;
-  featured?: boolean;
+    name: string
+    avatar: string
+  }
+  category: string
+  imageUrl: string
+  slug: string
+  featured?: boolean
 }
 
 export function BlogCard({
@@ -188,9 +188,9 @@ export function BlogCard({
             fill
             className="object-cover transition-transform duration-300 group-hover:scale-105"
           /> */}
-          <div className="bg-linear-to-b absolute inset-0 from-transparent to-black/60" />
+          <div className="absolute inset-0 bg-linear-to-b from-transparent to-black/60" />
 
-          <span className="bg-card text-foreground absolute bottom-4 left-4 rounded-full px-3 py-1 text-sm font-medium">
+          <span className="absolute bottom-4 left-4 rounded-full bg-card px-3 py-1 text-sm font-medium text-foreground">
             {category}
           </span>
         </div>
@@ -199,7 +199,7 @@ export function BlogCard({
             <Typography
               as="h3"
               variant={featured ? "3xl/semibold" : "xl/semibold"}
-              className="text-foreground group-hover:decoration-primary mb-2 font-semibold tracking-tight group-hover:underline"
+              className="mb-2 font-semibold tracking-tight text-foreground group-hover:underline group-hover:decoration-primary"
             >
               {title}
             </Typography>
@@ -242,5 +242,5 @@ export function BlogCard({
         </CardContent>
       </Link>
     </Card>
-  );
+  )
 }

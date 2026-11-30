@@ -1,20 +1,21 @@
-import { existsSync, promises as fs, WriteFileOptions } from "fs";
-import { tmpdir } from "os";
-import path from "path";
+import { existsSync, promises as fs, WriteFileOptions } from "fs"
+import { tmpdir } from "os"
+import path from "path"
 import {
   Registry,
   registryItemSchema,
   registryItemTypeSchema,
   registrySchema,
-} from "shadcn/schema";
-import { Project, ScriptKind } from "ts-morph";
-import { z } from "zod";
+} from "shadcn/schema"
+import { Project, ScriptKind } from "ts-morph"
+import { z } from "zod"
 
-import { registry } from "../registry";
-import { themes } from "../registry/registry-palettes";
-import { styles } from "@/registry/styles";
+import { styles } from "@/registry/styles"
 
-const REGISTRY_PATH = path.join(process.cwd(), "public/r");
+import { registry } from "../registry"
+import { themes } from "../registry/registry-palettes"
+
+const REGISTRY_PATH = path.join(process.cwd(), "public/r")
 
 const REGISTRY_INDEX_WHITELIST: z.infer<typeof registryItemTypeSchema>[] = [
   "registry:ui",
@@ -24,15 +25,15 @@ const REGISTRY_INDEX_WHITELIST: z.infer<typeof registryItemTypeSchema>[] = [
   "registry:block",
   "registry:example",
   "registry:internal",
-];
+]
 
 const project = new Project({
   compilerOptions: {},
-});
+})
 
 async function createTempSourceFile(filename: string) {
-  const dir = await fs.mkdtemp(path.join(tmpdir(), "shadcn-"));
-  return path.join(dir, filename);
+  const dir = await fs.mkdtemp(path.join(tmpdir(), "shadcn-"))
+  return path.join(dir, filename)
 }
 
 enum RegistryType {
@@ -235,13 +236,13 @@ export const initialExamplesRegistry = {
       // href: `${SOURCE_EXAMPLES_URL}/examples/pricings-1`,
     },
   ],
-};
+}
 
-export type BlockCategory = keyof typeof initialExamplesRegistry;
+export type BlockCategory = keyof typeof initialExamplesRegistry
 
-const LOCAL_EXAMPLES_URL = "/block";
-const SOURCE_EXAMPLES_URL = "https://shadcn-default.vercel.app";
-const SOURCE_CODES_URL = "@/code";
+const LOCAL_EXAMPLES_URL = "/block"
+const SOURCE_EXAMPLES_URL = "https://shadcn-default.vercel.app"
+const SOURCE_CODES_URL = "@/code"
 
 function getCode(modulePath: string) {
   const fileContent = fs
@@ -251,11 +252,11 @@ function getCode(modulePath: string) {
         .toString()
         ?.replaceAll("@/registry/wedges/ui", "@/components/ui")
         .replaceAll("-wedges", "")
-    );
+    )
 
-  console.log("fileContent", fileContent);
+  console.log("fileContent", fileContent)
   // return "";
-  return fileContent;
+  return fileContent
 }
 
 export const blocksRegistry = Object.fromEntries(
@@ -284,18 +285,18 @@ export const blocksRegistry = Object.fromEntries(
       plan: e.plan,
     })),
   ])
-);
+)
 
 // write a var to a file, config/data.ts
 
 // write a function to generate the registry
 
-const ROOT_PATH = path.join(process.cwd());
-console.log("ROOT_PATH", blocksRegistry);
+const ROOT_PATH = path.join(process.cwd())
+console.log("ROOT_PATH", blocksRegistry)
 
 async function readFileContent(filePath: string) {
-  const fileContent = await fs.readFile(filePath, "utf-8");
-  return fileContent;
+  const fileContent = await fs.readFile(filePath, "utf-8")
+  return fileContent
 }
 
 function writeFileContent(
@@ -303,25 +304,21 @@ function writeFileContent(
   content: string,
   encoding: WriteFileOptions | undefined = "utf8"
 ) {
-  fs.writeFile(filePath, content, encoding);
+  fs.writeFile(filePath, content, encoding)
 }
 
 async function generateBlockRegistry() {
-  console.log(blocksRegistry);
+  console.log(blocksRegistry)
 
-  const writeFilePath = path.join(
-    process.cwd(),
-    "config",
-    "blocks-registry.ts"
-  );
+  const writeFilePath = path.join(process.cwd(), "config", "blocks-registry.ts")
 
   const writeFileContentVar = `export const blocksRegistry = ${JSON.stringify(
     blocksRegistry,
     null,
     2
-  )}`;
+  )}`
 
-  writeFileContent(writeFilePath, writeFileContentVar);
+  writeFileContent(writeFilePath, writeFileContentVar)
 }
 
 // generateBlockRegistry();
@@ -367,16 +364,16 @@ enum RegistryItemType {
 function getRegistryItemType(registryItemType: RegistryItemType) {
   // verify the registry item type is valid
   if (!Object.values(RegistryItemType).includes(registryItemType)) {
-    throw new Error(`Invalid registry item type: ${registryItemType}`);
+    throw new Error(`Invalid registry item type: ${registryItemType}`)
   }
 
-  return `registry:${registryItemType}`;
+  return `registry:${registryItemType}`
 }
 
 function generatePalettesRegistry() {
   // console.log(themes);
 
-  const themePalettesEntriesData = Object.entries(themes);
+  const themePalettesEntriesData = Object.entries(themes)
 
   themePalettesEntriesData.forEach(([k, v]) => {
     const writeFilePath = path.join(
@@ -385,7 +382,7 @@ function generatePalettesRegistry() {
       "r",
       "theme",
       `${k}.json`
-    );
+    )
 
     // if (fs.existsSync(writeFilePath)) {
     //   console.log(`Skipping ${k} theme theme, already exists.`);
@@ -395,7 +392,7 @@ function generatePalettesRegistry() {
     const [lightThemePaletteCssVars, darkThemePaletteCssVars] = [
       v.light,
       v.dark,
-    ];
+    ]
 
     const paletteRegistryData = {
       $schema: "https://ui.shadcn.com/schema/registry-item.json",
@@ -405,14 +402,14 @@ function generatePalettesRegistry() {
         light: lightThemePaletteCssVars,
         dark: darkThemePaletteCssVars,
       },
-    };
+    }
 
     writeFileContent(
       writeFilePath,
       JSON.stringify(paletteRegistryData, null, 2),
       "utf8"
-    );
-  });
+    )
+  })
 }
 
 // generatePalettesRegistry();
@@ -422,19 +419,19 @@ function generatePalettesRegistry() {
 // ----------------------------------------------------------------------------
 async function buildStyles(registry: Registry) {
   for (const style of styles) {
-    const targetPath = path.join(REGISTRY_PATH, "styles", style.name);
+    const targetPath = path.join(REGISTRY_PATH, "styles", style.name)
 
     // Create directory if it doesn't exist.
     if (!existsSync(targetPath)) {
-      await fs.mkdir(targetPath, { recursive: true });
+      await fs.mkdir(targetPath, { recursive: true })
     }
 
     for (const item of registry.items) {
       if (!REGISTRY_INDEX_WHITELIST.includes(item.type)) {
-        continue;
+        continue
       }
 
-      let files;
+      let files
       if (item.files) {
         files = await Promise.all(
           item.files.map(async (_file) => {
@@ -446,54 +443,54 @@ async function buildStyles(registry: Registry) {
                     content: "",
                     target: "",
                   }
-                : _file;
+                : _file
 
-            let content: string;
+            let content: string
             try {
               content = await fs.readFile(
                 path.join(process.cwd(), "registry", style.name, file.path),
                 "utf8"
-              );
+              )
 
               // Only fix imports for v0- blocks.
               // if (item.name.startsWith("v0-")) {
               //   content = fixImport(content);
               // }
             } catch (error) {
-              return;
+              return
             }
 
-            const tempFile = await createTempSourceFile(file.path);
+            const tempFile = await createTempSourceFile(file.path)
             const sourceFile = project.createSourceFile(tempFile, content, {
               scriptKind: ScriptKind.TSX,
-            });
+            })
 
-            sourceFile.getVariableDeclaration("iframeHeight")?.remove();
-            sourceFile.getVariableDeclaration("containerClassName")?.remove();
-            sourceFile.getVariableDeclaration("description")?.remove();
+            sourceFile.getVariableDeclaration("iframeHeight")?.remove()
+            sourceFile.getVariableDeclaration("containerClassName")?.remove()
+            sourceFile.getVariableDeclaration("description")?.remove()
 
-            let target = file.target || "";
+            let target = file.target || ""
 
             if ((!target || target === "") && item.name.startsWith("v0-")) {
-              const fileName = file.path.split("/").pop();
+              const fileName = file.path.split("/").pop()
               if (
                 file.type === "registry:block" ||
                 file.type === "registry:component" ||
                 file.type === "registry:example"
               ) {
-                target = `components/${fileName}`;
+                target = `components/${fileName}`
               }
 
               if (file.type === "registry:ui") {
-                target = `components/ui/${fileName}`;
+                target = `components/ui/${fileName}`
               }
 
               if (file.type === "registry:hook") {
-                target = `hooks/${fileName}`;
+                target = `hooks/${fileName}`
               }
 
               if (file.type === "registry:lib") {
-                target = `lib/${fileName}`;
+                target = `lib/${fileName}`
               }
             }
 
@@ -502,9 +499,9 @@ async function buildStyles(registry: Registry) {
               type: file.type,
               content: sourceFile.getText(),
               target,
-            };
+            }
           })
-        );
+        )
       }
 
       const payload = registryItemSchema.safeParse({
@@ -512,14 +509,14 @@ async function buildStyles(registry: Registry) {
         author: "shadcn (https://ui.shadcn.com)",
         ...item,
         files,
-      });
+      })
 
       if (payload.success) {
         await fs.writeFile(
           path.join(targetPath, `${item.name}.json`),
           JSON.stringify(payload.data, null, 2),
           "utf8"
-        );
+        )
       }
     }
   }
@@ -527,34 +524,34 @@ async function buildStyles(registry: Registry) {
   // ----------------------------------------------------------------------------
   // Build registry/styles/index.json.
   // ----------------------------------------------------------------------------
-  const stylesJson = JSON.stringify(styles, null, 2);
+  const stylesJson = JSON.stringify(styles, null, 2)
   await fs.writeFile(
     path.join(REGISTRY_PATH, "styles/index.json"),
     stylesJson,
     "utf8"
-  );
+  )
 }
 
 try {
-  console.log("💽 Building registry...");
-  const result = registrySchema.safeParse(registry);
+  console.log("💽 Building registry...")
+  const result = registrySchema.safeParse(registry)
 
   if (!result.success) {
-    console.error(result.error);
-    process.exit(1);
+    console.error(result.error)
+    process.exit(1)
   }
 
   // await syncStyles();
   // await buildRegistry(result.data);
-  await buildStyles(result.data);
+  await buildStyles(result.data)
   // await buildStylesIndex();
   // await buildThemes();
 
   // await buildRegistryIcons();
   // await buildIcons();
 
-  console.log("✅ Done!");
+  console.log("✅ Done!")
 } catch (error) {
-  console.error(error);
-  process.exit(1);
+  console.error(error)
+  process.exit(1)
 }

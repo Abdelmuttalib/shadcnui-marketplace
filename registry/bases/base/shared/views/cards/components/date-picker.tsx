@@ -1,5 +1,6 @@
-import DatePickerWithRange from "@/registry/bases/base/shared/components/date-picker-with-range";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import DatePickerWithRange from "@/registry/bases/base/shared/components/date-picker-with-range"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function DemoDatePicker() {
   const {
@@ -7,7 +8,7 @@ export function DemoDatePicker() {
     CardContent,
 
     Label,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -20,5 +21,5 @@ export function DemoDatePicker() {
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }

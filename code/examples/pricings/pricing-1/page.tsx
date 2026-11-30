@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import { CheckIcon, MessageSquare, Users } from "lucide-react";
+import { CheckIcon, MessageSquare, Users } from "lucide-react"
 
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Typography } from "@/components/ui/typography";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import { Typography } from "@/components/ui/typography"
 
 const pricingTiers = [
   {
@@ -54,7 +54,7 @@ const pricingTiers = [
       { text: "1-month minimum commitment" },
     ],
   },
-];
+]
 
 export default function PricingPage() {
   return (
@@ -82,20 +82,20 @@ export default function PricingPage() {
         ))}
       </div>
     </div>
-  );
+  )
 }
 
 interface PricingFeature {
-  text: string;
+  text: string
 }
 
 interface PricingTierProps {
-  name: string;
-  price: string;
-  description: string;
-  features: PricingFeature[];
-  teamMembers: string;
-  highlighted?: boolean;
+  name: string
+  price: string
+  description: string
+  features: PricingFeature[]
+  teamMembers: string
+  highlighted?: boolean
 }
 
 export function PricingCard({
@@ -114,7 +114,7 @@ export function PricingCard({
       })}
     >
       {highlighted && (
-        <div className="absolute right-4 top-4 z-20">
+        <div className="absolute top-4 right-4 z-20">
           <span className="rounded-full bg-primary px-3 py-1 text-sm text-white">
             Best value!
           </span>
@@ -177,5 +177,5 @@ export function PricingCard({
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }

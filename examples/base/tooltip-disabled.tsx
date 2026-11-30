@@ -1,9 +1,9 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/bases/base/styles/default/ui/tooltip";
+} from "@/registry/bases/base/styles/default/ui/tooltip"
 
 export function TooltipDisabled() {
   return (
@@ -19,5 +19,5 @@ export function TooltipDisabled() {
         </TooltipContent>
       </Tooltip>
     </>
-  );
+  )
 }

@@ -1,55 +1,56 @@
-"use client";
+"use client"
 
+import { useCallback, useEffect, useMemo, useRef, type ReactNode } from "react"
 import {
   ArrowUpRight01Icon,
   Copy01Icon,
   Download01Icon,
   Share01Icon,
   Tick02Icon,
-} from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { useAtomValue } from "jotai";
-import { type ReactNode, useCallback, useEffect, useMemo, useRef } from "react";
-import { CopyStateIcon } from "@/components/copy-button/copy-button";
-import { InstallDialog } from "@/components/install-dialog";
-import { Button } from "@/components/ui/button";
-import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
-import { copyTriggerAtom } from "@/lib/atoms/preset-ui";
-import { WallpaperIcon } from "lucide-react";
-import { useInstallCommand } from "@/hooks/use-install-command";
-import { ShareCustomizationButton } from "@/app/(www)/customize/components/share-customization-button";
-import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
+} from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { useAtomValue } from "jotai"
+import { WallpaperIcon } from "lucide-react"
+
+import { copyTriggerAtom } from "@/lib/atoms/preset-ui"
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
+import { useInstallCommand } from "@/hooks/use-install-command"
+import { Button } from "@/components/ui/button"
+import { CopyStateIcon } from "@/components/copy-button/copy-button"
+import { InstallDialog } from "@/components/install-dialog"
+import { ShareCustomizationButton } from "@/app/(www)/customize/components/share-customization-button"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
 export function StyleActions() {
-  const [params] = useDesignSystemSearchParams();
-  const style = params.style;
-  const { copyToClipboard, isCopied } = useCopyToClipboard({});
+  const [params] = useDesignSystemSearchParams()
+  const style = params.style
+  const { copyToClipboard, isCopied } = useCopyToClipboard({})
 
-  const { command } = useInstallCommand();
+  const { command } = useInstallCommand()
 
-  const trigger = useAtomValue(copyTriggerAtom);
-  const lastTrigger = useRef(trigger);
+  const trigger = useAtomValue(copyTriggerAtom)
+  const lastTrigger = useRef(trigger)
 
   useEffect(() => {
-    if (trigger === lastTrigger.current) return;
-    lastTrigger.current = trigger;
-    copyToClipboard(command);
-  }, [trigger, command, copyToClipboard]);
+    if (trigger === lastTrigger.current) return
+    lastTrigger.current = trigger
+    copyToClipboard(command)
+  }, [trigger, command, copyToClipboard])
 
   const onCopy = useCallback(
     () => copyToClipboard(command),
     [copyToClipboard, command]
-  );
+  )
 
   const shareOnX = useCallback(() => {
-    const origin = typeof window !== "undefined" ? window.location.origin : "";
-    const shareUrl = `${origin}/customize?style=${encodeURIComponent(style)}`;
-    const text = `style=${style}`;
+    const origin = typeof window !== "undefined" ? window.location.origin : ""
+    const shareUrl = `${origin}/customize?style=${encodeURIComponent(style)}`
+    const text = `style=${style}`
     const intent = `https://x.com/intent/post?text=${encodeURIComponent(
       text
-    )}&url=${encodeURIComponent(shareUrl)}`;
-    window.open(intent, "_blank", "noopener,noreferrer");
-  }, [style]);
+    )}&url=${encodeURIComponent(shareUrl)}`
+    window.open(intent, "_blank", "noopener,noreferrer")
+  }, [style])
 
   return (
     <div className="flex items-center gap-0.5">
@@ -109,5 +110,5 @@ export function StyleActions() {
         }
       ></Button>
     </div>
-  );
+  )
 }

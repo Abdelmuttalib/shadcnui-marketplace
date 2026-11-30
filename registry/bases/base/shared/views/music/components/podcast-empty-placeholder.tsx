@@ -1,5 +1,5 @@
-import { useDesignSystem } from "../../../components/design-system-provider";
-import { DesignSystemPortal } from "../../../design-system/design-system-portal";
+import { useDesignSystem } from "../../../components/design-system-provider"
+import { DesignSystemPortal } from "../../../design-system/design-system-portal"
 
 export function PodcastEmptyPlaceholder() {
   const {
@@ -13,9 +13,9 @@ export function PodcastEmptyPlaceholder() {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
-    <div className="rounded-neon-md flex h-[450px] shrink-0 items-center justify-center border border-dashed">
+    <div className="flex h-[450px] shrink-0 items-center justify-center rounded-neon-md border border-dashed">
       <div className="mx-auto flex max-w-[420px] flex-col items-center justify-center text-center">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -24,7 +24,7 @@ export function PodcastEmptyPlaceholder() {
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth="2"
-          className="text-muted-foreground h-10 w-10"
+          className="h-10 w-10 text-muted-foreground"
           viewBox="0 0 24 24"
         >
           <circle cx="12" cy="11" r="1" />
@@ -33,7 +33,7 @@ export function PodcastEmptyPlaceholder() {
         </svg>
 
         <h3 className="mt-4 text-lg font-semibold">No episodes added</h3>
-        <p className="text-muted-foreground mt-2 mb-4 text-sm">
+        <p className="mt-2 mb-4 text-sm text-muted-foreground">
           You have not added any podcasts. Add one below.
         </p>
         <DesignSystemPortal>
@@ -64,5 +64,5 @@ export function PodcastEmptyPlaceholder() {
         </DesignSystemPortal>
       </div>
     </div>
-  );
+  )
 }

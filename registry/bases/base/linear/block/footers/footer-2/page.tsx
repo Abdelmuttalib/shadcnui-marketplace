@@ -1,3 +1,4 @@
+import Link from "next/link"
 import {
   ChevronRight,
   Facebook,
@@ -5,12 +6,11 @@ import {
   Instagram,
   Linkedin,
   Twitter,
-} from "lucide-react";
-import Link from "next/link";
+} from "lucide-react"
 
-import { Button } from "@/registry/bases/base/linear/ui/button";
-import { Input } from "@/registry/bases/base/linear/ui/input";
-import { Typography } from "@/registry/bases/base/linear/ui/typography";
+import { Button } from "@/registry/bases/base/linear/ui/button"
+import { Input } from "@/registry/bases/base/linear/ui/input"
+import { Typography } from "@/registry/bases/base/linear/ui/typography"
 
 export default function FooterWithNewsletter() {
   return (
@@ -25,7 +25,7 @@ export default function FooterWithNewsletter() {
               <Typography
                 as="p"
                 variant="sm/normal"
-                className="text-muted-foreground mt-2"
+                className="mt-2 text-muted-foreground"
               >
                 Stay in the loop with our latest updates and insights.
               </Typography>
@@ -50,7 +50,7 @@ export default function FooterWithNewsletter() {
                   <li key={index}>
                     <Link
                       href="#"
-                      className="text-muted-foreground hover:text-primary transition-colors duration-300"
+                      className="text-muted-foreground transition-colors duration-300 hover:text-primary"
                     >
                       {item}
                     </Link>
@@ -67,7 +67,7 @@ export default function FooterWithNewsletter() {
                   <li key={index}>
                     <Link
                       href="#"
-                      className="text-muted-foreground hover:text-primary transition-colors duration-300"
+                      className="text-muted-foreground transition-colors duration-300 hover:text-primary"
                     >
                       {item}
                     </Link>
@@ -85,7 +85,7 @@ export default function FooterWithNewsletter() {
                     <Link
                       key={index}
                       href="#"
-                      className="text-muted-foreground hover:text-primary transition-colors duration-300"
+                      className="text-muted-foreground transition-colors duration-300 hover:text-primary"
                     >
                       <Icon className="size-5" />
                     </Link>
@@ -106,5 +106,5 @@ export default function FooterWithNewsletter() {
         </div>
       </footer>
     </section>
-  );
+  )
 }

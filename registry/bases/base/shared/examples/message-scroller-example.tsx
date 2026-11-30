@@ -1,22 +1,23 @@
-"use client";
+"use client"
 
-import { useChat } from "@ai-sdk/react";
-import * as React from "react";
+import * as React from "react"
+import { useChat } from "@ai-sdk/react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { createChat, getMessageText } from "@/lib/ai";
+import { createChat, getMessageText } from "@/lib/ai"
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function MessageScrollerExample() {
   return (
     <ExampleWrapper>
       <MessageScrollerDemo />
     </ExampleWrapper>
-  );
+  )
 }
 
 const chat = createChat()
@@ -84,28 +85,28 @@ That's usually enough for v1. Fancy diff animations or per-paragraph fade-ins ca
   .sleep(1000)
   .assistant(
     "Happy to help — send another message when you're ready to keep stepping through the demo."
-  );
+  )
 
-const initialMessages = chat.get(0);
+const initialMessages = chat.get(0)
 const transport = chat.transport({
   delayMs: 10,
-});
+})
 
 function MessageScrollerDemo() {
   const { messages, sendMessage, status, stop } = useChat({
     messages: initialMessages,
     transport,
-  });
-  const nextMessage = chat.next(messages);
-  const isBusy = status === "submitted" || status === "streaming";
+  })
+  const nextMessage = chat.next(messages)
+  const isBusy = status === "submitted" || status === "streaming"
 
   function handleFormSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+    e.preventDefault()
     if (!nextMessage || isBusy) {
-      return;
+      return
     }
 
-    void sendMessage(nextMessage);
+    void sendMessage(nextMessage)
   }
 
   const {
@@ -133,7 +134,7 @@ function MessageScrollerDemo() {
     MessageScrollerProvider,
     MessageScrollerViewport,
     Spinner,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Chat" containerClassName="self-start">
@@ -159,7 +160,7 @@ function MessageScrollerDemo() {
                         <MessageContent>
                           {message.parts.map((part, index) => {
                             if (part.type !== "text") {
-                              return null;
+                              return null
                             }
 
                             return (
@@ -173,7 +174,7 @@ function MessageScrollerDemo() {
                                   {part.text}
                                 </BubbleContent>
                               </Bubble>
-                            );
+                            )
                           })}
                         </MessageContent>
                       </Message>
@@ -246,5 +247,5 @@ function MessageScrollerDemo() {
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }

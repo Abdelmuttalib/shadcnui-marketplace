@@ -1,10 +1,10 @@
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function TabsExample() {
   return (
@@ -23,11 +23,11 @@ export default function TabsExample() {
       <TabsVertical />
       <TabsWithInputAndButton />
     </ExampleWrapper>
-  );
+  )
 }
 
 function TabsBasic() {
-  const { Tabs, TabsList, TabsTrigger } = useDesignSystem();
+  const { Tabs, TabsList, TabsTrigger } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -38,11 +38,11 @@ function TabsBasic() {
         </TabsList>
       </Tabs>
     </Example>
-  );
+  )
 }
 
 function TabsLine() {
-  const { Tabs, TabsList, TabsTrigger } = useDesignSystem();
+  const { Tabs, TabsList, TabsTrigger } = useDesignSystem()
 
   return (
     <Example title="Line">
@@ -54,11 +54,11 @@ function TabsLine() {
         </TabsList>
       </Tabs>
     </Example>
-  );
+  )
 }
 
 function TabsVariantsComparison() {
-  const { Tabs, TabsList, TabsTrigger } = useDesignSystem();
+  const { Tabs, TabsList, TabsTrigger } = useDesignSystem()
 
   return (
     <Example title="Variants Alignment">
@@ -77,11 +77,11 @@ function TabsVariantsComparison() {
         </Tabs>
       </div>
     </Example>
-  );
+  )
 }
 
 function TabsDisabled() {
-  const { Tabs, TabsList, TabsTrigger } = useDesignSystem();
+  const { Tabs, TabsList, TabsTrigger } = useDesignSystem()
 
   return (
     <Example title="Disabled">
@@ -94,11 +94,11 @@ function TabsDisabled() {
         </TabsList>
       </Tabs>
     </Example>
-  );
+  )
 }
 
 function TabsWithIcons() {
-  const { Tabs, TabsList, TabsTrigger } = useDesignSystem();
+  const { Tabs, TabsList, TabsTrigger } = useDesignSystem()
 
   return (
     <Example title="With Icons">
@@ -127,11 +127,11 @@ function TabsWithIcons() {
         </TabsList>
       </Tabs>
     </Example>
-  );
+  )
 }
 
 function TabsIconOnly() {
-  const { Tabs, TabsList, TabsTrigger } = useDesignSystem();
+  const { Tabs, TabsList, TabsTrigger } = useDesignSystem()
 
   return (
     <Example title="Icon Only">
@@ -167,11 +167,11 @@ function TabsIconOnly() {
         </TabsList>
       </Tabs>
     </Example>
-  );
+  )
 }
 
 function TabsMultiple() {
-  const { Tabs, TabsList, TabsTrigger } = useDesignSystem();
+  const { Tabs, TabsList, TabsTrigger } = useDesignSystem()
 
   return (
     <Example title="Multiple">
@@ -184,11 +184,11 @@ function TabsMultiple() {
         </TabsList>
       </Tabs>
     </Example>
-  );
+  )
 }
 
 function TabsWithContent() {
-  const { Tabs, TabsContent, TabsList, TabsTrigger } = useDesignSystem();
+  const { Tabs, TabsContent, TabsList, TabsTrigger } = useDesignSystem()
 
   return (
     <Example title="With Content">
@@ -211,11 +211,11 @@ function TabsWithContent() {
         </div>
       </Tabs>
     </Example>
-  );
+  )
 }
 
 function TabsLineWithContent() {
-  const { Tabs, TabsContent, TabsList, TabsTrigger } = useDesignSystem();
+  const { Tabs, TabsContent, TabsList, TabsTrigger } = useDesignSystem()
 
   return (
     <Example title="Line With Content">
@@ -238,11 +238,11 @@ function TabsLineWithContent() {
         </div>
       </Tabs>
     </Example>
-  );
+  )
 }
 
 function TabsLineDisabled() {
-  const { Tabs, TabsList, TabsTrigger } = useDesignSystem();
+  const { Tabs, TabsList, TabsTrigger } = useDesignSystem()
 
   return (
     <Example title="Line Disabled">
@@ -256,7 +256,7 @@ function TabsLineDisabled() {
         </TabsList>
       </Tabs>
     </Example>
-  );
+  )
 }
 
 function TabsWithDropdown() {
@@ -271,7 +271,7 @@ function TabsWithDropdown() {
     TabsContent,
     TabsList,
     TabsTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Dropdown">
@@ -317,11 +317,11 @@ function TabsWithDropdown() {
         </div>
       </Tabs>
     </Example>
-  );
+  )
 }
 
 function TabsVertical() {
-  const { Tabs, TabsContent, TabsList, TabsTrigger } = useDesignSystem();
+  const { Tabs, TabsContent, TabsList, TabsTrigger } = useDesignSystem()
 
   return (
     <Example title="Vertical">
@@ -347,12 +347,12 @@ function TabsVertical() {
         </div>
       </Tabs>
     </Example>
-  );
+  )
 }
 
 function TabsWithInputAndButton() {
   const { Button, Input, Tabs, TabsContent, TabsList, TabsTrigger } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="With Input and Button" containerClassName="col-span-full">
@@ -380,5 +380,5 @@ function TabsWithInputAndButton() {
         </div>
       </Tabs>
     </Example>
-  );
+  )
 }

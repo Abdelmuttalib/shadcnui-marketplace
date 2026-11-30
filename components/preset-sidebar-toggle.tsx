@@ -1,15 +1,16 @@
-"use client";
+"use client"
 
-import { SidebarLeftIcon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { useAtom } from "jotai";
-import { Button } from "@/components/ui/button";
-import { sidebarHiddenAtom } from "@/lib/atoms/preset-ui";
-import { cn } from "@/lib/utils";
+import { SidebarLeftIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { useAtom } from "jotai"
+
+import { sidebarHiddenAtom } from "@/lib/atoms/preset-ui"
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 
 export function PresetSidebarToggle() {
-  const [hidden, setHidden] = useAtom(sidebarHiddenAtom);
-  const label = hidden ? "Show presets" : "Hide presets";
+  const [hidden, setHidden] = useAtom(sidebarHiddenAtom)
+  const label = hidden ? "Show presets" : "Hide presets"
 
   return (
     <Button
@@ -31,5 +32,5 @@ export function PresetSidebarToggle() {
         )}
       />
     </Button>
-  );
+  )
 }

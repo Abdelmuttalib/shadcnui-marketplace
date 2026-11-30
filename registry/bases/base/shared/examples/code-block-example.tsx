@@ -1,19 +1,20 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 import {
-  type ExtraProps,
   Streamdown,
   useIsCodeFenceIncomplete,
-} from "streamdown";
+  type ExtraProps,
+} from "streamdown"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useHighlightedCode } from "@/registry/bases/base/styles/default/hooks/use-highlighted-code";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+import { useHighlightedCode } from "@/registry/bases/base/styles/default/hooks/use-highlighted-code"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 const build = `$ pnpm build
 > next build
@@ -26,7 +27,7 @@ const build = `$ pnpm build
 Route (app)                Size  First Load JS
 ┌ ○ /                    1.9 kB         112 kB
 ├ ○ /_not-found           993 B         103 kB
-└ ƒ /api/chat             141 B         102 kB`;
+└ ƒ /api/chat             141 B         102 kB`
 
 const install = `$ pnpm add ai @ai-sdk/react zod
 Progress: resolved 412, reused 398, downloaded 14, added 14, done
@@ -34,12 +35,12 @@ dependencies:
 + @ai-sdk/react 3.0.12
 + ai 6.0.12
 + zod 4.1.12
-Done in 2.8s using pnpm v10.18.0`;
+Done in 2.8s using pnpm v10.18.0`
 
 const error = `TypeError: Cannot read properties of undefined (reading 'map')
     at MessageList (components/message-list.tsx:18:22)
     at renderWithHooks (react-dom.development.js:16305:18)
-    at mountIndeterminateComponent (react-dom.development.js:20069:13)`;
+    at mountIndeterminateComponent (react-dom.development.js:20069:13)`
 
 const source = `import { streamText } from "ai"
 
@@ -52,7 +53,7 @@ export async function POST(request: Request) {
   })
 
   return result.toUIMessageStreamResponse()
-}`;
+}`
 
 const chat = `"use client"
 
@@ -87,7 +88,7 @@ export function Chat() {
       </form>
     </div>
   )
-}`;
+}`
 
 const diff = [
   { variant: "default", text: "export function Greeting({ name }: Props) {" },
@@ -97,7 +98,7 @@ const diff = [
     text: '  return <p className="text-sm">Hello, {name}!</p>',
   },
   { variant: "default", text: "}" },
-] as const;
+] as const
 
 const log = Array.from(
   { length: 40 },
@@ -105,7 +106,7 @@ const log = Array.from(
     `[${String(index + 1).padStart(2, "0")}] GET /api/chat 200 in ${
       12 + ((index * 7) % 40)
     }ms`
-).join("\n");
+).join("\n")
 
 export default function CodeBlockExample() {
   return (
@@ -141,11 +142,11 @@ export default function CodeBlockExample() {
       <CodeBlockTabs />
       <CodeBlockRtl />
     </ExampleWrapper>
-  );
+  )
 }
 
 function CodeBlockPlain() {
-  const { CodeBlock, CodeBlockContent } = useDesignSystem();
+  const { CodeBlock, CodeBlockContent } = useDesignSystem()
 
   return (
     <Example title="Plain">
@@ -153,11 +154,11 @@ function CodeBlockPlain() {
         <CodeBlockContent>{build}</CodeBlockContent>
       </CodeBlock>
     </Example>
-  );
+  )
 }
 
 function CodeBlockWrap() {
-  const { CodeBlock, CodeBlockContent } = useDesignSystem();
+  const { CodeBlock, CodeBlockContent } = useDesignSystem()
 
   return (
     <Example title="Wrap">
@@ -165,13 +166,13 @@ function CodeBlockWrap() {
         <CodeBlockContent wrap>{error}</CodeBlockContent>
       </CodeBlock>
     </Example>
-  );
+  )
 }
 
 function CodeBlockLineNumbers() {
-  const lines = useHighlightedCode(source, "ts");
+  const lines = useHighlightedCode(source, "ts")
 
-  const { CodeBlock, CodeBlockContent, CodeBlockLine } = useDesignSystem();
+  const { CodeBlock, CodeBlockContent, CodeBlockLine } = useDesignSystem()
 
   return (
     <Example title="Line Numbers">
@@ -183,7 +184,7 @@ function CodeBlockLineNumbers() {
         </CodeBlockContent>
       </CodeBlock>
     </Example>
-  );
+  )
 }
 
 function CodeBlockWithHeader() {
@@ -194,7 +195,7 @@ function CodeBlockWithHeader() {
     CodeBlockTitle,
     CodeBlockActions,
     CodeBlockCopyButton,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Header">
@@ -217,7 +218,7 @@ function CodeBlockWithHeader() {
         <CodeBlockContent>{install}</CodeBlockContent>
       </CodeBlock>
     </Example>
-  );
+  )
 }
 
 function CodeBlockDestructive() {
@@ -228,7 +229,7 @@ function CodeBlockDestructive() {
     CodeBlockTitle,
     CodeBlockActions,
     CodeBlockCopyButton,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Destructive">
@@ -242,14 +243,14 @@ function CodeBlockDestructive() {
         <CodeBlockContent wrap>{error}</CodeBlockContent>
       </CodeBlock>
     </Example>
-  );
+  )
 }
 
 function CodeBlockDiff() {
   const lines = useHighlightedCode(
     diff.map((line) => line.text).join("\n"),
     "tsx"
-  );
+  )
 
   const {
     CodeBlock,
@@ -258,7 +259,7 @@ function CodeBlockDiff() {
     CodeBlockTitle,
 
     CodeBlockLine,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Diff">
@@ -275,18 +276,18 @@ function CodeBlockDiff() {
         </CodeBlockContent>
       </CodeBlock>
     </Example>
-  );
+  )
 }
 
 function CodeBlockHighlightedLines() {
-  const lines = useHighlightedCode(source, "ts");
+  const lines = useHighlightedCode(source, "ts")
 
   const {
     CodeBlock,
     CodeBlockContent,
 
     CodeBlockLine,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Highlighted Lines">
@@ -303,7 +304,7 @@ function CodeBlockHighlightedLines() {
         </CodeBlockContent>
       </CodeBlock>
     </Example>
-  );
+  )
 }
 
 function CodeBlockHeight() {
@@ -314,7 +315,7 @@ function CodeBlockHeight() {
     CodeBlockTitle,
     CodeBlockActions,
     CodeBlockCopyButton,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Height">
@@ -325,16 +326,16 @@ function CodeBlockHeight() {
             <CodeBlockCopyButton value={log} />
           </CodeBlockActions>
         </CodeBlockHeader>
-        <CodeBlockContent className="scroll-fade-y max-h-48">
+        <CodeBlockContent className="max-h-48 scroll-fade-y">
           {log}
         </CodeBlockContent>
       </CodeBlock>
     </Example>
-  );
+  )
 }
 
 function CodeBlockHighlighted() {
-  const lines = useHighlightedCode(source, "ts");
+  const lines = useHighlightedCode(source, "ts")
 
   const {
     CodeBlock,
@@ -345,7 +346,7 @@ function CodeBlockHighlighted() {
     CodeBlockCopyButton,
 
     CodeBlockLine,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Syntax Highlighting">
@@ -372,11 +373,11 @@ function CodeBlockHighlighted() {
         </CodeBlockContent>
       </CodeBlock>
     </Example>
-  );
+  )
 }
 
 function CodeBlockEmpty() {
-  const { CodeBlock, CodeBlockContent } = useDesignSystem();
+  const { CodeBlock, CodeBlockContent } = useDesignSystem()
 
   return (
     <Example title="Empty">
@@ -384,7 +385,7 @@ function CodeBlockEmpty() {
         <CodeBlockContent>{""}</CodeBlockContent>
       </CodeBlock>
     </Example>
-  );
+  )
 }
 
 function CodeBlockSmall() {
@@ -395,7 +396,7 @@ function CodeBlockSmall() {
     CodeBlockTitle,
     CodeBlockActions,
     CodeBlockCopyButton,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Small">
@@ -418,11 +419,11 @@ function CodeBlockSmall() {
         <CodeBlockContent wrap>{install}</CodeBlockContent>
       </CodeBlock>
     </Example>
-  );
+  )
 }
 
 function CodeBlockSmallDestructive() {
-  const { CodeBlock, CodeBlockContent } = useDesignSystem();
+  const { CodeBlock, CodeBlockContent } = useDesignSystem()
 
   return (
     <Example title="Small Destructive">
@@ -430,7 +431,7 @@ function CodeBlockSmallDestructive() {
         <CodeBlockContent wrap>{error}</CodeBlockContent>
       </CodeBlock>
     </Example>
-  );
+  )
 }
 
 function CodeBlockTrace() {
@@ -445,7 +446,7 @@ function CodeBlockTrace() {
     TraceIcon,
     TraceLine,
     TraceTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Trace">
@@ -498,12 +499,12 @@ function CodeBlockTrace() {
         </TraceCollapsible>
       </Trace>
     </Example>
-  );
+  )
 }
 
 function CodeBlockTypeset() {
-  const lines = useHighlightedCode(source, "ts");
-  const command = useHighlightedCode("pnpm add ai @ai-sdk/react zod", "bash");
+  const lines = useHighlightedCode(source, "ts")
+  const command = useHighlightedCode("pnpm add ai @ai-sdk/react zod", "bash")
 
   const {
     CodeBlock,
@@ -514,7 +515,7 @@ function CodeBlockTypeset() {
     CodeBlockCopyButton,
 
     CodeBlockLine,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Typeset">
@@ -561,12 +562,12 @@ function CodeBlockTypeset() {
         </p>
       </div>
     </Example>
-  );
+  )
 }
 
 function CodeBlockWithActions() {
-  const [wrap, setWrap] = React.useState(false);
-  const lines = useHighlightedCode(source, "ts");
+  const [wrap, setWrap] = React.useState(false)
+  const lines = useHighlightedCode(source, "ts")
 
   const {
     CodeBlock,
@@ -579,7 +580,7 @@ function CodeBlockWithActions() {
     Button,
 
     CodeBlockLine,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Actions">
@@ -627,22 +628,22 @@ function CodeBlockWithActions() {
         </CodeBlockContent>
       </CodeBlock>
     </Example>
-  );
+  )
 }
 
 function download(code: string, filename: string) {
-  const url = URL.createObjectURL(new Blob([code], { type: "text/plain" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  link.click();
-  URL.revokeObjectURL(url);
+  const url = URL.createObjectURL(new Blob([code], { type: "text/plain" }))
+  const link = document.createElement("a")
+  link.href = url
+  link.download = filename
+  link.click()
+  URL.revokeObjectURL(url)
 }
 
 function CodeBlockShowMore() {
-  const [expanded, setExpanded] = React.useState(false);
-  const lines = useHighlightedCode(chat, "tsx");
-  const id = React.useId();
+  const [expanded, setExpanded] = React.useState(false)
+  const lines = useHighlightedCode(chat, "tsx")
+  const id = React.useId()
 
   const {
     CodeBlock,
@@ -656,7 +657,7 @@ function CodeBlockShowMore() {
 
     CodeBlockFooter,
     CodeBlockLine,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Show More">
@@ -671,7 +672,7 @@ function CodeBlockShowMore() {
           id={id}
           lineNumbers
           className={
-            expanded ? undefined : "scroll-fade-y max-h-64 overflow-y-hidden"
+            expanded ? undefined : "max-h-64 scroll-fade-y overflow-y-hidden"
           }
         >
           {lines.map((line, index) => (
@@ -699,13 +700,13 @@ function CodeBlockShowMore() {
         </CodeBlockFooter>
       </CodeBlock>
     </Example>
-  );
+  )
 }
 
 function CodeBlockShowMoreScroll() {
-  const [expanded, setExpanded] = React.useState(false);
-  const lines = useHighlightedCode(chat, "tsx");
-  const id = React.useId();
+  const [expanded, setExpanded] = React.useState(false)
+  const lines = useHighlightedCode(chat, "tsx")
+  const id = React.useId()
 
   const {
     CodeBlock,
@@ -719,7 +720,7 @@ function CodeBlockShowMoreScroll() {
 
     CodeBlockFooter,
     CodeBlockLine,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Show More with Max Height">
@@ -735,8 +736,8 @@ function CodeBlockShowMoreScroll() {
           lineNumbers
           className={
             expanded
-              ? "scroll-fade-y max-h-96"
-              : "scroll-fade-y max-h-64 overflow-y-hidden"
+              ? "max-h-96 scroll-fade-y"
+              : "max-h-64 scroll-fade-y overflow-y-hidden"
           }
         >
           {lines.map((line, index) => (
@@ -764,7 +765,7 @@ function CodeBlockShowMoreScroll() {
         </CodeBlockFooter>
       </CodeBlock>
     </Example>
-  );
+  )
 }
 
 const middle = `  if (!session) {
@@ -777,7 +778,7 @@ const middle = `  if (!session) {
   })
 
   return <ProjectList projects={projects} />
-}`;
+}`
 
 const longDiff = [
   { variant: "default", text: "export async function GET(request: Request) {" },
@@ -798,7 +799,7 @@ const longDiff = [
     text: "  return Response.json(await getProjects({ include }))",
   },
   { variant: "default", text: "}" },
-] as const;
+] as const
 
 const samples = [
   {
@@ -830,13 +831,13 @@ const samples = [
     title: "notes.txt",
     code: "An unknown language renders as plain lines.",
   },
-];
+]
 
 const ansi = `$ pnpm test
 \x1b[32m✓\x1b[39m src/format.test.ts \x1b[2m(4 tests)\x1b[22m
 \x1b[31m✗\x1b[39m src/stream.test.ts \x1b[2m(3 tests | 1 failed)\x1b[22m
 
-Tests  \x1b[31m1 failed\x1b[39m | \x1b[32m6 passed\x1b[39m (7)`;
+Tests  \x1b[31m1 failed\x1b[39m | \x1b[32m6 passed\x1b[39m (7)`
 
 const answer = `Wrap the input in a \`useDebounce\` hook:
 
@@ -857,7 +858,7 @@ Then install it:
 
 \`\`\`bash
 pnpm dlx shadcn@latest add use-debounce
-\`\`\``;
+\`\`\``
 
 const files = [
   { id: "route", title: "app/api/chat/route.ts", language: "ts", code: source },
@@ -868,23 +869,23 @@ const files = [
     language: "bash",
     code: "AI_GATEWAY_API_KEY=your-api-key",
   },
-];
+]
 
 function Highlighted({
   code,
   language,
   ...props
 }: React.ComponentProps<any> & {
-  code: string;
-  language: string;
+  code: string
+  language: string
 }) {
-  const lines = useHighlightedCode(code, language);
+  const lines = useHighlightedCode(code, language)
 
   const {
     CodeBlockContent,
 
     CodeBlockLine,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <CodeBlockContent {...props}>
@@ -892,11 +893,11 @@ function Highlighted({
         <CodeBlockLine key={index}>{line}</CodeBlockLine>
       ))}
     </CodeBlockContent>
-  );
+  )
 }
 
 function CodeBlockWrapLineNumbers() {
-  const { CodeBlock, CodeBlockHeader, CodeBlockTitle } = useDesignSystem();
+  const { CodeBlock, CodeBlockHeader, CodeBlockTitle } = useDesignSystem()
 
   return (
     <Example title="Wrap and Line Numbers">
@@ -907,11 +908,11 @@ function CodeBlockWrapLineNumbers() {
         <Highlighted code={chat} language="tsx" wrap lineNumbers />
       </CodeBlock>
     </Example>
-  );
+  )
 }
 
 function CodeBlockStartLine() {
-  const { CodeBlock, CodeBlockHeader, CodeBlockTitle } = useDesignSystem();
+  const { CodeBlock, CodeBlockHeader, CodeBlockTitle } = useDesignSystem()
 
   return (
     <Example title="Start Line">
@@ -922,14 +923,14 @@ function CodeBlockStartLine() {
         <Highlighted code={middle} language="tsx" lineNumbers startLine={995} />
       </CodeBlock>
     </Example>
-  );
+  )
 }
 
 function CodeBlockDiffWrap() {
   const lines = useHighlightedCode(
     longDiff.map((line) => line.text).join("\n"),
     "ts"
-  );
+  )
 
   const {
     CodeBlock,
@@ -938,7 +939,7 @@ function CodeBlockDiffWrap() {
     CodeBlockTitle,
 
     CodeBlockLine,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Diff, Wrap and Highlighting">
@@ -955,7 +956,7 @@ function CodeBlockDiffWrap() {
         </CodeBlockContent>
       </CodeBlock>
     </Example>
-  );
+  )
 }
 
 function CodeBlockHeaderEdges() {
@@ -966,7 +967,7 @@ function CodeBlockHeaderEdges() {
     CodeBlockTitle,
     CodeBlockActions,
     CodeBlockCopyButton,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Header Edges">
@@ -1007,7 +1008,7 @@ function CodeBlockHeaderEdges() {
         </CodeBlock>
       </div>
     </Example>
-  );
+  )
 }
 
 function CodeBlockSmallest() {
@@ -1018,7 +1019,7 @@ function CodeBlockSmallest() {
     CodeBlockTitle,
     CodeBlockActions,
     CodeBlockCopyButton,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Single Line and Empty">
@@ -1046,14 +1047,14 @@ function CodeBlockSmallest() {
         </CodeBlock>
       </div>
     </Example>
-  );
+  )
 }
 
 function CodeBlockSmallCombinations() {
   const lines = useHighlightedCode(
     diff.map((line) => line.text).join("\n"),
     "tsx"
-  );
+  )
 
   const {
     CodeBlock,
@@ -1064,7 +1065,7 @@ function CodeBlockSmallCombinations() {
     CodeBlockCopyButton,
 
     CodeBlockLine,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Small Combinations">
@@ -1094,16 +1095,16 @@ function CodeBlockSmallCombinations() {
         </CodeBlock>
       </div>
     </Example>
-  );
+  )
 }
 
 const streamed: {
-  title?: string;
-  language: string;
-  code: string;
-  lineNumbers?: boolean;
-  highlight?: number[];
-  diff?: boolean;
+  title?: string
+  language: string
+  code: string
+  lineNumbers?: boolean
+  highlight?: number[]
+  diff?: boolean
 }[] = [
   {
     title: "app/api/chat/route.ts",
@@ -1127,28 +1128,28 @@ const streamed: {
    return <SearchResults results={results} />
  }`,
   },
-];
+]
 
 const offsets = streamed.map((_, index) =>
   streamed
     .slice(0, index)
     .reduce((total, block) => total + block.code.length, 0)
-);
+)
 const streamedLength = streamed.reduce(
   (sum, block) => sum + block.code.length,
   0
-);
+)
 
 function StreamedBlock({
   block,
   code,
 }: {
-  block: (typeof streamed)[number];
-  code: string;
+  block: (typeof streamed)[number]
+  code: string
 }) {
-  const rows = code.split("\n");
-  const text = block.diff ? rows.map((row) => row.slice(1)).join("\n") : code;
-  const lines = useHighlightedCode(text, block.language);
+  const rows = code.split("\n")
+  const text = block.diff ? rows.map((row) => row.slice(1)).join("\n") : code
+  const lines = useHighlightedCode(text, block.language)
 
   const {
     CodeBlock,
@@ -1159,7 +1160,7 @@ function StreamedBlock({
     CodeBlockCopyButton,
 
     CodeBlockLine,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <CodeBlock>
@@ -1195,28 +1196,28 @@ function StreamedBlock({
         ))}
       </CodeBlockContent>
     </CodeBlock>
-  );
+  )
 }
 
 function useStream(length: number) {
-  const [position, setPosition] = React.useState(length);
+  const [position, setPosition] = React.useState(length)
 
   React.useEffect(() => {
     if (position >= length) {
-      return;
+      return
     }
 
-    const timeout = setTimeout(() => setPosition(position + 3), 16);
-    return () => clearTimeout(timeout);
-  }, [position, length]);
+    const timeout = setTimeout(() => setPosition(position + 3), 16)
+    return () => clearTimeout(timeout)
+  }, [position, length])
 
-  return [position, () => setPosition(0)] as const;
+  return [position, () => setPosition(0)] as const
 }
 
 function CodeBlockStreamed() {
-  const [position, replay] = useStream(streamedLength);
+  const [position, replay] = useStream(streamedLength)
 
-  const { Button } = useDesignSystem();
+  const { Button } = useDesignSystem()
 
   return (
     <Example title="Streaming">
@@ -1242,7 +1243,7 @@ function CodeBlockStreamed() {
         </Button>
       </div>
     </Example>
-  );
+  )
 }
 
 function MarkdownCode({
@@ -1251,11 +1252,11 @@ function MarkdownCode({
   children,
   ...props
 }: React.ComponentProps<"code"> & ExtraProps) {
-  const incomplete = useIsCodeFenceIncomplete();
-  const block = "data-block" in props;
-  const code = typeof children === "string" ? children : "";
-  const language = /language-(\S+)/.exec(className ?? "")?.[1] ?? "";
-  const lines = useHighlightedCode(block ? code : "", language);
+  const incomplete = useIsCodeFenceIncomplete()
+  const block = "data-block" in props
+  const code = typeof children === "string" ? children : ""
+  const language = /language-(\S+)/.exec(className ?? "")?.[1] ?? ""
+  const lines = useHighlightedCode(block ? code : "", language)
 
   const {
     CodeBlock,
@@ -1266,14 +1267,14 @@ function MarkdownCode({
     CodeBlockCopyButton,
 
     CodeBlockLine,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   if (!block) {
     return (
-      <code className="bg-muted rounded-sm px-1 py-0.5 font-mono text-[0.9em]">
+      <code className="rounded-sm bg-muted px-1 py-0.5 font-mono text-[0.9em]">
         {children}
       </code>
-    );
+    )
   }
 
   return (
@@ -1290,15 +1291,15 @@ function MarkdownCode({
         ))}
       </CodeBlockContent>
     </CodeBlock>
-  );
+  )
 }
 
-const markdownComponents = { code: MarkdownCode };
+const markdownComponents = { code: MarkdownCode }
 
 function CodeBlockMarkdown() {
-  const [position, replay] = useStream(answer.length);
+  const [position, replay] = useStream(answer.length)
 
-  const { Button } = useDesignSystem();
+  const { Button } = useDesignSystem()
 
   return (
     <Example title="Markdown">
@@ -1321,11 +1322,11 @@ function CodeBlockMarkdown() {
         </Button>
       </div>
     </Example>
-  );
+  )
 }
 
 function CodeBlockLanguages() {
-  const lines = useHighlightedCode(ansi, "ansi");
+  const lines = useHighlightedCode(ansi, "ansi")
 
   const {
     CodeBlock,
@@ -1334,7 +1335,7 @@ function CodeBlockLanguages() {
     CodeBlockTitle,
 
     CodeBlockLine,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Languages">
@@ -1359,7 +1360,7 @@ function CodeBlockLanguages() {
         </CodeBlock>
       </div>
     </Example>
-  );
+  )
 }
 
 function CodeBlockInCard() {
@@ -1382,7 +1383,7 @@ function CodeBlockInCard() {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Card and Dialog">
@@ -1425,7 +1426,7 @@ function CodeBlockInCard() {
         </Dialog>
       </div>
     </Example>
-  );
+  )
 }
 
 function CodeBlockInMessage() {
@@ -1441,7 +1442,7 @@ function CodeBlockInMessage() {
 
     Message,
     MessageContent,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Chat Answer">
@@ -1470,7 +1471,7 @@ function CodeBlockInMessage() {
         </Message>
       </div>
     </Example>
-  );
+  )
 }
 
 function CodeBlockTabs() {
@@ -1485,7 +1486,7 @@ function CodeBlockTabs() {
     TabsContent,
     TabsList,
     TabsTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Tabs">
@@ -1516,7 +1517,7 @@ function CodeBlockTabs() {
         ))}
       </Tabs>
     </Example>
-  );
+  )
 }
 
 function CodeBlockRtl() {
@@ -1526,7 +1527,7 @@ function CodeBlockRtl() {
     CodeBlockTitle,
     CodeBlockActions,
     CodeBlockCopyButton,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="RTL">
@@ -1543,5 +1544,5 @@ function CodeBlockRtl() {
         </CodeBlock>
       </div>
     </Example>
-  );
+  )
 }

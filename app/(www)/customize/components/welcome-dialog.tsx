@@ -1,9 +1,8 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { Icons } from "@/components/icons";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogClose,
@@ -12,27 +11,28 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/components/ui/dialog"
+import { Icons } from "@/components/icons"
 
-const STORAGE_KEY = "shadcn-create-welcome-dialog";
+const STORAGE_KEY = "shadcn-create-welcome-dialog"
 
 export function WelcomeDialog() {
-  const [isOpen, setIsOpen] = React.useState(false);
+  const [isOpen, setIsOpen] = React.useState(false)
 
   React.useEffect(() => {
-    const dismissed = localStorage.getItem(STORAGE_KEY);
+    const dismissed = localStorage.getItem(STORAGE_KEY)
     if (!dismissed) {
-      setIsOpen(true);
+      setIsOpen(true)
     }
-  }, []);
+  }, [])
 
   // Stable callback — avoids re-creation on every render. (rerender-functional-setstate)
   const handleOpenChange = React.useCallback((open: boolean) => {
-    setIsOpen(open);
+    setIsOpen(open)
     if (!open) {
-      localStorage.setItem(STORAGE_KEY, "true");
+      localStorage.setItem(STORAGE_KEY, "true")
     }
-  }, []);
+  }, [])
 
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
@@ -49,11 +49,11 @@ export function WelcomeDialog() {
           <DialogTitle className="text-left text-base">
             Build your own shadcn/ui
           </DialogTitle>
-          <DialogDescription className="text-foreground text-left leading-relaxed">
+          <DialogDescription className="text-left leading-relaxed text-foreground">
             Customize everything from the ground up. Pick your component
             library, font, color scheme, and more.
           </DialogDescription>
-          <DialogDescription className="text-foreground mt-2 text-left leading-relaxed font-medium">
+          <DialogDescription className="mt-2 text-left leading-relaxed font-medium text-foreground">
             Available for all major React frameworks.
           </DialogDescription>
         </DialogHeader>
@@ -64,5 +64,5 @@ export function WelcomeDialog() {
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  );
+  )
 }

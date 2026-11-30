@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { createChat, getMessageText } from "@/lib/ai";
+import { createChat, getMessageText } from "@/lib/ai"
 import {
   Bubble,
   BubbleContent,
-} from "@/registry/bases/base/styles/default/ui/bubble";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+} from "@/registry/bases/base/styles/default/ui/bubble"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardAction,
@@ -15,7 +15,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,11 +23,11 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/dropdown-menu";
+} from "@/registry/bases/base/styles/default/ui/dropdown-menu"
 import {
   Message,
   MessageContent,
-} from "@/registry/bases/base/styles/default/ui/message";
+} from "@/registry/bases/base/styles/default/ui/message"
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -36,7 +36,7 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
   useMessageScroller,
-} from "@/registry/bases/base/styles/default/ui/message-scroller";
+} from "@/registry/bases/base/styles/default/ui/message-scroller"
 
 const chat = createChat()
   .user(
@@ -63,10 +63,10 @@ const chat = createChat()
   })
   .assistant(
     "The main risk is reducing team creation for accounts that already know who they want to invite.\n\nTo protect that path, keep the invite action visible in the header and only change the primary empty-state guidance. That gives confident teams a direct route without forcing uncertain users through the invite step too early."
-  );
+  )
 
-const messages = chat.get();
-const userMessages = messages.filter((message) => message.role === "user");
+const messages = chat.get()
+const userMessages = messages.filter((message) => message.role === "user")
 
 export function MessageScrollerCommands() {
   return (
@@ -87,8 +87,8 @@ export function MessageScrollerCommands() {
               <MessageScrollerViewport>
                 <MessageScrollerContent className="p-(--card-spacing)">
                   {messages.map((message) => {
-                    const isUserMessage = message.role === "user";
-                    const text = getMessageText(message);
+                    const isUserMessage = message.role === "user"
+                    const text = getMessageText(message)
 
                     return (
                       <MessageScrollerItem
@@ -117,7 +117,7 @@ export function MessageScrollerCommands() {
                           </MessageContent>
                         </Message>
                       </MessageScrollerItem>
-                    );
+                    )
                   })}
                 </MessageScrollerContent>
               </MessageScrollerViewport>
@@ -125,16 +125,16 @@ export function MessageScrollerCommands() {
             </MessageScroller>
           </CardContent>
         </Card>
-        <div className="text-muted-foreground mx-auto max-w-sm px-0.5 text-center text-xs text-balance">
+        <div className="mx-auto max-w-sm px-0.5 text-center text-xs text-balance text-muted-foreground">
           Use the controls to jump to any message in the conversation.
         </div>
       </div>
     </MessageScrollerProvider>
-  );
+  )
 }
 
 function CommandMenu() {
-  const { scrollToMessage } = useMessageScroller();
+  const { scrollToMessage } = useMessageScroller()
 
   return (
     <DropdownMenu>
@@ -164,11 +164,11 @@ function CommandMenu() {
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
-  );
+  )
 }
 
 function getTrimmedMessageText(message: (typeof userMessages)[number]) {
-  const text = getMessageText(message);
+  const text = getMessageText(message)
 
-  return text.length > 42 ? `${text.slice(0, 39)}...` : text;
+  return text.length > 42 ? `${text.slice(0, 39)}...` : text
 }

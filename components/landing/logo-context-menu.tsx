@@ -1,75 +1,76 @@
-"use client";
+"use client"
 
-import { Code, Download, Palette, Type } from "lucide-react";
-import Link from "next/link";
-import { useTheme } from "next-themes";
-import type React from "react";
-import { useEffect, useState } from "react";
-import { toast } from "sonner";
+import type React from "react"
+import { useEffect, useState } from "react"
+import Link from "next/link"
+import { Code, Download, Palette, Type } from "lucide-react"
+import { useTheme } from "next-themes"
+import { toast } from "sonner"
+
+import { brandAssetPaths } from "@/lib/brand-assets"
 import {
   Popover,
   PopoverAnchor,
   PopoverContent,
-} from "@/components/ui/popover-radix";
-import { brandAssetPaths } from "@/lib/brand-assets";
+} from "@/components/ui/popover-radix"
 
 interface LogoContextMenuProps {
-  logo: React.ReactNode;
+  logo: React.ReactNode
 }
 
 const itemClassName =
-  "flex items-center gap-2 w-full px-2 py-1.5 text-sm rounded-sm hover:bg-accent hover:text-accent-foreground transition-colors cursor-pointer outline-hidden [&_svg]:size-4 [&_svg]:text-muted-foreground";
+  "flex items-center gap-2 w-full px-2 py-1.5 text-sm rounded-sm hover:bg-accent hover:text-accent-foreground transition-colors cursor-pointer outline-hidden [&_svg]:size-4 [&_svg]:text-muted-foreground"
 
 export default function LogoContextMenu({ logo }: LogoContextMenuProps) {
-  const [open, setOpen] = useState(false);
-  const { resolvedTheme } = useTheme();
-  const variant = resolvedTheme === "dark" ? "light" : "dark";
+  const [open, setOpen] = useState(false)
+  const { resolvedTheme } = useTheme()
+  const variant = resolvedTheme === "dark" ? "light" : "dark"
 
   useEffect(() => {
-    const mql = window.matchMedia("(min-width: 1024px)");
+    const mql = window.matchMedia("(min-width: 1024px)")
     const onChange = () => {
       if (!mql.matches) {
-        setOpen(false);
+        setOpen(false)
       }
-    };
-    mql.addEventListener("change", onChange);
-    return () => mql.removeEventListener("change", onChange);
-  }, []);
+    }
+    mql.addEventListener("change", onChange)
+    return () => mql.removeEventListener("change", onChange)
+  }, [])
 
   const copySvg = async (svgPath: string, label: string) => {
     try {
-      const res = await fetch(svgPath);
+      const res = await fetch(svgPath)
       if (!res.ok) {
-        throw new Error(`Failed to fetch ${svgPath}`);
+        throw new Error(`Failed to fetch ${svgPath}`)
       }
-      const text = await res.text();
-      await navigator.clipboard.writeText(text);
-      toast.success("", { description: `${label} copied to clipboard` });
+      const text = await res.text()
+      await navigator.clipboard.writeText(text)
+      toast.success("", { description: `${label} copied to clipboard` })
     } catch {
-      toast.error("", { description: `Failed to copy ${label} to clipboard` });
+      toast.error("", { description: `Failed to copy ${label} to clipboard` })
     } finally {
-      setOpen(false);
+      setOpen(false)
     }
-  };
+  }
 
   const downloadAllAssets = () => {
-    const link = document.createElement("a");
-    link.href = brandAssetPaths.assetsZip;
-    link.download = "better-auth-brand-assets.zip";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    toast.success("Downloading all assets...");
-    setOpen(false);
-  };
+    const link = document.createElement("a")
+    link.href = brandAssetPaths.assetsZip
+    link.download = "better-auth-brand-assets.zip"
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    toast.success("Downloading all assets...")
+    setOpen(false)
+  }
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverAnchor asChild>
         <div
           onContextMenu={(e) => {
-            e.preventDefault();
-            setOpen(true);
+            e.preventDefault()
+            setOpen(true)
           }}
           className="cursor-pointer"
         >
@@ -105,7 +106,7 @@ export default function LogoContextMenu({ logo }: LogoContextMenuProps) {
           <Download />
           Download Brand Assets
         </button>
-        <div className="bg-border -mx-1 my-1 h-px" />
+        <div className="-mx-1 my-1 h-px bg-border" />
         <Link
           href="/brand"
           onClick={() => setOpen(false)}
@@ -116,5 +117,5 @@ export default function LogoContextMenu({ logo }: LogoContextMenuProps) {
         </Link>
       </PopoverContent>
     </Popover>
-  );
+  )
 }

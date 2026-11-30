@@ -1,49 +1,49 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { CopyButton } from "@/app/(www)/typography/components/copy-button";
-import { highlightCode } from "@/lib/highlight-code";
+import { highlightCode } from "@/lib/highlight-code"
+import { CopyButton } from "@/app/(www)/typography/components/copy-button"
 
 export function ClientStringCode({
   c,
   disableCopyButton = false,
 }: {
-  c: string;
-  disableCopyButton?: boolean;
+  c: string
+  disableCopyButton?: boolean
 }) {
-  const [code, setCode] = React.useState("");
+  const [code, setCode] = React.useState("")
   const [codeString, setCodeString] = React.useState<
     React.JSX.Element | string
-  >("");
+  >("")
   // let code = "";
   // let codeString: any | string;
 
   React.useEffect(() => {
     async function fetchCode() {
       try {
-        let _code = c;
-        let _codeString = await highlightCode(c);
-        setCode(_code);
-        setCodeString(_codeString);
+        let _code = c
+        let _codeString = await highlightCode(c)
+        setCode(_code)
+        setCodeString(_codeString)
       } catch (error) {
-        console.error("Failed to load code:", error);
-        setCode("File not found.");
-        setCodeString("File not found.");
+        console.error("Failed to load code:", error)
+        setCode("File not found.")
+        setCodeString("File not found.")
         // code = "File not found.";
         // codeString = code;
       }
     }
 
-    fetchCode();
-  }, [c]);
+    fetchCode()
+  }, [c])
 
   return (
     <>
-      <div className="bg-card relative w-full">
+      <div className="relative w-full bg-card">
         {!disableCopyButton ? <CopyButton code={code} /> : null}
         {codeString}
       </div>
     </>
-  );
+  )
 }

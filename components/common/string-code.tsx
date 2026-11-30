@@ -1,24 +1,24 @@
-import { CopyButton } from "@/app/(www)/typography/components/copy-button";
-import { highlightCode } from "@/lib/highlight-code";
+import { highlightCode } from "@/lib/highlight-code"
+import { CopyButton } from "@/app/(www)/typography/components/copy-button"
 
 export async function StringCode({
   c,
   disableCopyButton = false,
 }: {
-  c: string;
-  disableCopyButton?: boolean;
+  c: string
+  disableCopyButton?: boolean
 }) {
-  let code = "";
-  let codeString: any | string;
+  let code = ""
+  let codeString: any | string
 
   try {
-    code = c;
+    code = c
 
-    codeString = await highlightCode(code);
+    codeString = await highlightCode(code)
   } catch (error) {
-    console.error("Failed to read file:", error);
-    code = "File not found.";
-    codeString = code;
+    console.error("Failed to read file:", error)
+    code = "File not found."
+    codeString = code
   }
 
   return (
@@ -26,5 +26,5 @@ export async function StringCode({
       {!disableCopyButton ? <CopyButton code={code} /> : null}
       {codeString}
     </div>
-  );
+  )
 }

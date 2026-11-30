@@ -1,7 +1,7 @@
 export interface Album {
-  name: string;
-  artist: string;
-  cover: string;
+  name: string
+  artist: string
+  cover: string
 }
 
 export const listenNowAlbums: Album[] = [
@@ -29,7 +29,7 @@ export const listenNowAlbums: Album[] = [
     cover:
       "https://images.unsplash.com/photo-1490300472339-79e4adc6be4a?w=300&dpr=2&q=80",
   },
-];
+]
 
 export const madeForYouAlbums: Album[] = [
   {
@@ -68,4 +68,4 @@ export const madeForYouAlbums: Album[] = [
     cover:
       "https://images.unsplash.com/photo-1490300472339-79e4adc6be4a?w=300&dpr=2&q=80",
   },
-];
+]

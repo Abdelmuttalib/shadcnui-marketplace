@@ -1,22 +1,23 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import { useMemo, useState } from "react";
-import { Search, FileText, ArrowUpRight } from "lucide-react";
-import type { AuditDocument } from "@/lib/audit-docs";
+import { useMemo, useState } from "react"
+import Link from "next/link"
+import { ArrowUpRight, FileText, Search } from "lucide-react"
+
+import type { AuditDocument } from "@/lib/audit-docs"
 
 type AuditBrowserProps = {
-  documents: AuditDocument[];
-};
+  documents: AuditDocument[]
+}
 
 export function AuditBrowser({ documents }: AuditBrowserProps) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState("")
 
   const filteredDocuments = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
+    const normalized = query.trim().toLowerCase()
 
     if (!normalized) {
-      return documents;
+      return documents
     }
 
     return documents.filter((document) =>
@@ -24,13 +25,13 @@ export function AuditBrowser({ documents }: AuditBrowserProps) {
         .join(" ")
         .toLowerCase()
         .includes(normalized)
-    );
-  }, [documents, query]);
+    )
+  }, [documents, query])
 
   const categories = useMemo(
     () => new Set(documents.map((doc) => doc.category)),
     [documents]
-  );
+  )
 
   return (
     <div className="space-y-8">
@@ -162,5 +163,5 @@ export function AuditBrowser({ documents }: AuditBrowserProps) {
         </div>
       </section>
     </div>
-  );
+  )
 }

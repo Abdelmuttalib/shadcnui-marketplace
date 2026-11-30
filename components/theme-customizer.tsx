@@ -1,32 +1,32 @@
-"use client";
+"use client"
 
-import { useTheme } from "next-themes";
-import React, { ReactNode } from "react";
+import React, { ReactNode } from "react"
+import { useTheme } from "next-themes"
 
-import { useStyleStore } from "@/hooks/use-style-store";
-import { registryThemes as themes } from "@/registry/registry-themes";
-import { ThemeMode } from "@/lib/themes";
-import { getStyleVariablesPrefix } from "@/registry/styles-components";
-import { StyleName } from "@/registry/styles";
-import { useThemePaletteStore } from "@/lib/use-theme-palette-store";
+import { ThemeMode } from "@/lib/themes"
+import { useThemePaletteStore } from "@/lib/use-theme-palette-store"
+import { useStyleStore } from "@/hooks/use-style-store"
+import { registryThemes as themes } from "@/registry/registry-themes"
+import { StyleName } from "@/registry/styles"
+import { getStyleVariablesPrefix } from "@/registry/styles-components"
 
 // Theme Wrapper Component
 type ThemeWrapperProps = React.ComponentPropsWithoutRef<"div"> & {
-  children?: ReactNode;
-};
+  children?: ReactNode
+}
 
 // interface ThemeColorWrapperProps extends React.ComponentProps<"div"> {
 //   defaultTheme?: string;
 // }
 
 export function ThemeCustomizerWrapper({ children }: ThemeWrapperProps) {
-  const { theme, resolvedTheme } = useTheme();
-  const { style } = useStyleStore();
+  const { theme, resolvedTheme } = useTheme()
+  const { style } = useStyleStore()
 
-  const appliedVariablesRef = React.useRef<string[]>([]);
+  const appliedVariablesRef = React.useRef<string[]>([])
 
   function prefixCssVariableWithStyle(style: StyleName, variable: string) {
-    return `--${getStyleVariablesPrefix(style)}-${variable}`;
+    return `--${getStyleVariablesPrefix(style)}-${variable}`
   }
 
   function onAddInlineStylesToHtmlElement(
@@ -34,38 +34,38 @@ export function ThemeCustomizerWrapper({ children }: ThemeWrapperProps) {
     style: StyleName,
     element: HTMLElement
   ) {
-    if (typeof document === "undefined") return;
+    if (typeof document === "undefined") return
 
-    if (!element) return;
+    if (!element) return
 
-    if (!vars) return;
+    if (!vars) return
 
-    const cssVars = Object.entries(vars);
+    const cssVars = Object.entries(vars)
     // const cssVars = Object.entries(themes["theme-9"]["dark"]);
 
-    if (!cssVars || cssVars.length === 0) return;
+    if (!cssVars || cssVars.length === 0) return
 
     cssVars.forEach(([key, value]) => {
-      const variable = prefixCssVariableWithStyle(style, key);
+      const variable = prefixCssVariableWithStyle(style, key)
 
-      element.style.setProperty(variable, `oklch(${value})`);
+      element.style.setProperty(variable, `oklch(${value})`)
 
-      appliedVariablesRef.current.push(variable);
-    });
+      appliedVariablesRef.current.push(variable)
+    })
   }
 
   const { activePalette, activeRadius, setActivePalette, setActiveRadius } =
-    useThemePaletteStore();
+    useThemePaletteStore()
 
   React.useEffect(() => {
     if (typeof document !== "undefined") {
-      const htmlElement = document.documentElement;
+      const htmlElement = document.documentElement
 
       appliedVariablesRef.current.forEach((variable) => {
-        htmlElement.style.removeProperty(variable);
-      });
+        htmlElement.style.removeProperty(variable)
+      })
 
-      appliedVariablesRef.current = [];
+      appliedVariablesRef.current = []
 
       // const existingVariables = Array.from(htmlElement.style).filter(
       //   (varName) => varName.startsWith(`--`)
@@ -85,7 +85,7 @@ export function ThemeCustomizerWrapper({ children }: ThemeWrapperProps) {
         // if it doesn't, we need to add the light theme theme vars
 
         if (theme === "system") {
-          if (!resolvedTheme) return;
+          if (!resolvedTheme) return
 
           onAddInlineStylesToHtmlElement(
             themes[activePalette][
@@ -95,7 +95,7 @@ export function ThemeCustomizerWrapper({ children }: ThemeWrapperProps) {
             ],
             style,
             htmlElement
-          );
+          )
         } else {
           onAddInlineStylesToHtmlElement(
             themes[activePalette][
@@ -103,7 +103,7 @@ export function ThemeCustomizerWrapper({ children }: ThemeWrapperProps) {
             ],
             style,
             htmlElement
-          );
+          )
         }
       }
 
@@ -112,10 +112,10 @@ export function ThemeCustomizerWrapper({ children }: ThemeWrapperProps) {
         htmlElement.style.setProperty(
           prefixCssVariableWithStyle(style, "radius"),
           activeRadius
-        );
+        )
       }
     }
-  }, [theme, style, activePalette, activeRadius, resolvedTheme]);
+  }, [theme, style, activePalette, activeRadius, resolvedTheme])
 
-  return <>{children}</>;
+  return <>{children}</>
 }

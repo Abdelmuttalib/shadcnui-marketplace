@@ -1,9 +1,10 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 // This is sample data.
 const data = {
@@ -47,7 +48,7 @@ const data = {
     "package.json",
     "README.md",
   ],
-};
+}
 export function AppSidebar({ ...props }: React.ComponentProps<any>) {
   const {
     Sidebar,
@@ -60,7 +61,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
     SidebarMenuButton,
     SidebarMenuItem,
     SidebarRail,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Sidebar {...props}>
@@ -100,9 +101,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
       </SidebarContent>
       <SidebarRail />
     </Sidebar>
-  );
+  )
 }
-type TreeItem = string | TreeItem[];
+type TreeItem = string | TreeItem[]
 function Tree({ item }: { item: TreeItem }) {
   const {
     SidebarMenuButton,
@@ -111,9 +112,9 @@ function Tree({ item }: { item: TreeItem }) {
     CollapsibleTrigger,
     CollapsibleContent,
     SidebarMenuSub,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
-  const [name, ...items] = Array.isArray(item) ? item : [item];
+  const [name, ...items] = Array.isArray(item) ? item : [item]
   if (!items.length) {
     return (
       <SidebarMenuButton
@@ -129,7 +130,7 @@ function Tree({ item }: { item: TreeItem }) {
         />
         {name}
       </SidebarMenuButton>
-    );
+    )
   }
   return (
     <SidebarMenuItem>
@@ -164,5 +165,5 @@ function Tree({ item }: { item: TreeItem }) {
         </CollapsibleContent>
       </Collapsible>
     </SidebarMenuItem>
-  );
+  )
 }

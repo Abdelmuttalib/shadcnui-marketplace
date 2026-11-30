@@ -7,11 +7,11 @@ import {
   FieldLegend,
   FieldSet,
   FieldTitle,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@/registry/bases/base/styles/default/ui/radio-group";
+} from "@/registry/bases/base/styles/default/ui/radio-group"
 
 export default function FieldChoiceCard() {
   return (
@@ -47,5 +47,5 @@ export default function FieldChoiceCard() {
         </RadioGroup>
       </FieldSet>
     </FieldGroup>
-  );
+  )
 }

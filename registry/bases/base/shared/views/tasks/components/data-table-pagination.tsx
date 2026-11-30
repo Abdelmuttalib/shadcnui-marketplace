@@ -1,16 +1,16 @@
-import { type ReactTable, type RowData } from "@tanstack/react-table";
+import { type ReactTable, type RowData } from "@tanstack/react-table"
 import {
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
-} from "lucide-react";
+} from "lucide-react"
 
-import { type TasksTableFeatures } from "./data-table-features";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
+import { type TasksTableFeatures } from "./data-table-features"
 
 interface DataTablePaginationProps<TData extends RowData> {
-  table: ReactTable<TasksTableFeatures, TData>;
+  table: ReactTable<TasksTableFeatures, TData>
 }
 
 export function DataTablePagination<TData extends RowData>({
@@ -23,11 +23,11 @@ export function DataTablePagination<TData extends RowData>({
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <div className="flex items-center justify-between px-2">
-      <div className="text-muted-foreground flex-1 text-sm">
+      <div className="flex-1 text-sm text-muted-foreground">
         {table.getFilteredSelectedRowModel().rows.length} of{" "}
         {table.getFilteredRowModel().rows.length} row(s) selected.
       </div>
@@ -37,7 +37,7 @@ export function DataTablePagination<TData extends RowData>({
           <Select
             value={`${table.state.pagination.pageSize}`}
             onValueChange={(value: any) => {
-              table.setPageSize(Number(value));
+              table.setPageSize(Number(value))
             }}
           >
             <SelectTrigger className="h-8 w-[70px]">
@@ -99,5 +99,5 @@ export function DataTablePagination<TData extends RowData>({
         </div>
       </div>
     </div>
-  );
+  )
 }

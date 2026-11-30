@@ -1,9 +1,10 @@
-"use client";
+"use client"
 
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 
-import { useLanguageContext } from "@/components/language-selector";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useLanguageContext } from "@/components/language-selector"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const translations = {
   ar: {
@@ -18,18 +19,18 @@ const translations = {
     previous: "הקודם",
     next: "הבא",
   },
-};
+}
 
 function formatNumber(value: number, locale: string) {
-  return new Intl.NumberFormat(locale).format(value);
+  return new Intl.NumberFormat(locale).format(value)
 }
 
 export function ButtonGroupNested() {
-  const context = useLanguageContext();
-  const lang = context?.language === "he" ? "he" : "ar";
-  const t = translations[lang];
+  const context = useLanguageContext()
+  const lang = context?.language === "he" ? "he" : "ar"
+  const t = translations[lang]
 
-  const { Button, ButtonGroup } = useDesignSystem();
+  const { Button, ButtonGroup } = useDesignSystem()
 
   return (
     <ButtonGroup dir={t.dir}>
@@ -53,5 +54,5 @@ export function ButtonGroupNested() {
         </Button>
       </ButtonGroup>
     </ButtonGroup>
-  );
+  )
 }

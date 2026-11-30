@@ -1,10 +1,10 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const data = [
   [
@@ -171,7 +171,7 @@ const data = [
       ),
     },
   ],
-];
+]
 export function NavActions() {
   const {
     Sidebar,
@@ -185,15 +185,15 @@ export function NavActions() {
     PopoverContent,
     PopoverTrigger,
     Button,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
-  const [isOpen, setIsOpen] = React.useState(false);
+  const [isOpen, setIsOpen] = React.useState(false)
   React.useEffect(() => {
-    setIsOpen(true);
-  }, []);
+    setIsOpen(true)
+  }, [])
   return (
     <div className="flex items-center gap-2 text-sm">
-      <div className="text-muted-foreground hidden font-medium md:inline-block">
+      <div className="hidden font-medium text-muted-foreground md:inline-block">
         Edit Oct 08
       </div>
       <Button variant="ghost" size="icon" className="h-7 w-7">
@@ -211,7 +211,7 @@ export function NavActions() {
             <Button
               variant="ghost"
               size="icon"
-              className="data-open:bg-accent h-7 w-7"
+              className="h-7 w-7 data-open:bg-accent"
             />
           }
         >
@@ -249,5 +249,5 @@ export function NavActions() {
         </PopoverContent>
       </Popover>
     </div>
-  );
+  )
 }

@@ -1,4 +1,4 @@
-import * as React from "react";
+import * as React from "react"
 
 type MessagePartKind =
   | "text"
@@ -10,77 +10,77 @@ type MessagePartKind =
   | "custom"
   | "step-start"
   | "reasoning-file"
-  | (string & {});
+  | (string & {})
 
 type MessagePartOf<TMessage> = TMessage extends {
-  parts: ReadonlyArray<infer TPart>;
+  parts: ReadonlyArray<infer TPart>
 }
   ? TPart
-  : unknown;
+  : unknown
 
 type MessagePartItem<TPart = unknown, TMessage = unknown> = {
-  key: string;
-  part: TPart;
-  message: TMessage;
-  index: number;
-  kind: MessagePartKind;
-  name?: string;
-  toolCallId?: string;
-};
+  key: string
+  part: TPart
+  message: TMessage
+  index: number
+  kind: MessagePartKind
+  name?: string
+  toolCallId?: string
+}
 
 type MessageToolPartGroup<TPart = unknown, TMessage = unknown> = {
-  key: string;
-  name?: string;
-  toolCallId?: string;
-  items: Array<MessagePartItem<TPart, TMessage>>;
-  call?: MessagePartItem<TPart, TMessage>;
-  result?: MessagePartItem<TPart, TMessage>;
-};
+  key: string
+  name?: string
+  toolCallId?: string
+  items: Array<MessagePartItem<TPart, TMessage>>
+  call?: MessagePartItem<TPart, TMessage>
+  result?: MessagePartItem<TPart, TMessage>
+}
 
 type MessagePartsResult<TPart = unknown, TMessage = unknown> = {
-  role?: string;
-  all: Array<MessagePartItem<TPart, TMessage>>;
-  protocol: Array<MessagePartItem<TPart, TMessage>>;
-  byKind: Record<string, Array<MessagePartItem<TPart, TMessage>>>;
-  tools: Array<MessageToolPartGroup<TPart, TMessage>>;
-  toolParts: Array<MessagePartItem<TPart, TMessage>>;
-  text: Array<MessagePartItem<TPart, TMessage>>;
-  texts: Array<MessagePartItem<TPart, TMessage>>;
-  reasoning: Array<MessagePartItem<TPart, TMessage>>;
-  files: Array<MessagePartItem<TPart, TMessage>>;
-  sources: Array<MessagePartItem<TPart, TMessage>>;
-  data: Array<MessagePartItem<TPart, TMessage>>;
-  custom: Array<MessagePartItem<TPart, TMessage>>;
-  steps: Array<MessagePartItem<TPart, TMessage>>;
-  reasoningFiles: Array<MessagePartItem<TPart, TMessage>>;
-  get: (kind: MessagePartKind) => Array<MessagePartItem<TPart, TMessage>>;
-};
+  role?: string
+  all: Array<MessagePartItem<TPart, TMessage>>
+  protocol: Array<MessagePartItem<TPart, TMessage>>
+  byKind: Record<string, Array<MessagePartItem<TPart, TMessage>>>
+  tools: Array<MessageToolPartGroup<TPart, TMessage>>
+  toolParts: Array<MessagePartItem<TPart, TMessage>>
+  text: Array<MessagePartItem<TPart, TMessage>>
+  texts: Array<MessagePartItem<TPart, TMessage>>
+  reasoning: Array<MessagePartItem<TPart, TMessage>>
+  files: Array<MessagePartItem<TPart, TMessage>>
+  sources: Array<MessagePartItem<TPart, TMessage>>
+  data: Array<MessagePartItem<TPart, TMessage>>
+  custom: Array<MessagePartItem<TPart, TMessage>>
+  steps: Array<MessagePartItem<TPart, TMessage>>
+  reasoningFiles: Array<MessagePartItem<TPart, TMessage>>
+  get: (kind: MessagePartKind) => Array<MessagePartItem<TPart, TMessage>>
+}
 
 type MessagePartsAdapter<TMessage, TPart> = {
-  getParts?: (message: TMessage) => ReadonlyArray<TPart>;
-  getRole?: (message: TMessage) => string | undefined;
-  getPartKey?: (part: TPart, index: number, message: TMessage) => string;
+  getParts?: (message: TMessage) => ReadonlyArray<TPart>
+  getRole?: (message: TMessage) => string | undefined
+  getPartKey?: (part: TPart, index: number, message: TMessage) => string
   getPartKind?: (
     part: TPart,
     index: number,
     message: TMessage
-  ) => MessagePartKind;
+  ) => MessagePartKind
   getPartName?: (
     part: TPart,
     index: number,
     message: TMessage
-  ) => string | undefined;
+  ) => string | undefined
   getToolCallId?: (
     part: TPart,
     index: number,
     message: TMessage
-  ) => string | undefined;
-  isToolCall?: (part: TPart, index: number, message: TMessage) => boolean;
-  isToolResult?: (part: TPart, index: number, message: TMessage) => boolean;
-};
+  ) => string | undefined
+  isToolCall?: (part: TPart, index: number, message: TMessage) => boolean
+  isToolResult?: (part: TPart, index: number, message: TMessage) => boolean
+}
 
 type CreateMessagePartsOptions<TMessage, TPart> = {
-  adapter?: MessagePartsAdapter<TMessage, TPart>;
+  adapter?: MessagePartsAdapter<TMessage, TPart>
   order?:
     | "role"
     | "protocol"
@@ -88,72 +88,72 @@ type CreateMessagePartsOptions<TMessage, TPart> = {
     | ((
         items: Array<MessagePartItem<TPart, TMessage>>,
         message: TMessage
-      ) => Array<MessagePartItem<TPart, TMessage>>);
+      ) => Array<MessagePartItem<TPart, TMessage>>)
   classifyPart?: (
     part: TPart,
     context: {
-      message: TMessage;
-      index: number;
-      kind: MessagePartKind;
-      name?: string;
-      toolCallId?: string;
+      message: TMessage
+      index: number
+      kind: MessagePartKind
+      name?: string
+      toolCallId?: string
     }
   ) =>
     | {
-        kind?: MessagePartKind;
-        name?: string;
-        toolCallId?: string;
+        kind?: MessagePartKind
+        name?: string
+        toolCallId?: string
       }
-    | undefined;
-  getKey?: (part: TPart, index: number, message: TMessage) => string;
-};
+    | undefined
+  getKey?: (part: TPart, index: number, message: TMessage) => string
+}
 
 type MessagePartRenderProps<TPart = unknown, TMessage = unknown> = {
-  item: MessagePartItem<TPart, TMessage>;
-  part: TPart;
-  message: TMessage;
-  index: number;
-  kind: MessagePartKind;
-  name?: string;
-  toolCallId?: string;
-};
+  item: MessagePartItem<TPart, TMessage>
+  part: TPart
+  message: TMessage
+  index: number
+  kind: MessagePartKind
+  name?: string
+  toolCallId?: string
+}
 
 type MessagePartComponent<
   TPart = unknown,
   TMessage = unknown,
-> = React.ComponentType<MessagePartRenderProps<TPart, TMessage>>;
+> = React.ComponentType<MessagePartRenderProps<TPart, TMessage>>
 
 type MessagePartComponents<TPart = unknown, TMessage = unknown> = {
-  text?: MessagePartComponent<TPart, TMessage>;
-  reasoning?: MessagePartComponent<TPart, TMessage>;
-  tool?: MessagePartComponent<TPart, TMessage>;
-  file?: MessagePartComponent<TPart, TMessage>;
-  source?: MessagePartComponent<TPart, TMessage>;
-  data?: MessagePartComponent<TPart, TMessage>;
-  custom?: MessagePartComponent<TPart, TMessage>;
-  stepStart?: MessagePartComponent<TPart, TMessage>;
-  reasoningFile?: MessagePartComponent<TPart, TMessage>;
-  fallback?: MessagePartComponent<TPart, TMessage>;
-  types?: Record<string, MessagePartComponent<TPart, TMessage>>;
-  tools?: Record<string, MessagePartComponent<TPart, TMessage>>;
-  dataTypes?: Record<string, MessagePartComponent<TPart, TMessage>>;
-};
+  text?: MessagePartComponent<TPart, TMessage>
+  reasoning?: MessagePartComponent<TPart, TMessage>
+  tool?: MessagePartComponent<TPart, TMessage>
+  file?: MessagePartComponent<TPart, TMessage>
+  source?: MessagePartComponent<TPart, TMessage>
+  data?: MessagePartComponent<TPart, TMessage>
+  custom?: MessagePartComponent<TPart, TMessage>
+  stepStart?: MessagePartComponent<TPart, TMessage>
+  reasoningFile?: MessagePartComponent<TPart, TMessage>
+  fallback?: MessagePartComponent<TPart, TMessage>
+  types?: Record<string, MessagePartComponent<TPart, TMessage>>
+  tools?: Record<string, MessagePartComponent<TPart, TMessage>>
+  dataTypes?: Record<string, MessagePartComponent<TPart, TMessage>>
+}
 
 type MessagePartProps<TPart = unknown, TMessage = unknown> = {
-  item: MessagePartItem<TPart, TMessage>;
-  components: MessagePartComponents<TPart, TMessage>;
-};
+  item: MessagePartItem<TPart, TMessage>
+  components: MessagePartComponents<TPart, TMessage>
+}
 
 type MessagePartsProps<TPart = unknown, TMessage = unknown> = {
   parts:
     | MessagePartsResult<TPart, TMessage>
-    | Array<MessagePartItem<TPart, TMessage>>;
-  components: MessagePartComponents<TPart, TMessage>;
+    | Array<MessagePartItem<TPart, TMessage>>
+  components: MessagePartComponents<TPart, TMessage>
   renderPart?: (props: {
-    item: MessagePartItem<TPart, TMessage>;
-    children: React.ReactNode;
-  }) => React.ReactNode;
-};
+    item: MessagePartItem<TPart, TMessage>
+    children: React.ReactNode
+  }) => React.ReactNode
+}
 
 const ASSISTANT_PART_ORDER: MessagePartKind[] = [
   "reasoning",
@@ -165,7 +165,7 @@ const ASSISTANT_PART_ORDER: MessagePartKind[] = [
   "data",
   "custom",
   "step-start",
-];
+]
 
 const USER_PART_ORDER: MessagePartKind[] = [
   "file",
@@ -173,39 +173,37 @@ const USER_PART_ORDER: MessagePartKind[] = [
   "data",
   "source",
   "custom",
-];
+]
 
-const DEFAULT_PART_ORDER: MessagePartKind[] = ["text", "data", "custom"];
+const DEFAULT_PART_ORDER: MessagePartKind[] = ["text", "data", "custom"]
 
 function createMessageParts<TMessage>(
   message: TMessage,
   options: CreateMessagePartsOptions<TMessage, MessagePartOf<TMessage>> = {}
 ): MessagePartsResult<MessagePartOf<TMessage>, TMessage> {
-  type TPart = MessagePartOf<TMessage>;
+  type TPart = MessagePartOf<TMessage>
 
-  const adapter = options.adapter ?? {};
-  const role = adapter.getRole?.(message) ?? getStructuralRole(message);
+  const adapter = options.adapter ?? {}
+  const role = adapter.getRole?.(message) ?? getStructuralRole(message)
   const messageParts =
     adapter.getParts?.(message) ??
-    (getStructuralParts(message) as ReadonlyArray<TPart>);
+    (getStructuralParts(message) as ReadonlyArray<TPart>)
 
   const protocol = messageParts.map((part, index) => {
     const kind =
-      adapter.getPartKind?.(part, index, message) ??
-      getStructuralPartKind(part);
+      adapter.getPartKind?.(part, index, message) ?? getStructuralPartKind(part)
     const name =
-      adapter.getPartName?.(part, index, message) ??
-      getStructuralPartName(part);
+      adapter.getPartName?.(part, index, message) ?? getStructuralPartName(part)
     const toolCallId =
       adapter.getToolCallId?.(part, index, message) ??
-      getStructuralToolCallId(part);
+      getStructuralToolCallId(part)
     const classification = options.classifyPart?.(part, {
       message,
       index,
       kind,
       name,
       toolCallId,
-    });
+    })
 
     return {
       key:
@@ -218,19 +216,19 @@ function createMessageParts<TMessage>(
       kind: classification?.kind ?? kind,
       name: classification?.name ?? name,
       toolCallId: classification?.toolCallId ?? toolCallId,
-    } satisfies MessagePartItem<TPart, TMessage>;
-  });
+    } satisfies MessagePartItem<TPart, TMessage>
+  })
 
   const all = orderMessagePartItems(
     protocol,
     options.order ?? "role",
     role,
     message
-  );
-  const byKind = groupMessagePartItems(all);
+  )
+  const byKind = groupMessagePartItems(all)
 
   function get(kind: MessagePartKind) {
-    return byKind[kind] ?? [];
+    return byKind[kind] ?? []
   }
 
   return {
@@ -250,7 +248,7 @@ function createMessageParts<TMessage>(
     steps: get("step-start"),
     reasoningFiles: get("reasoning-file"),
     get,
-  };
+  }
 }
 
 function MessageParts<TPart, TMessage>({
@@ -258,14 +256,14 @@ function MessageParts<TPart, TMessage>({
   components,
   renderPart,
 }: MessagePartsProps<TPart, TMessage>) {
-  const items = Array.isArray(parts) ? parts : parts.all;
+  const items = Array.isArray(parts) ? parts : parts.all
 
   return (
     <>
       {items.map((item) => {
         const children = (
           <MessagePart key={item.key} item={item} components={components} />
-        );
+        )
 
         return renderPart ? (
           <React.Fragment key={item.key}>
@@ -273,20 +271,20 @@ function MessageParts<TPart, TMessage>({
           </React.Fragment>
         ) : (
           children
-        );
+        )
       })}
     </>
-  );
+  )
 }
 
 function MessagePart<TPart, TMessage>({
   item,
   components,
 }: MessagePartProps<TPart, TMessage>) {
-  const Component = getMessagePartComponent(item, components);
+  const Component = getMessagePartComponent(item, components)
 
   if (!Component) {
-    return null;
+    return null
   }
 
   return React.createElement(Component, {
@@ -297,64 +295,64 @@ function MessagePart<TPart, TMessage>({
     kind: item.kind,
     name: item.name,
     toolCallId: item.toolCallId,
-  });
+  })
 }
 
 function getMessagePartComponent<TPart, TMessage>(
   item: MessagePartItem<TPart, TMessage>,
   components: MessagePartComponents<TPart, TMessage>
 ) {
-  const partType = getStructuralPartType(item.part);
+  const partType = getStructuralPartType(item.part)
 
   if (partType && components.types?.[partType]) {
-    return components.types[partType];
+    return components.types[partType]
   }
 
   if (item.kind === "tool" && item.name && components.tools?.[item.name]) {
-    return components.tools[item.name];
+    return components.tools[item.name]
   }
 
   if (item.kind === "data" && item.name && components.dataTypes?.[item.name]) {
-    return components.dataTypes[item.name];
+    return components.dataTypes[item.name]
   }
 
   if (item.kind === "text") {
-    return components.text ?? components.fallback;
+    return components.text ?? components.fallback
   }
 
   if (item.kind === "reasoning") {
-    return components.reasoning ?? components.fallback;
+    return components.reasoning ?? components.fallback
   }
 
   if (item.kind === "tool") {
-    return components.tool ?? components.fallback;
+    return components.tool ?? components.fallback
   }
 
   if (item.kind === "file") {
-    return components.file ?? components.fallback;
+    return components.file ?? components.fallback
   }
 
   if (item.kind === "source") {
-    return components.source ?? components.fallback;
+    return components.source ?? components.fallback
   }
 
   if (item.kind === "data") {
-    return components.data ?? components.fallback;
+    return components.data ?? components.fallback
   }
 
   if (item.kind === "custom") {
-    return components.custom ?? components.fallback;
+    return components.custom ?? components.fallback
   }
 
   if (item.kind === "step-start") {
-    return components.stepStart ?? components.fallback;
+    return components.stepStart ?? components.fallback
   }
 
   if (item.kind === "reasoning-file") {
-    return components.reasoningFile ?? components.file ?? components.fallback;
+    return components.reasoningFile ?? components.file ?? components.fallback
   }
 
-  return components.fallback;
+  return components.fallback
 }
 
 function orderMessagePartItems<TPart, TMessage>(
@@ -364,11 +362,11 @@ function orderMessagePartItems<TPart, TMessage>(
   message: TMessage
 ) {
   if (order === "protocol") {
-    return items;
+    return items
   }
 
   if (typeof order === "function") {
-    return order(items, message);
+    return order(items, message)
   }
 
   const orderedKinds = Array.isArray(order)
@@ -377,15 +375,15 @@ function orderMessagePartItems<TPart, TMessage>(
       ? USER_PART_ORDER
       : role === "assistant"
         ? ASSISTANT_PART_ORDER
-        : DEFAULT_PART_ORDER;
-  const orderWeight = new Map(orderedKinds.map((kind, index) => [kind, index]));
+        : DEFAULT_PART_ORDER
+  const orderWeight = new Map(orderedKinds.map((kind, index) => [kind, index]))
 
   return [...items].sort((a, b) => {
-    const aWeight = orderWeight.get(a.kind) ?? Number.MAX_SAFE_INTEGER;
-    const bWeight = orderWeight.get(b.kind) ?? Number.MAX_SAFE_INTEGER;
+    const aWeight = orderWeight.get(a.kind) ?? Number.MAX_SAFE_INTEGER
+    const bWeight = orderWeight.get(b.kind) ?? Number.MAX_SAFE_INTEGER
 
-    return aWeight === bWeight ? a.index - b.index : aWeight - bWeight;
-  });
+    return aWeight === bWeight ? a.index - b.index : aWeight - bWeight
+  })
 }
 
 function groupMessagePartItems<TPart, TMessage>(
@@ -393,13 +391,13 @@ function groupMessagePartItems<TPart, TMessage>(
 ) {
   return items.reduce<Record<string, Array<MessagePartItem<TPart, TMessage>>>>(
     (groups, item) => {
-      groups[item.kind] ??= [];
-      groups[item.kind].push(item);
+      groups[item.kind] ??= []
+      groups[item.kind].push(item)
 
-      return groups;
+      return groups
     },
     {}
-  );
+  )
 }
 
 function groupToolPartItems<TPart, TMessage>(
@@ -407,16 +405,16 @@ function groupToolPartItems<TPart, TMessage>(
   adapter: MessagePartsAdapter<TMessage, TPart>,
   message: TMessage
 ) {
-  const groups: MessageToolPartGroup<TPart, TMessage>[] = [];
-  const groupsByKey = new Map<string, MessageToolPartGroup<TPart, TMessage>>();
+  const groups: MessageToolPartGroup<TPart, TMessage>[] = []
+  const groupsByKey = new Map<string, MessageToolPartGroup<TPart, TMessage>>()
 
   for (const item of items) {
     if (item.kind !== "tool") {
-      continue;
+      continue
     }
 
-    const groupKey = item.toolCallId ?? item.name ?? item.key;
-    let group = groupsByKey.get(groupKey);
+    const groupKey = item.toolCallId ?? item.name ?? item.key
+    let group = groupsByKey.get(groupKey)
 
     if (!group) {
       group = {
@@ -424,81 +422,81 @@ function groupToolPartItems<TPart, TMessage>(
         name: item.name,
         toolCallId: item.toolCallId,
         items: [],
-      };
-      groupsByKey.set(groupKey, group);
-      groups.push(group);
+      }
+      groupsByKey.set(groupKey, group)
+      groups.push(group)
     }
 
-    group.items.push(item);
+    group.items.push(item)
 
     if (adapter.isToolResult?.(item.part, item.index, message)) {
-      group.result = item;
+      group.result = item
     } else if (adapter.isToolCall?.(item.part, item.index, message)) {
-      group.call = item;
+      group.call = item
     } else if (isStructuralToolResult(item.part)) {
-      group.result = item;
+      group.result = item
     } else if (!group.call) {
-      group.call = item;
+      group.call = item
     }
   }
 
-  return groups;
+  return groups
 }
 
 function getStructuralParts(message: unknown) {
   if (isRecord(message) && Array.isArray(message.parts)) {
-    return message.parts;
+    return message.parts
   }
 
-  return [];
+  return []
 }
 
 function getStructuralRole(message: unknown) {
   if (isRecord(message) && typeof message.role === "string") {
-    return message.role;
+    return message.role
   }
 
-  return undefined;
+  return undefined
 }
 
 function getStructuralPartKey(part: unknown, index: number) {
-  const type = getStructuralPartType(part) ?? "part";
-  const toolCallId = getStructuralToolCallId(part);
+  const type = getStructuralPartType(part) ?? "part"
+  const toolCallId = getStructuralToolCallId(part)
 
   if (toolCallId) {
-    return `${type}:${toolCallId}`;
+    return `${type}:${toolCallId}`
   }
 
   if (isRecord(part)) {
     if (typeof part.sourceId === "string") {
-      return `${type}:${part.sourceId}`;
+      return `${type}:${part.sourceId}`
     }
 
     if (typeof part.id === "string") {
-      return `${type}:${part.id}`;
+      return `${type}:${part.id}`
     }
 
     if (typeof part.url === "string") {
-      return `${type}:${part.url}:${index}`;
+      return `${type}:${part.url}:${index}`
     }
   }
 
-  return `${type}:${index}`;
+  return `${type}:${index}`
 }
 
 function getStructuralPartKind(part: unknown): MessagePartKind {
-  const type = getStructuralPartType(part);
+  const type = getStructuralPartType(part)
 
   if (!type) {
-    return "custom";
+    return "custom"
   }
 
   if (type === "text") {
-    return "text";
+    return "text"
   }
 
   if (type === "reasoning" || type === "thinking") {
-    return "reasoning";
+    return "reasoning"
   }
 
   if (
@@ -507,11 +505,11 @@ function getStructuralPartKind(part: unknown): MessagePartKind {
     type === "audio" ||
     type === "video"
   ) {
-    return "file";
+    return "file"
   }
 
   if (type === "reasoning-file") {
-    return "reasoning-file";
+    return "reasoning-file"
   }
 
   if (
@@ -521,7 +519,7 @@ function getStructuralPartKind(part: unknown): MessagePartKind {
     type === "citation" ||
     type === "search-result"
   ) {
-    return "source";
+    return "source"
   }
 
   if (
@@ -532,100 +530,100 @@ function getStructuralPartKind(part: unknown): MessagePartKind {
     type === "tool_result" ||
     type.startsWith("tool-")
   ) {
-    return "tool";
+    return "tool"
   }
 
   if (type.startsWith("data-")) {
-    return "data";
+    return "data"
   }
 
   if (type === "step-start" || type === "step_start") {
-    return "step-start";
+    return "step-start"
   }
 
   if (type === "custom") {
-    return "custom";
+    return "custom"
   }
 
-  return "custom";
+  return "custom"
 }
 
 function getStructuralPartName(part: unknown) {
-  const type = getStructuralPartType(part);
+  const type = getStructuralPartType(part)
 
   if (!type) {
-    return undefined;
+    return undefined
   }
 
   if (isRecord(part)) {
     if (typeof part.toolName === "string") {
-      return part.toolName;
+      return part.toolName
     }
 
     if (typeof part.name === "string") {
-      return part.name;
+      return part.name
     }
 
     if (typeof part.kind === "string") {
-      return part.kind;
+      return part.kind
     }
   }
 
   if (type.startsWith("tool-")) {
-    return type.slice("tool-".length);
+    return type.slice("tool-".length)
   }
 
   if (type.startsWith("data-")) {
-    return type.slice("data-".length);
+    return type.slice("data-".length)
   }
 
   if (type === "source-url") {
-    return "url";
+    return "url"
   }
 
   if (type === "source-document") {
-    return "document";
+    return "document"
   }
 
-  return undefined;
+  return undefined
 }
 
 function getStructuralToolCallId(part: unknown) {
   if (!isRecord(part)) {
-    return undefined;
+    return undefined
   }
 
   if (typeof part.toolCallId === "string") {
-    return part.toolCallId;
+    return part.toolCallId
   }
 
   if (typeof part.callId === "string") {
-    return part.callId;
+    return part.callId
   }
 
-  return undefined;
+  return undefined
 }
 
 function isStructuralToolResult(part: unknown) {
-  const type = getStructuralPartType(part);
+  const type = getStructuralPartType(part)
 
   return (
     type === "tool-result" ||
     type === "tool_result" ||
     (isRecord(part) && "output" in part)
-  );
+  )
 }
 
 function getStructuralPartType(part: unknown) {
   if (isRecord(part) && typeof part.type === "string") {
-    return part.type;
+    return part.type
   }
 
-  return undefined;
+  return undefined
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
+  return typeof value === "object" && value !== null
 }
 
 export {
@@ -644,4 +642,4 @@ export {
   type MessagePartsProps,
   type MessagePartsResult,
   type MessageToolPartGroup,
-};
+}

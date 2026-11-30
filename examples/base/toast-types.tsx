@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import { toast } from "@/registry/bases/base/styles/default/ui/toast";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { toast } from "@/registry/bases/base/styles/default/ui/toast"
 
 export function ToastTypes() {
   return (
@@ -58,5 +58,5 @@ export function ToastTypes() {
         Error
       </Button>
     </div>
-  );
+  )
 }

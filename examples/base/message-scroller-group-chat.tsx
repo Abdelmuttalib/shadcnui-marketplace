@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import { RotateCwIcon } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { RotateCwIcon } from "lucide-react"
 
 import {
   Bubble,
   BubbleContent,
-} from "@/registry/bases/base/styles/default/ui/bubble";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+} from "@/registry/bases/base/styles/default/ui/bubble"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardAction,
@@ -16,16 +16,16 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   Marker,
   MarkerContent,
-} from "@/registry/bases/base/styles/default/ui/marker";
+} from "@/registry/bases/base/styles/default/ui/marker"
 import {
   Message,
   MessageContent,
   MessageHeader,
-} from "@/registry/bases/base/styles/default/ui/message";
+} from "@/registry/bases/base/styles/default/ui/message"
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -33,14 +33,14 @@ import {
   MessageScrollerItem,
   MessageScrollerProvider,
   MessageScrollerViewport,
-} from "@/registry/bases/base/styles/default/ui/message-scroller";
+} from "@/registry/bases/base/styles/default/ui/message-scroller"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/bases/base/styles/default/ui/tooltip";
+} from "@/registry/bases/base/styles/default/ui/tooltip"
 
-const currentUser = "Grace";
+const currentUser = "Grace"
 
 const initialItems = [
   {
@@ -65,14 +65,14 @@ const initialItems = [
     text: "ping @rocky",
     scrollAnchor: true,
   },
-] satisfies GroupChatItem[];
+] satisfies GroupChatItem[]
 
 const rockyMarker = {
   id: "group-4",
   type: "event",
   text: "Rocky has joined the chat",
   scrollAnchor: true,
-} satisfies GroupChatItem;
+} satisfies GroupChatItem
 
 const rockyMessage = {
   id: "group-5",
@@ -80,38 +80,38 @@ const rockyMessage = {
   sender: "Rocky",
   role: "participant",
   text: "Amaze. Astrophage eats light, makes heat, goes to carbon dioxide. Rocky has fuel model. Grace is smart.",
-} satisfies GroupChatItem;
+} satisfies GroupChatItem
 
 type GroupChatItem =
   | {
-      id: string;
-      type: "event";
-      text: string;
-      scrollAnchor?: boolean;
+      id: string
+      type: "event"
+      text: string
+      scrollAnchor?: boolean
     }
   | {
-      id: string;
-      type: "message";
-      sender: string;
-      role: "assistant" | "participant";
-      text: string;
-      scrollAnchor?: boolean;
-    };
+      id: string
+      type: "message"
+      sender: string
+      role: "assistant" | "participant"
+      text: string
+      scrollAnchor?: boolean
+    }
 
 export function MessageScrollerGroupChat() {
-  const [demoKey, setDemoKey] = React.useState(0);
+  const [demoKey, setDemoKey] = React.useState(0)
   const [rockyTurn, setRockyTurn] = React.useState<
     "idle" | "marker" | "message"
-  >("idle");
+  >("idle")
   const items =
     rockyTurn === "message"
       ? [...initialItems, rockyMarker, rockyMessage]
       : rockyTurn === "marker"
         ? [...initialItems, rockyMarker]
-        : initialItems;
+        : initialItems
   const buttonLabel =
-    rockyTurn === "idle" ? "Add Rocky" : "Send Message as Rocky";
-  const isComplete = rockyTurn === "message";
+    rockyTurn === "idle" ? "Add Rocky" : "Send Message as Rocky"
+  const isComplete = rockyTurn === "message"
 
   return (
     <MessageScrollerProvider>
@@ -134,8 +134,8 @@ export function MessageScrollerGroupChat() {
                       aria-label="Reset conversation"
                       disabled={rockyTurn === "idle"}
                       onClick={() => {
-                        setRockyTurn("idle");
-                        setDemoKey((key) => key + 1);
+                        setRockyTurn("idle")
+                        setDemoKey((key) => key + 1)
                       }}
                     />
                   }
@@ -182,33 +182,33 @@ export function MessageScrollerGroupChat() {
             >
               {buttonLabel}
             </Button>
-            <p className="text-muted-foreground text-xs">
+            <p className="text-xs text-muted-foreground">
               {rockyTurn === "idle"
                 ? "This will create a marker and make it the anchor"
                 : "Now send Rocky's reply into the conversation"}
             </p>
           </CardFooter>
         </Card>
-        <div className="text-muted-foreground mx-auto max-w-sm px-0.5 text-center text-xs text-balance">
+        <div className="mx-auto max-w-sm px-0.5 text-center text-xs text-balance text-muted-foreground">
           When a user joins, a marker is created. scrollAnchor on the marker
           marks it as the next turn
         </div>
       </div>
     </MessageScrollerProvider>
-  );
+  )
 }
 
 function GroupChatMessage({
   item,
 }: {
-  item: Extract<GroupChatItem, { type: "message" }>;
+  item: Extract<GroupChatItem, { type: "message" }>
 }) {
-  const isCurrentUser = item.sender === currentUser;
+  const isCurrentUser = item.sender === currentUser
   const variant = isCurrentUser
     ? "muted"
     : item.role === "assistant"
       ? "ghost"
-      : "tinted";
+      : "tinted"
 
   return (
     <MessageScrollerItem messageId={item.id} scrollAnchor={item.scrollAnchor}>
@@ -221,15 +221,15 @@ function GroupChatMessage({
         </MessageContent>
       </Message>
     </MessageScrollerItem>
-  );
+  )
 }
 
 function GroupChatMarker({
   item,
   scrollAnchor = false,
 }: {
-  item: Extract<GroupChatItem, { type: "event" }>;
-  scrollAnchor?: boolean;
+  item: Extract<GroupChatItem, { type: "event" }>
+  scrollAnchor?: boolean
 }) {
   return (
     <MessageScrollerItem scrollAnchor={scrollAnchor}>
@@ -237,5 +237,5 @@ function GroupChatMarker({
         <MarkerContent>{item.text}</MarkerContent>
       </Marker>
     </MessageScrollerItem>
-  );
+  )
 }

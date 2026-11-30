@@ -2,8 +2,8 @@ import {
   Field,
   FieldDescription,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Textarea } from "@/registry/bases/base/styles/default/ui/textarea";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Textarea } from "@/registry/bases/base/styles/default/ui/textarea"
 
 export function TextareaField() {
   return (
@@ -12,5 +12,5 @@ export function TextareaField() {
       <FieldDescription>Enter your message below.</FieldDescription>
       <Textarea id="textarea-message" placeholder="Type your message here." />
     </Field>
-  );
+  )
 }

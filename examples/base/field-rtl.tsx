@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
-  type Translations,
   useTranslation,
-} from "@/components/language-selector";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import { Checkbox } from "@/registry/bases/base/styles/default/ui/checkbox";
+  type Translations,
+} from "@/components/language-selector"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { Checkbox } from "@/registry/bases/base/styles/default/ui/checkbox"
 import {
   Field,
   FieldDescription,
@@ -16,8 +16,8 @@ import {
   FieldLegend,
   FieldSeparator,
   FieldSet,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 import {
   Select,
   SelectContent,
@@ -25,8 +25,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/bases/base/styles/default/ui/select";
-import { Textarea } from "@/registry/bases/base/styles/default/ui/textarea";
+} from "@/registry/bases/base/styles/default/ui/select"
+import { Textarea } from "@/registry/bases/base/styles/default/ui/textarea"
 
 const months = [
   { label: "MM", value: null },
@@ -42,7 +42,7 @@ const months = [
   { label: "10", value: "10" },
   { label: "11", value: "11" },
   { label: "12", value: "12" },
-];
+]
 
 const years = [
   { label: "YYYY", value: null },
@@ -52,7 +52,7 @@ const years = [
   { label: "2027", value: "2027" },
   { label: "2028", value: "2028" },
   { label: "2029", value: "2029" },
-];
+]
 
 const translations: Translations = {
   en: {
@@ -155,16 +155,16 @@ const translations: Translations = {
       cancel: "בטל",
     },
   },
-};
+}
 
 export function FieldRtl() {
-  const { dir, t } = useTranslation(translations, "ar");
+  const { dir, t } = useTranslation(translations, "ar")
 
   const getMonthLabel = (value: string | null): string => {
-    if (value === null) return t.monthPlaceholder;
-    const monthKey = `month${value}` as keyof typeof t;
-    return t[monthKey] || value;
-  };
+    if (value === null) return t.monthPlaceholder
+    const monthKey = `month${value}` as keyof typeof t
+    return t[monthKey] || value
+  }
 
   return (
     <div className="w-full max-w-md py-6" dir={dir}>
@@ -285,5 +285,5 @@ export function FieldRtl() {
         </FieldGroup>
       </form>
     </div>
-  );
+  )
 }

@@ -1,18 +1,18 @@
-"use client";
+"use client"
 
-import { useState } from "react";
-import { toast } from "sonner";
+import { useState } from "react"
+import { toast } from "sonner"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function InputGroupExample() {
-  const [country, setCountry] = useState("+1");
+  const [country, setCountry] = useState("+1")
 
   return (
     <ExampleWrapper className="min-w-0">
@@ -24,12 +24,12 @@ export default function InputGroupExample() {
       <InputGroupInCard />
       <InputGroupTextareaExamples />
     </ExampleWrapper>
-  );
+  )
 }
 
 function InputGroupBasic() {
   const { Field, FieldGroup, FieldLabel, Input, InputGroup, InputGroupInput } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -68,7 +68,7 @@ function InputGroupBasic() {
         </Field>
       </FieldGroup>
     </Example>
-  );
+  )
 }
 
 function InputGroupWithAddons() {
@@ -82,7 +82,7 @@ function InputGroupWithAddons() {
     InputGroupButton,
     InputGroupInput,
     InputGroupText,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Addons">
@@ -162,7 +162,7 @@ function InputGroupWithAddons() {
                 hugeicons="AlertCircleIcon"
                 phosphor="InfoIcon"
                 remixicon="RiInformationLine"
-                className="text-muted-foreground ml-auto"
+                className="ml-auto text-muted-foreground"
               />
             </InputGroupAddon>
           </InputGroup>
@@ -179,7 +179,7 @@ function InputGroupWithAddons() {
                 hugeicons="AlertCircleIcon"
                 phosphor="InfoIcon"
                 remixicon="RiInformationLine"
-                className="text-muted-foreground ml-auto"
+                className="ml-auto text-muted-foreground"
               />
             </InputGroupAddon>
           </InputGroup>
@@ -256,7 +256,7 @@ function InputGroupWithAddons() {
         </Field>
       </FieldGroup>
     </Example>
-  );
+  )
 }
 
 function InputGroupWithButtons() {
@@ -268,7 +268,7 @@ function InputGroupWithButtons() {
     InputGroupAddon,
     InputGroupButton,
     InputGroupInput,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Buttons">
@@ -330,15 +330,15 @@ function InputGroupWithButtons() {
         </Field>
       </FieldGroup>
     </Example>
-  );
+  )
 }
 
 function InputGroupWithTooltip({
   country,
   setCountry,
 }: {
-  country: string;
-  setCountry: (value: string) => void;
+  country: string
+  setCountry: (value: string) => void
 }) {
   const {
     ButtonGroup,
@@ -364,7 +364,7 @@ function InputGroupWithTooltip({
     Tooltip,
     TooltipContent,
     TooltipTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Tooltip, Dropdown, Popover">
@@ -463,7 +463,7 @@ function InputGroupWithTooltip({
                 </PopoverHeader>
               </PopoverContent>
             </Popover>
-            <InputGroupAddon className="text-muted-foreground pl-1">
+            <InputGroupAddon className="pl-1 text-muted-foreground">
               https://
             </InputGroupAddon>
             <InputGroupInput id="input-secure-19" />
@@ -510,7 +510,7 @@ function InputGroupWithTooltip({
         </Field>
       </FieldGroup>
     </Example>
-  );
+  )
 }
 
 function InputGroupWithKbd() {
@@ -525,7 +525,7 @@ function InputGroupWithKbd() {
     Kbd,
     KbdGroup,
     Spinner,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Kbd">
@@ -682,7 +682,7 @@ function InputGroupWithKbd() {
         </Field>
       </FieldGroup>
     </Example>
-  );
+  )
 }
 
 function InputGroupInCard() {
@@ -702,7 +702,7 @@ function InputGroupInCard() {
     InputGroupInput,
     InputGroupText,
     InputGroupTextarea,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="In Card">
@@ -773,7 +773,7 @@ function InputGroupInCard() {
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }
 
 function InputGroupTextareaExamples() {
@@ -788,7 +788,7 @@ function InputGroupTextareaExamples() {
     InputGroupText,
     InputGroupTextarea,
     Textarea,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Textarea">
@@ -854,7 +854,7 @@ function InputGroupTextareaExamples() {
                 hugeicons="AlertCircleIcon"
                 phosphor="InfoIcon"
                 remixicon="RiInformationLine"
-                className="text-muted-foreground ml-auto"
+                className="ml-auto text-muted-foreground"
               />
             </InputGroupAddon>
           </InputGroup>
@@ -954,5 +954,5 @@ function InputGroupTextareaExamples() {
         </Field>
       </FieldGroup>
     </Example>
-  );
+  )
 }

@@ -1,7 +1,8 @@
-import Link from "next/link";
-import { Icons } from "@/components/icons";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { siteConfig } from "@/config/site-config";
+import Link from "next/link"
+
+import { siteConfig } from "@/config/site-config"
+import { Icons } from "@/components/icons"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 // const footerLinks = [
 //   { label: "Terms", href: "/legal/terms" },
@@ -34,28 +35,28 @@ export default function Footer() {
         </div>
 
         <div className="flex w-full shrink-0 items-center justify-between sm:w-auto sm:gap-4">
-          <span className="text-foreground/50 font-mono text-[10px]">
+          <span className="font-mono text-[10px] text-foreground/50">
             © {new Date().getFullYear()} {siteConfig.name}
           </span>
           <div className="flex items-center gap-3 sm:gap-4">
-            <span className="text-foreground/10 hidden select-none sm:inline">
+            <span className="hidden text-foreground/10 select-none sm:inline">
               ·
             </span>
             <Link
               href={siteConfig.twitterUrl}
               aria-label="Twitter/X"
-              className="text-foreground/50 hover:text-foreground/80 transition-colors"
+              className="text-foreground/50 transition-colors hover:text-foreground/80"
             >
               <Icons.XIcon className="h-3.5 w-3.5" />
             </Link>
             <Link
               href={siteConfig.githubLink}
               aria-label="GitHub"
-              className="text-foreground/50 hover:text-foreground/80 transition-colors"
+              className="text-foreground/50 transition-colors hover:text-foreground/80"
             >
               <Icons.gitHub className="h-3.5 w-3.5" />
             </Link>
-            <div className="text-foreground/15 flex h-4 w-4 items-center justify-center select-none">
+            <div className="flex h-4 w-4 items-center justify-center text-foreground/15 select-none">
               |
             </div>
             <div className="-ml-4 sm:-ml-5">
@@ -65,5 +66,5 @@ export default function Footer() {
         </div>
       </div>
     </footer>
-  );
+  )
 }

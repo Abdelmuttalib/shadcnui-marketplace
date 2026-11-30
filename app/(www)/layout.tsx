@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { Suspense } from "react"
+import type { Metadata } from "next"
 
-import { DevTools } from "@/components/dev-tools";
-import { fontVariables } from "@/lib/fonts";
-import { StaggeredNavFiles } from "@/components/landing/staggered-nav-files";
-import { Customizer } from "@/components/common/customizer";
-import { Suspense } from "react";
+import { fontVariables } from "@/lib/fonts"
+import { Customizer } from "@/components/common/customizer"
+import { DevTools } from "@/components/dev-tools"
+import { StaggeredNavFiles } from "@/components/landing/staggered-nav-files"
 
 export const metadata: Metadata = {
   title: {
@@ -30,12 +30,12 @@ export const metadata: Metadata = {
   description:
     "shadcn ui marketplace, A marketplace for shadcn-ui components styles kits. Create beautiful and consistent web applications with a Design System that provides a collection of components, and styles. .",
   metadataBase: new URL("https://shadcn-ui-marketplace.com"),
-};
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
     <div
@@ -51,5 +51,5 @@ export default function RootLayout({
         <DevTools />
       </main>
     </div>
-  );
+  )
 }

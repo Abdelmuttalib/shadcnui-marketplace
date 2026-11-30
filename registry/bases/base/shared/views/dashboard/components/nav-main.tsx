@@ -1,17 +1,17 @@
-"use client";
+"use client"
 
-import { type Icon } from "@tabler/icons-react";
+import { type Icon } from "@tabler/icons-react"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function NavMain({
   items,
 }: {
   items: {
-    title: string;
-    url: string;
-    icon?: Icon;
-  }[];
+    title: string
+    url: string
+    icon?: Icon
+  }[]
 }) {
   const {
     SidebarGroup,
@@ -20,7 +20,7 @@ export function NavMain({
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <SidebarGroup>
@@ -38,5 +38,5 @@ export function NavMain({
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>
-  );
+  )
 }

@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import QRCode from "react-qr-code";
+import QRCode from "react-qr-code"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function QrConnect() {
   const {
@@ -13,7 +13,7 @@ export function QrConnect() {
     CardDescription,
     CardTitle,
     Button,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -38,5 +38,5 @@ export function QrConnect() {
         </Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

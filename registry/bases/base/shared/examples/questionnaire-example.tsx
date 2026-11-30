@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { toast } from "sonner";
+import * as React from "react"
+import { toast } from "sonner"
 
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 const questionnaireItems = [
   {
@@ -33,7 +33,7 @@ const questionnaireItems = [
     name: "timing",
     required: true,
   },
-] as const;
+] as const
 
 const taskItems = [
   {
@@ -45,7 +45,7 @@ const taskItems = [
     name: "task",
     required: true,
   },
-] as const;
+] as const
 
 const planItems = [
   {
@@ -57,7 +57,7 @@ const planItems = [
     name: "plan",
     required: true,
   },
-] as const;
+] as const
 
 export default function QuestionnaireExample() {
   return (
@@ -68,7 +68,7 @@ export default function QuestionnaireExample() {
       <QuestionnaireNoDescription />
       <QuestionnaireDisabled />
     </ExampleWrapper>
-  );
+  )
 }
 
 function QuestionnaireDisabled() {
@@ -81,7 +81,7 @@ function QuestionnaireDisabled() {
     QuestionnaireError,
     QuestionnaireItem,
     QuestionnaireTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Disabled" containerClassName="md:col-span-2">
@@ -121,7 +121,7 @@ function QuestionnaireDisabled() {
         <QuestionnaireNavigation />
       </Questionnaire>
     </Example>
-  );
+  )
 }
 
 function QuestionnaireNoDescription() {
@@ -133,7 +133,7 @@ function QuestionnaireNoDescription() {
     QuestionnaireItem,
     QuestionnaireProgress,
     QuestionnaireTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="No description" containerClassName="md:col-span-2">
@@ -165,11 +165,11 @@ function QuestionnaireNoDescription() {
         <QuestionnaireNavigation />
       </Questionnaire>
     </Example>
-  );
+  )
 }
 
 function QuestionnaireStandalone() {
-  const { Questionnaire, QuestionnaireProgress } = useDesignSystem();
+  const { Questionnaire, QuestionnaireProgress } = useDesignSystem()
 
   return (
     <Example title="Standalone" containerClassName="md:col-span-2">
@@ -185,11 +185,11 @@ function QuestionnaireStandalone() {
         <QuestionnaireNavigation />
       </Questionnaire>
     </Example>
-  );
+  )
 }
 
 function QuestionnaireCard() {
-  const { Questionnaire } = useDesignSystem();
+  const { Questionnaire } = useDesignSystem()
 
   return (
     <Example title="Card" containerClassName="md:col-span-2">
@@ -202,7 +202,7 @@ function QuestionnaireCard() {
         <QuestionnaireCardQuestions />
       </Questionnaire>
     </Example>
-  );
+  )
 }
 
 function QuestionnaireDialog() {
@@ -217,7 +217,7 @@ function QuestionnaireDialog() {
     DialogTrigger,
     Questionnaire,
     QuestionnaireProgress,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example
@@ -243,7 +243,7 @@ function QuestionnaireDialog() {
                 Answer three questions to shape the next prototype.
               </DialogDescription>
               <QuestionnaireProgress
-                className="text-foreground font-semibold tracking-widest uppercase"
+                className="font-semibold tracking-widest text-foreground uppercase"
                 render={(props: any, state: any) => (
                   <span {...props}>
                     Question {state.current} of {state.total}
@@ -259,13 +259,13 @@ function QuestionnaireDialog() {
         </DialogContent>
       </Dialog>
     </Example>
-  );
+  )
 }
 
 function QuestionnaireCardQuestions() {
-  const directionTitleId = React.useId();
-  const signalsTitleId = React.useId();
-  const timingTitleId = React.useId();
+  const directionTitleId = React.useId()
+  const signalsTitleId = React.useId()
+  const timingTitleId = React.useId()
 
   const {
     Card,
@@ -284,7 +284,7 @@ function QuestionnaireCardQuestions() {
     QuestionnaireItem,
     QuestionnaireProgress,
     QuestionnaireTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <>
@@ -402,7 +402,7 @@ function QuestionnaireCardQuestions() {
         </Card>
       </QuestionnaireItem>
     </>
-  );
+  )
 }
 
 function QuestionnaireQuestions() {
@@ -415,7 +415,7 @@ function QuestionnaireQuestions() {
     QuestionnaireInput,
     QuestionnaireItem,
     QuestionnaireTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <>
@@ -477,7 +477,7 @@ function QuestionnaireQuestions() {
         <QuestionnaireError />
       </QuestionnaireItem>
     </>
-  );
+  )
 }
 
 function QuestionnaireNavigation() {
@@ -487,7 +487,7 @@ function QuestionnaireNavigation() {
     QuestionnairePrevious,
     QuestionnaireSkip,
     QuestionnaireSubmit,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <QuestionnaireActions className="w-full">
@@ -496,18 +496,18 @@ function QuestionnaireNavigation() {
       <QuestionnaireNext>Next</QuestionnaireNext>
       <QuestionnaireSubmit>Save answers</QuestionnaireSubmit>
     </QuestionnaireActions>
-  );
+  )
 }
 
 function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-  event.preventDefault();
+  event.preventDefault()
 
-  const formData = new FormData(event.currentTarget);
+  const formData = new FormData(event.currentTarget)
   const values = {
     direction: formData.get("direction"),
     signals: formData.getAll("signals"),
     timing: formData.get("timing"),
-  };
+  }
 
   toast("Questionnaire submitted", {
     description: `Direction: ${
@@ -515,5 +515,5 @@ function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     } · Progress signals: ${values.signals.join(", ") || "None"} · Timing: ${
       values.timing ?? "None"
     }`,
-  });
+  })
 }

@@ -1,13 +1,13 @@
 // @ts-nocheck
 
-import { Dialog, Transition } from "@headlessui/react";
-import type { ClassValue } from "clsx";
-import React, { Fragment } from "react";
+import React, { Fragment } from "react"
+import { Dialog, Transition } from "@headlessui/react"
+import type { ClassValue } from "clsx"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
-import { Button } from "./button";
-import { Typography } from "./typography";
+import { Button } from "./button"
+import { Typography } from "./typography"
 
 const DialogOverlay = React.forwardRef<
   React.ElementRef<typeof Transition.Child>,
@@ -30,7 +30,7 @@ const DialogOverlay = React.forwardRef<
       )}
     />
   </Transition.Child>
-));
+))
 
 const DialogPortal = React.forwardRef<
   React.ElementRef<typeof Dialog.Panel>,
@@ -72,11 +72,11 @@ const DialogPortal = React.forwardRef<
       {/* </div> */}
     </Transition.Child>
   </div>
-));
+))
 
-DialogPortal.displayName = "DialogPortal";
+DialogPortal.displayName = "DialogPortal"
 
-DialogOverlay.displayName = "DialogOverlay";
+DialogOverlay.displayName = "DialogOverlay"
 
 // const DialogTitle = React.forwardRef<
 //   React.ElementRef<typeof Dialog.Title>,
@@ -93,10 +93,10 @@ DialogOverlay.displayName = "DialogOverlay";
 // DialogTitle.displayName = "DialogTitle";
 
 type DialogTitleProps = {
-  className?: ClassValue;
-  children?: React.ReactNode;
-  as?: React.ElementType;
-};
+  className?: ClassValue
+  children?: React.ReactNode
+  as?: React.ElementType
+}
 
 const DialogTitle: React.FC<DialogTitleProps> = ({
   className,
@@ -105,16 +105,16 @@ const DialogTitle: React.FC<DialogTitleProps> = ({
 }) => (
   <Dialog.Title
     as={as}
-    className={cn("text-foreground text-lg leading-6 font-medium", className)}
+    className={cn("text-lg leading-6 font-medium text-foreground", className)}
     {...props}
   />
-);
+)
 
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof Dialog.Panel>,
   {
-    className?: ClassValue;
-    children?: React.ReactNode;
+    className?: ClassValue
+    children?: React.ReactNode
   }
 >(({ className, children, ...props }, ref) => (
   // React.ElementRef<typeof DialogPrimitive.Content>,
@@ -122,25 +122,25 @@ const DialogContent = React.forwardRef<
   <Dialog.Panel
     ref={ref}
     className={cn(
-      "bg-background relative w-full max-w-md transform overflow-hidden rounded-lg p-6 text-left align-middle shadow-xl transition-all",
+      "relative w-full max-w-md transform overflow-hidden rounded-lg bg-background p-6 text-left align-middle shadow-xl transition-all",
       className
     )}
     {...props}
   >
     {children}
   </Dialog.Panel>
-));
+))
 
-DialogContent.displayName = "DialogContent";
+DialogContent.displayName = "DialogContent"
 
 const DialogRoot = React.forwardRef<
   React.ElementRef<typeof Dialog>,
   // React.ComponentPropsWithoutRef<typeof Dialog>
   {
-    open: boolean;
-    className?: ClassValue;
-    children?: React.ReactNode;
-    onClose: () => void;
+    open: boolean
+    className?: ClassValue
+    children?: React.ReactNode
+    onClose: () => void
   }
   // React.ComponentPropsWithoutRef<typeof Dialog>
 >(({ className, children, open, onClose, ...props }, ref) => (
@@ -179,19 +179,19 @@ const DialogRoot = React.forwardRef<
     </div> */}
     </Dialog>
   </Transition>
-));
+))
 
-DialogRoot.displayName = "DialogRoot";
+DialogRoot.displayName = "DialogRoot"
 
 type CustomDialogProps = {
-  children?: React.ReactNode;
-  triggerButton: React.ReactNode;
-  title?: string;
-  description?: string;
-  className?: ClassValue;
-  open: boolean;
-  onClose: () => void;
-};
+  children?: React.ReactNode
+  triggerButton: React.ReactNode
+  title?: string
+  description?: string
+  className?: ClassValue
+  open: boolean
+  onClose: () => void
+}
 
 export default function CustomDialog({
   open,
@@ -250,7 +250,7 @@ export default function CustomDialog({
         </DialogPortal>
       </DialogRoot>
     </>
-  );
+  )
 }
 
-export { DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle };
+export { DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle }

@@ -1,10 +1,10 @@
-import { ArrowRightIcon } from "lucide-react";
-import Link from "next/link";
+import Link from "next/link"
+import { ArrowRightIcon } from "lucide-react"
 
-import { PageContainer } from "@/components/common/page-container";
-import { RichBadge } from "@/components/ui/rich-badge";
-import { Typography } from "@/components/ui/typography";
-import { siteConfig } from "@/config/site-config";
+import { siteConfig } from "@/config/site-config"
+import { RichBadge } from "@/components/ui/rich-badge"
+import { Typography } from "@/components/ui/typography"
+import { PageContainer } from "@/components/common/page-container"
 
 export default function ErrorPage() {
   return (
@@ -16,7 +16,7 @@ export default function ErrorPage() {
               <Typography
                 as="span"
                 variant="sm/medium"
-                className="text-primary font-mono"
+                className="font-mono text-primary"
               >
                 400 error
               </Typography>
@@ -26,7 +26,7 @@ export default function ErrorPage() {
           <Typography
             as="p"
             variant="4xl/semibold"
-            className="text-foreground tracking-tight"
+            className="tracking-tight text-foreground"
           >
             Something went wrong
           </Typography>
@@ -44,13 +44,13 @@ export default function ErrorPage() {
           {siteConfig.suggestedNotFoundLinks.map((link) => (
             <div
               key={link.label}
-              className="group bg-card hover:border-primary relative flex flex-col gap-2 border p-3.5 py-2"
+              className="group relative flex flex-col gap-2 border bg-card p-3.5 py-2 hover:border-primary"
             >
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-3">
-                  <h3 className="text-foreground font-medium">{link.label}</h3>
+                  <h3 className="font-medium text-foreground">{link.label}</h3>
 
-                  <ArrowRightIcon className="text-muted-foreground/60 group-hover:text-primary size-4 -rotate-45" />
+                  <ArrowRightIcon className="size-4 -rotate-45 text-muted-foreground/60 group-hover:text-primary" />
                 </div>
               </div>
 
@@ -65,5 +65,5 @@ export default function ErrorPage() {
         </div>
       </PageContainer>
     </section>
-  );
+  )
 }

@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 import {
   ArchiveIcon,
   ArrowLeftIcon,
@@ -11,10 +11,11 @@ import {
   MoreHorizontalIcon,
   TagIcon,
   Trash2Icon,
-} from "lucide-react";
+} from "lucide-react"
 
-import { useLanguageContext } from "@/components/language-selector";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useLanguageContext } from "@/components/language-selector"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const translations = {
   ar: {
@@ -49,13 +50,13 @@ const translations = {
     other: "אחר",
     trash: "מחק",
   },
-};
+}
 
 export function ButtonGroupDemo() {
-  const context = useLanguageContext();
-  const lang = context?.language === "he" ? "he" : "ar";
-  const t = translations[lang];
-  const [label, setLabel] = React.useState("personal");
+  const context = useLanguageContext()
+  const lang = context?.language === "he" ? "he" : "ar"
+  const t = translations[lang]
+  const [label, setLabel] = React.useState("personal")
 
   const {
     Button,
@@ -73,7 +74,7 @@ export function ButtonGroupDemo() {
     DropdownMenuSubContent,
     DropdownMenuSubTrigger,
     DropdownMenuTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <div dir={t.dir}>
@@ -178,5 +179,5 @@ export function ButtonGroupDemo() {
         </ButtonGroup>
       </ButtonGroup>
     </div>
-  );
+  )
 }

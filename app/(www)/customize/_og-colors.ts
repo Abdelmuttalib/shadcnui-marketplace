@@ -1,84 +1,84 @@
 import {
   stylePalettes,
   type StylePaletteName,
-} from "@/registry/generated-style-palettes";
+} from "@/registry/generated-style-palettes"
 
 export type OgPalette = {
-  light: Record<string, string>;
-  dark: Record<string, string>;
-};
+  light: Record<string, string>
+  dark: Record<string, string>
+}
 
 export function oklchToHex(
   input: string | undefined,
   fallback = "#000000"
 ): string {
-  if (!input) return fallback;
+  if (!input) return fallback
 
-  const trimmed = input.trim();
+  const trimmed = input.trim()
 
-  if (trimmed.startsWith("#")) return trimmed;
+  if (trimmed.startsWith("#")) return trimmed
 
   const m = trimmed.match(
     /^oklch\(\s*([\d.]+%?)\s+([\d.]+%?)\s+([\d.]+)(?:deg)?\s*(?:\/\s*[\d.]+%?)?\s*\)$/i
-  );
+  )
 
-  if (!m) return fallback;
+  if (!m) return fallback
 
   const L = m[1].endsWith("%")
     ? Number.parseFloat(m[1]) / 100
-    : Number.parseFloat(m[1]);
+    : Number.parseFloat(m[1])
 
   const C = m[2].endsWith("%")
     ? (Number.parseFloat(m[2]) / 100) * 0.4
-    : Number.parseFloat(m[2]);
+    : Number.parseFloat(m[2])
 
-  const h = (Number.parseFloat(m[3]) * Math.PI) / 180;
+  const h = (Number.parseFloat(m[3]) * Math.PI) / 180
 
-  const a = C * Math.cos(h);
-  const b = C * Math.sin(h);
+  const a = C * Math.cos(h)
+  const b = C * Math.sin(h)
 
-  const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
-  const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
-  const s_ = L - 0.0894841775 * a - 1.291485548 * b;
+  const l_ = L + 0.3963377774 * a + 0.2158037573 * b
+  const m_ = L - 0.1055613458 * a - 0.0638541728 * b
+  const s_ = L - 0.0894841775 * a - 1.291485548 * b
 
-  const l3 = l_ * l_ * l_;
-  const m3 = m_ * m_ * m_;
-  const s3 = s_ * s_ * s_;
+  const l3 = l_ * l_ * l_
+  const m3 = m_ * m_ * m_
+  const s3 = s_ * s_ * s_
 
-  let r = 4.0767416621 * l3 - 3.3077115913 * m3 + 0.2309699292 * s3;
-  let g = -1.2684380046 * l3 + 2.6097574011 * m3 - 0.3413193965 * s3;
-  let bl = -0.0041960863 * l3 - 0.7034186147 * m3 + 1.707614701 * s3;
+  let r = 4.0767416621 * l3 - 3.3077115913 * m3 + 0.2309699292 * s3
+  let g = -1.2684380046 * l3 + 2.6097574011 * m3 - 0.3413193965 * s3
+  let bl = -0.0041960863 * l3 - 0.7034186147 * m3 + 1.707614701 * s3
 
   const gamma = (v: number) => {
-    const vc = Math.max(0, Math.min(1, v));
+    const vc = Math.max(0, Math.min(1, v))
 
-    return vc <= 0.0031308 ? 12.92 * vc : 1.055 * vc ** (1 / 2.4) - 0.055;
-  };
+    return vc <= 0.0031308 ? 12.92 * vc : 1.055 * vc ** (1 / 2.4) - 0.055
+  }
 
-  r = gamma(r);
-  g = gamma(g);
-  bl = gamma(bl);
+  r = gamma(r)
+  g = gamma(g)
+  bl = gamma(bl)
 
   const toHex = (v: number) =>
     Math.round(v * 255)
       .toString(16)
-      .padStart(2, "0");
+      .padStart(2, "0")
 
-  return `#${toHex(r)}${toHex(g)}${toHex(bl)}`;
+  return `#${toHex(r)}${toHex(g)}${toHex(bl)}`
 }
 
 function convertGroup(
   group: Readonly<Record<string, string>>
 ): Record<string, string> {
-  const out: Record<string, string> = {};
+  const out: Record<string, string> = {}
 
   for (const [key, value] of Object.entries(group)) {
-    if (!value) continue;
+    if (!value) continue
 
-    out[key] = value.includes("oklch(") ? oklchToHex(value, value) : value;
+    out[key] = value.includes("oklch(") ? oklchToHex(value, value) : value
   }
 
-  return out;
+  return out
 }
 
 /**
@@ -90,14 +90,14 @@ function convertGroup(
  * Falls back to the default theme if one doesn't exist.
  */
 export function getStylePalette(styleName: string): OgPalette {
-  const paletteKey = `theme-${styleName}` as StylePaletteName;
+  const paletteKey = `theme-${styleName}` as StylePaletteName
 
-  const theme = stylePalettes[paletteKey] ?? stylePalettes["theme-default"];
+  const theme = stylePalettes[paletteKey] ?? stylePalettes["theme-default"]
 
   return {
     light: convertGroup(theme.light),
     dark: convertGroup(theme.dark),
-  };
+  }
 }
 
 /**
@@ -107,7 +107,7 @@ export function getStylePalette(styleName: string): OgPalette {
 export function flattenHexVars(theme: OgPalette): Record<string, string> {
   return {
     ...theme.light,
-  };
+  }
 }
 
 // import type { BuiltTheme } from "@/lib/domain/preset-css";

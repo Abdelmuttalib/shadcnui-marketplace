@@ -1,9 +1,9 @@
-import { Kbd, KbdGroup } from "@/registry/bases/base/styles/default/ui/kbd";
+import { Kbd, KbdGroup } from "@/registry/bases/base/styles/default/ui/kbd"
 
 export default function KbdGroupExample() {
   return (
     <div className="flex flex-col items-center gap-4">
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Use{" "}
         <KbdGroup>
           <Kbd>Ctrl + B</Kbd>
@@ -12,5 +12,5 @@ export default function KbdGroupExample() {
         to open the command palette
       </p>
     </div>
-  );
+  )
 }

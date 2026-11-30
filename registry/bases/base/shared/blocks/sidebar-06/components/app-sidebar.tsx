@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { NavMain } from "@/registry/bases/base/shared/blocks/sidebar-06/components/nav-main";
-import { SidebarOptInForm } from "@/registry/bases/base/shared/blocks/sidebar-06/components/sidebar-opt-in-form";
+import { NavMain } from "@/registry/bases/base/shared/blocks/sidebar-06/components/nav-main"
+import { SidebarOptInForm } from "@/registry/bases/base/shared/blocks/sidebar-06/components/sidebar-opt-in-form"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 // This is sample data.
 const data = {
@@ -137,7 +137,7 @@ const data = {
       ],
     },
   ],
-};
+}
 export function AppSidebar({ ...props }: React.ComponentProps<any>) {
   const {
     Sidebar,
@@ -148,7 +148,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
     SidebarMenuButton,
     SidebarMenuItem,
     SidebarRail,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Sidebar {...props}>
@@ -156,7 +156,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" render={<a href="#" />}>
-              <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
+              <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                 <IconPlaceholder
                   lucide="GalleryVerticalEndIcon"
                   tabler="IconLayoutRows"
@@ -184,5 +184,5 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
-  );
+  )
 }

@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
 import {
-  type Translations,
   useTranslation,
-} from "@/components/language-selector";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+  type Translations,
+} from "@/components/language-selector"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from "@/registry/bases/base/styles/default/ui/hover-card";
+} from "@/registry/bases/base/styles/default/ui/hover-card"
 
 const translations: Translations = {
   en: {
@@ -54,13 +54,13 @@ const translations: Translations = {
       "inline-end": "סוף השורה",
     },
   },
-};
+}
 
-const physicalSides = ["left", "top", "bottom", "right"] as const;
-const logicalSides = ["inline-start", "inline-end"] as const;
+const physicalSides = ["left", "top", "bottom", "right"] as const
+const logicalSides = ["inline-start", "inline-end"] as const
 
 export function HoverCardRtl() {
-  const { dir, t } = useTranslation(translations, "ar");
+  const { dir, t } = useTranslation(translations, "ar")
 
   return (
     <div className="grid gap-4">
@@ -80,7 +80,7 @@ export function HoverCardRtl() {
               dir={dir}
             >
               <div className="font-semibold">{t.name}</div>
-              <div className="text-muted-foreground text-sm">{t.price}</div>
+              <div className="text-sm text-muted-foreground">{t.price}</div>
             </HoverCardContent>
           </HoverCard>
         ))}
@@ -101,11 +101,11 @@ export function HoverCardRtl() {
               dir={dir}
             >
               <div className="font-semibold">{t.name}</div>
-              <div className="text-muted-foreground text-sm">{t.price}</div>
+              <div className="text-sm text-muted-foreground">{t.price}</div>
             </HoverCardContent>
           </HoverCard>
         ))}
       </div>
     </div>
-  );
+  )
 }

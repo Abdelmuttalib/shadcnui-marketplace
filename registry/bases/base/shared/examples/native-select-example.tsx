@@ -1,8 +1,9 @@
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function NativeSelectExample() {
   return (
@@ -14,11 +15,11 @@ export default function NativeSelectExample() {
       <NativeSelectDisabled />
       <NativeSelectInvalid />
     </ExampleWrapper>
-  );
+  )
 }
 
 function NativeSelectBasic() {
-  const { NativeSelect, NativeSelectOption } = useDesignSystem();
+  const { NativeSelect, NativeSelectOption } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -33,12 +34,12 @@ function NativeSelectBasic() {
         <NativeSelectOption value="pineapple">Pineapple</NativeSelectOption>
       </NativeSelect>
     </Example>
-  );
+  )
 }
 
 function NativeSelectWithGroups() {
   const { NativeSelect, NativeSelectOptGroup, NativeSelectOption } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="With Groups">
@@ -56,11 +57,11 @@ function NativeSelectWithGroups() {
         </NativeSelectOptGroup>
       </NativeSelect>
     </Example>
-  );
+  )
 }
 
 function NativeSelectSizes() {
-  const { NativeSelect, NativeSelectOption } = useDesignSystem();
+  const { NativeSelect, NativeSelectOption } = useDesignSystem()
 
   return (
     <Example title="Sizes">
@@ -79,7 +80,7 @@ function NativeSelectSizes() {
         </NativeSelect>
       </div>
     </Example>
-  );
+  )
 }
 
 function NativeSelectWithField() {
@@ -89,7 +90,7 @@ function NativeSelectWithField() {
     FieldLabel,
     NativeSelect,
     NativeSelectOption,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Field">
@@ -105,11 +106,11 @@ function NativeSelectWithField() {
         <FieldDescription>Select your country of residence.</FieldDescription>
       </Field>
     </Example>
-  );
+  )
 }
 
 function NativeSelectDisabled() {
-  const { NativeSelect, NativeSelectOption } = useDesignSystem();
+  const { NativeSelect, NativeSelectOption } = useDesignSystem()
 
   return (
     <Example title="Disabled">
@@ -120,11 +121,11 @@ function NativeSelectDisabled() {
         <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
       </NativeSelect>
     </Example>
-  );
+  )
 }
 
 function NativeSelectInvalid() {
-  const { NativeSelect, NativeSelectOption } = useDesignSystem();
+  const { NativeSelect, NativeSelectOption } = useDesignSystem()
   return (
     <Example title="Invalid">
       <NativeSelect aria-invalid="true">
@@ -134,5 +135,5 @@ function NativeSelectInvalid() {
         <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
       </NativeSelect>
     </Example>
-  );
+  )
 }

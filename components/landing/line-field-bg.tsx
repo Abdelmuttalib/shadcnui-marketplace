@@ -1,13 +1,13 @@
 // spell-checker:disable
-"use client";
+"use client"
 
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react"
 
 const VERTEX_SHADER = `
 attribute vec2 a_position;
 void main() {
   gl_Position = vec4(a_position, 0.0, 1.0);
-}`;
+}`
 
 // Vertical straight lines with a top-to-bottom halftone envelope — cleared
 // behind the logo, strong fade above, lighter fade below. Output is
@@ -118,121 +118,121 @@ void main() {
   brightness = clamp(brightness, 0.0, 1.0);
 
   gl_FragColor = vec4(u_color * brightness, 1.0);
-}`;
+}`
 
 export function LineFieldBackground() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const frameRef = useRef<number>(0);
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const frameRef = useRef<number>(0)
 
   useLayoutEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+    const canvas = canvasRef.current
+    if (!canvas) return
 
     const gl = canvas.getContext("webgl", {
       alpha: false,
       antialias: false,
       preserveDrawingBuffer: false,
-    });
-    if (!gl) return;
+    })
+    if (!gl) return
 
     function createShader(type: number, source: string) {
-      const shader = gl!.createShader(type)!;
-      gl!.shaderSource(shader, source);
-      gl!.compileShader(shader);
-      return shader;
+      const shader = gl!.createShader(type)!
+      gl!.shaderSource(shader, source)
+      gl!.compileShader(shader)
+      return shader
     }
 
-    const vs = createShader(gl.VERTEX_SHADER, VERTEX_SHADER);
-    const fs = createShader(gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
+    const vs = createShader(gl.VERTEX_SHADER, VERTEX_SHADER)
+    const fs = createShader(gl.FRAGMENT_SHADER, FRAGMENT_SHADER)
 
-    const program = gl.createProgram()!;
-    gl.attachShader(program, vs);
-    gl.attachShader(program, fs);
-    gl.linkProgram(program);
-    gl.useProgram(program);
+    const program = gl.createProgram()!
+    gl.attachShader(program, vs)
+    gl.attachShader(program, fs)
+    gl.linkProgram(program)
+    gl.useProgram(program)
 
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    const buffer = gl.createBuffer()
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
     gl.bufferData(
       gl.ARRAY_BUFFER,
       new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
       gl.STATIC_DRAW
-    );
+    )
 
-    const aPosition = gl.getAttribLocation(program, "a_position");
-    gl.enableVertexAttribArray(aPosition);
-    gl.vertexAttribPointer(aPosition, 2, gl.FLOAT, false, 0, 0);
+    const aPosition = gl.getAttribLocation(program, "a_position")
+    gl.enableVertexAttribArray(aPosition)
+    gl.vertexAttribPointer(aPosition, 2, gl.FLOAT, false, 0, 0)
 
-    const uTime = gl.getUniformLocation(program, "u_time");
-    const uResolution = gl.getUniformLocation(program, "u_resolution");
-    const uCenter = gl.getUniformLocation(program, "u_center");
-    const uColor = gl.getUniformLocation(program, "u_color");
+    const uTime = gl.getUniformLocation(program, "u_time")
+    const uResolution = gl.getUniformLocation(program, "u_resolution")
+    const uCenter = gl.getUniformLocation(program, "u_center")
+    const uColor = gl.getUniformLocation(program, "u_color")
 
-    const startTime = performance.now();
+    const startTime = performance.now()
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const scale = 0.75 * dpr;
-      canvas.width = canvas.offsetWidth * scale;
-      canvas.height = canvas.offsetHeight * scale;
-      gl.viewport(0, 0, canvas.width, canvas.height);
-    };
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const scale = 0.75 * dpr
+      canvas.width = canvas.offsetWidth * scale
+      canvas.height = canvas.offsetHeight * scale
+      gl.viewport(0, 0, canvas.width, canvas.height)
+    }
 
-    resize();
-    window.addEventListener("resize", resize);
+    resize()
+    window.addEventListener("resize", resize)
 
     const updateColor = () => {
       const color = getComputedStyle(canvas)
         .getPropertyValue("--line-color")
-        .trim();
+        .trim()
 
       // Convert CSS color to RGB.
-      const rgb = document.createElement("canvas").getContext("2d")!;
-      rgb.fillStyle = color;
-      const hex = rgb.fillStyle;
+      const rgb = document.createElement("canvas").getContext("2d")!
+      rgb.fillStyle = color
+      const hex = rgb.fillStyle
 
-      const r = parseInt(hex.slice(1, 3), 16) / 255;
-      const g = parseInt(hex.slice(3, 5), 16) / 255;
-      const b = parseInt(hex.slice(5, 7), 16) / 255;
+      const r = parseInt(hex.slice(1, 3), 16) / 255
+      const g = parseInt(hex.slice(3, 5), 16) / 255
+      const b = parseInt(hex.slice(5, 7), 16) / 255
 
-      gl.uniform3f(uColor, r, g, b);
-    };
+      gl.uniform3f(uColor, r, g, b)
+    }
 
     const draw = () => {
-      const elapsed = (performance.now() - startTime) / 1000;
+      const elapsed = (performance.now() - startTime) / 1000
 
-      const cssW = canvas.offsetWidth || canvas.width;
-      const cssH = canvas.offsetHeight || canvas.height;
-      const logoOffsetPx = cssW * 0.15;
-      const centerY = Math.min(0.5 + logoOffsetPx / cssH, 0.85);
+      const cssW = canvas.offsetWidth || canvas.width
+      const cssH = canvas.offsetHeight || canvas.height
+      const logoOffsetPx = cssW * 0.15
+      const centerY = Math.min(0.5 + logoOffsetPx / cssH, 0.85)
 
-      gl.uniform1f(uTime, elapsed);
-      gl.uniform2f(uResolution, canvas.width, canvas.height);
-      gl.uniform2f(uCenter, 0.5, centerY);
+      gl.uniform1f(uTime, elapsed)
+      gl.uniform2f(uResolution, canvas.width, canvas.height)
+      gl.uniform2f(uCenter, 0.5, centerY)
       // gl.uniform3f(uColor, 0.4, 0.6, 1.0);
 
-      updateColor();
+      updateColor()
 
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      gl.drawArrays(gl.TRIANGLES, 0, 6)
 
-      frameRef.current = requestAnimationFrame(draw);
-    };
+      frameRef.current = requestAnimationFrame(draw)
+    }
 
-    frameRef.current = requestAnimationFrame(draw);
+    frameRef.current = requestAnimationFrame(draw)
 
     return () => {
-      cancelAnimationFrame(frameRef.current);
-      window.removeEventListener("resize", resize);
-      gl.deleteProgram(program);
-      gl.deleteShader(vs);
-      gl.deleteShader(fs);
-      gl.deleteBuffer(buffer);
-    };
-  }, []);
+      cancelAnimationFrame(frameRef.current)
+      window.removeEventListener("resize", resize)
+      gl.deleteProgram(program)
+      gl.deleteShader(vs)
+      gl.deleteShader(fs)
+      gl.deleteBuffer(buffer)
+    }
+  }, [])
 
   return (
     <div
-      className="bg-background pointer-events-none absolute inset-0 hidden overflow-hidden [--line-color:var(--color-indigo-500)] lg:block dark:[--line-color:var(--color-indigo-400)]"
+      className="pointer-events-none absolute inset-0 hidden overflow-hidden bg-background [--line-color:var(--color-indigo-500)] lg:block dark:[--line-color:var(--color-indigo-400)]"
       aria-hidden="true"
     >
       <canvas
@@ -240,5 +240,5 @@ export function LineFieldBackground() {
         className="h-full w-full opacity-80 invert dark:opacity-70 dark:invert-0"
       />
     </div>
-  );
+  )
 }

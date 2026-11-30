@@ -1,19 +1,20 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function NavWorkspaces({
   workspaces,
 }: {
   workspaces: {
-    name: string;
-    emoji: React.ReactNode;
+    name: string
+    emoji: React.ReactNode
     pages: {
-      name: string;
-      emoji: React.ReactNode;
-    }[];
-  }[];
+      name: string
+      emoji: React.ReactNode
+    }[]
+  }[]
 }) {
   const {
     SidebarGroup,
@@ -29,7 +30,7 @@ export function NavWorkspaces({
     Collapsible,
     CollapsibleContent,
     CollapsibleTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <SidebarGroup>
@@ -45,7 +46,7 @@ export function NavWorkspaces({
                 </SidebarMenuButton>
                 <SidebarMenuAction
                   render={<CollapsibleTrigger />}
-                  className="bg-sidebar-accent text-sidebar-accent-foreground left-2 data-open:rotate-90"
+                  className="left-2 bg-sidebar-accent text-sidebar-accent-foreground data-open:rotate-90"
                   showOnHover
                 >
                   <IconPlaceholder
@@ -95,5 +96,5 @@ export function NavWorkspaces({
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>
-  );
+  )
 }

@@ -2,8 +2,8 @@ import {
   Marker,
   MarkerContent,
   MarkerIcon,
-} from "@/registry/bases/base/styles/default/ui/marker";
-import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner";
+} from "@/registry/bases/base/styles/default/ui/marker"
+import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner"
 
 export function ShimmerMarker() {
   return (
@@ -18,5 +18,5 @@ export function ShimmerMarker() {
         <MarkerContent className="shimmer">Reading 4 files</MarkerContent>
       </Marker>
     </div>
-  );
+  )
 }

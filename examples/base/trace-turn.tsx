@@ -3,12 +3,12 @@ import {
   ChevronRightIcon,
   FileTextIcon,
   TerminalIcon,
-} from "lucide-react";
+} from "lucide-react"
 
 import {
   CodeBlock,
   CodeBlockContent,
-} from "@/registry/bases/base/styles/default/ui/code-block";
+} from "@/registry/bases/base/styles/default/ui/code-block"
 import {
   Trace,
   TraceCollapsible,
@@ -18,7 +18,7 @@ import {
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from "@/registry/bases/base/styles/default/ui/trace";
+} from "@/registry/bases/base/styles/default/ui/trace"
 
 export function TraceTurn() {
   return (
@@ -101,5 +101,5 @@ export function TraceTurn() {
         </TraceCollapsibleContent>
       </TraceCollapsible>
     </div>
-  );
+  )
 }

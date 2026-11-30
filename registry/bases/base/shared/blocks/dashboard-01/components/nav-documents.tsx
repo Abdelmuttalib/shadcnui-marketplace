@@ -1,17 +1,17 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function NavDocuments({
   items,
 }: {
   items: {
-    name: string;
-    url: string;
-    icon: React.ReactNode;
-  }[];
+    name: string
+    url: string
+    icon: React.ReactNode
+  }[]
 }) {
   const {
     DropdownMenu,
@@ -26,9 +26,9 @@ export function NavDocuments({
     SidebarMenuButton,
     SidebarMenuItem,
     useSidebar,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
-  const { isMobile } = useSidebar();
+  const { isMobile } = useSidebar()
 
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
@@ -113,5 +113,5 @@ export function NavDocuments({
         </SidebarMenuItem>
       </SidebarMenu>
     </SidebarGroup>
-  );
+  )
 }

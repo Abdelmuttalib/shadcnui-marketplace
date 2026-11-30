@@ -15,15 +15,15 @@ export const legacyStyles = [
     name: "aria-nova",
     title: "React Aria Nova",
   },
-] as const;
+] as const
 
-export type Style = (typeof legacyStyles)[number];
+export type Style = (typeof legacyStyles)[number]
 
 export async function getActiveStyle() {
   // In the future, this can read from cookies, session, etc.
-  return legacyStyles[0];
+  return legacyStyles[0]
 }
 
 export function getStyle(name: string) {
-  return legacyStyles.find((style) => style.name === name);
+  return legacyStyles.find((style) => style.name === name)
 }

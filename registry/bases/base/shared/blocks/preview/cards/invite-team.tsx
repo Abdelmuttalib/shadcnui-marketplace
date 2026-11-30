@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function InviteTeam() {
   const {
@@ -27,7 +27,7 @@ export function InviteTeam() {
     SelectTrigger,
     SelectValue,
     Separator,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -103,5 +103,5 @@ export function InviteTeam() {
         <Button className="w-full">Send Invites</Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

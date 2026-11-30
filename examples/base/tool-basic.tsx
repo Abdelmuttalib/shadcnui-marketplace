@@ -1,9 +1,9 @@
-import { TerminalIcon } from "lucide-react";
+import { TerminalIcon } from "lucide-react"
 
 import {
   CodeBlock,
   CodeBlockContent,
-} from "@/registry/bases/base/styles/default/ui/code-block";
+} from "@/registry/bases/base/styles/default/ui/code-block"
 import {
   Trace,
   TraceCollapsible,
@@ -12,7 +12,7 @@ import {
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from "@/registry/bases/base/styles/default/ui/trace";
+} from "@/registry/bases/base/styles/default/ui/trace"
 
 export function ToolBasic() {
   return (
@@ -37,5 +37,5 @@ export function ToolBasic() {
         </TraceCollapsibleContent>
       </TraceCollapsible>
     </Trace>
-  );
+  )
 }

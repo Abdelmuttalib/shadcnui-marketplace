@@ -1,10 +1,10 @@
-import { FileTextIcon, GitBranchIcon, SearchIcon } from "lucide-react";
+import { FileTextIcon, GitBranchIcon, SearchIcon } from "lucide-react"
 
 import {
   Marker,
   MarkerContent,
   MarkerIcon,
-} from "@/registry/bases/base/styles/default/ui/marker";
+} from "@/registry/bases/base/styles/default/ui/marker"
 
 export function MarkerBorderDemo() {
   return (
@@ -28,5 +28,5 @@ export function MarkerBorderDemo() {
         <MarkerContent>Opened implementation notes</MarkerContent>
       </Marker>
     </div>
-  );
+  )
 }

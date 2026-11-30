@@ -1,5 +1,5 @@
-import { Checkbox } from "@/registry/bases/base/styles/default/ui/checkbox";
-import { Label } from "@/registry/bases/base/styles/default/ui/label";
+import { Checkbox } from "@/registry/bases/base/styles/default/ui/checkbox"
+import { Label } from "@/registry/bases/base/styles/default/ui/label"
 
 export default function LabelDemo() {
   return (
@@ -7,5 +7,5 @@ export default function LabelDemo() {
       <Checkbox id="terms" />
       <Label htmlFor="terms">Accept terms and conditions</Label>
     </div>
-  );
+  )
 }

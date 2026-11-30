@@ -1,4 +1,4 @@
-import { Separator } from "@/registry/bases/base/styles/default/ui/separator";
+import { Separator } from "@/registry/bases/base/styles/default/ui/separator"
 
 export default function SeparatorDemo() {
   return (
@@ -15,5 +15,5 @@ export default function SeparatorDemo() {
         and build on.
       </div>
     </div>
-  );
+  )
 }

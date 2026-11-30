@@ -1,26 +1,27 @@
-"use client";
+"use client"
 
-import { useSetAtom } from "jotai";
-import { useEffect } from "react";
+import { useEffect } from "react"
+import { useSetAtom } from "jotai"
+
 // import { usePrewarmPresets } from "@/hooks/use-prewarm-presets";
-import { currentPresetAtom } from "@/lib/atoms/current-preset";
-import { StyleName } from "@/registry/styles";
+import { currentPresetAtom } from "@/lib/atoms/current-preset"
+import { StyleName } from "@/registry/styles"
 
 type Props = {
-  styleName: StyleName;
-  presetId: string;
-  prev: string | null;
-  next: string | null;
-};
+  styleName: StyleName
+  presetId: string
+  prev: string | null
+  next: string | null
+}
 
 export function PresetContextSync({ styleName, presetId, prev, next }: Props) {
-  const setCurrent = useSetAtom(currentPresetAtom);
+  const setCurrent = useSetAtom(currentPresetAtom)
 
   useEffect(() => {
-    setCurrent({ styleName, presetId, prev: null, next: null });
-  }, [styleName, presetId, prev, next, setCurrent]);
+    setCurrent({ styleName, presetId, prev: null, next: null })
+  }, [styleName, presetId, prev, next, setCurrent])
 
   // usePrewarmPresets([prev, next]);
 
-  return null;
+  return null
 }

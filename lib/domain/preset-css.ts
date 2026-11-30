@@ -1,17 +1,16 @@
-import { decodePreset, type PresetConfig } from "shadcn/preset";
-import { getBaseColor } from "./base-colors";
-import { getTheme } from "./theme";
-import {
-  DesignSystemConfig,
-  presetConfigToDesignSystem,
-} from "./design-system";
-import { Style } from "@/registry/styles";
+import { decodePreset, type PresetConfig } from "shadcn/preset"
+
+import { Style } from "@/registry/styles"
+
+import { getBaseColor } from "./base-colors"
+import { DesignSystemConfig, presetConfigToDesignSystem } from "./design-system"
+import { getTheme } from "./theme"
 
 export type RegistryThemeCssVars = {
-  theme?: Record<string, string>;
-  light?: Record<string, string>;
-  dark?: Record<string, string>;
-};
+  theme?: Record<string, string>
+  light?: Record<string, string>
+  dark?: Record<string, string>
+}
 
 export function buildCssRule(
   selector: string,
@@ -20,13 +19,13 @@ export function buildCssRule(
   const declarations = Object.entries(cssVars ?? {})
     .filter(([, value]) => Boolean(value))
     .map(([key, value]) => `  --${key}: ${value};`)
-    .join("\n");
+    .join("\n")
 
   if (!declarations) {
-    return `${selector} {}\n`;
+    return `${selector} {}\n`
   }
 
-  return `${selector} {\n${declarations}\n}\n`;
+  return `${selector} {\n${declarations}\n}\n`
 }
 
 export function buildThemeCssText(cssVars: RegistryThemeCssVars): string {
@@ -36,7 +35,7 @@ export function buildThemeCssText(cssVars: RegistryThemeCssVars): string {
       ...(cssVars.light ?? {}),
     }),
     buildCssRule(".dark", cssVars.dark),
-  ].join("\n");
+  ].join("\n")
 }
 
 export function buildScopedCssText(
@@ -49,7 +48,7 @@ export function buildScopedCssText(
       ...(cssVars.light ?? {}),
     }),
     buildCssRule(`.dark ${selector}, ${selector}.dark`, cssVars.dark),
-  ].join("\n");
+  ].join("\n")
 }
 
 // Builds a registry:theme item from a design system config.
@@ -60,46 +59,46 @@ export function buildRegistryTheme(config: DesignSystemConfig) {
     { name: "small", label: "Small", value: "0.45rem" },
     { name: "medium", label: "Medium", value: "0.625rem" },
     { name: "large", label: "Large", value: "0.875rem" },
-  ] as const;
+  ] as const
 
-  const baseColor = getBaseColor(config.baseColor);
-  const theme = getTheme(config.theme);
+  const baseColor = getBaseColor(config.baseColor)
+  const theme = getTheme(config.theme)
 
   if (!baseColor || !theme) {
     throw new Error(
       `Base color "${config.baseColor}" or theme "${config.theme}" not found`
-    );
+    )
   }
 
   // Merge base color and theme CSS vars.
   const lightVars: Record<string, string> = {
     ...(baseColor.cssVars?.light as Record<string, string>),
     ...(theme.cssVars?.light as Record<string, string>),
-  };
+  }
   const darkVars: Record<string, string> = {
     ...(baseColor.cssVars?.dark as Record<string, string>),
     ...(theme.cssVars?.dark as Record<string, string>),
-  };
-  const themeVars: Record<string, string> = {};
+  }
+  const themeVars: Record<string, string> = {}
 
   // Apply chart color override.
-  const chartTheme = getTheme(config.chartColor);
+  const chartTheme = getTheme(config.chartColor)
   if (chartTheme) {
-    const chartLight = chartTheme.cssVars?.light as Record<string, string>;
-    const chartDark = chartTheme.cssVars?.dark as Record<string, string>;
+    const chartLight = chartTheme.cssVars?.light as Record<string, string>
+    const chartDark = chartTheme.cssVars?.dark as Record<string, string>
     for (let i = 1; i <= 5; i++) {
-      const key = `chart-${i}`;
-      if (chartLight?.[key]) lightVars[key] = chartLight[key];
-      if (chartDark?.[key]) darkVars[key] = chartDark[key];
+      const key = `chart-${i}`
+      if (chartLight?.[key]) lightVars[key] = chartLight[key]
+      if (chartDark?.[key]) darkVars[key] = chartDark[key]
     }
   }
 
   // Apply menu accent transformation.
   if (config.menuAccent === "bold") {
-    lightVars.accent = lightVars.primary;
-    lightVars["accent-foreground"] = lightVars["primary-foreground"];
-    darkVars.accent = darkVars.primary;
-    darkVars["accent-foreground"] = darkVars["primary-foreground"];
+    lightVars.accent = lightVars.primary
+    lightVars["accent-foreground"] = lightVars["primary-foreground"]
+    darkVars.accent = darkVars.primary
+    darkVars["accent-foreground"] = darkVars["primary-foreground"]
     // lightVars["sidebar-accent"] = lightVars.primary
     // lightVars["sidebar-accent-foreground"] = lightVars["primary-foreground"]
     // darkVars["sidebar-accent"] = darkVars.primary
@@ -108,9 +107,9 @@ export function buildRegistryTheme(config: DesignSystemConfig) {
 
   // Apply radius transformation.
   if (config.radius && config.radius !== "default") {
-    const radius = RADII.find((r) => r.name === config.radius);
+    const radius = RADII.find((r) => r.name === config.radius)
     if (radius?.value) {
-      lightVars.radius = radius.value;
+      lightVars.radius = radius.value
     }
   }
 
@@ -122,68 +121,68 @@ export function buildRegistryTheme(config: DesignSystemConfig) {
       light: lightVars,
       dark: darkVars,
     },
-  };
+  }
 }
 
-export type BuiltTheme = ReturnType<typeof buildRegistryTheme>;
+export type BuiltTheme = ReturnType<typeof buildRegistryTheme>
 
-const themeCache = new Map<string, BuiltTheme>();
-const presetCache = new Map<string, PresetConfig>();
-const scopedCssCache = new Map<string, string>();
+const themeCache = new Map<string, BuiltTheme>()
+const presetCache = new Map<string, PresetConfig>()
+const scopedCssCache = new Map<string, string>()
 
 export function getDecodedPreset(code: string): PresetConfig | null {
-  const cached = presetCache.get(code);
-  if (cached) return cached;
-  const preset = decodePreset(code);
-  if (!preset) return null;
-  presetCache.set(code, preset);
-  return preset;
+  const cached = presetCache.get(code)
+  if (cached) return cached
+  const preset = decodePreset(code)
+  if (!preset) return null
+  presetCache.set(code, preset)
+  return preset
 }
 
 export function getBuiltTheme(code: string): BuiltTheme | null {
-  const cached = themeCache.get(code);
-  if (cached) return cached;
-  const preset = getDecodedPreset(code);
-  if (!preset) return null;
-  const effectiveRadius = preset.style === "lyra" ? "none" : preset.radius;
+  const cached = themeCache.get(code)
+  if (cached) return cached
+  const preset = getDecodedPreset(code)
+  if (!preset) return null
+  const effectiveRadius = preset.style === "lyra" ? "none" : preset.radius
   const theme = buildRegistryTheme(
     presetConfigToDesignSystem({ ...preset, radius: effectiveRadius })
-  );
-  themeCache.set(code, theme);
-  return theme;
+  )
+  themeCache.set(code, theme)
+  return theme
 }
 
 export function getScopedCss(code: string, selector: string): string {
-  const key = `${code}|${selector}`;
-  const cached = scopedCssCache.get(key);
-  if (cached) return cached;
-  const theme = getBuiltTheme(code);
-  if (!theme) return "";
-  const text = buildScopedCssText(theme.cssVars, selector);
-  scopedCssCache.set(key, text);
-  return text;
+  const key = `${code}|${selector}`
+  const cached = scopedCssCache.get(key)
+  if (cached) return cached
+  const theme = getBuiltTheme(code)
+  if (!theme) return ""
+  const text = buildScopedCssText(theme.cssVars, selector)
+  scopedCssCache.set(key, text)
+  return text
 }
 
 export type StyleColors = {
-  background: string;
-  foreground: string;
-  popover: string;
-  sidebar: string;
-  primary: string;
-  secondary: string;
-  chart1: string;
-  chart2: string;
-  chart3: string;
-  chart4: string;
-  chart5: string;
-  card: string;
-  accent: string;
-  destructive: string;
-};
+  background: string
+  foreground: string
+  popover: string
+  sidebar: string
+  primary: string
+  secondary: string
+  chart1: string
+  chart2: string
+  chart3: string
+  chart4: string
+  chart5: string
+  card: string
+  accent: string
+  destructive: string
+}
 
 export function extractPresetColors(config: PresetConfig): StyleColors {
-  const { cssVars } = buildRegistryTheme(presetConfigToDesignSystem(config));
-  const merged = { ...(cssVars.theme ?? {}), ...(cssVars.light ?? {}) };
+  const { cssVars } = buildRegistryTheme(presetConfigToDesignSystem(config))
+  const merged = { ...(cssVars.theme ?? {}), ...(cssVars.light ?? {}) }
   return {
     background: merged.background ?? "oklch(0 0 0)",
     foreground: merged.foreground ?? "oklch(1 0 0)",
@@ -199,12 +198,12 @@ export function extractPresetColors(config: PresetConfig): StyleColors {
     card: merged.card ?? "oklch(0.95 0.1 0)",
     accent: merged.accent ?? "oklch(0.95 0.1 0)",
     destructive: merged.destructive ?? "oklch(0.55 0.2 25)",
-  };
+  }
 }
 
 export function extractStyleColors(config: PresetConfig): StyleColors {
-  const { cssVars } = buildRegistryTheme(presetConfigToDesignSystem(config));
-  const merged = { ...(cssVars.theme ?? {}), ...(cssVars.light ?? {}) };
+  const { cssVars } = buildRegistryTheme(presetConfigToDesignSystem(config))
+  const merged = { ...(cssVars.theme ?? {}), ...(cssVars.light ?? {}) }
   return {
     background: merged.background ?? "oklch(0 0 0)",
     foreground: merged.foreground ?? "oklch(1 0 0)",
@@ -220,11 +219,11 @@ export function extractStyleColors(config: PresetConfig): StyleColors {
     card: merged.card ?? "oklch(0.95 0.1 0)",
     accent: merged.accent ?? "oklch(0.95 0.1 0)",
     destructive: merged.destructive ?? "oklch(0.55 0.2 25)",
-  };
+  }
 }
 
 export function extractStyleColorsVariables(style: Style): StyleColors {
-  const styleCssPrefix = style.cssPrefix;
+  const styleCssPrefix = style.cssPrefix
 
   return {
     primary: `var(--${styleCssPrefix}-primary)`,
@@ -241,5 +240,5 @@ export function extractStyleColorsVariables(style: Style): StyleColors {
     foreground: `var(--${styleCssPrefix}-foreground)`,
     popover: `var(--${styleCssPrefix}-popover)`,
     sidebar: `var(--${styleCssPrefix}-sidebar)`,
-  };
+  }
 }

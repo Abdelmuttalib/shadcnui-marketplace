@@ -1,58 +1,57 @@
-"use client";
+"use client"
 
+import * as React from "react"
 import {
   closestCenter,
   DndContext,
-  type DragEndEvent,
   KeyboardSensor,
   MouseSensor,
   TouchSensor,
-  type UniqueIdentifier,
   useSensor,
   useSensors,
-} from "@dnd-kit/core";
-import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
+  type DragEndEvent,
+  type UniqueIdentifier,
+} from "@dnd-kit/core"
+import { restrictToVerticalAxis } from "@dnd-kit/modifiers"
 import {
   arrayMove,
   SortableContext,
   useSortable,
   verticalListSortingStrategy,
-} from "@dnd-kit/sortable";
-import { CSS } from "@dnd-kit/utilities";
+} from "@dnd-kit/sortable"
+import { CSS } from "@dnd-kit/utilities"
 import {
   columnFilteringFeature,
-  type ColumnFiltersState,
   columnVisibilityFeature,
-  type ColumnVisibilityState,
   createColumnHelper,
   createFilteredRowModel,
   createPaginatedRowModel,
   createSortedRowModel,
   FlexRender,
-  type Row,
   rowPaginationFeature,
   rowSelectionFeature,
   rowSortingFeature,
-  type SortingState,
   tableFeatures,
   useTable,
-} from "@tanstack/react-table";
-import * as React from "react";
-import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
-import { toast } from "sonner";
-import { z } from "zod";
+  type ColumnFiltersState,
+  type ColumnVisibilityState,
+  type Row,
+  type SortingState,
+} from "@tanstack/react-table"
+import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
+import { toast } from "sonner"
+import { z } from "zod"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { useIsMobile } from "@/registry/bases/base/styles/default/hooks/use-mobile";
-import { Badge } from "@/registry/bases/base/styles/default/ui/badge";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { useIsMobile } from "@/registry/bases/base/styles/default/hooks/use-mobile"
+import { Badge } from "@/registry/bases/base/styles/default/ui/badge"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
-  type ChartConfig,
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-} from "@/registry/bases/base/styles/default/ui/chart";
-import { Checkbox } from "@/registry/bases/base/styles/default/ui/checkbox";
+  type ChartConfig,
+} from "@/registry/bases/base/styles/default/ui/chart"
+import { Checkbox } from "@/registry/bases/base/styles/default/ui/checkbox"
 import {
   Drawer,
   DrawerClose,
@@ -62,7 +61,7 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@/registry/bases/base/styles/default/ui/drawer";
+} from "@/registry/bases/base/styles/default/ui/drawer"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -70,9 +69,9 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/dropdown-menu";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
-import { Label } from "@/registry/bases/base/styles/default/ui/label";
+} from "@/registry/bases/base/styles/default/ui/dropdown-menu"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
+import { Label } from "@/registry/bases/base/styles/default/ui/label"
 import {
   Select,
   SelectContent,
@@ -80,8 +79,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/bases/base/styles/default/ui/select";
-import { Separator } from "@/registry/bases/base/styles/default/ui/separator";
+} from "@/registry/bases/base/styles/default/ui/select"
+import { Separator } from "@/registry/bases/base/styles/default/ui/separator"
 import {
   Table,
   TableBody,
@@ -89,14 +88,16 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/registry/bases/base/styles/default/ui/table";
+} from "@/registry/bases/base/styles/default/ui/table"
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@/registry/bases/base/styles/default/ui/tabs";
-import { useDesignSystem } from "../../../components/design-system-provider";
+} from "@/registry/bases/base/styles/default/ui/tabs"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 // New in v9: declare the features this table uses — anything you don't
 // register is tree-shaken out of the bundle.
@@ -109,12 +110,12 @@ const features = tableFeatures({
   filteredRowModel: createFilteredRowModel(),
   paginatedRowModel: createPaginatedRowModel(),
   sortedRowModel: createSortedRowModel(),
-});
+})
 
 const columnHelper = createColumnHelper<
   typeof features,
   z.infer<typeof schema>
->();
+>()
 
 export const schema = z.object({
   id: z.number(),
@@ -124,22 +125,22 @@ export const schema = z.object({
   target: z.string(),
   limit: z.string(),
   reviewer: z.string(),
-});
+})
 
 // Create a separate component for the drag handle
 function DragHandle({ id }: { id: number }) {
-  const { Button } = useDesignSystem();
+  const { Button } = useDesignSystem()
 
   const { attributes, listeners } = useSortable({
     id,
-  });
+  })
   return (
     <Button
       {...attributes}
       {...listeners}
       variant="ghost"
       size="icon"
-      className="text-muted-foreground size-7 hover:bg-transparent"
+      className="size-7 text-muted-foreground hover:bg-transparent"
     >
       <IconPlaceholder
         lucide="GripVerticalIcon"
@@ -147,11 +148,11 @@ function DragHandle({ id }: { id: number }) {
         hugeicons="DragDropVerticalIcon"
         phosphor="DotsSixVerticalIcon"
         remixicon="RiDraggable"
-        className="text-muted-foreground size-3"
+        className="size-3 text-muted-foreground"
       />
       <span className="sr-only">Drag to reorder</span>
     </Button>
-  );
+  )
 }
 const columns = columnHelper.columns([
   columnHelper.display({
@@ -189,7 +190,7 @@ const columns = columnHelper.columns([
   columnHelper.accessor("header", {
     header: "Header",
     cell: ({ row }) => {
-      return <TableCellViewer item={row.original} />;
+      return <TableCellViewer item={row.original} />
     },
     enableHiding: false,
   }),
@@ -197,7 +198,7 @@ const columns = columnHelper.columns([
     header: "Section Type",
     cell: ({ row }) => (
       <div className="w-32">
-        <Badge variant="outline" className="text-muted-foreground px-1.5">
+        <Badge variant="outline" className="px-1.5 text-muted-foreground">
           {row.original.type}
         </Badge>
       </div>
@@ -206,7 +207,7 @@ const columns = columnHelper.columns([
   columnHelper.accessor("status", {
     header: "Status",
     cell: ({ row }) => (
-      <Badge variant="outline" className="text-muted-foreground px-1.5">
+      <Badge variant="outline" className="px-1.5 text-muted-foreground">
         {row.original.status === "Done" ? (
           <IconPlaceholder
             lucide="CircleCheckIcon"
@@ -234,19 +235,19 @@ const columns = columnHelper.columns([
     cell: ({ row }) => (
       <form
         onSubmit={(e) => {
-          e.preventDefault();
+          e.preventDefault()
           toast.promise(new Promise((resolve) => setTimeout(resolve, 1000)), {
             loading: `Saving ${row.original.header}`,
             success: "Done",
             error: "Error",
-          });
+          })
         }}
       >
         <Label htmlFor={`${row.original.id}-target`} className="sr-only">
           Target
         </Label>
         <Input
-          className="hover:bg-input/30 focus-visible:bg-background dark:hover:bg-input/30 dark:focus-visible:bg-input/30 h-8 w-16 border-transparent bg-transparent text-right shadow-none focus-visible:border dark:bg-transparent"
+          className="h-8 w-16 border-transparent bg-transparent text-right shadow-none hover:bg-input/30 focus-visible:border focus-visible:bg-background dark:bg-transparent dark:hover:bg-input/30 dark:focus-visible:bg-input/30"
           defaultValue={row.original.target}
           id={`${row.original.id}-target`}
         />
@@ -258,19 +259,19 @@ const columns = columnHelper.columns([
     cell: ({ row }) => (
       <form
         onSubmit={(e) => {
-          e.preventDefault();
+          e.preventDefault()
           toast.promise(new Promise((resolve) => setTimeout(resolve, 1000)), {
             loading: `Saving ${row.original.header}`,
             success: "Done",
             error: "Error",
-          });
+          })
         }}
       >
         <Label htmlFor={`${row.original.id}-limit`} className="sr-only">
           Limit
         </Label>
         <Input
-          className="hover:bg-input/30 focus-visible:bg-background dark:hover:bg-input/30 dark:focus-visible:bg-input/30 h-8 w-16 border-transparent bg-transparent text-right shadow-none focus-visible:border dark:bg-transparent"
+          className="h-8 w-16 border-transparent bg-transparent text-right shadow-none hover:bg-input/30 focus-visible:border focus-visible:bg-background dark:bg-transparent dark:hover:bg-input/30 dark:focus-visible:bg-input/30"
           defaultValue={row.original.limit}
           id={`${row.original.id}-limit`}
         />
@@ -280,9 +281,9 @@ const columns = columnHelper.columns([
   columnHelper.accessor("reviewer", {
     header: "Reviewer",
     cell: ({ row }) => {
-      const isAssigned = row.original.reviewer !== "Assign reviewer";
+      const isAssigned = row.original.reviewer !== "Assign reviewer"
       if (isAssigned) {
-        return row.original.reviewer;
+        return row.original.reviewer
       }
       return (
         <>
@@ -312,7 +313,7 @@ const columns = columnHelper.columns([
             </SelectContent>
           </Select>
         </>
-      );
+      )
     },
   }),
   columnHelper.display({
@@ -323,7 +324,7 @@ const columns = columnHelper.columns([
           render={
             <Button
               variant="ghost"
-              className="text-muted-foreground data-open:bg-muted flex size-8"
+              className="flex size-8 text-muted-foreground data-open:bg-muted"
               size="icon"
             />
           }
@@ -347,15 +348,15 @@ const columns = columnHelper.columns([
       </DropdownMenu>
     ),
   }),
-]);
+])
 function DraggableRow({
   row,
 }: {
-  row: Row<typeof features, z.infer<typeof schema>>;
+  row: Row<typeof features, z.infer<typeof schema>>
 }) {
   const { transform, transition, setNodeRef, isDragging } = useSortable({
     id: row.original.id,
-  });
+  })
   return (
     <TableRow
       data-state={row.getIsSelected() && "selected"}
@@ -373,12 +374,12 @@ function DraggableRow({
         </TableCell>
       ))}
     </TableRow>
-  );
+  )
 }
 export function DataTable({
   data: initialData,
 }: {
-  data: z.infer<typeof schema>[];
+  data: z.infer<typeof schema>[]
 }) {
   const {
     Card,
@@ -397,30 +398,30 @@ export function DataTable({
     SelectValue,
     ToggleGroup,
     ToggleGroupItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
-  const [data, setData] = React.useState(() => initialData);
-  const [rowSelection, setRowSelection] = React.useState({});
+  const [data, setData] = React.useState(() => initialData)
+  const [rowSelection, setRowSelection] = React.useState({})
   const [columnVisibility, setColumnVisibility] =
-    React.useState<ColumnVisibilityState>({});
+    React.useState<ColumnVisibilityState>({})
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
-  );
-  const [sorting, setSorting] = React.useState<SortingState>([]);
+  )
+  const [sorting, setSorting] = React.useState<SortingState>([])
   const [pagination, setPagination] = React.useState({
     pageIndex: 0,
     pageSize: 10,
-  });
-  const sortableId = React.useId();
+  })
+  const sortableId = React.useId()
   const sensors = useSensors(
     useSensor(MouseSensor, {}),
     useSensor(TouchSensor, {}),
     useSensor(KeyboardSensor, {})
-  );
+  )
   const dataIds = React.useMemo<UniqueIdentifier[]>(
     () => data?.map(({ id }) => id) || [],
     [data]
-  );
+  )
   const table = useTable({
     features,
     data,
@@ -439,15 +440,15 @@ export function DataTable({
     onColumnFiltersChange: setColumnFilters,
     onColumnVisibilityChange: setColumnVisibility,
     onPaginationChange: setPagination,
-  });
+  })
   function handleDragEnd(event: DragEndEvent) {
-    const { active, over } = event;
+    const { active, over } = event
     if (active && over && active.id !== over.id) {
       setData((data) => {
-        const oldIndex = dataIds.indexOf(active.id);
-        const newIndex = dataIds.indexOf(over.id);
-        return arrayMove(data, oldIndex, newIndex);
-      });
+        const oldIndex = dataIds.indexOf(active.id)
+        const newIndex = dataIds.indexOf(over.id)
+        return arrayMove(data, oldIndex, newIndex)
+      })
     }
   }
   return (
@@ -484,7 +485,7 @@ export function DataTable({
             </SelectGroup>
           </SelectContent>
         </Select>
-        <TabsList className="**:data-[slot=badge]:bg-muted-foreground/30 hidden **:data-[slot=badge]:size-5 **:data-[slot=badge]:rounded-full **:data-[slot=badge]:px-1 @4xl/main:flex">
+        <TabsList className="hidden **:data-[slot=badge]:size-5 **:data-[slot=badge]:rounded-full **:data-[slot=badge]:bg-muted-foreground/30 **:data-[slot=badge]:px-1 @4xl/main:flex">
           <TabsTrigger value="outline">Outline</TabsTrigger>
           <TabsTrigger value="past-performance">
             Past Performance <Badge variant="secondary">3</Badge>
@@ -537,7 +538,7 @@ export function DataTable({
                     >
                       {column.id}
                     </DropdownMenuCheckboxItem>
-                  );
+                  )
                 })}
             </DropdownMenuContent>
           </DropdownMenu>
@@ -566,7 +567,7 @@ export function DataTable({
             id={sortableId}
           >
             <Table>
-              <TableHeader className="bg-muted sticky top-0 z-10">
+              <TableHeader className="sticky top-0 z-10 bg-muted">
                 {table.getHeaderGroups().map((headerGroup) => (
                   <TableRow key={headerGroup.id}>
                     {headerGroup.headers.map((header) => {
@@ -576,7 +577,7 @@ export function DataTable({
                             <FlexRender header={header} />
                           )}
                         </TableHead>
-                      );
+                      )
                     })}
                   </TableRow>
                 ))}
@@ -606,7 +607,7 @@ export function DataTable({
           </DndContext>
         </div>
         <div className="flex items-center justify-between px-4">
-          <div className="text-muted-foreground hidden flex-1 text-sm lg:flex">
+          <div className="hidden flex-1 text-sm text-muted-foreground lg:flex">
             {table.getFilteredSelectedRowModel().rows.length} of{" "}
             {table.getFilteredRowModel().rows.length} row(s) selected.
           </div>
@@ -618,7 +619,7 @@ export function DataTable({
               <Select
                 value={`${table.state.pagination.pageSize}`}
                 onValueChange={(value: any) => {
-                  table.setPageSize(Number(value));
+                  table.setPageSize(Number(value))
                 }}
                 items={[10, 20, 30, 40, 50].map((pageSize) => ({
                   label: `${pageSize}`,
@@ -727,7 +728,7 @@ export function DataTable({
         <div className="aspect-video w-full flex-1 rounded-lg border border-dashed"></div>
       </TabsContent>
     </Tabs>
-  );
+  )
 }
 const chartData = [
   {
@@ -760,7 +761,7 @@ const chartData = [
     desktop: 214,
     mobile: 140,
   },
-];
+]
 const chartConfig = {
   desktop: {
     label: "Desktop",
@@ -770,16 +771,16 @@ const chartConfig = {
     label: "Mobile",
     color: "var(--primary)",
   },
-} satisfies ChartConfig;
+} satisfies ChartConfig
 function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
-  const isMobile = useIsMobile();
+  const isMobile = useIsMobile()
   return (
     <Drawer swipeDirection={isMobile ? "down" : "right"}>
       <DrawerTrigger
         render={
           <Button
             variant="link"
-            className="text-foreground w-fit px-0 text-left"
+            className="w-fit px-0 text-left text-foreground"
           />
         }
       >
@@ -971,5 +972,5 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
-  );
+  )
 }

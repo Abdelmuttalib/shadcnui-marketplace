@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { SearchForm } from "@/registry/bases/base/shared/blocks/sidebar-02/components/search-form";
-import { VersionSwitcher } from "@/registry/bases/base/shared/blocks/sidebar-02/components/version-switcher";
+import { SearchForm } from "@/registry/bases/base/shared/blocks/sidebar-02/components/search-form"
+import { VersionSwitcher } from "@/registry/bases/base/shared/blocks/sidebar-02/components/version-switcher"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 // This is sample data.
 const data = {
@@ -148,7 +148,7 @@ const data = {
       ],
     },
   ],
-};
+}
 export function AppSidebar({ ...props }: React.ComponentProps<any>) {
   const {
     Sidebar,
@@ -164,7 +164,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
     Collapsible,
     CollapsibleContent,
     CollapsibleTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Sidebar {...props}>
@@ -186,7 +186,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
           >
             <SidebarGroup>
               <SidebarGroupLabel
-                className="group/label text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-sm"
+                className="group/label text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                 render={<CollapsibleTrigger />}
               >
                 {item.title}{" "}
@@ -221,5 +221,5 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
       </SidebarContent>
       <SidebarRail />
     </Sidebar>
-  );
+  )
 }

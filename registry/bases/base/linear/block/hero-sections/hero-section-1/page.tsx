@@ -1,9 +1,9 @@
-import { Check } from "lucide-react";
-import Link from "next/link";
+import Link from "next/link"
+import { Check } from "lucide-react"
 
-import { Badge } from "@/registry/bases/base/linear/ui/badge";
-import { Button } from "@/registry/bases/base/linear/ui/button";
-import { Typography } from "@/registry/bases/base/linear/ui/typography";
+import { Badge } from "@/registry/bases/base/linear/ui/badge"
+import { Button } from "@/registry/bases/base/linear/ui/button"
+import { Typography } from "@/registry/bases/base/linear/ui/typography"
 
 export default function HeroSectionPage() {
   const navItems = [
@@ -11,14 +11,14 @@ export default function HeroSectionPage() {
     { title: "Our Process", href: "#" },
     { title: "Testimonials", href: "#" },
     { title: "FAQ", href: "#" },
-  ];
+  ]
 
   return (
-    <main className="bg-linear-to-br from-background to-accent/80 min-h-screen">
-      <nav className="fixed left-0 right-0 top-0 z-50">
+    <main className="min-h-screen bg-linear-to-br from-background to-accent/80">
+      <nav className="fixed top-0 right-0 left-0 z-50">
         <div className="container mx-auto flex items-center justify-between px-4 py-4">
           <Link href="#" className="flex items-center space-x-2">
-            <span className="text-foreground text-xl font-medium">
+            <span className="text-xl font-medium text-foreground">
               Acme Inc
             </span>
           </Link>
@@ -39,12 +39,12 @@ export default function HeroSectionPage() {
       </nav>
 
       <div className="absolute inset-0 z-20 grid grid-cols-2">
-        <div className="container col-span-2 mx-auto pt-32 lg:col-span-1 lg:max-w-xl">
+        <div className="col-span-2 container mx-auto pt-32 lg:col-span-1 lg:max-w-xl">
           <div className="space-y-6 px-4 py-16">
             <Typography
               as="h1"
               variant="7xl/medium"
-              className="text-foreground tracking-tight"
+              className="tracking-tight text-foreground"
             >
               Renovate Effortlessly
             </Typography>
@@ -67,7 +67,7 @@ export default function HeroSectionPage() {
                 Live demo
               </Button>
             </div>
-            <ul className="text-muted-foreground space-y-3 text-sm">
+            <ul className="space-y-3 text-sm text-muted-foreground">
               {[
                 "Advanced Analytics",
                 "Team Collaboration",
@@ -76,7 +76,7 @@ export default function HeroSectionPage() {
               ].map((feature) => (
                 <li key={feature} className="flex items-center space-x-2">
                   <Badge className="rounded-md p-1">
-                    <Check className="text-primary h-4 w-4" />
+                    <Check className="h-4 w-4 text-primary" />
                   </Badge>
 
                   <span>{feature}</span>
@@ -87,7 +87,7 @@ export default function HeroSectionPage() {
         </div>
         <div className="relative hidden bg-black lg:block">
           <div
-            className="relative min-h-screen bg-opacity-50 bg-cover bg-center opacity-50"
+            className="bg-opacity-50 relative min-h-screen bg-cover bg-center opacity-50"
             style={{
               backgroundImage: `url('https://images.unsplash.com/photo-1568992687947-868a62a9f521?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')`,
             }}
@@ -95,5 +95,5 @@ export default function HeroSectionPage() {
         </div>
       </div>
     </main>
-  );
+  )
 }

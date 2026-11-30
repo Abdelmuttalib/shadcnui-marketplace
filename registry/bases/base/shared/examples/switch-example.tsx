@@ -1,9 +1,9 @@
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function SwitchExample() {
   return (
@@ -14,11 +14,11 @@ export default function SwitchExample() {
       <SwitchDisabled />
       <SwitchSizes />
     </ExampleWrapper>
-  );
+  )
 }
 
 function SwitchBasic() {
-  const { Field, FieldLabel, Switch } = useDesignSystem();
+  const { Field, FieldLabel, Switch } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -27,11 +27,11 @@ function SwitchBasic() {
         <FieldLabel htmlFor="switch-basic">Airplane Mode</FieldLabel>
       </Field>
     </Example>
-  );
+  )
 }
 
 function SwitchWithLabel() {
-  const { Label, Switch } = useDesignSystem();
+  const { Label, Switch } = useDesignSystem()
   return (
     <Example title="With Label">
       <div className="flex items-center gap-2">
@@ -39,7 +39,7 @@ function SwitchWithLabel() {
         <Label htmlFor="switch-bluetooth">Bluetooth</Label>
       </div>
     </Example>
-  );
+  )
 }
 
 function SwitchWithDescription() {
@@ -50,7 +50,7 @@ function SwitchWithDescription() {
     FieldLabel,
     FieldTitle,
     Switch,
-  } = useDesignSystem();
+  } = useDesignSystem()
   return (
     <Example title="With Description">
       <FieldLabel htmlFor="switch-focus-mode">
@@ -66,11 +66,11 @@ function SwitchWithDescription() {
         </Field>
       </FieldLabel>
     </Example>
-  );
+  )
 }
 
 function SwitchDisabled() {
-  const { Label, Switch } = useDesignSystem();
+  const { Label, Switch } = useDesignSystem()
 
   return (
     <Example title="Disabled">
@@ -87,11 +87,11 @@ function SwitchDisabled() {
         </div>
       </div>
     </Example>
-  );
+  )
 }
 
 function SwitchSizes() {
-  const { Label, Switch } = useDesignSystem();
+  const { Label, Switch } = useDesignSystem()
 
   return (
     <Example title="Sizes">
@@ -106,5 +106,5 @@ function SwitchSizes() {
         </div>
       </div>
     </Example>
-  );
+  )
 }

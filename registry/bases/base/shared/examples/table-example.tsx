@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 const invoices = [
   {
@@ -51,7 +51,7 @@ const invoices = [
     totalAmount: "$300.00",
     paymentMethod: "Credit Card",
   },
-];
+]
 
 export default function TableExample() {
   return (
@@ -64,7 +64,7 @@ export default function TableExample() {
       <TableWithSelect />
       <TableWithInput />
     </ExampleWrapper>
-  );
+  )
 }
 
 function TableBasic() {
@@ -76,7 +76,7 @@ function TableBasic() {
     TableHead,
     TableHeader,
     TableRow,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -104,7 +104,7 @@ function TableBasic() {
         </TableBody>
       </Table>
     </Example>
-  );
+  )
 }
 
 function TableWithFooter() {
@@ -117,7 +117,7 @@ function TableWithFooter() {
     TableHead,
     TableHeader,
     TableRow,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Footer">
@@ -151,12 +151,12 @@ function TableWithFooter() {
         </TableFooter>
       </Table>
     </Example>
-  );
+  )
 }
 
 function TableSimple() {
   const { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Simple">
@@ -187,12 +187,12 @@ function TableSimple() {
         </TableBody>
       </Table>
     </Example>
-  );
+  )
 }
 
 function TableWithBadges() {
   const { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="With Badges">
@@ -247,7 +247,7 @@ function TableWithBadges() {
         </TableBody>
       </Table>
     </Example>
-  );
+  )
 }
 
 function TableWithActions() {
@@ -264,7 +264,7 @@ function TableWithActions() {
     TableHead,
     TableHeader,
     TableRow,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Actions">
@@ -370,7 +370,7 @@ function TableWithActions() {
         </TableBody>
       </Table>
     </Example>
-  );
+  )
 }
 
 const people = [
@@ -378,7 +378,7 @@ const people = [
   { value: "marcus", label: "Marc Rodriguez" },
   { value: "emily", label: "Emily Watson" },
   { value: "david", label: "David Kim" },
-];
+]
 
 const tasks = [
   {
@@ -396,7 +396,7 @@ const tasks = [
     assignee: "emily",
     status: "Not Started",
   },
-];
+]
 
 function TableWithSelect() {
   const {
@@ -412,7 +412,7 @@ function TableWithSelect() {
     TableHead,
     TableHeader,
     TableRow,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Select">
@@ -435,7 +435,7 @@ function TableWithSelect() {
                     (person) => person.value === item.assignee
                   )}
                   itemToStringValue={(item: any) => {
-                    return item.value;
+                    return item.value
                   }}
                 >
                   <SelectTrigger className="w-40" size="sm">
@@ -458,7 +458,7 @@ function TableWithSelect() {
         </TableBody>
       </Table>
     </Example>
-  );
+  )
 }
 
 function TableWithInput() {
@@ -470,7 +470,7 @@ function TableWithInput() {
     TableHead,
     TableHeader,
     TableRow,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Input">
@@ -522,5 +522,5 @@ function TableWithInput() {
         </TableBody>
       </Table>
     </Example>
-  );
+  )
 }

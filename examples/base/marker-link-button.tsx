@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import { GitBranchIcon, RotateCcwIcon } from "lucide-react";
-import { toast } from "sonner";
+import { GitBranchIcon, RotateCcwIcon } from "lucide-react"
+import { toast } from "sonner"
 
 import {
   Marker,
   MarkerContent,
   MarkerIcon,
-} from "@/registry/bases/base/styles/default/ui/marker";
+} from "@/registry/bases/base/styles/default/ui/marker"
 
 export function MarkerLinkButtonDemo() {
   return (
@@ -22,7 +22,7 @@ export function MarkerLinkButtonDemo() {
         render={
           <button
             type="button"
-            className="hover:text-foreground transition-colors"
+            className="transition-colors hover:text-foreground"
             onClick={() => toast("You clicked the revert button")}
           />
         }
@@ -33,5 +33,5 @@ export function MarkerLinkButtonDemo() {
         <MarkerContent>Revert this change</MarkerContent>
       </Marker>
     </div>
-  );
+  )
 }

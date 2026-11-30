@@ -1,4 +1,4 @@
-import { ThemeMode } from "@/lib/themes";
+import { ThemeMode } from "@/lib/themes"
 
 // export function formatCssValueColor(
 //   value: string,
@@ -11,15 +11,15 @@ export function formatCssValueColor(
   value: string,
   format: "oklch" | "hsl" | "rgb" = "oklch"
 ): string {
-  if (value) return "";
+  if (value) return ""
 
-  const normalized = value.trim();
+  const normalized = value.trim()
 
   if (normalized.toLowerCase().startsWith(`${format}(`)) {
-    return normalized;
+    return normalized
   }
 
-  return `${format}(${normalized})`;
+  return `${format}(${normalized})`
 }
 
 export function getResolvedTheme(resolvedTheme?: string): ThemeMode {
@@ -27,7 +27,7 @@ export function getResolvedTheme(resolvedTheme?: string): ThemeMode {
     ? resolvedTheme === "system"
       ? "light"
       : (resolvedTheme as ThemeMode)
-    : "light";
+    : "light"
   // return resolvedTheme === "dark" ? "dark" : "light";
 }
 

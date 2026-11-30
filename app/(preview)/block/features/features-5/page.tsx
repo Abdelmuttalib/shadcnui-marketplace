@@ -107,7 +107,7 @@ const features = [
       </svg>
     ),
   },
-];
+]
 
 export default function Features() {
   return (
@@ -139,5 +139,5 @@ export default function Features() {
         </div>
       </div>
     </section>
-  );
+  )
 }

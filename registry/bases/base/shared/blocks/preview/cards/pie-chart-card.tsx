@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import { Label, Pie, PieChart } from "recharts";
+import { Label, Pie, PieChart } from "recharts"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const pieChartData = [
   { browser: "chrome", visitors: 275, fill: "var(--color-chrome)" },
   { browser: "safari", visitors: 200, fill: "var(--color-safari)" },
   { browser: "firefox", visitors: 287, fill: "var(--color-firefox)" },
   { browser: "edge", visitors: 173, fill: "var(--color-edge)" },
-];
+]
 
 const pieChartConfig = {
   visitors: {
@@ -31,7 +31,7 @@ const pieChartConfig = {
     label: "Edge",
     color: "var(--chart-4)",
   },
-} satisfies any;
+} satisfies any
 
 export function PieChartCard() {
   const {
@@ -50,21 +50,21 @@ export function PieChartCard() {
     ChartContainer,
     ChartTooltip,
     ChartLegendContent,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   const totalVisitors = pieChartData.reduce(
     (sum, item) => sum + item.visitors,
     0
-  );
+  )
   const topBrowser = pieChartData.reduce((max, item) =>
     item.visitors > max.visitors ? item : max
-  );
+  )
   const topBrowserShare = Math.round(
     (topBrowser.visitors / totalVisitors) * 100
-  );
+  )
   const topBrowserLabel =
     pieChartConfig[topBrowser.browser as keyof typeof pieChartConfig]?.label ??
-    "Top";
+    "Top"
 
   return (
     <Card>
@@ -118,7 +118,7 @@ export function PieChartCard() {
                           Visitors
                         </tspan>
                       </text>
-                    );
+                    )
                   }
                 }}
               />
@@ -133,7 +133,7 @@ export function PieChartCard() {
       <CardFooter className="flex-col items-stretch gap-2">
         <div className="flex items-center text-xs">
           <span className="font-medium">{topBrowserLabel}</span>
-          <span className="text-muted-foreground ml-auto tabular-nums">
+          <span className="ml-auto text-muted-foreground tabular-nums">
             {topBrowserShare}%
           </span>
         </div>
@@ -143,5 +143,5 @@ export function PieChartCard() {
         />
       </CardFooter>
     </Card>
-  );
+  )
 }

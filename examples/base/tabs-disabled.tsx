@@ -2,7 +2,7 @@ import {
   Tabs,
   TabsList,
   TabsTrigger,
-} from "@/registry/bases/base/styles/default/ui/tabs";
+} from "@/registry/bases/base/styles/default/ui/tabs"
 
 export function TabsDisabled() {
   return (
@@ -14,5 +14,5 @@ export function TabsDisabled() {
         </TabsTrigger>
       </TabsList>
     </Tabs>
-  );
+  )
 }

@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import { Label, Pie, PieChart } from "recharts";
+import { Label, Pie, PieChart } from "recharts"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const chartData = [
   { name: "saved", value: 24000, fill: "var(--color-saved)" },
   { name: "remaining", value: 6000, fill: "var(--color-remaining)" },
-];
+]
 
 const chartConfig = {
   saved: {
@@ -18,7 +18,7 @@ const chartConfig = {
     label: "Remaining",
     color: "var(--chart-1)",
   },
-} satisfies any;
+} satisfies any
 
 export function SavingsProgress() {
   const {
@@ -29,7 +29,7 @@ export function SavingsProgress() {
     ChartTooltip,
     ChartTooltipContent,
     Separator,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -78,7 +78,7 @@ export function SavingsProgress() {
                           80% of $30,000
                         </tspan>
                       </text>
-                    );
+                    )
                   }
                 }}
               />
@@ -88,22 +88,22 @@ export function SavingsProgress() {
       </CardContent>
       <CardFooter className="flex-col gap-0">
         <div className="flex w-full items-center justify-between py-3">
-          <span className="text-muted-foreground text-sm">
+          <span className="text-sm text-muted-foreground">
             Projected Finish
           </span>
           <span className="text-sm font-semibold">October 2024</span>
         </div>
         <Separator />
         <div className="flex w-full items-center justify-between py-3">
-          <span className="text-muted-foreground text-sm">Monthly Average</span>
+          <span className="text-sm text-muted-foreground">Monthly Average</span>
           <span className="text-sm font-semibold tabular-nums">$1,250</span>
         </div>
         <Separator />
         <div className="flex w-full items-center justify-between py-3">
-          <span className="text-muted-foreground text-sm">Top Contributor</span>
+          <span className="text-sm text-muted-foreground">Top Contributor</span>
           <span className="text-sm font-semibold">Auto-Transfer</span>
         </div>
       </CardFooter>
     </Card>
-  );
+  )
 }

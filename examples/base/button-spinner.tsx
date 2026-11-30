@@ -1,5 +1,5 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner"
 
 export default function ButtonLoading() {
   return (
@@ -13,5 +13,5 @@ export default function ButtonLoading() {
         <Spinner data-icon="inline-start" />
       </Button>
     </div>
-  );
+  )
 }

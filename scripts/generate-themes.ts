@@ -1,44 +1,43 @@
-import fs from "node:fs";
-import path from "node:path";
+import fs from "node:fs"
+import path from "node:path"
+import { type RegistryItem } from "shadcn/schema"
 
-import { type RegistryItem } from "shadcn/schema";
-
-import { themes } from "../registry/registry-palettes";
-import { stylePalettes } from "../registry/generated-style-themes";
-import { styles } from "../registry/styles";
+import { stylePalettes } from "../registry/generated-style-themes"
+import { themes } from "../registry/registry-palettes"
+import { styles } from "../registry/styles"
 
 /**
  * Output paths.
  */
-const REGISTRY_THEMES_PATH = path.resolve("registry/registry-themes.ts");
+const REGISTRY_THEMES_PATH = path.resolve("registry/registry-themes.ts")
 
-const THEMES_PATH = path.resolve("registry/themes.ts");
+const THEMES_PATH = path.resolve("registry/themes.ts")
 
 /**
  * Types
  */
 
 type ThemeModes = {
-  light: Record<string, string>;
-  dark: Record<string, string>;
-};
+  light: Record<string, string>
+  dark: Record<string, string>
+}
 
-type ThemeRegistry = Record<string, ThemeModes>;
+type ThemeRegistry = Record<string, ThemeModes>
 
 type ThemeMetadata = {
-  title: string;
-};
+  title: string
+}
 
 function normalizeColor(value: string): string {
-  const normalized = value.trim();
+  const normalized = value.trim()
 
   // Already wrapped.
   if (/^oklch\(/i.test(normalized)) {
-    return normalized;
+    return normalized
   }
 
   // Wrap bare OKLCH channels.
-  return `oklch(${normalized})`;
+  return `oklch(${normalized})`
 }
 
 function normalizePalette(theme: ThemeModes): ThemeModes {
@@ -56,7 +55,7 @@ function normalizePalette(theme: ThemeModes): ThemeModes {
         normalizeColor(value),
       ])
     ),
-  };
+  }
 }
 
 /**
@@ -74,7 +73,7 @@ function createPaletteTitle(name: string): string {
       // .replace(/^theme-/, "")
       .replace(/[-_]/g, " ")
       .replace(/\b\w/g, (character) => character.toUpperCase())
-  );
+  )
 }
 
 /**
@@ -91,7 +90,7 @@ function getStyleMetadata(): Record<string, ThemeMetadata> {
         title: style.title,
       },
     ])
-  );
+  )
 }
 
 /**
@@ -105,7 +104,7 @@ function getStyleMetadata(): Record<string, ThemeMetadata> {
  * registry/generated-style-themes.ts
  */
 function generateRegistryThemes(): ThemeRegistry {
-  const registry: ThemeRegistry = {};
+  const registry: ThemeRegistry = {}
 
   /**
    * Add palettes while preventing duplicate names.
@@ -113,13 +112,13 @@ function generateRegistryThemes(): ThemeRegistry {
   function addPalettes(palettes: Record<string, ThemeModes>, source: string) {
     for (const [name, theme] of Object.entries(palettes)) {
       if (registry[name]) {
-        throw new Error(`Duplicate theme "${name}" found in ${source}.`);
+        throw new Error(`Duplicate theme "${name}" found in ${source}.`)
       }
 
       if (!theme.light || !theme.dark) {
         throw new Error(
           `Theme "${name}" must contain both light and dark modes.`
-        );
+        )
       }
 
       // registry[name] = {
@@ -127,14 +126,14 @@ function generateRegistryThemes(): ThemeRegistry {
       //   dark: { ...theme.dark },
       // };
 
-      registry[name] = normalizePalette(theme);
+      registry[name] = normalizePalette(theme)
     }
   }
 
   /**
    * Add manually maintained palettes first.
    */
-  addPalettes(themes as Record<string, ThemeModes>, "registry-palettes.tsx");
+  addPalettes(themes as Record<string, ThemeModes>, "registry-palettes.tsx")
 
   /**
    * Add generated style palettes.
@@ -142,9 +141,9 @@ function generateRegistryThemes(): ThemeRegistry {
   addPalettes(
     stylePalettes as Record<string, ThemeModes>,
     "generated-style-themes.ts"
-  );
+  )
 
-  return registry;
+  return registry
 }
 
 /**
@@ -163,10 +162,10 @@ function generateRegistryThemes(): ThemeRegistry {
  * }
  */
 function generateRegistryItems(registry: ThemeRegistry): RegistryItem[] {
-  const styleMetadata = getStyleMetadata();
+  const styleMetadata = getStyleMetadata()
 
   return Object.entries(registry).map(([name, theme]) => {
-    const metadata = styleMetadata[name];
+    const metadata = styleMetadata[name]
 
     return {
       name,
@@ -177,8 +176,8 @@ function generateRegistryItems(registry: ThemeRegistry): RegistryItem[] {
         light: theme.light,
         dark: theme.dark,
       },
-    };
-  }) as RegistryItem[];
+    }
+  }) as RegistryItem[]
 }
 
 /**
@@ -209,7 +208,7 @@ export type RegistryThemeModes = RegistryTheme[ThemeMode];
 export type RegistryThemeColors = RegistryThemeModes;
 
 export type RegistryThemeColorKey = keyof RegistryThemeColors;
-`;
+`
 }
 
 /**
@@ -224,7 +223,7 @@ function generateThemesFile(themes: RegistryItem[]): string {
 import { type RegistryItem } from "shadcn/schema";
 
 export const THEMES: RegistryItem[] = ${JSON.stringify(themes, null, 2)};
-`;
+`
 }
 
 /**
@@ -233,56 +232,56 @@ export const THEMES: RegistryItem[] = ${JSON.stringify(themes, null, 2)};
 function writeFile(filePath: string, content: string): void {
   fs.mkdirSync(path.dirname(filePath), {
     recursive: true,
-  });
+  })
 
-  fs.writeFileSync(filePath, content, "utf8");
+  fs.writeFileSync(filePath, content, "utf8")
 }
 
 /**
  * Main generator.
  */
 function main() {
-  console.log("\nGenerating unified theme registry...\n");
+  console.log("\nGenerating unified theme registry...\n")
 
   /**
    * 1. Combine all theme sources.
    */
-  const registry = generateRegistryThemes();
+  const registry = generateRegistryThemes()
 
-  console.log(`Combined palettes: ${Object.keys(registry).length}`);
+  console.log(`Combined palettes: ${Object.keys(registry).length}`)
 
   /**
    * 2. Generate unified registry object.
    */
-  const registryThemesOutput = generateRegistryThemesFile(registry);
+  const registryThemesOutput = generateRegistryThemesFile(registry)
 
-  writeFile(REGISTRY_THEMES_PATH, registryThemesOutput);
+  writeFile(REGISTRY_THEMES_PATH, registryThemesOutput)
 
-  console.log(`Generated: ${REGISTRY_THEMES_PATH}`);
+  console.log(`Generated: ${REGISTRY_THEMES_PATH}`)
 
   /**
    * 3. Generate Shadcn registry items.
    */
-  const themes = generateRegistryItems(registry);
+  const themes = generateRegistryItems(registry)
 
-  const themesOutput = generateThemesFile(themes);
+  const themesOutput = generateThemesFile(themes)
 
-  writeFile(THEMES_PATH, themesOutput);
+  writeFile(THEMES_PATH, themesOutput)
 
-  console.log(`Generated: ${THEMES_PATH}`);
+  console.log(`Generated: ${THEMES_PATH}`)
 
   /**
    * 4. Summary.
    */
-  console.log("\nTheme registry generated successfully.\n");
+  console.log("\nTheme registry generated successfully.\n")
 
-  console.log(`Total themes: ${themes.length}`);
+  console.log(`Total themes: ${themes.length}`)
 
-  console.log(`Manual palettes: ${Object.keys(themes).length}`);
+  console.log(`Manual palettes: ${Object.keys(themes).length}`)
 
-  console.log(`Style palettes: ${Object.keys(stylePalettes).length}`);
+  console.log(`Style palettes: ${Object.keys(stylePalettes).length}`)
 
-  console.log("");
+  console.log("")
 }
 
-main();
+main()

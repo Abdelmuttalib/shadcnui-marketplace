@@ -1,6 +1,6 @@
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function SocialLinks() {
   const {
@@ -16,7 +16,7 @@ export function SocialLinks() {
     Field,
     FieldGroup,
     FieldLabel,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -106,5 +106,5 @@ export function SocialLinks() {
         <Button className="style-sera:flex-1">Save Changes</Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

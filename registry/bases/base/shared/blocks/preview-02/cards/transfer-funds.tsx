@@ -1,16 +1,16 @@
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const FROM_ACCOUNTS = [
   { label: "Main Checking (··8402) — $12,450.00", value: "checking" },
   { label: "Business (··7731) — $8,920.00", value: "business" },
-];
+]
 
 const TO_ACCOUNTS = [
   { label: "High Yield Savings (··1192) — $42,100.00", value: "savings" },
   { label: "Investment (··3349) — $18,200.00", value: "investment" },
-];
+]
 
 export function TransferFunds() {
   const {
@@ -38,7 +38,7 @@ export function TransferFunds() {
     SelectTrigger,
     SelectValue,
     Separator,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -109,14 +109,14 @@ export function TransferFunds() {
           <Item variant="muted" className="flex-col items-stretch">
             <ItemContent className="gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground text-sm">
+                <span className="text-sm text-muted-foreground">
                   Estimated arrival
                 </span>
                 <span className="text-sm font-medium">Today, Apr 14</span>
               </div>
               <Separator />
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground text-sm">
+                <span className="text-sm text-muted-foreground">
                   Transaction fee
                 </span>
                 <span className="text-sm font-medium tabular-nums">$0.00</span>
@@ -136,5 +136,5 @@ export function TransferFunds() {
         <Button className="w-full">Confirm Transfer</Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

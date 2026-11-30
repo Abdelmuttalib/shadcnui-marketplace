@@ -1,5 +1,5 @@
-import { ChevronDownIcon, DotIcon } from "lucide-react";
-import Link from "next/link";
+import Link from "next/link"
+import { ChevronDownIcon, DotIcon } from "lucide-react"
 
 import {
   Breadcrumb,
@@ -8,14 +8,14 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/registry/bases/base/styles/default/ui/breadcrumb";
+} from "@/registry/bases/base/styles/default/ui/breadcrumb"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/dropdown-menu";
+} from "@/registry/bases/base/styles/default/ui/dropdown-menu"
 
 export function BreadcrumbDropdown() {
   return (
@@ -52,5 +52,5 @@ export function BreadcrumbDropdown() {
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
-  );
+  )
 }

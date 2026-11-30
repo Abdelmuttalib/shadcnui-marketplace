@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronDownIcon } from "@radix-ui/react-icons";
-import { useForm } from "react-hook-form";
-import { toast } from "sonner";
-import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod"
+import { ChevronDownIcon } from "@radix-ui/react-icons"
+import { useForm } from "react-hook-form"
+import { toast } from "sonner"
+import { z } from "zod"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const appearanceFormSchema = z.object({
   theme: z.enum(["light", "dark"], {
@@ -18,25 +18,25 @@ const appearanceFormSchema = z.object({
     invalid_type_error: "Select a font",
     required_error: "Please select a font.",
   }),
-});
+})
 
-type AppearanceFormValues = z.infer<typeof appearanceFormSchema>;
+type AppearanceFormValues = z.infer<typeof appearanceFormSchema>
 
 // This can come from your database or API.
 const defaultValues: Partial<AppearanceFormValues> = {
   theme: "light",
-};
+}
 
 export function AppearanceForm() {
   const form = useForm<AppearanceFormValues>({
     resolver: zodResolver(appearanceFormSchema),
     defaultValues,
-  });
+  })
 
   function onSubmit(data: AppearanceFormValues) {
     toast.message("You submitted the following values:", {
       description: JSON.stringify(data, null, 2),
-    });
+    })
   }
 
   const {
@@ -51,7 +51,7 @@ export function AppearanceForm() {
     FormMessage,
     RadioGroup,
     RadioGroupItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Form {...form}>
@@ -67,7 +67,7 @@ export function AppearanceForm() {
                   <select
                     className={cn(
                       buttonVariants({ variant: "outline" }),
-                      "bg-input hover:bg-input hover:text-foreground w-[200px] appearance-none border-b border-b-gray-500 font-normal"
+                      "w-[200px] appearance-none border-b border-b-gray-500 bg-input font-normal hover:bg-input hover:text-foreground"
                     )}
                     {...field}
                   >
@@ -114,7 +114,7 @@ export function AppearanceForm() {
                     <FormControl>
                       <RadioGroupItem value="light" className="sr-only" />
                     </FormControl>
-                    <div className="border-muted hover:border-accent items-center rounded-md border-2 p-1">
+                    <div className="items-center rounded-md border-2 border-muted p-1 hover:border-accent">
                       <div className="space-y-2 rounded-sm bg-[#ecedef] p-2">
                         <div className="space-y-2 rounded-md bg-white p-2 shadow-xs">
                           <div className="h-2 w-[80px] rounded-lg bg-[#ecedef]" />
@@ -140,7 +140,7 @@ export function AppearanceForm() {
                     <FormControl>
                       <RadioGroupItem value="dark" className="sr-only" />
                     </FormControl>
-                    <div className="border-muted bg-popover hover:bg-accent hover:text-accent-foreground items-center rounded-md border-2 p-1">
+                    <div className="items-center rounded-md border-2 border-muted bg-popover p-1 hover:bg-accent hover:text-accent-foreground">
                       <div className="space-y-2 rounded-sm bg-slate-950 p-2">
                         <div className="space-y-2 rounded-md bg-slate-800 p-2 shadow-xs">
                           <div className="h-2 w-[80px] rounded-lg bg-slate-400" />
@@ -169,5 +169,5 @@ export function AppearanceForm() {
         <Button type="submit">Update preferences</Button>
       </form>
     </Form>
-  );
+  )
 }

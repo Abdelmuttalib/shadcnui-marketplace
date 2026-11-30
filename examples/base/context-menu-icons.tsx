@@ -3,7 +3,7 @@ import {
   CopyIcon,
   ScissorsIcon,
   TrashIcon,
-} from "lucide-react";
+} from "lucide-react"
 
 import {
   ContextMenu,
@@ -12,7 +12,7 @@ import {
   ContextMenuItem,
   ContextMenuSeparator,
   ContextMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/context-menu";
+} from "@/registry/bases/base/styles/default/ui/context-menu"
 
 export function ContextMenuIcons() {
   return (
@@ -49,5 +49,5 @@ export function ContextMenuIcons() {
         </ContextMenuGroup>
       </ContextMenuContent>
     </ContextMenu>
-  );
+  )
 }

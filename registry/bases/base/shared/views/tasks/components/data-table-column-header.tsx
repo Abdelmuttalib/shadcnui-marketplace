@@ -1,16 +1,16 @@
-import { type Column, type RowData } from "@tanstack/react-table";
-import { cn } from "cn";
-import { ArrowDown, ArrowUp, ChevronsUpDown, EyeOff } from "lucide-react";
+import { type Column, type RowData } from "@tanstack/react-table"
+import { cn } from "cn"
+import { ArrowDown, ArrowUp, ChevronsUpDown, EyeOff } from "lucide-react"
 
-import { type TasksTableFeatures } from "./data-table-features";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
+import { type TasksTableFeatures } from "./data-table-features"
 
 interface DataTableColumnHeaderProps<
   TData extends RowData,
   TValue,
 > extends React.HTMLAttributes<HTMLDivElement> {
-  column: Column<TasksTableFeatures, TData, TValue>;
-  title: string;
+  column: Column<TasksTableFeatures, TData, TValue>
+  title: string
 }
 
 export function DataTableColumnHeader<TData extends RowData, TValue>({
@@ -25,10 +25,10 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
     DropdownMenuItem,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   if (!column.getCanSort()) {
-    return <div className={cn(className)}>{title}</div>;
+    return <div className={cn(className)}>{title}</div>
   }
 
   return (
@@ -39,7 +39,7 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
             <Button
               variant="ghost"
               size="sm"
-              className="data-[state=open]:bg-accent -ml-3 h-8"
+              className="-ml-3 h-8 data-[state=open]:bg-accent"
             >
               <span>{title}</span>
               {column.getIsSorted() === "desc" ? (
@@ -69,5 +69,5 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
-  );
+  )
 }

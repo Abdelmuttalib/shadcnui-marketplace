@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import * as React from "react";
-
+import * as React from "react"
+import { useQueryStates } from "nuqs"
 import {
   createLoader,
   createSerializer,
@@ -11,10 +11,11 @@ import {
   parseAsStringLiteral,
   type inferParserType,
   type Options,
-} from "nuqs/server";
+} from "nuqs/server"
 
-import { useQueryStates } from "nuqs";
-
+import { RADIIS, ThemeRadius } from "@/lib/radius"
+import { THEME_KEYS, type ThemeName } from "@/lib/themes"
+import { EXAMPLES } from "@/registry/bases/base/shared/examples-registry"
 import {
   BASE_COLORS,
   BASES,
@@ -29,13 +30,8 @@ import {
   type IconLibraryName,
   type StyleName,
   // type ThemeName,
-} from "@/registry/config";
-
-import { FONTS } from "@/app/(www)/customize/lib/fonts";
-
-import { THEME_KEYS, type ThemeName } from "@/lib/themes";
-import { EXAMPLES } from "@/registry/bases/base/shared/examples-registry";
-import { RADIIS, ThemeRadius } from "@/lib/radius";
+} from "@/registry/config"
+import { FONTS } from "@/app/(www)/customize/lib/fonts"
 
 // --------------------------------------------------
 // Search Params Configuration
@@ -124,7 +120,7 @@ export const designSystemSearchParams = {
   size: parseAsInteger.withDefault(100),
 
   custom: parseAsBoolean.withDefault(false),
-};
+}
 
 // --------------------------------------------------
 // Types
@@ -132,7 +128,7 @@ export const designSystemSearchParams = {
 
 export type DesignSystemSearchParams = inferParserType<
   typeof designSystemSearchParams
->;
+>
 
 // --------------------------------------------------
 // Nuqs Server Utilities
@@ -140,11 +136,11 @@ export type DesignSystemSearchParams = inferParserType<
 
 export const loadDesignSystemSearchParams = createLoader(
   designSystemSearchParams
-);
+)
 
 export const serializeDesignSystemSearchParams = createSerializer(
   designSystemSearchParams
-);
+)
 
 // --------------------------------------------------
 // Helpers
@@ -167,7 +163,7 @@ function normalizeFontHeading(
   fontHeading: FontHeadingValue
 ): FontHeadingValue {
   // Keep heading font linked to body font when they match.
-  return fontHeading === font ? "inherit" : fontHeading;
+  return fontHeading === font ? "inherit" : fontHeading
 }
 
 // --------------------------------------------------
@@ -177,7 +173,7 @@ function normalizeFontHeading(
 function normalizePartialParams(
   params: Partial<DesignSystemSearchParams>
 ): Partial<DesignSystemSearchParams> {
-  return params;
+  return params
 }
 
 // --------------------------------------------------
@@ -190,9 +186,9 @@ export function normalizeDesignSystemParams(
   let result: DesignSystemSearchParams = {
     ...params,
     fontHeading: normalizeFontHeading(params.font, params.fontHeading),
-  };
+  }
 
-  return result;
+  return result
 }
 
 // --------------------------------------------------
@@ -205,26 +201,26 @@ export function useDesignSystemSearchParams(options: Options = {}) {
     shallow: true,
     scroll: false,
     ...options,
-  });
+  })
 
   // Normalize values without writing anything to the URL.
   const params = React.useMemo(
     () => normalizeDesignSystemParams(rawParams),
     [rawParams]
-  );
+  )
 
   // Keep the latest params available to stable callbacks.
-  const paramsRef = React.useRef(params);
+  const paramsRef = React.useRef(params)
 
   React.useEffect(() => {
-    paramsRef.current = params;
-  }, [params]);
+    paramsRef.current = params
+  }, [params])
 
   // ------------------------------------------------
   // Setter
   // ------------------------------------------------
 
-  type RawSetParamsInput = Parameters<typeof rawSetParams>[0];
+  type RawSetParamsInput = Parameters<typeof rawSetParams>[0]
 
   const setParams = React.useCallback(
     (
@@ -237,25 +233,25 @@ export function useDesignSystemSearchParams(options: Options = {}) {
     ) => {
       const resolvedUpdates = normalizePartialParams(
         typeof updates === "function" ? updates(paramsRef.current) : updates
-      );
+      )
 
       // Merge current state with explicitly supplied updates.
       const merged = normalizeDesignSystemParams({
         ...paramsRef.current,
         ...resolvedUpdates,
-      });
+      })
 
       // Keep the ref immediately synchronized.
-      paramsRef.current = merged;
+      paramsRef.current = merged
 
       // Only write the keys explicitly supplied.
       // Unrelated URL parameters remain untouched.
-      return rawSetParams(resolvedUpdates as RawSetParamsInput, setOptions);
+      return rawSetParams(resolvedUpdates as RawSetParamsInput, setOptions)
     },
     [rawSetParams]
-  );
+  )
 
-  return [params, setParams] as const;
+  return [params, setParams] as const
 }
 
 // "use client";

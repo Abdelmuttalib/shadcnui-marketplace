@@ -1,24 +1,21 @@
-"use client";
+"use client"
 
-import Autoplay from "embla-carousel-autoplay";
-import * as React from "react";
+import * as React from "react"
+import Autoplay from "embla-carousel-autoplay"
 
-import {
-  Card,
-  CardContent,
-} from "@/registry/bases/base/styles/default/ui/card";
+import { Card, CardContent } from "@/registry/bases/base/styles/default/ui/card"
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@/registry/bases/base/styles/default/ui/carousel";
+} from "@/registry/bases/base/styles/default/ui/carousel"
 
 export default function CarouselPlugin() {
   const plugin = React.useRef(
     Autoplay({ delay: 2000, stopOnInteraction: true })
-  );
+  )
 
   return (
     <Carousel
@@ -43,5 +40,5 @@ export default function CarouselPlugin() {
       <CarouselPrevious />
       <CarouselNext />
     </Carousel>
-  );
+  )
 }

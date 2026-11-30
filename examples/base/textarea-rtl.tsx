@@ -1,17 +1,17 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
-  type Translations,
   useTranslation,
-} from "@/components/language-selector";
+  type Translations,
+} from "@/components/language-selector"
 import {
   Field,
   FieldDescription,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Textarea } from "@/registry/bases/base/styles/default/ui/textarea";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Textarea } from "@/registry/bases/base/styles/default/ui/textarea"
 
 const translations: Translations = {
   en: {
@@ -38,10 +38,10 @@ const translations: Translations = {
       description: "שתף את מחשבותיך על השירות שלנו.",
     },
   },
-};
+}
 
 export default function TextareaRtl() {
-  const { dir, t } = useTranslation(translations, "ar");
+  const { dir, t } = useTranslation(translations, "ar")
 
   return (
     <Field className="w-full max-w-xs" dir={dir}>
@@ -51,5 +51,5 @@ export default function TextareaRtl() {
       <Textarea id="feedback" placeholder={t.placeholder} dir={dir} rows={4} />
       <FieldDescription dir={dir}>{t.description}</FieldDescription>
     </Field>
-  );
+  )
 }

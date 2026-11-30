@@ -1,38 +1,38 @@
-"use client";
+"use client"
 
-import { Check, Copy, Sparkles } from "lucide-react";
-import { useTheme } from "next-themes";
-import { useState } from "react";
-import { toast } from "sonner";
+import { useState } from "react"
+import { Check, Copy, Sparkles } from "lucide-react"
+import { useTheme } from "next-themes"
+import { toast } from "sonner"
 
-import { stylesDataList, useStyleStore } from "@/hooks/use-style-store";
-import { useThemePaletteStore } from "@/lib/use-theme-palette-store";
-import { cn } from "@/lib/utils";
 import {
   mainThemeColorsKeys,
+  themeEntries,
   ThemeMode,
   ThemeName,
-  themeEntries,
   ThemeVariableKey,
-} from "@/lib/themes";
+} from "@/lib/themes"
+import { useThemePaletteStore } from "@/lib/use-theme-palette-store"
+import { cn } from "@/lib/utils"
+import { stylesDataList, useStyleStore } from "@/hooks/use-style-store"
 
-import { Button } from "../ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
-import { ClientStringCode } from "./client-string-code";
+import { Button } from "../ui/button"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs"
+import { ClientStringCode } from "./client-string-code"
 
 export function ThemeCustomizerTabs() {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState(false)
 
-  const { resolvedTheme } = useTheme();
+  const { resolvedTheme } = useTheme()
 
   const { activePalette, setActivePalette, onResetPalette, onResetRadius } =
-    useThemePaletteStore();
+    useThemePaletteStore()
 
-  const { style: activeStyle, setStyle: setActiveStyle } = useStyleStore();
+  const { style: activeStyle, setStyle: setActiveStyle } = useStyleStore()
 
   function onResetAll() {
-    onResetPalette();
-    onResetRadius();
+    onResetPalette()
+    onResetRadius()
   }
 
   const generateConfigCode = () => {
@@ -54,17 +54,17 @@ module.exports = {
       },
     },
   },
-}`;
-  };
+}`
+  }
 
   const copyToClipboard = () => {
-    navigator.clipboard.writeText(generateConfigCode());
-    setCopied(true);
+    navigator.clipboard.writeText(generateConfigCode())
+    setCopied(true)
     toast.success("Copied to clipboard", {
       description: "The configuration has been copied to your clipboard",
-    });
-    setTimeout(() => setCopied(false), 2000);
-  };
+    })
+    setTimeout(() => setCopied(false), 2000)
+  }
 
   return (
     <Tabs defaultValue="styles" className="min-h-full w-full">
@@ -155,7 +155,7 @@ module.exports = {
                 <div
                   key={`theme-style-${style.name}-${style.cssPrefix}`}
                   className={cn(
-                    "hover:border-primary/50 hover:bg-accent/50 relative flex flex-col overflow-hidden rounded-md border p-2 transition-all",
+                    "relative flex flex-col overflow-hidden rounded-md border p-2 transition-all hover:border-primary/50 hover:bg-accent/50",
                     activeStyle === style.name
                       ? "border-primary bg-accent/80 italic"
                       : "border-border"
@@ -195,7 +195,7 @@ module.exports = {
                 <button
                   key={key}
                   className={cn(
-                    "hover:border-primary/50 hover:bg-accent/50 relative flex cursor-pointer items-center rounded-md border p-3 transition-all outline-none",
+                    "relative flex cursor-pointer items-center rounded-md border p-3 transition-all outline-none hover:border-primary/50 hover:bg-accent/50",
                     activePalette === key
                       ? "border-primary bg-accent/80"
                       : "border-input"
@@ -207,7 +207,7 @@ module.exports = {
                       <span
                         key={`theme-theme-${key}-${colorKey}`}
                         className={cn(
-                          "border-border h-10 w-12",
+                          "h-10 w-12 border-border",
                           {
                             "border-primary bg-accent/80": key === colorKey,
                             "rounded-l-md": colorIndex === 0,
@@ -711,5 +711,5 @@ npx tailwindcss init -p
         </div>
       </TabsContent>
     </Tabs>
-  );
+  )
 }

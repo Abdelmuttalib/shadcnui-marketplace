@@ -1,26 +1,26 @@
-import { ImageIcon } from "lucide-react";
-import Link from "next/link";
+import Link from "next/link"
+import { ImageIcon } from "lucide-react"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/bases/base/linear/ui/avatar";
-import { Badge } from "@/registry/bases/base/linear/ui/badge";
-import { Card } from "@/registry/bases/base/linear/ui/card";
+} from "@/registry/bases/base/linear/ui/avatar"
+import { Badge } from "@/registry/bases/base/linear/ui/badge"
+import { Card } from "@/registry/bases/base/linear/ui/card"
 import {
   Typography,
   typographyVariants,
-} from "@/registry/bases/base/linear/ui/typography";
+} from "@/registry/bases/base/linear/ui/typography"
 
 function formatDate(dateString: string): string {
   const options: Intl.DateTimeFormatOptions = {
     year: "numeric",
     month: "long",
     day: "numeric",
-  };
-  return new Date(dateString).toLocaleDateString("en-US", options);
+  }
+  return new Date(dateString).toLocaleDateString("en-US", options)
 }
 
 const blogPosts = [
@@ -64,7 +64,7 @@ const blogPosts = [
     imageUrl: "/placeholder.svg",
     slug: "building-a-custom-react-hook",
   },
-];
+]
 
 export default function BlogSection() {
   return (
@@ -82,17 +82,17 @@ export default function BlogSection() {
         </div>
       </section>
     </main>
-  );
+  )
 }
 
 interface BlogCardProps {
-  title: string;
-  excerpt: string;
-  date: string;
-  author: string;
-  category: string;
-  imageUrl: string;
-  slug: string;
+  title: string
+  excerpt: string
+  date: string
+  author: string
+  category: string
+  imageUrl: string
+  slug: string
 }
 
 function BlogCard({
@@ -107,7 +107,7 @@ function BlogCard({
   return (
     <Card className="overflow-hidden hover:shadow-lg">
       <Link href={`#`}>
-        <div className="bg-wedges-accent relative h-48 w-full">
+        <div className="relative h-48 w-full bg-wedges-accent">
           {/* <Image
             src={imageUrl || "/placeholder.svg"}
             alt={title}
@@ -115,7 +115,7 @@ function BlogCard({
             className="object-cover"
           /> */}
           <div className="flex h-full w-full items-center justify-center">
-            <div className="text-wedges-muted-foreground rounded-md border-2 p-6">
+            <div className="rounded-md border-2 p-6 text-wedges-muted-foreground">
               <ImageIcon />
             </div>
           </div>
@@ -128,7 +128,7 @@ function BlogCard({
           <Typography
             as="p"
             variant="base/normal"
-            className="text-wedges-muted-foreground mb-4"
+            className="mb-4 text-wedges-muted-foreground"
           >
             {excerpt}
           </Typography>
@@ -164,5 +164,5 @@ function BlogCard({
         </div>
       </Link>
     </Card>
-  );
+  )
 }

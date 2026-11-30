@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import { toast } from "sonner";
+import { toast } from "sonner"
 
 import {
   Bubble,
   BubbleContent,
   BubbleGroup,
-} from "@/registry/bases/base/styles/default/ui/bubble";
+} from "@/registry/bases/base/styles/default/ui/bubble"
 
 export function BubbleLinkButtonDemo() {
   return (
@@ -50,5 +50,5 @@ export function BubbleLinkButtonDemo() {
         </Bubble>
       </BubbleGroup>
     </div>
-  );
+  )
 }

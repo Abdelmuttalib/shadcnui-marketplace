@@ -1,7 +1,7 @@
 import {
   CodeBlock,
   CodeBlockContent,
-} from "@/registry/bases/base/styles/default/ui/code-block";
+} from "@/registry/bases/base/styles/default/ui/code-block"
 
 const code = `{
   "name": "chat",
@@ -10,7 +10,7 @@ const code = `{
     "dev": "next dev",
     "build": "next build"
   }
-}`;
+}`
 
 export function CodeBlockLineNumbers() {
   return (
@@ -19,5 +19,5 @@ export function CodeBlockLineNumbers() {
         <CodeBlockContent lineNumbers>{code}</CodeBlockContent>
       </CodeBlock>
     </div>
-  );
+  )
 }

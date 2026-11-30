@@ -1,6 +1,6 @@
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
 const featuresData = [
   {
@@ -18,7 +18,7 @@ const featuresData = [
     description:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus accumsan",
   },
-];
+]
 
 export default function Features() {
   return (
@@ -29,11 +29,11 @@ export default function Features() {
             key={item.feature}
             className={cn(
               "flex flex-col gap-y-4 rounded-lg p-4 lg:p-9",
-              "bg-linear-to-b from-muted/40 to-background border"
+              "border bg-linear-to-b from-muted/40 to-background"
             )}
           >
-            <div className="bg-linear-to-b from-muted/40 to-background size-fit rounded-lg border p-2 shadow">
-              <CheckCircle2 className="fill-primary size-6 text-white lg:size-7" />
+            <div className="size-fit rounded-lg border bg-linear-to-b from-muted/40 to-background p-2 shadow">
+              <CheckCircle2 className="size-6 fill-primary text-white lg:size-7" />
             </div>
             <div className="flex flex-col gap-y-2">
               <h3 className="text-xl font-medium capitalize">{item.feature}</h3>
@@ -43,5 +43,5 @@ export default function Features() {
         ))}
       </div>
     </div>
-  );
+  )
 }

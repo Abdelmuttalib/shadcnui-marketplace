@@ -1,14 +1,15 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { toast } from "sonner";
+import * as React from "react"
+import { toast } from "sonner"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function ComboboxExample() {
   return (
@@ -34,7 +35,7 @@ export default function ComboboxExample() {
       <ComboboxWithOtherInputs />
       <ComboboxDisabledItems />
     </ExampleWrapper>
-  );
+  )
 }
 
 const frameworks = [
@@ -43,7 +44,7 @@ const frameworks = [
   "Nuxt.js",
   "Remix",
   "Astro",
-] as const;
+] as const
 
 const countries = [
   { code: "", value: "", continent: "", label: "Select country" },
@@ -454,7 +455,7 @@ const countries = [
   { code: "ye", value: "yemen", label: "Yemen", continent: "Asia" },
   { code: "zm", value: "zambia", label: "Zambia", continent: "Africa" },
   { code: "zw", value: "zimbabwe", label: "Zimbabwe", continent: "Africa" },
-];
+]
 
 const timezones = [
   {
@@ -490,7 +491,7 @@ const timezones = [
       "(GMT+9) Seoul",
     ],
   },
-] as const;
+] as const
 
 function ComboboxBasic() {
   const {
@@ -500,7 +501,7 @@ function ComboboxBasic() {
     ComboboxInput,
     ComboboxItem,
     ComboboxList,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -518,7 +519,7 @@ function ComboboxBasic() {
         </ComboboxContent>
       </Combobox>
     </Example>
-  );
+  )
 }
 
 function ComboboxSides() {
@@ -529,7 +530,7 @@ function ComboboxSides() {
     ComboboxInput,
     ComboboxItem,
     ComboboxList,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Sides" containerClassName="col-span-2">
@@ -563,7 +564,7 @@ function ComboboxSides() {
         ))}
       </div>
     </Example>
-  );
+  )
 }
 
 function ComboboxDisabled() {
@@ -574,7 +575,7 @@ function ComboboxDisabled() {
     ComboboxInput,
     ComboboxItem,
     ComboboxList,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Disabled">
@@ -592,10 +593,10 @@ function ComboboxDisabled() {
         </ComboboxContent>
       </Combobox>
     </Example>
-  );
+  )
 }
 
-const disabledFrameworks = ["Nuxt.js", "Remix"];
+const disabledFrameworks = ["Nuxt.js", "Remix"]
 
 function ComboboxDisabledItems() {
   const {
@@ -605,7 +606,7 @@ function ComboboxDisabledItems() {
     ComboboxInput,
     ComboboxItem,
     ComboboxList,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Disabled Items">
@@ -627,7 +628,7 @@ function ComboboxDisabledItems() {
         </ComboboxContent>
       </Combobox>
     </Example>
-  );
+  )
 }
 
 function ComboboxInvalid() {
@@ -642,7 +643,7 @@ function ComboboxInvalid() {
     FieldDescription,
     FieldError,
     FieldLabel,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Invalid">
@@ -686,7 +687,7 @@ function ComboboxInvalid() {
         </Field>
       </div>
     </Example>
-  );
+  )
 }
 
 function ComboboxWithClear() {
@@ -697,7 +698,7 @@ function ComboboxWithClear() {
     ComboboxInput,
     ComboboxItem,
     ComboboxList,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Clear Button">
@@ -715,7 +716,7 @@ function ComboboxWithClear() {
         </ComboboxContent>
       </Combobox>
     </Example>
-  );
+  )
 }
 
 function ComboboxWithGroups() {
@@ -729,7 +730,7 @@ function ComboboxWithGroups() {
     ComboboxItem,
     ComboboxLabel,
     ComboboxList,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Groups">
@@ -754,7 +755,7 @@ function ComboboxWithGroups() {
         </ComboboxContent>
       </Combobox>
     </Example>
-  );
+  )
 }
 
 function ComboboxWithGroupsAndSeparator() {
@@ -769,7 +770,7 @@ function ComboboxWithGroupsAndSeparator() {
     ComboboxLabel,
     ComboboxList,
     ComboboxSeparator,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Groups and Separator">
@@ -795,16 +796,16 @@ function ComboboxWithGroupsAndSeparator() {
         </ComboboxContent>
       </Combobox>
     </Example>
-  );
+  )
 }
 
 function ComboboxWithForm() {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.target as HTMLFormElement);
-    const framework = formData.get("framework") as string;
-    toast(`You selected ${framework} as your framework.`);
-  };
+    event.preventDefault()
+    const formData = new FormData(event.target as HTMLFormElement)
+    const framework = formData.get("framework") as string
+    toast(`You selected ${framework} as your framework.`)
+  }
 
   const {
     Button,
@@ -853,7 +854,7 @@ function ComboboxWithForm() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Form with Combobox">
@@ -896,10 +897,10 @@ function ComboboxWithForm() {
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }
 
-const largeListItems = Array.from({ length: 100 }, (_, i) => `Item ${i + 1}`);
+const largeListItems = Array.from({ length: 100 }, (_, i) => `Item ${i + 1}`)
 
 function ComboboxLargeList() {
   const {
@@ -909,7 +910,7 @@ function ComboboxLargeList() {
     ComboboxInput,
     ComboboxItem,
     ComboboxList,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Large List (100 items)">
@@ -927,7 +928,7 @@ function ComboboxLargeList() {
         </ComboboxContent>
       </Combobox>
     </Example>
-  );
+  )
 }
 
 function ComboboxAutoHighlight() {
@@ -938,7 +939,7 @@ function ComboboxAutoHighlight() {
     ComboboxInput,
     ComboboxItem,
     ComboboxList,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Auto Highlight">
@@ -956,7 +957,7 @@ function ComboboxAutoHighlight() {
         </ComboboxContent>
       </Combobox>
     </Example>
-  );
+  )
 }
 
 function ComboxboxInputAddon() {
@@ -971,7 +972,7 @@ function ComboxboxInputAddon() {
     ComboboxLabel,
     ComboboxList,
     InputGroupAddon,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Icon Addon">
@@ -1006,7 +1007,7 @@ function ComboxboxInputAddon() {
         </ComboboxContent>
       </Combobox>
     </Example>
-  );
+  )
 }
 
 function ComboboxInPopup() {
@@ -1020,7 +1021,7 @@ function ComboboxInPopup() {
     ComboboxList,
     ComboboxTrigger,
     ComboboxValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Combobox in Popup">
@@ -1048,7 +1049,7 @@ function ComboboxInPopup() {
         </ComboboxContent>
       </Combobox>
     </Example>
-  );
+  )
 }
 
 function ComboboxMultiple() {
@@ -1063,9 +1064,9 @@ function ComboboxMultiple() {
     ComboboxList,
     ComboboxValue,
     useComboboxAnchor,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
-  const anchor = useComboboxAnchor();
+  const anchor = useComboboxAnchor()
 
   return (
     <Example title="Combobox Multiple">
@@ -1099,7 +1100,7 @@ function ComboboxMultiple() {
         </ComboboxContent>
       </Combobox>
     </Example>
-  );
+  )
 }
 
 function ComboboxMultipleDisabled() {
@@ -1114,9 +1115,9 @@ function ComboboxMultipleDisabled() {
     ComboboxList,
     ComboboxValue,
     useComboboxAnchor,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
-  const anchor = useComboboxAnchor();
+  const anchor = useComboboxAnchor()
 
   return (
     <Example title="Combobox Multiple Disabled">
@@ -1151,7 +1152,7 @@ function ComboboxMultipleDisabled() {
         </ComboboxContent>
       </Combobox>
     </Example>
-  );
+  )
 }
 
 function ComboboxMultipleInvalid() {
@@ -1171,10 +1172,10 @@ function ComboboxMultipleInvalid() {
     FieldError,
 
     FieldLabel,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
-  const anchor1 = useComboboxAnchor();
-  const anchor2 = useComboboxAnchor();
+  const anchor1 = useComboboxAnchor()
+  const anchor2 = useComboboxAnchor()
 
   return (
     <Example title="Combobox Multiple Invalid">
@@ -1251,7 +1252,7 @@ function ComboboxMultipleInvalid() {
         </Field>
       </div>
     </Example>
-  );
+  )
 }
 
 function ComboboxMultipleNoRemove() {
@@ -1266,9 +1267,9 @@ function ComboboxMultipleNoRemove() {
     ComboboxList,
     ComboboxValue,
     useComboboxAnchor,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
-  const anchor = useComboboxAnchor();
+  const anchor = useComboboxAnchor()
 
   return (
     <Example title="Combobox Multiple (No Remove)">
@@ -1304,7 +1305,7 @@ function ComboboxMultipleNoRemove() {
         </ComboboxContent>
       </Combobox>
     </Example>
-  );
+  )
 }
 
 function ComboboxWithCustomItems() {
@@ -1320,7 +1321,7 @@ function ComboboxWithCustomItems() {
     ItemContent,
     ItemDescription,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Custom Item Rendering">
@@ -1352,11 +1353,11 @@ function ComboboxWithCustomItems() {
         </ComboboxContent>
       </Combobox>
     </Example>
-  );
+  )
 }
 
 function ComboboxInDialog() {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(false)
 
   const {
     Button,
@@ -1375,7 +1376,7 @@ function ComboboxInDialog() {
     DialogTrigger,
     Field,
     FieldLabel,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Combobox in Dialog">
@@ -1422,8 +1423,8 @@ function ComboboxInDialog() {
             <Button
               type="button"
               onClick={() => {
-                toast("Framework selected.");
-                setOpen(false);
+                toast("Framework selected.")
+                setOpen(false)
               }}
             >
               Confirm
@@ -1432,7 +1433,7 @@ function ComboboxInDialog() {
         </DialogContent>
       </Dialog>
     </Example>
-  );
+  )
 }
 
 const items = [
@@ -1468,7 +1469,7 @@ const items = [
     label: "Next.js",
     value: "next.js",
   },
-];
+]
 
 function ComboboxWithOtherInputs() {
   const {
@@ -1490,7 +1491,7 @@ function ComboboxWithOtherInputs() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Other Inputs">
@@ -1523,7 +1524,7 @@ function ComboboxWithOtherInputs() {
       </Select>
       <Button
         variant="outline"
-        className="text-muted-foreground w-52 justify-between font-normal"
+        className="w-52 justify-between font-normal text-muted-foreground"
       >
         Select a framework
         <IconPlaceholder
@@ -1548,5 +1549,5 @@ function ComboboxWithOtherInputs() {
         </InputGroupAddon>
       </InputGroup>
     </Example>
-  );
+  )
 }

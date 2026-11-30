@@ -3,13 +3,13 @@ import {
   FilePenIcon,
   FilePlusIcon,
   GitCommitHorizontalIcon,
-} from "lucide-react";
+} from "lucide-react"
 
 import {
   CodeBlock,
   CodeBlockContent,
   CodeBlockLine,
-} from "@/registry/bases/base/styles/default/ui/code-block";
+} from "@/registry/bases/base/styles/default/ui/code-block"
 import {
   Sheet,
   SheetContent,
@@ -17,7 +17,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/registry/bases/base/styles/default/ui/sheet";
+} from "@/registry/bases/base/styles/default/ui/sheet"
 import {
   Trace,
   TraceCollapsible,
@@ -27,7 +27,7 @@ import {
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from "@/registry/bases/base/styles/default/ui/trace";
+} from "@/registry/bases/base/styles/default/ui/trace"
 
 const files = [
   {
@@ -60,7 +60,7 @@ const files = [
 +  return next
 +}`,
   },
-];
+]
 
 function DiffLines({ diff }: { diff: string }) {
   return diff.split("\n").map((line, index) => {
@@ -69,7 +69,7 @@ function DiffLines({ diff }: { diff: string }) {
         <CodeBlockLine key={index} className="text-muted-foreground">
           {line}
         </CodeBlockLine>
-      );
+      )
     }
 
     return (
@@ -85,8 +85,8 @@ function DiffLines({ diff }: { diff: string }) {
       >
         {line.slice(1)}
       </CodeBlockLine>
-    );
-  });
+    )
+  })
 }
 
 export function TraceCommit() {
@@ -140,5 +140,5 @@ export function TraceCommit() {
         </TraceCollapsibleContent>
       </TraceCollapsible>
     </Trace>
-  );
+  )
 }

@@ -1,9 +1,9 @@
-import type { ThemeColorType } from "@/hooks/use-theme-color";
+import type { ThemeColorType } from "@/hooks/use-theme-color"
 
 export type PrimaryColor = {
-  color: string;
-  name: ThemeColorType;
-};
+  color: string
+  name: ThemeColorType
+}
 
 export const PRIMARY_THEME_COLORS: PrimaryColor[] = [
   {
@@ -30,4 +30,4 @@ export const PRIMARY_THEME_COLORS: PrimaryColor[] = [
     name: "orange",
     color: "#f97316",
   },
-];
+]

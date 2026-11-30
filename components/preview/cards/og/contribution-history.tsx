@@ -1,4 +1,4 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardContent,
@@ -6,12 +6,12 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   Item,
   ItemContent,
   ItemDescription,
-} from "@/registry/bases/base/styles/default/ui/item";
+} from "@/registry/bases/base/styles/default/ui/item"
 
 const chartData = [
   { month: "Dec", amount: 800 },
@@ -20,12 +20,12 @@ const chartData = [
   { month: "Mar", amount: 1300 },
   { month: "Apr", amount: 750 },
   { month: "May", amount: 1400 },
-];
+]
 
-const CHART_H = 160;
+const CHART_H = 160
 
 function BarChart() {
-  const max = Math.max(...chartData.map((d) => d.amount));
+  const max = Math.max(...chartData.map((d) => d.amount))
   return (
     <div style={{ display: "flex", flexDirection: "column", width: "100%" }}>
       <div
@@ -38,7 +38,7 @@ function BarChart() {
         }}
       >
         {chartData.map((d) => {
-          const h = (d.amount / max) * CHART_H;
+          const h = (d.amount / max) * CHART_H
           return (
             <div
               key={d.month}
@@ -50,7 +50,7 @@ function BarChart() {
                 backgroundColor: "var(--chart-2)",
               }}
             />
-          );
+          )
         })}
       </div>
       <div
@@ -77,7 +77,7 @@ function BarChart() {
         ))}
       </div>
     </div>
-  );
+  )
 }
 
 export function ContributionHistory() {
@@ -148,5 +148,5 @@ export function ContributionHistory() {
         <Button style={{ width: "100%" }}>View Full Report</Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

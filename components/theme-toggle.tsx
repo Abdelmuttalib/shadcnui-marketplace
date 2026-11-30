@@ -1,13 +1,14 @@
-"use client";
+"use client"
 
-import { Moon02Icon, Sun03Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { useTheme } from "next-themes";
-import { Button } from "@/components/ui/button";
+import { Moon02Icon, Sun03Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { useTheme } from "next-themes"
+
+import { Button } from "@/components/ui/button"
 
 export function ThemeToggleHeadless() {
-  const { resolvedTheme, setTheme } = useTheme();
-  const isDark = resolvedTheme === "dark";
+  const { resolvedTheme, setTheme } = useTheme()
+  const isDark = resolvedTheme === "dark"
   return (
     <Button
       type="button"
@@ -15,18 +16,18 @@ export function ThemeToggleHeadless() {
       size="icon-sm"
       aria-label="Toggle theme"
       className={
-        "text-foreground/50 hover:text-foreground/80 transition-colors"
+        "text-foreground/50 transition-colors hover:text-foreground/80"
       }
       onClick={() => setTheme(isDark ? "light" : "dark")}
     >
       <HugeiconsIcon icon={isDark ? Sun03Icon : Moon02Icon} size={18} />
     </Button>
-  );
+  )
 }
 
 export function ThemeToggle({ className }: { className?: string }) {
-  const { resolvedTheme, setTheme } = useTheme();
-  const isDark = resolvedTheme === "dark";
+  const { resolvedTheme, setTheme } = useTheme()
+  const isDark = resolvedTheme === "dark"
   return (
     <Button
       type="button"
@@ -38,5 +39,5 @@ export function ThemeToggle({ className }: { className?: string }) {
     >
       <HugeiconsIcon icon={isDark ? Sun03Icon : Moon02Icon} size={18} />
     </Button>
-  );
+  )
 }

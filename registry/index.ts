@@ -1,13 +1,13 @@
-import { type Registry } from "shadcn/schema";
+import { type Registry } from "shadcn/schema"
 
 // import { z } from "zod";
 // import { blocks } from "@/registry/registry-blocks"
 // import { charts } from "@/registry/registry-charts"
 // import { examples } from "@/registry/registry-examples"
-import { hooks } from "@/registry/registry-hooks";
+import { hooks } from "@/registry/registry-hooks"
+import { ui } from "@/registry/registry-ui"
 // import { internal } from "@/registry/registry-internal";
-import { THEMES as themes } from "@/registry/themes";
-import { ui } from "@/registry/registry-ui";
+import { THEMES as themes } from "@/registry/themes"
 
 export const registry = {
   name: "shadcnmarketplace",
@@ -23,4 +23,4 @@ export const registry = {
     // ...internal,
     // ...examples,
   ],
-} satisfies Registry;
+} satisfies Registry

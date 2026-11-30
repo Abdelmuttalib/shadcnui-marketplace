@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
+import * as React from "react"
+import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 
-import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const barChartData = [
   { month: "January", desktop: 186, mobile: 80 },
@@ -14,7 +14,7 @@ const barChartData = [
   { month: "April", desktop: 73, mobile: 190 },
   { month: "May", desktop: 209, mobile: 130 },
   { month: "June", desktop: 214, mobile: 140 },
-];
+]
 
 const barChartConfig = {
   desktop: {
@@ -25,18 +25,18 @@ const barChartConfig = {
     label: "Mobile",
     color: "var(--chart-2)",
   },
-} satisfies any;
+} satisfies any
 
-const desktopTotal = barChartData.reduce((sum, item) => sum + item.desktop, 0);
-const mobileTotal = barChartData.reduce((sum, item) => sum + item.mobile, 0);
+const desktopTotal = barChartData.reduce((sum, item) => sum + item.desktop, 0)
+const mobileTotal = barChartData.reduce((sum, item) => sum + item.mobile, 0)
 const desktopDelta = Math.round(
   ((desktopTotal - mobileTotal) / mobileTotal) * 100
-);
-const desktopDeltaPrefix = desktopDelta > 0 ? "+" : "";
+)
+const desktopDeltaPrefix = desktopDelta > 0 ? "+" : ""
 
 export function BarChartCard() {
-  const [params] = useDesignSystemSearchParams();
-  const isRounded = !["lyra", "sera"].includes(params.style);
+  const [params] = useDesignSystemSearchParams()
+  const isRounded = !["lyra", "sera"].includes(params.style)
 
   const {
     Button,
@@ -51,7 +51,7 @@ export function BarChartCard() {
     ChartLegendContent,
     ChartTooltip,
     ChartTooltipContent,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -97,9 +97,9 @@ export function BarChartCard() {
             />
           </BarChart>
         </ChartContainer>
-        <div className="divide-border/60 grid w-full grid-cols-3 divide-x">
+        <div className="grid w-full grid-cols-3 divide-x divide-border/60">
           <div className="px-2 text-center">
-            <div className="text-muted-foreground text-[0.65rem] uppercase">
+            <div className="text-[0.65rem] text-muted-foreground uppercase">
               Desktop
             </div>
             <div className="text-sm font-medium tabular-nums">
@@ -107,7 +107,7 @@ export function BarChartCard() {
             </div>
           </div>
           <div className="px-2 text-center">
-            <div className="text-muted-foreground text-[0.65rem] uppercase">
+            <div className="text-[0.65rem] text-muted-foreground uppercase">
               Mobile
             </div>
             <div className="text-sm font-medium tabular-nums">
@@ -115,7 +115,7 @@ export function BarChartCard() {
             </div>
           </div>
           <div className="px-2 text-center">
-            <div className="text-muted-foreground text-[0.65rem] uppercase">
+            <div className="text-[0.65rem] text-muted-foreground uppercase">
               Mix Delta
             </div>
             <div className="text-sm font-medium tabular-nums">
@@ -129,5 +129,5 @@ export function BarChartCard() {
         <Button className="w-full">View report</Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

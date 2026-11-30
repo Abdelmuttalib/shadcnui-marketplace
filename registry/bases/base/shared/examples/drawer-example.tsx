@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 const PARAGRAPHS = [
   "Your changes are saved automatically as you type.",
@@ -20,7 +20,7 @@ const PARAGRAPHS = [
   "API requests are rate-limited to 1,000 calls per hour on the free plan. Exceeding the limit returns a 429 response with a Retry-After header. Upgrade to a paid plan for higher limits and dedicated support. Webhook deliveries are retried up to three times with exponential backoff if your endpoint returns a non-2xx status.",
   "No payment method on file.",
   "Our design team rebuilt the checkout flow last quarter after interviews with forty-two customers. The biggest friction point was surprise fees at the final step, so we moved shipping and tax estimates earlier in the process. Early tests show a twelve percent drop in cart abandonment. We're still rolling out the update region by region, and you may see the old flow until your account is migrated.",
-];
+]
 
 export default function DrawerExample() {
   return (
@@ -34,7 +34,7 @@ export default function DrawerExample() {
       <DrawerNested />
       <DrawerNonModal />
     </ExampleWrapper>
-  );
+  )
 }
 
 function DrawerDemo() {
@@ -48,7 +48,7 @@ function DrawerDemo() {
     DrawerHeader,
     DrawerTitle,
     DrawerTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Demo">
@@ -59,7 +59,7 @@ function DrawerDemo() {
           </DrawerTrigger>
           <DrawerContent>
             <div className="p-4">
-              <div className="bg-muted h-80 w-full" />
+              <div className="h-80 w-full bg-muted" />
             </div>
           </DrawerContent>
         </Drawer>
@@ -76,7 +76,7 @@ function DrawerDemo() {
               </DrawerDescription>
             </DrawerHeader>
             <div className="p-4">
-              <div className="bg-muted h-80 w-full" />
+              <div className="h-80 w-full bg-muted" />
             </div>
           </DrawerContent>
         </Drawer>
@@ -86,7 +86,7 @@ function DrawerDemo() {
           </DrawerTrigger>
           <DrawerContent>
             <div className="p-4">
-              <div className="bg-muted h-80 w-full" />
+              <div className="h-80 w-full bg-muted" />
             </div>
             <DrawerFooter>
               <Button>Submit</Button>
@@ -109,7 +109,7 @@ function DrawerDemo() {
               </DrawerDescription>
             </DrawerHeader>
             <div className="p-4">
-              <div className="bg-muted h-80 w-full" />
+              <div className="h-80 w-full bg-muted" />
             </div>
             <DrawerFooter>
               <Button>Submit</Button>
@@ -129,7 +129,7 @@ function DrawerDemo() {
         </Drawer>
       </div>
     </Example>
-  );
+  )
 }
 
 function DrawerSwipeHandleExample() {
@@ -141,7 +141,7 @@ function DrawerSwipeHandleExample() {
     DrawerHeader,
     DrawerTitle,
     DrawerTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Swipe Handle">
@@ -168,7 +168,7 @@ function DrawerSwipeHandleExample() {
         ))}
       </div>
     </Example>
-  );
+  )
 }
 
 function DrawerCustomWidthAndHeight() {
@@ -182,7 +182,7 @@ function DrawerCustomWidthAndHeight() {
     DrawerTrigger,
     DrawerFooter,
     DrawerClose,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Custom Width and Height">
@@ -198,7 +198,7 @@ function DrawerCustomWidthAndHeight() {
                 Drawer with a custom height.
               </DrawerDescription>
             </DrawerHeader>
-            <div className="scroll-fade flex-1 scrollbar-thin overflow-y-auto p-4">
+            <div className="flex-1 scroll-fade scrollbar-thin overflow-y-auto p-4">
               {Array.from({ length: 10 }).map((_, index) => (
                 <p
                   key={index}
@@ -226,7 +226,7 @@ function DrawerCustomWidthAndHeight() {
                 Drawer with a custom height.
               </DrawerDescription>
             </DrawerHeader>
-            <div className="scroll-fade flex-1 overflow-y-auto p-4">
+            <div className="flex-1 scroll-fade overflow-y-auto p-4">
               {Array.from({ length: 10 }).map((_, index) => (
                 <p
                   key={index}
@@ -252,7 +252,7 @@ function DrawerCustomWidthAndHeight() {
               <DrawerTitle>Left drawer</DrawerTitle>
               <DrawerDescription>Drawer with a custom width.</DrawerDescription>
             </DrawerHeader>
-            <div className="scroll-fade flex-1 overflow-y-auto p-4">
+            <div className="flex-1 scroll-fade overflow-y-auto p-4">
               {Array.from({ length: 10 }).map((_, index) => (
                 <p
                   key={index}
@@ -278,7 +278,7 @@ function DrawerCustomWidthAndHeight() {
               <DrawerTitle>Right drawer</DrawerTitle>
               <DrawerDescription>Drawer with a custom width.</DrawerDescription>
             </DrawerHeader>
-            <div className="scroll-fade flex-1 overflow-y-auto p-4">
+            <div className="flex-1 scroll-fade overflow-y-auto p-4">
               {Array.from({ length: 10 }).map((_, index) => (
                 <p
                   key={index}
@@ -297,10 +297,10 @@ function DrawerCustomWidthAndHeight() {
         </Drawer>
       </div>
     </Example>
-  );
+  )
 }
 
-const DRAWER_SIDES = ["up", "right", "down", "left"] as const;
+const DRAWER_SIDES = ["up", "right", "down", "left"] as const
 
 function DrawerPosition() {
   const {
@@ -313,7 +313,7 @@ function DrawerPosition() {
     DrawerTrigger,
     DrawerFooter,
     DrawerClose,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Position">
@@ -346,7 +346,7 @@ function DrawerPosition() {
         ))}
       </div>
     </Example>
-  );
+  )
 }
 
 function DrawerScrollable() {
@@ -360,7 +360,7 @@ function DrawerScrollable() {
     DrawerTrigger,
     DrawerFooter,
     DrawerClose,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Scrollable Content">
@@ -379,7 +379,7 @@ function DrawerScrollable() {
                   Set your daily activity goal.
                 </DrawerDescription>
               </DrawerHeader>
-              <div className="scroll-fade flex-1 overflow-y-auto p-4">
+              <div className="flex-1 scroll-fade overflow-y-auto p-4">
                 {Array.from({ length: 20 }).map((_, index) => (
                   <p
                     key={index}
@@ -400,10 +400,10 @@ function DrawerScrollable() {
         ))}
       </div>
     </Example>
-  );
+  )
 }
 
-const SNAP_POINTS = ["31rem", 1];
+const SNAP_POINTS = ["31rem", 1]
 
 function DrawerSnapPoints() {
   const {
@@ -416,7 +416,7 @@ function DrawerSnapPoints() {
     DrawerTrigger,
     DrawerFooter,
     DrawerClose,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Snap Points">
@@ -432,15 +432,15 @@ function DrawerSnapPoints() {
               full-height view.
             </DrawerDescription>
           </DrawerHeader>
-          <div className="scroll-fade grid flex-1 gap-3 overflow-y-auto p-4">
+          <div className="grid flex-1 scroll-fade gap-3 overflow-y-auto p-4">
             {Array.from({ length: 16 }).map((_, index) => (
-              <div key={index} className="bg-muted h-12" />
+              <div key={index} className="h-12 bg-muted" />
             ))}
           </div>
         </DrawerContent>
       </Drawer>
     </Example>
-  );
+  )
 }
 
 function DrawerNested() {
@@ -454,7 +454,7 @@ function DrawerNested() {
     DrawerTrigger,
     DrawerFooter,
     DrawerClose,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Nested">
@@ -528,7 +528,7 @@ function DrawerNested() {
         ))}
       </div>
     </Example>
-  );
+  )
 }
 
 function DrawerNonModal() {
@@ -542,7 +542,7 @@ function DrawerNonModal() {
     DrawerTrigger,
     DrawerFooter,
     DrawerClose,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Non Modal">
@@ -565,5 +565,5 @@ function DrawerNonModal() {
         </DrawerContent>
       </Drawer>
     </Example>
-  );
+  )
 }

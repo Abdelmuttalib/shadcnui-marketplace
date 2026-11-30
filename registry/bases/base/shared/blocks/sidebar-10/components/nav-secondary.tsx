@@ -1,19 +1,19 @@
-"use client";
+"use client"
 
-import React from "react";
+import React from "react"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function NavSecondary({
   items,
   ...props
 }: {
   items: {
-    title: string;
-    url: string;
-    icon: React.ReactNode;
-    badge?: React.ReactNode;
-  }[];
+    title: string
+    url: string
+    icon: React.ReactNode
+    badge?: React.ReactNode
+  }[]
 } & React.ComponentPropsWithoutRef<any>) {
   const {
     SidebarGroup,
@@ -22,7 +22,7 @@ export function NavSecondary({
     SidebarMenuBadge,
     SidebarMenuButton,
     SidebarMenuItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <SidebarGroup {...props}>
@@ -40,5 +40,5 @@ export function NavSecondary({
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>
-  );
+  )
 }

@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import { ThemeProvider as NextThemeProvider } from "next-themes";
+import { ThemeProvider as NextThemeProvider } from "next-themes"
 
 export function NextThemesProvider({
   children,
 }: {
-  children: React.ReactNode;
+  children: React.ReactNode
 }) {
   return (
     <NextThemeProvider
@@ -17,5 +17,5 @@ export function NextThemesProvider({
     >
       {children}
     </NextThemeProvider>
-  );
+  )
 }

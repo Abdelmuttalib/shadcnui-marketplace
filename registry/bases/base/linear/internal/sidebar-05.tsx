@@ -1,4 +1,4 @@
-import { GalleryVerticalEnd, Minus, Plus, Search } from "lucide-react";
+import { GalleryVerticalEnd, Minus, Plus, Search } from "lucide-react"
 
 import {
   Breadcrumb,
@@ -7,14 +7,14 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/registry/bases/base/linear/ui/breadcrumb";
+} from "@/registry/bases/base/linear/ui/breadcrumb"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/registry/bases/base/linear/ui/collapsible";
-import { Label } from "@/registry/bases/base/linear/ui/label";
-import { Separator } from "@/registry/bases/base/linear/ui/separator";
+} from "@/registry/bases/base/linear/ui/collapsible"
+import { Label } from "@/registry/bases/base/linear/ui/label"
+import { Separator } from "@/registry/bases/base/linear/ui/separator"
 import {
   Sidebar,
   SidebarContent,
@@ -32,11 +32,11 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "@/registry/bases/base/linear/ui/sidebar";
+} from "@/registry/bases/base/linear/ui/sidebar"
 
-export const iframeHeight = "800px";
+export const iframeHeight = "800px"
 
-export const description = "A sidebar with collapsible submenus.";
+export const description = "A sidebar with collapsible submenus."
 
 // This is sample data.
 const data = {
@@ -177,7 +177,7 @@ const data = {
       ],
     },
   ],
-};
+}
 
 export default function Component() {
   return (
@@ -188,7 +188,7 @@ export default function Component() {
             <SidebarMenuItem>
               <SidebarMenuButton size="lg" asChild>
                 <a href="#">
-                  <div className="size-8 bg-linear-sidebar-primary text-sidebar-primary-foreground flex aspect-square items-center justify-center rounded-lg">
+                  <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-linear-sidebar-primary text-sidebar-primary-foreground">
                     <GalleryVerticalEnd className="size-4" />
                   </div>
                   <div className="flex flex-col gap-0.5 leading-none">
@@ -210,7 +210,7 @@ export default function Component() {
                   placeholder="Search the docs..."
                   className="pl-8"
                 />
-                <Search className="size-4 pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 select-none opacity-50" />
+                <Search className="pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 opacity-50 select-none" />
               </SidebarGroupContent>
             </SidebarGroup>
           </form>
@@ -276,13 +276,13 @@ export default function Component() {
         </header>
         <div className="flex flex-1 flex-col gap-4 p-4">
           <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-            <div className="bg-linear-muted/50 aspect-video rounded-xl" />
-            <div className="bg-linear-muted/50 aspect-video rounded-xl" />
-            <div className="bg-linear-muted/50 aspect-video rounded-xl" />
+            <div className="aspect-video rounded-xl bg-linear-muted/50" />
+            <div className="aspect-video rounded-xl bg-linear-muted/50" />
+            <div className="aspect-video rounded-xl bg-linear-muted/50" />
           </div>
-          <div className="bg-linear-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+          <div className="min-h-[100vh] flex-1 rounded-xl bg-linear-muted/50 md:min-h-min" />
         </div>
       </SidebarInset>
     </SidebarProvider>
-  );
+  )
 }

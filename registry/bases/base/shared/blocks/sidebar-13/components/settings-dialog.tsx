@@ -1,10 +1,10 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const data = {
   nav: [
@@ -153,7 +153,7 @@ const data = {
       ),
     },
   ],
-};
+}
 
 export function SettingsDialog() {
   const {
@@ -177,9 +177,9 @@ export function SettingsDialog() {
     BreadcrumbPage,
     BreadcrumbSeparator,
     Button,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
-  const [open, setOpen] = React.useState(true);
+  const [open, setOpen] = React.useState(true)
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={<Button size="sm" />}>Open Dialog</DialogTrigger>
@@ -232,7 +232,7 @@ export function SettingsDialog() {
               }).map((_, i) => (
                 <div
                   key={i}
-                  className="bg-muted/50 aspect-video max-w-3xl rounded-xl"
+                  className="aspect-video max-w-3xl rounded-xl bg-muted/50"
                 />
               ))}
             </div>
@@ -240,5 +240,5 @@ export function SettingsDialog() {
         </SidebarProvider>
       </DialogContent>
     </Dialog>
-  );
+  )
 }

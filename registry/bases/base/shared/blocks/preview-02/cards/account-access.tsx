@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function AccountAccess() {
   const {
@@ -22,7 +22,7 @@ export function AccountAccess() {
     ItemDescription,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -49,7 +49,7 @@ export function AccountAccess() {
               </FieldLabel>
               <a
                 href="#"
-                className="text-muted-foreground hover:text-foreground text-xs font-medium tracking-wider uppercase"
+                className="text-xs font-medium tracking-wider text-muted-foreground uppercase hover:text-foreground"
               >
                 Forgot?
               </a>
@@ -101,5 +101,5 @@ export function AccountAccess() {
         </Item>
       </CardFooter>
     </Card>
-  );
+  )
 }

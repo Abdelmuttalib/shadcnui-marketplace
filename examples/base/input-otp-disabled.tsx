@@ -1,13 +1,13 @@
 import {
   Field,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSeparator,
   InputOTPSlot,
-} from "@/registry/bases/base/styles/default/ui/input-otp";
+} from "@/registry/bases/base/styles/default/ui/input-otp"
 
 export function InputOTPDisabled() {
   return (
@@ -24,5 +24,5 @@ export function InputOTPDisabled() {
         <InputOTPSlot index={5} />
       </InputOTPGroup>
     </InputOTP>
-  );
+  )
 }

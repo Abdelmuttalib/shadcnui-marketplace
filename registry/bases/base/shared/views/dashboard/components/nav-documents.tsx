@@ -1,4 +1,4 @@
-"use client";
+"use client"
 
 import {
   IconDots,
@@ -6,18 +6,18 @@ import {
   IconShare3,
   IconTrash,
   type Icon,
-} from "@tabler/icons-react";
+} from "@tabler/icons-react"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function NavDocuments({
   items,
 }: {
   items: {
-    name: string;
-    url: string;
-    icon: Icon;
-  }[];
+    name: string
+    url: string
+    icon: Icon
+  }[]
 }) {
   const {
     DropdownMenu,
@@ -32,9 +32,9 @@ export function NavDocuments({
     SidebarMenuButton,
     SidebarMenuItem,
     useSidebar,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
-  const { isMobile } = useSidebar();
+  const { isMobile } = useSidebar()
 
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
@@ -55,7 +55,7 @@ export function NavDocuments({
                 render={
                   <SidebarMenuAction
                     showOnHover
-                    className="data-[state=open]:bg-accent rounded-sm"
+                    className="rounded-sm data-[state=open]:bg-accent"
                   >
                     <IconDots />
                     <span className="sr-only">More</span>
@@ -92,5 +92,5 @@ export function NavDocuments({
         </SidebarMenuItem>
       </SidebarMenu>
     </SidebarGroup>
-  );
+  )
 }

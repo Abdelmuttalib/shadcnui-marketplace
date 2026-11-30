@@ -3,7 +3,7 @@ import {
   AvatarFallback,
   AvatarGroup,
   AvatarImage,
-} from "@/registry/bases/base/styles/default/ui/avatar";
+} from "@/registry/bases/base/styles/default/ui/avatar"
 
 export function AvatarGroupExample() {
   return (
@@ -24,5 +24,5 @@ export function AvatarGroupExample() {
         <AvatarFallback>ER</AvatarFallback>
       </Avatar>
     </AvatarGroup>
-  );
+  )
 }

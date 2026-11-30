@@ -1,35 +1,34 @@
-"use client";
+"use client"
 
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo } from "react"
 
-import { DEFAULT_THEME, type ThemeName } from "@/lib/themes";
+import { DEFAULT_RADIUS, ThemeRadius } from "@/lib/radius"
+import { DEFAULT_THEME, type ThemeName } from "@/lib/themes"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
-import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
-
-import { DEFAULT_RADIUS, ThemeRadius } from "@/lib/radius";
-import { getDefaultStyleTheme } from "./styles-palette";
+import { getDefaultStyleTheme } from "./styles-palette"
 
 type ThemePaletteState = {
-  activePalette: ThemeName | null;
-  setActivePalette: (value: ThemeName | null) => void;
+  activePalette: ThemeName | null
+  setActivePalette: (value: ThemeName | null) => void
 
-  activeRadius: ThemeRadius | null;
-  setActiveRadius: (value: ThemeRadius | null) => void;
+  activeRadius: ThemeRadius | null
+  setActiveRadius: (value: ThemeRadius | null) => void
 
-  onResetPalette: () => void;
-  onResetRadius: () => void;
-};
+  onResetPalette: () => void
+  onResetRadius: () => void
+}
 
-export function useThemePaletteStore(): ThemePaletteState;
+export function useThemePaletteStore(): ThemePaletteState
 
 export function useThemePaletteStore<T>(
   selector: (state: ThemePaletteState) => T
-): T;
+): T
 
 export function useThemePaletteStore<T>(
   selector?: (state: ThemePaletteState) => T
 ) {
-  const [params, setParams] = useDesignSystemSearchParams();
+  const [params, setParams] = useDesignSystemSearchParams()
 
   /**
    * Palette
@@ -40,18 +39,18 @@ export function useThemePaletteStore<T>(
   const activePalette = useMemo(
     () => params.theme ?? getDefaultStyleTheme(params.style) ?? DEFAULT_THEME,
     [params.theme, params.style]
-  );
+  )
 
   const setActivePalette = useCallback(
     (value: ThemeName | null) => {
-      const styleDefaultPalette = getDefaultStyleTheme(params.style);
+      const styleDefaultPalette = getDefaultStyleTheme(params.style)
 
       void setParams({
         theme: !value || value === styleDefaultPalette ? null : value,
-      });
+      })
     },
     [params.style, setParams]
-  );
+  )
 
   /**
    * Radius
@@ -59,16 +58,16 @@ export function useThemePaletteStore<T>(
    * Explicit URL radius takes precedence.
    * Otherwise, use the default radius.
    */
-  const activeRadius = params.radius ?? DEFAULT_RADIUS;
+  const activeRadius = params.radius ?? DEFAULT_RADIUS
 
   const setActiveRadius = useCallback(
     (value: ThemeRadius | null) => {
       void setParams({
         radius: !value || value === DEFAULT_RADIUS ? null : value,
-      });
+      })
     },
     [setParams]
-  );
+  )
 
   /**
    * Reset
@@ -78,14 +77,14 @@ export function useThemePaletteStore<T>(
   const onResetPalette = useCallback(() => {
     void setParams({
       theme: null,
-    });
-  }, [setParams]);
+    })
+  }, [setParams])
 
   const onResetRadius = useCallback(() => {
     void setParams({
       radius: null,
-    });
-  }, [setParams]);
+    })
+  }, [setParams])
 
   const state = useMemo<ThemePaletteState>(
     () => ({
@@ -106,9 +105,9 @@ export function useThemePaletteStore<T>(
       onResetPalette,
       onResetRadius,
     ]
-  );
+  )
 
-  return selector ? selector(state) : state;
+  return selector ? selector(state) : state
 }
 
 // // theme-theme-store.ts

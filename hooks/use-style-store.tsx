@@ -1,58 +1,55 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { STYLES, type StyleName } from "@/registry/styles";
-import type { BaseName } from "@/registry/bases";
+import type { BaseName } from "@/registry/bases"
+import type { ExampleName } from "@/registry/bases/base/shared/example-renderer"
+import { DEFAULT_ACTIVE_EXAMPLE } from "@/registry/bases/base/shared/examples-config"
+import { EXAMPLES } from "@/registry/bases/base/shared/examples-registry"
+import { STYLES, type StyleName } from "@/registry/styles"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
-import type { ExampleName } from "@/registry/bases/base/shared/example-renderer";
+export type PageExampleType = ExampleName
 
-import { DEFAULT_ACTIVE_EXAMPLE } from "@/registry/bases/base/shared/examples-config";
+export const pageExampleTypes = EXAMPLES
 
-import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
-import { EXAMPLES } from "@/registry/bases/base/shared/examples-registry";
-
-export type PageExampleType = ExampleName;
-
-export const pageExampleTypes = EXAMPLES;
-
-export const stylesDataList = STYLES;
+export const stylesDataList = STYLES
 
 export type StyleState = {
-  activeStyle: StyleName;
-  style: StyleName;
-  setStyle: (style: StyleName) => void;
+  activeStyle: StyleName
+  style: StyleName
+  setStyle: (style: StyleName) => void
 
-  base: BaseName;
-  setBase: (base: BaseName) => void;
+  base: BaseName
+  setBase: (base: BaseName) => void
 
-  activeExample: ExampleName;
-  setActiveExample: (name: ExampleName) => void;
-};
+  activeExample: ExampleName
+  setActiveExample: (name: ExampleName) => void
+}
 
 export function useStyleStore(): StyleState {
-  const [params, setParams] = useDesignSystemSearchParams();
+  const [params, setParams] = useDesignSystemSearchParams()
 
   const setStyle = React.useCallback(
     (style: StyleName) => {
-      void setParams({ style });
+      void setParams({ style })
     },
     [setParams]
-  );
+  )
 
   const setBase = React.useCallback(
     (base: BaseName) => {
-      void setParams({ base });
+      void setParams({ base })
     },
     [setParams]
-  );
+  )
 
   const setActiveExample = React.useCallback(
     (example: ExampleName) => {
-      void setParams({ example });
+      void setParams({ example })
     },
     [setParams]
-  );
+  )
 
   return React.useMemo(
     () => ({
@@ -74,7 +71,7 @@ export function useStyleStore(): StyleState {
       setBase,
       setActiveExample,
     ]
-  );
+  )
 }
 
 // "use client";

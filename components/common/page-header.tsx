@@ -1,17 +1,17 @@
-import { Typography, TypographyProps } from "@/components/ui/typography";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
+import { Typography, TypographyProps } from "@/components/ui/typography"
 
-import { PageBreadcrumb } from "./page-breadcrumb";
+import { PageBreadcrumb } from "./page-breadcrumb"
 
 export function PageTitle({ className, as, ...props }: TypographyProps) {
   return (
     <Typography
       as={as ?? "h1"}
       variant="5xl/medium"
-      className={cn("text-foreground font-[490] tracking-tighter", className)}
+      className={cn("font-[490] tracking-tighter text-foreground", className)}
       {...props}
     />
-  );
+  )
 }
 
 export function PageSubTitle({ className, ...props }: TypographyProps) {
@@ -19,18 +19,18 @@ export function PageSubTitle({ className, ...props }: TypographyProps) {
     <Typography
       as="p"
       variant="lg/normal"
-      className={cn("text-muted-foreground max-w-4xl", className)}
+      className={cn("max-w-4xl text-muted-foreground", className)}
       {...props}
     />
-  );
+  )
 }
 
 type PageHeaderProps = TypographyProps & {
-  title: string;
-  description?: string;
-  badge?: React.ReactNode;
-  actions?: React.ReactNode;
-};
+  title: string
+  description?: string
+  badge?: React.ReactNode
+  actions?: React.ReactNode
+}
 
 export function PageHeader({
   title,
@@ -55,7 +55,7 @@ export function PageHeader({
 
       {description && (
         <div>
-          <PageSubTitle className="text-muted-foreground max-w-2xl">
+          <PageSubTitle className="max-w-2xl text-muted-foreground">
             {description}
           </PageSubTitle>
         </div>
@@ -63,5 +63,5 @@ export function PageHeader({
 
       {actions ? <div>{actions}</div> : null}
     </div>
-  );
+  )
 }

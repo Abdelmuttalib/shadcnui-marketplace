@@ -1,6 +1,7 @@
-"use client";
+"use client"
 
-import { Card } from "@/registry/bases/base/styles/default/ui/card";
+import { IconPlaceholder } from "@/components/icon-placeholder"
+import { Card } from "@/registry/bases/base/styles/default/ui/card"
 import {
   Sidebar,
   SidebarContent,
@@ -12,8 +13,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarSeparator,
-} from "@/registry/bases/base/styles/default/ui/sidebar";
-import { IconPlaceholder } from "@/components/icon-placeholder";
+} from "@/registry/bases/base/styles/default/ui/sidebar"
 
 export function SidebarNav() {
   return (
@@ -233,5 +233,5 @@ export function SidebarNav() {
         </SidebarProvider>
       </Card>
     </div>
-  );
+  )
 }

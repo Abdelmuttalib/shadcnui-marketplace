@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import { cn } from "cn";
-import * as React from "react";
+import * as React from "react"
+import { cn } from "cn"
 import {
-  type ExtraProps,
   Streamdown,
   useIsCodeFenceIncomplete,
-} from "streamdown";
+  type ExtraProps,
+} from "streamdown"
 
-import { useHighlightedCode } from "@/registry/bases/base/styles/default/hooks/use-highlighted-code";
+import { useHighlightedCode } from "@/registry/bases/base/styles/default/hooks/use-highlighted-code"
 import {
   CodeBlock,
   CodeBlockActions,
@@ -17,18 +17,18 @@ import {
   CodeBlockHeader,
   CodeBlockLine,
   CodeBlockTitle,
-} from "@/registry/bases/base/styles/default/ui/code-block";
+} from "@/registry/bases/base/styles/default/ui/code-block"
 
 function MarkdownCodeBlock({
   code,
   language,
 }: {
-  code: string;
-  language: string;
+  code: string
+  language: string
 }) {
   // True while the closing fence has not arrived yet.
-  const incomplete = useIsCodeFenceIncomplete();
-  const lines = useHighlightedCode(code, language);
+  const incomplete = useIsCodeFenceIncomplete()
+  const lines = useHighlightedCode(code, language)
 
   return (
     <CodeBlock>
@@ -44,7 +44,7 @@ function MarkdownCodeBlock({
         ))}
       </CodeBlockContent>
     </CodeBlock>
-  );
+  )
 }
 
 function MarkdownCode({
@@ -58,14 +58,14 @@ function MarkdownCode({
     return (
       <code
         className={cn(
-          "bg-muted rounded-sm px-1 py-0.5 font-mono text-[0.9em]",
+          "rounded-sm bg-muted px-1 py-0.5 font-mono text-[0.9em]",
           className
         )}
         {...props}
       >
         {children}
       </code>
-    );
+    )
   }
 
   return (
@@ -73,11 +73,11 @@ function MarkdownCode({
       code={typeof children === "string" ? children : ""}
       language={/language-(\S+)/.exec(className ?? "")?.[1] ?? ""}
     />
-  );
+  )
 }
 
 // Streamdown memoizes on components, so keep the default stable.
-const DEFAULT_COMPONENTS = { code: MarkdownCode };
+const DEFAULT_COMPONENTS = { code: MarkdownCode }
 
 function Markdown({
   className,
@@ -93,7 +93,7 @@ function Markdown({
       className={cn("cn-markdown w-full min-w-0 overflow-hidden", className)}
       {...props}
     />
-  );
+  )
 }
 
-export { Markdown };
+export { Markdown }

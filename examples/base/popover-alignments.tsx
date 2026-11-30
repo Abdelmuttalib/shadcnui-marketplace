@@ -1,9 +1,9 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/registry/bases/base/styles/default/ui/popover";
+} from "@/registry/bases/base/styles/default/ui/popover"
 
 export function PopoverAlignments() {
   return (
@@ -35,5 +35,5 @@ export function PopoverAlignments() {
         </Popover>
       </div>
     </>
-  );
+  )
 }

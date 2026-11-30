@@ -1,36 +1,36 @@
-import { ArrowRightIcon } from "lucide-react";
-import Link from "next/link";
+import Link from "next/link"
+import { ArrowRightIcon } from "lucide-react"
 
-import { RichBadge } from "@/components/ui/rich-badge";
-import { Typography } from "@/components/ui/typography";
-import { StylePageExamplePreview } from "@/components/views/styles/style-page-example-preview";
-import { useStyleStore } from "@/hooks/use-style-store";
-import { cn } from "@/lib/utils";
-import { mainThemeColorsKeys } from "@/lib/themes";
-import { getStyleVariablesPrefix } from "@/registry/styles-components";
-import { StyleName } from "@/registry/styles";
+import { mainThemeColorsKeys } from "@/lib/themes"
+import { cn } from "@/lib/utils"
+import { useStyleStore } from "@/hooks/use-style-store"
+import { RichBadge } from "@/components/ui/rich-badge"
+import { Typography } from "@/components/ui/typography"
+import { StylePageExamplePreview } from "@/components/views/styles/style-page-example-preview"
+import { StyleName } from "@/registry/styles"
+import { getStyleVariablesPrefix } from "@/registry/styles-components"
 
 export function StylePreviewCard({
   title,
   style,
   link,
 }: {
-  title: string;
-  style: StyleName;
+  title: string
+  style: StyleName
   link?: {
-    href: string;
-    newTab?: boolean;
-  };
+    href: string
+    newTab?: boolean
+  }
 }) {
-  const { activeExample } = useStyleStore();
+  const { activeExample } = useStyleStore()
 
   const stylePrimaryColorCssVariableName = `--${getStyleVariablesPrefix(
     style
-  )}-primary`;
-  const styleCssVariableWithPrefix = `--${getStyleVariablesPrefix(style)}`;
+  )}-primary`
+  const styleCssVariableWithPrefix = `--${getStyleVariablesPrefix(style)}`
 
   return (
-    <div className="to-accent group relative flex max-h-120 min-h-120 w-full flex-col gap-2 overflow-hidden border bg-linear-to-r from-transparent p-6">
+    <div className="group relative flex max-h-120 min-h-120 w-full flex-col gap-2 overflow-hidden border bg-linear-to-r from-transparent to-accent p-6">
       {/* <div className="absolute inset-0 z-50 flex items-center justify-center bg-linear-to-br from-transparent to-accent"></div> */}
 
       {link ? (
@@ -50,7 +50,7 @@ export function StylePreviewCard({
         >
           {title}{" "}
           {link && link.href ? (
-            <ArrowRightIcon className="text-muted-foreground/40 group-hover:text-foreground inline-block h-5 w-5 -rotate-45" />
+            <ArrowRightIcon className="inline-block h-5 w-5 -rotate-45 text-muted-foreground/40 group-hover:text-foreground" />
           ) : null}
         </Typography>
         <div className="flex items-center gap-2">
@@ -95,5 +95,5 @@ export function StylePreviewCard({
         />
       </div>
     </div>
-  );
+  )
 }

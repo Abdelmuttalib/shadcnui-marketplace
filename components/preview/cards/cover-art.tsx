@@ -1,13 +1,13 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { IconPlaceholder } from "@/components/icon-placeholder"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardFooter,
-} from "@/registry/bases/base/styles/default/ui/card";
-import { Item } from "@/registry/bases/base/styles/default/ui/item";
-import { Label } from "@/registry/bases/base/styles/default/ui/label";
-import { IconPlaceholder } from "@/components/icon-placeholder";
+} from "@/registry/bases/base/styles/default/ui/card"
+import { Item } from "@/registry/bases/base/styles/default/ui/item"
+import { Label } from "@/registry/bases/base/styles/default/ui/label"
 
 export function CoverArt() {
   return (
@@ -15,7 +15,7 @@ export function CoverArt() {
       <CardContent className="flex flex-col gap-3">
         <Label
           htmlFor="cover-art"
-          className="text-muted-foreground text-center text-xs font-normal tracking-wider uppercase"
+          className="text-center text-xs font-normal tracking-wider text-muted-foreground uppercase"
         >
           Cover Art
         </Label>
@@ -30,7 +30,7 @@ export function CoverArt() {
               hugeicons="Image01Icon"
               phosphor="ImageIcon"
               remixicon="RiImageLine"
-              className="text-muted-foreground/50 size-10"
+              className="size-10 text-muted-foreground/50"
             />
           </label>
         </Item>
@@ -57,5 +57,5 @@ export function CoverArt() {
         </CardDescription>
       </CardFooter>
     </Card>
-  );
+  )
 }

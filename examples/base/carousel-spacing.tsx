@@ -1,16 +1,13 @@
-import * as React from "react";
+import * as React from "react"
 
-import {
-  Card,
-  CardContent,
-} from "@/registry/bases/base/styles/default/ui/card";
+import { Card, CardContent } from "@/registry/bases/base/styles/default/ui/card"
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@/registry/bases/base/styles/default/ui/carousel";
+} from "@/registry/bases/base/styles/default/ui/carousel"
 
 export default function CarouselSpacing() {
   return (
@@ -31,5 +28,5 @@ export default function CarouselSpacing() {
       <CarouselPrevious />
       <CarouselNext />
     </Carousel>
-  );
+  )
 }

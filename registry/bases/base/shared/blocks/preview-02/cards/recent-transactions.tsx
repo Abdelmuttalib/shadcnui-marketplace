@@ -1,10 +1,10 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function RecentTransactions() {
   const {
@@ -25,7 +25,7 @@ export function RecentTransactions() {
     DropdownMenuItem,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -43,7 +43,7 @@ export function RecentTransactions() {
           <TableBody>
             <TableRow>
               <TableCell className="w-10">
-                <div className="bg-muted flex size-10 items-center justify-center rounded-lg">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
                   <IconPlaceholder
                     className="size-4 shrink-0"
                     lucide="CoffeeIcon"
@@ -57,12 +57,12 @@ export function RecentTransactions() {
               <TableCell>
                 <div className="flex flex-col">
                   <span className="font-medium">Blue Bottle Coffee</span>
-                  <span className="text-muted-foreground text-sm">
+                  <span className="text-sm text-muted-foreground">
                     Food & Drink
                   </span>
                 </div>
               </TableCell>
-              <TableCell className="text-muted-foreground text-sm">
+              <TableCell className="text-sm text-muted-foreground">
                 Today, 10:24 AM
               </TableCell>
               <TableCell className="text-right">
@@ -95,7 +95,7 @@ export function RecentTransactions() {
             </TableRow>
             <TableRow>
               <TableCell className="w-10">
-                <div className="bg-muted flex size-10 items-center justify-center rounded-lg">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
                   <IconPlaceholder
                     className="size-4 shrink-0"
                     lucide="ShoppingCartIcon"
@@ -109,12 +109,12 @@ export function RecentTransactions() {
               <TableCell>
                 <div className="flex flex-col">
                   <span className="font-medium">Whole Foods Market</span>
-                  <span className="text-muted-foreground text-sm">
+                  <span className="text-sm text-muted-foreground">
                     Groceries
                   </span>
                 </div>
               </TableCell>
-              <TableCell className="text-muted-foreground text-sm">
+              <TableCell className="text-sm text-muted-foreground">
                 Yesterday
               </TableCell>
               <TableCell className="text-right">
@@ -147,7 +147,7 @@ export function RecentTransactions() {
             </TableRow>
             <TableRow>
               <TableCell className="w-10">
-                <div className="bg-muted flex size-10 items-center justify-center rounded-lg">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
                   <IconPlaceholder
                     className="size-4 shrink-0"
                     lucide="WalletIcon"
@@ -161,10 +161,10 @@ export function RecentTransactions() {
               <TableCell>
                 <div className="flex flex-col">
                   <span className="font-medium">Stripe Payout</span>
-                  <span className="text-muted-foreground text-sm">Income</span>
+                  <span className="text-sm text-muted-foreground">Income</span>
                 </div>
               </TableCell>
-              <TableCell className="text-muted-foreground text-sm">
+              <TableCell className="text-sm text-muted-foreground">
                 Oct 12
               </TableCell>
               <TableCell className="text-right">
@@ -197,7 +197,7 @@ export function RecentTransactions() {
             </TableRow>
             <TableRow>
               <TableCell className="w-10">
-                <div className="bg-muted flex size-10 items-center justify-center rounded-lg">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
                   <IconPlaceholder
                     className="size-4 shrink-0"
                     lucide="CarIcon"
@@ -211,12 +211,12 @@ export function RecentTransactions() {
               <TableCell>
                 <div className="flex flex-col">
                   <span className="font-medium">Uber Technologies</span>
-                  <span className="text-muted-foreground text-sm">
+                  <span className="text-sm text-muted-foreground">
                     Transport
                   </span>
                 </div>
               </TableCell>
-              <TableCell className="text-muted-foreground text-sm">
+              <TableCell className="text-sm text-muted-foreground">
                 Oct 11
               </TableCell>
               <TableCell className="text-right">
@@ -249,7 +249,7 @@ export function RecentTransactions() {
             </TableRow>
             <TableRow>
               <TableCell className="w-10">
-                <div className="bg-muted flex size-10 items-center justify-center rounded-lg">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
                   <IconPlaceholder
                     className="size-4 shrink-0"
                     lucide="TvIcon"
@@ -263,12 +263,12 @@ export function RecentTransactions() {
               <TableCell>
                 <div className="flex flex-col">
                   <span className="font-medium">Netflix Subscription</span>
-                  <span className="text-muted-foreground text-sm">
+                  <span className="text-sm text-muted-foreground">
                     Entertainment
                   </span>
                 </div>
               </TableCell>
-              <TableCell className="text-muted-foreground text-sm">
+              <TableCell className="text-sm text-muted-foreground">
                 Oct 10
               </TableCell>
               <TableCell className="text-right">
@@ -303,5 +303,5 @@ export function RecentTransactions() {
         </Table>
       </CardContent>
     </Card>
-  );
+  )
 }

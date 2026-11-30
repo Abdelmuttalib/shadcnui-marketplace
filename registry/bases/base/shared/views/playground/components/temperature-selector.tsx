@@ -1,23 +1,23 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import type { Slider as SliderPrimitive } from "radix-ui";
+import * as React from "react"
+import type { Slider as SliderPrimitive } from "radix-ui"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 interface TemperatureSelectorProps {
   defaultValue: React.ComponentProps<
     typeof SliderPrimitive.Root
-  >["defaultValue"];
+  >["defaultValue"]
 }
 
 export function TemperatureSelector({
   defaultValue,
 }: TemperatureSelectorProps) {
-  const [value, setValue] = React.useState(defaultValue);
+  const [value, setValue] = React.useState(defaultValue)
 
   const { HoverCard, HoverCardContent, HoverCardTrigger, Slider, Label } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <div className="grid gap-2 pt-2">
@@ -26,7 +26,7 @@ export function TemperatureSelector({
           <div className="grid gap-4">
             <div className="flex items-center justify-between">
               <Label htmlFor="temperature">Temperature</Label>
-              <span className="text-muted-foreground hover:border-border w-12 rounded-md border border-transparent px-2 py-0.5 text-right text-sm">
+              <span className="w-12 rounded-md border border-transparent px-2 py-0.5 text-right text-sm text-muted-foreground hover:border-border">
                 {value}
               </span>
             </div>
@@ -51,5 +51,5 @@ export function TemperatureSelector({
         </HoverCardContent>
       </HoverCard>
     </div>
-  );
+  )
 }

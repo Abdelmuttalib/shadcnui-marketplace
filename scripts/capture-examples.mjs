@@ -1,34 +1,34 @@
-import { chromium } from "playwright";
-import fs from "node:fs/promises";
-import path from "node:path";
-import process from "node:process";
+import fs from "node:fs/promises"
+import path from "node:path"
+import process from "node:process"
+import { chromium } from "playwright"
 
 // --------------------------------------------------
 // Configuration
 // --------------------------------------------------
 
-const BASE_URL = process.env.BASE_URL || "http://localhost:3000";
+const BASE_URL = process.env.BASE_URL || "http://localhost:3000"
 
 const OUTPUT_DIR = path.resolve(
   process.env.OUTPUT_DIR || "public/example-captures"
-);
+)
 
 const VIEWPORT = {
   width: 1440,
   height: 1000,
-};
+}
 
-const DEVICE_SCALE_FACTOR = 1;
+const DEVICE_SCALE_FACTOR = 1
 
 // Wait after the example has mounted.
-const SETTLE_TIME = 700;
+const SETTLE_TIME = 700
 
 // Maximum time to wait for an example.
-const TIMEOUT = 60000;
+const TIMEOUT = 60000
 
 // Capture a specific element when available.
 // Otherwise, capture the entire page.
-const CAPTURE_SELECTOR = '[data-slot="capture-target"]';
+const CAPTURE_SELECTOR = '[data-slot="capture-target"]'
 
 // --------------------------------------------------
 // Styles
@@ -47,7 +47,7 @@ const STYLES = [
   "lucid",
   "snow",
   "libelle",
-];
+]
 
 // --------------------------------------------------
 // Examples
@@ -99,9 +99,9 @@ const EXAMPLES = [
   "signup-03",
   "signup-04",
   "signup-05",
-];
+]
 
-const THEMES = ["light", "dark"];
+const THEMES = ["light", "dark"]
 
 // --------------------------------------------------
 // Palettes
@@ -129,7 +129,7 @@ const PALETTES_BY_STYLE = {
   lucid: [null],
   snow: [null],
   libelle: [null],
-};
+}
 
 // Example:
 // carbon: [null, "blue", "violet", "emerald"],
@@ -140,29 +140,29 @@ const PALETTES_BY_STYLE = {
 // --------------------------------------------------
 
 function getArg(name, fallback) {
-  const index = process.argv.indexOf(`--${name}`);
+  const index = process.argv.indexOf(`--${name}`)
 
-  if (index === -1) return fallback;
+  if (index === -1) return fallback
 
-  return process.argv[index + 1] ?? fallback;
+  return process.argv[index + 1] ?? fallback
 }
 
 function parseList(value, fallback) {
-  if (!value) return fallback;
+  if (!value) return fallback
 
   return value
     .split(",")
     .map((item) => item.trim())
-    .filter(Boolean);
+    .filter(Boolean)
 }
 
-const selectedStyles = parseList(getArg("styles", null), STYLES);
+const selectedStyles = parseList(getArg("styles", null), STYLES)
 
-const selectedExamples = parseList(getArg("examples", null), EXAMPLES);
+const selectedExamples = parseList(getArg("examples", null), EXAMPLES)
 
-const selectedPalettes = parseList(getArg("palettes", null), []);
+const selectedPalettes = parseList(getArg("palettes", null), [])
 
-const CUSTOM_SELECTOR = getArg("selector", CAPTURE_SELECTOR);
+const CUSTOM_SELECTOR = getArg("selector", CAPTURE_SELECTOR)
 
 // --------------------------------------------------
 // Helpers
@@ -171,32 +171,30 @@ const CUSTOM_SELECTOR = getArg("selector", CAPTURE_SELECTOR);
 function safeName(value) {
   return String(value)
     .toLowerCase()
-    .replace(/[^a-z0-9-_]/g, "-");
+    .replace(/[^a-z0-9-_]/g, "-")
 }
 
 function getPalettes(style) {
   // Explicit CLI palettes override per-style configuration.
   if (selectedPalettes.length > 0) {
-    return selectedPalettes.map((theme) =>
-      theme === "default" ? null : theme
-    );
+    return selectedPalettes.map((theme) => (theme === "default" ? null : theme))
   }
 
-  return PALETTES_BY_STYLE[style] ?? [null];
+  return PALETTES_BY_STYLE[style] ?? [null]
 }
 
 function getExampleUrl(style, example, theme) {
-  const url = new URL(`/example/${style}/${example}`, BASE_URL);
+  const url = new URL(`/example/${style}/${example}`, BASE_URL)
 
   if (theme) {
-    url.searchParams.set("theme", theme);
+    url.searchParams.set("theme", theme)
   }
 
-  return url.toString();
+  return url.toString()
 }
 
 function getOutputPath(style, example, theme, theme) {
-  const paletteName = theme ?? "default";
+  const paletteName = theme ?? "default"
 
   return path.join(
     OUTPUT_DIR,
@@ -204,7 +202,7 @@ function getOutputPath(style, example, theme, theme) {
     safeName(paletteName),
     theme,
     `${safeName(example)}.png`
-  );
+  )
 }
 
 // function getOutputPath(style, example, theme) {
@@ -221,7 +219,7 @@ function getOutputPath(style, example, theme, theme) {
 async function ensureDirectory(filePath) {
   await fs.mkdir(path.dirname(filePath), {
     recursive: true,
-  });
+  })
 }
 
 // --------------------------------------------------
@@ -236,33 +234,33 @@ async function waitForExample(page) {
     {
       timeout: TIMEOUT,
     }
-  );
+  )
 
   // Wait for fonts.
   await page.evaluate(async () => {
-    await document.fonts.ready;
-  });
+    await document.fonts.ready
+  })
 
   // Wait for images.
   await page.evaluate(async () => {
-    const images = Array.from(document.images);
+    const images = Array.from(document.images)
 
     await Promise.all(
       images.map((image) => {
-        if (image.complete) return Promise.resolve();
+        if (image.complete) return Promise.resolve()
 
         return new Promise((resolve) => {
           image.addEventListener("load", resolve, {
             once: true,
-          });
+          })
 
           image.addEventListener("error", resolve, {
             once: true,
-          });
-        });
+          })
+        })
       })
-    );
-  });
+    )
+  })
 
   // Make content-visibility sections render before capture.
   await page.addStyleTag({
@@ -287,10 +285,10 @@ async function waitForExample(page) {
         display: none !important;
       }
     `,
-  });
+  })
 
   // Allow layout and styles to settle.
-  await page.waitForTimeout(SETTLE_TIME);
+  await page.waitForTimeout(SETTLE_TIME)
 }
 
 // --------------------------------------------------
@@ -298,22 +296,22 @@ async function waitForExample(page) {
 // --------------------------------------------------
 
 async function captureScreenshot(page, outputPath, example) {
-  await ensureDirectory(outputPath);
+  await ensureDirectory(outputPath)
 
-  const target = page.locator(CUSTOM_SELECTOR).first();
+  const target = page.locator(CUSTOM_SELECTOR).first()
 
-  const targetExists = await target.count();
+  const targetExists = await target.count()
 
   if (targetExists > 0) {
     // Special handling for intentionally wide examples.
     if (["preview", "preview-02"].includes(example)) {
-      const box = await target.boundingBox();
+      const box = await target.boundingBox()
 
       if (!box) {
-        throw new Error("Could not determine capture target dimensions");
+        throw new Error("Could not determine capture target dimensions")
       }
 
-      const viewportWidth = page.viewportSize().width;
+      const viewportWidth = page.viewportSize().width
 
       await page.screenshot({
         path: outputPath,
@@ -327,9 +325,9 @@ async function captureScreenshot(page, outputPath, example) {
           height: box.height,
         },
         timeout: TIMEOUT,
-      });
+      })
 
-      return "visible-portion";
+      return "visible-portion"
     }
 
     await target.screenshot({
@@ -338,9 +336,9 @@ async function captureScreenshot(page, outputPath, example) {
       caret: "hide",
       scale: "css",
       timeout: TIMEOUT,
-    });
+    })
 
-    return "element";
+    return "element"
   }
 
   await page.screenshot({
@@ -350,9 +348,9 @@ async function captureScreenshot(page, outputPath, example) {
     caret: "hide",
     scale: "css",
     timeout: TIMEOUT,
-  });
+  })
 
-  return "full-page";
+  return "full-page"
 }
 
 // async function captureScreenshot(page, outputPath) {
@@ -394,84 +392,84 @@ async function captureScreenshot(page, outputPath, example) {
 async function main() {
   const browser = await chromium.launch({
     headless: true,
-  });
+  })
 
   const context = await browser.newContext({
     viewport: VIEWPORT,
     deviceScaleFactor: DEVICE_SCALE_FACTOR,
     colorScheme: "light",
     reducedMotion: "reduce",
-  });
+  })
 
-  const page = await context.newPage();
+  const page = await context.newPage()
 
-  page.setDefaultTimeout(TIMEOUT);
+  page.setDefaultTimeout(TIMEOUT)
 
-  const results = [];
+  const results = []
 
-  let total = 0;
-  let successful = 0;
-  let failed = 0;
+  let total = 0
+  let successful = 0
+  let failed = 0
 
   for (const style of selectedStyles) {
     for (const theme of getPalettes(style)) {
       for (const theme of THEMES) {
         for (const example of selectedExamples) {
-          total++;
+          total++
 
-          const url = getExampleUrl(style, example, theme);
+          const url = getExampleUrl(style, example, theme)
 
-          const outputPath = getOutputPath(style, example, theme, theme);
+          const outputPath = getOutputPath(style, example, theme, theme)
 
-          const label = [style, theme ?? "default", theme, example].join(" / ");
+          const label = [style, theme ?? "default", theme, example].join(" / ")
 
-          console.log(`\n[${total}] Capturing: ${label}`);
+          console.log(`\n[${total}] Capturing: ${label}`)
 
           try {
             await page.emulateMedia({
               colorScheme: theme,
-            });
+            })
 
             await page.addInitScript((theme) => {
-              localStorage.setItem("theme", theme);
-            }, theme);
+              localStorage.setItem("theme", theme)
+            }, theme)
 
             const response = await page.goto(url, {
               waitUntil: "domcontentloaded",
               timeout: TIMEOUT,
-            });
+            })
 
             if (!response || !response.ok()) {
-              throw new Error(`HTTP ${response?.status() ?? "No response"}`);
+              throw new Error(`HTTP ${response?.status() ?? "No response"}`)
             }
 
-            await waitForExample(page);
+            await waitForExample(page)
 
             await page.evaluate((theme) => {
               document.documentElement.classList.toggle(
                 "dark",
                 theme === "dark"
-              );
+              )
 
               document.documentElement.classList.toggle(
                 "light",
                 theme === "light"
-              );
+              )
 
-              localStorage.setItem("theme", theme);
-            }, theme);
+              localStorage.setItem("theme", theme)
+            }, theme)
 
             const captureMode = await captureScreenshot(
               page,
               outputPath,
               example
-            );
+            )
             // const captureMode = await captureScreenshot(page, outputPath);
 
-            successful++;
+            successful++
 
-            console.log(`  ✓ Saved: ${outputPath}`);
-            console.log(`  Mode: ${captureMode}`);
+            console.log(`  ✓ Saved: ${outputPath}`)
+            console.log(`  Mode: ${captureMode}`)
 
             results.push({
               style,
@@ -482,12 +480,12 @@ async function main() {
               outputPath,
               captureMode,
               status: "success",
-            });
+            })
           } catch (error) {
-            failed++;
+            failed++
 
-            console.error(`  ✗ Failed: ${label}`);
-            console.error(`  ${error.message}`);
+            console.error(`  ✗ Failed: ${label}`)
+            console.error(`  ${error.message}`)
 
             results.push({
               style,
@@ -497,14 +495,14 @@ async function main() {
               outputPath,
               status: "failed",
               error: error.message,
-            });
+            })
           }
         }
       }
     }
   }
 
-  await browser.close();
+  await browser.close()
 
   // --------------------------------------------------
   // Generate report
@@ -522,33 +520,33 @@ async function main() {
     },
 
     results,
-  };
+  }
 
   await fs.mkdir(OUTPUT_DIR, {
     recursive: true,
-  });
+  })
 
   await fs.writeFile(
     path.join(OUTPUT_DIR, "capture-report.json"),
     JSON.stringify(report, null, 2)
-  );
+  )
 
-  console.log("\n================================");
-  console.log("Screenshot generation completed");
-  console.log("================================");
+  console.log("\n================================")
+  console.log("Screenshot generation completed")
+  console.log("================================")
 
-  console.log(`Total:      ${total}`);
-  console.log(`Successful: ${successful}`);
-  console.log(`Failed:     ${failed}`);
+  console.log(`Total:      ${total}`)
+  console.log(`Successful: ${successful}`)
+  console.log(`Failed:     ${failed}`)
 
-  console.log(`\nOutput: ${OUTPUT_DIR}`);
+  console.log(`\nOutput: ${OUTPUT_DIR}`)
 
   if (failed > 0) {
-    process.exitCode = 1;
+    process.exitCode = 1
   }
 }
 
 main().catch((error) => {
-  console.error("Screenshot generation failed:", error);
-  process.exitCode = 1;
-});
+  console.error("Screenshot generation failed:", error)
+  process.exitCode = 1
+})

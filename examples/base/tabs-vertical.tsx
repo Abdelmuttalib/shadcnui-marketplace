@@ -2,7 +2,7 @@ import {
   Tabs,
   TabsList,
   TabsTrigger,
-} from "@/registry/bases/base/styles/default/ui/tabs";
+} from "@/registry/bases/base/styles/default/ui/tabs"
 
 export function TabsVertical() {
   return (
@@ -13,5 +13,5 @@ export function TabsVertical() {
         <TabsTrigger value="notifications">Notifications</TabsTrigger>
       </TabsList>
     </Tabs>
-  );
+  )
 }

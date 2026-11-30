@@ -1,11 +1,11 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 import {
   Select,
   SelectContent,
@@ -13,14 +13,14 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/bases/base/styles/default/ui/select";
+} from "@/registry/bases/base/styles/default/ui/select"
 
 export function InputForm() {
   const countries = [
     { label: "United States", value: "us" },
     { label: "United Kingdom", value: "uk" },
     { label: "Canada", value: "ca" },
-  ];
+  ]
   return (
     <form className="w-full max-w-sm">
       <FieldGroup>
@@ -75,5 +75,5 @@ export function InputForm() {
         </Field>
       </FieldGroup>
     </form>
-  );
+  )
 }

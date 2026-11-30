@@ -1,29 +1,29 @@
-import { notFound } from "next/navigation";
+import { notFound } from "next/navigation"
 
-import { MarkdownViewer } from "@/components/audit-studio/markdown-viewer";
-import { getAuditDocument } from "@/lib/audit-studio";
+import { getAuditDocument } from "@/lib/audit-studio"
+import { MarkdownViewer } from "@/components/audit-studio/markdown-viewer"
 
 type PageProps = {
   params: Promise<{
-    slug: string[];
-  }>;
-};
+    slug: string[]
+  }>
+}
 
 export default async function AuditDocumentPage({ params }: PageProps) {
-  const { slug } = await params;
+  const { slug } = await params
 
-  const document = await getAuditDocument(slug);
+  const document = await getAuditDocument(slug)
 
   if (!document) {
-    notFound();
+    notFound()
   }
 
   return (
     <main className="mx-auto min-h-screen max-w-5xl px-6 py-12 lg:px-12">
-      <nav className="text-muted-foreground mb-8 text-sm">
+      <nav className="mb-8 text-sm text-muted-foreground">
         <a
           href="/audit-studio"
-          className="hover:text-foreground transition-colors"
+          className="transition-colors hover:text-foreground"
         >
           Audit Studio
         </a>
@@ -35,5 +35,5 @@ export default async function AuditDocumentPage({ params }: PageProps) {
 
       <MarkdownViewer content={document.content} />
     </main>
-  );
+  )
 }

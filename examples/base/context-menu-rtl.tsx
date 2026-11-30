@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import { ArrowLeftIcon, ArrowRightIcon, RotateCwIcon } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { ArrowLeftIcon, ArrowRightIcon, RotateCwIcon } from "lucide-react"
 
 import {
-  type Translations,
   useTranslation,
-} from "@/components/language-selector";
+  type Translations,
+} from "@/components/language-selector"
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -22,7 +22,7 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/context-menu";
+} from "@/registry/bases/base/styles/default/ui/context-menu"
 
 const translations: Translations = {
   en: {
@@ -91,11 +91,11 @@ const translations: Translations = {
       colm: "Colm Tuite",
     },
   },
-};
+}
 
 export function ContextMenuRtl() {
-  const { dir, t, language } = useTranslation(translations, "ar");
-  const [people, setPeople] = React.useState("pedro");
+  const { dir, t, language } = useTranslation(translations, "ar")
+  const [people, setPeople] = React.useState("pedro")
 
   return (
     <ContextMenu>
@@ -179,5 +179,5 @@ export function ContextMenuRtl() {
         </ContextMenuGroup>
       </ContextMenuContent>
     </ContextMenu>
-  );
+  )
 }

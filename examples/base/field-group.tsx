@@ -1,4 +1,4 @@
-import { Checkbox } from "@/registry/bases/base/styles/default/ui/checkbox";
+import { Checkbox } from "@/registry/bases/base/styles/default/ui/checkbox"
 import {
   Field,
   FieldDescription,
@@ -6,7 +6,7 @@ import {
   FieldLabel,
   FieldSeparator,
   FieldSet,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 
 export default function FieldGroupExample() {
   return (
@@ -49,5 +49,5 @@ export default function FieldGroupExample() {
         </FieldGroup>
       </FieldSet>
     </FieldGroup>
-  );
+  )
 }

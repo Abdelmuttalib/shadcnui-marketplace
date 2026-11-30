@@ -1,35 +1,31 @@
-"use client";
+"use client"
 
-import { useMemo } from "react";
+import { useMemo } from "react"
 
-import { getRegistryUrl } from "@/config/registry";
-
-import { useStyleStore } from "@/hooks/use-style-store";
-import { useThemePaletteStore } from "@/lib/use-theme-palette-store";
-import { usePackageManagerConfig } from "@/lib/config/package-manager-config";
-
-import type { BaseName } from "@/registry/bases";
-import type { StyleName } from "@/registry/styles";
-
+import { getRegistryUrl } from "@/config/registry"
+import { usePackageManagerConfig } from "@/lib/config/package-manager-config"
+import { useThemePaletteStore } from "@/lib/use-theme-palette-store"
+import { useStyleStore } from "@/hooks/use-style-store"
+import type { BaseName } from "@/registry/bases"
 import {
-  PACKAGE_MANAGERS,
   getPackageManagerCommand,
   getShadcnCommand,
+  PACKAGE_MANAGERS,
   type PackageManager,
-} from "@/registry/package-managers";
-
-import { getRegistryStylePath } from "@/registry/registry-utils";
+} from "@/registry/package-managers"
+import { getRegistryStylePath } from "@/registry/registry-utils"
+import type { StyleName } from "@/registry/styles"
 
 type UseInstallCommandOptions = {
-  base?: BaseName;
-  style?: StyleName;
-  includePalette?: boolean;
-  overwrite?: boolean;
-  packageManager?: PackageManager;
-  local?: boolean;
-};
+  base?: BaseName
+  style?: StyleName
+  includePalette?: boolean
+  overwrite?: boolean
+  packageManager?: PackageManager
+  local?: boolean
+}
 
-type InstallCommands = Record<PackageManager, string>;
+type InstallCommands = Record<PackageManager, string>
 
 export function useInstallCommand({
   base: baseProp,
@@ -39,41 +35,41 @@ export function useInstallCommand({
   packageManager: packageManagerProp,
   local = false,
 }: UseInstallCommandOptions = {}) {
-  const { base: storeBase } = useStyleStore();
-  const { style: storeStyle } = useStyleStore();
+  const { base: storeBase } = useStyleStore()
+  const { style: storeStyle } = useStyleStore()
 
-  const activePalette = useThemePaletteStore((state) => state.activePalette);
+  const activePalette = useThemePaletteStore((state) => state.activePalette)
 
-  const [config] = usePackageManagerConfig();
+  const [config] = usePackageManagerConfig()
 
-  const base = baseProp ?? storeBase;
-  const style = styleProp ?? storeStyle;
+  const base = baseProp ?? storeBase
+  const style = styleProp ?? storeStyle
 
-  const packageManager = packageManagerProp ?? config.packageManager;
+  const packageManager = packageManagerProp ?? config.packageManager
 
   const commands = useMemo<InstallCommands>(() => {
-    const registryUrl = getRegistryUrl();
+    const registryUrl = getRegistryUrl()
 
-    const styleUrl = `${registryUrl}${getRegistryStylePath(base, style)}`;
+    const styleUrl = `${registryUrl}${getRegistryStylePath(base, style)}`
 
     const paletteUrl =
       includePalette && activePalette
         ? `${registryUrl}/r/themes/${activePalette}.json`
-        : undefined;
+        : undefined
 
-    const overwriteFlag = overwrite ? "--overwrite" : "";
+    const overwriteFlag = overwrite ? "--overwrite" : ""
 
     const styleCommand = [`"${styleUrl}"`, overwriteFlag]
       .filter(Boolean)
-      .join(" ");
+      .join(" ")
 
-    const paletteCommand = paletteUrl ? `"${paletteUrl}"` : undefined;
+    const paletteCommand = paletteUrl ? `"${paletteUrl}"` : undefined
 
     return Object.fromEntries(
       PACKAGE_MANAGERS.map((manager) => {
-        const cli = getPackageManagerCommand(manager, local);
+        const cli = getPackageManagerCommand(manager, local)
 
-        const shadcnCommand = getShadcnCommand();
+        const shadcnCommand = getShadcnCommand()
 
         const command = [
           // style
@@ -84,16 +80,16 @@ export function useInstallCommand({
             : undefined,
         ]
           .filter(Boolean)
-          .join(" && ");
+          .join(" && ")
 
-        return [manager, command];
+        return [manager, command]
       })
-    ) as InstallCommands;
-  }, [base, style, activePalette, includePalette, overwrite, local]);
+    ) as InstallCommands
+  }, [base, style, activePalette, includePalette, overwrite, local])
 
   return {
     command: commands[packageManager],
     commands,
     packageManager,
-  };
+  }
 }

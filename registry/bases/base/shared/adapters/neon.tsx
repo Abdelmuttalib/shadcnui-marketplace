@@ -1,15 +1,14 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import * as Components from "@/registry/bases/base/styles/_headless/components";
+import { ThemeMode } from "@/lib/themes"
+import * as Components from "@/registry/bases/base/styles/_headless/components"
 
-import { DesignSystemProvider } from "../components/design-system-provider";
+import { DesignSystemProvider } from "../components/design-system-provider"
+import { DesignSystemEnvironment } from "../design-system/design-system-environment"
 
-import { DesignSystemEnvironment } from "../design-system/design-system-environment";
-import { ThemeMode } from "@/lib/themes";
-
-const style = "neon";
+const style = "neon"
 
 export function NeonAdapter({
   children,
@@ -17,10 +16,10 @@ export function NeonAdapter({
   radius,
   themeMode,
 }: {
-  children: React.ReactNode;
-  theme?: string;
-  radius?: string;
-  themeMode?: ThemeMode;
+  children: React.ReactNode
+  theme?: string
+  radius?: string
+  themeMode?: ThemeMode
 }) {
   return (
     <DesignSystemEnvironment
@@ -35,5 +34,5 @@ export function NeonAdapter({
         </div>
       </DesignSystemProvider>
     </DesignSystemEnvironment>
-  );
+  )
 }

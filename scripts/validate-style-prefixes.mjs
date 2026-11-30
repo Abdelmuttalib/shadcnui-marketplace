@@ -19,18 +19,17 @@
  *
  * This script is READ-ONLY. It never modifies project files.
  */
-
-import fs from "node:fs";
-import path from "node:path";
-import process from "node:process";
-import { fileURLToPath } from "node:url";
+import fs from "node:fs"
+import path from "node:path"
+import process from "node:process"
+import { fileURLToPath } from "node:url"
 
 // -----------------------------------------------------------------------------
 // Configuration
 // -----------------------------------------------------------------------------
 
-const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
-const PROJECT_ROOT = path.resolve(SCRIPT_DIR, "..");
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url))
+const PROJECT_ROOT = path.resolve(SCRIPT_DIR, "..")
 
 const STYLES_ROOT = path.join(
   PROJECT_ROOT,
@@ -38,7 +37,7 @@ const STYLES_ROOT = path.join(
   "bases",
   "base",
   "styles"
-);
+)
 
 /**
  * Folder name -> theme prefix.
@@ -64,7 +63,7 @@ const STYLES = {
   catalyst: "catalyst",
   moon: "moon",
   lucid: "lucid",
-};
+}
 
 /**
  * These are the Shadcn theme tokens that require a prefix.
@@ -107,7 +106,7 @@ const THEME_TOKENS = [
   "chart-3",
   "chart-4",
   "chart-5",
-];
+]
 
 /**
  * Tailwind utilities that can reference theme tokens.
@@ -129,19 +128,19 @@ const THEME_UTILITIES = [
   "caret",
   "accent",
   "shadow",
-];
+]
 
 /**
  * Only these radius utilities are namespaced.
  *
  * rounded-xl, rounded-xs, rounded-full, etc. remain untouched.
  */
-const RADIUS_SIZES = ["sm", "md", "lg"];
+const RADIUS_SIZES = ["sm", "md", "lg"]
 
 /**
  * Files to inspect.
  */
-const SOURCE_EXTENSIONS = new Set([".tsx", ".ts", ".jsx", ".js", ".css"]);
+const SOURCE_EXTENSIONS = new Set([".tsx", ".ts", ".jsx", ".js", ".css"])
 
 /**
  * Directories that should not be traversed.
@@ -153,7 +152,7 @@ const IGNORED_DIRECTORIES = new Set([
   "dist",
   "build",
   "coverage",
-]);
+])
 
 // -----------------------------------------------------------------------------
 // CLI
@@ -167,34 +166,34 @@ function parseArgs(argv) {
     compare: false,
     strict: false,
     help: false,
-  };
+  }
 
   for (let i = 0; i < argv.length; i++) {
-    const arg = argv[i];
+    const arg = argv[i]
 
     if (arg === "--style" || arg === "-s") {
-      args.style = argv[++i];
+      args.style = argv[++i]
 
       if (!args.style) {
-        throw new Error("--style requires a style name.");
+        throw new Error("--style requires a style name.")
       }
     } else if (arg === "--all" || arg === "-a") {
-      args.all = true;
+      args.all = true
     } else if (arg === "--json") {
-      args.json = true;
+      args.json = true
     } else if (arg === "--compare") {
-      args.compare = true;
+      args.compare = true
     } else if (arg === "--strict") {
-      args.strict = true;
+      args.strict = true
     } else if (arg === "--help" || arg === "-h") {
-      args.help = true;
+      args.help = true
     } else {
-      throw new Error(`Unknown argument: ${arg}`);
+      throw new Error(`Unknown argument: ${arg}`)
     }
   }
 
   if (!args.help && !args.all && !args.style) {
-    throw new Error("Specify --style <name> or --all.");
+    throw new Error("Specify --style <name> or --all.")
   }
 
   if (args.style && !STYLES[args.style]) {
@@ -202,10 +201,10 @@ function parseArgs(argv) {
       `Unknown style "${args.style}". Available styles: ${Object.keys(
         STYLES
       ).join(", ")}`
-    );
+    )
   }
 
-  return args;
+  return args
 }
 
 function printHelp() {
@@ -241,7 +240,7 @@ Checks:
   - Optional comparison against default-v4/ui.
 
 This script never modifies files.
-`);
+`)
 }
 
 // -----------------------------------------------------------------------------
@@ -250,65 +249,65 @@ This script never modifies files.
 
 function walkFiles(directory) {
   if (!fs.existsSync(directory)) {
-    return [];
+    return []
   }
 
-  const results = [];
+  const results = []
 
   function visit(currentDirectory) {
-    let entries;
+    let entries
 
     try {
       entries = fs.readdirSync(currentDirectory, {
         withFileTypes: true,
-      });
+      })
     } catch {
-      return;
+      return
     }
 
     for (const entry of entries) {
-      const absolutePath = path.join(currentDirectory, entry.name);
+      const absolutePath = path.join(currentDirectory, entry.name)
 
       if (entry.isDirectory()) {
         if (IGNORED_DIRECTORIES.has(entry.name)) {
-          continue;
+          continue
         }
 
-        visit(absolutePath);
-        continue;
+        visit(absolutePath)
+        continue
       }
 
       if (!entry.isFile()) {
-        continue;
+        continue
       }
 
       if (!SOURCE_EXTENSIONS.has(path.extname(entry.name))) {
-        continue;
+        continue
       }
 
-      results.push(absolutePath);
+      results.push(absolutePath)
     }
   }
 
-  visit(directory);
+  visit(directory)
 
-  return results;
+  return results
 }
 
 function relativePath(filePath) {
-  return path.relative(PROJECT_ROOT, filePath);
+  return path.relative(PROJECT_ROOT, filePath)
 }
 
 function readFile(filePath) {
   try {
-    return fs.readFileSync(filePath, "utf8");
+    return fs.readFileSync(filePath, "utf8")
   } catch {
-    return null;
+    return null
   }
 }
 
 function getLineNumber(source, offset) {
-  return source.slice(0, offset).split("\n").length;
+  return source.slice(0, offset).split("\n").length
 }
 
 // -----------------------------------------------------------------------------
@@ -319,7 +318,7 @@ const SEVERITY = {
   error: "ERROR",
   warning: "WARNING",
   info: "INFO",
-};
+}
 
 function createIssue({
   severity = "error",
@@ -338,11 +337,11 @@ function createIssue({
     value: value ?? null,
     message,
     suggestion: suggestion ?? null,
-  };
+  }
 }
 
 function addIssue(issues, issue) {
-  issues.push(issue);
+  issues.push(issue)
 }
 
 // -----------------------------------------------------------------------------
@@ -350,20 +349,20 @@ function addIssue(issues, issue) {
 // -----------------------------------------------------------------------------
 
 function escapeRegex(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 }
 
 const TOKEN_ALTERNATION = THEME_TOKENS.slice()
   .sort((a, b) => b.length - a.length)
   .map(escapeRegex)
-  .join("|");
+  .join("|")
 
 const UTILITY_ALTERNATION = THEME_UTILITIES.slice()
   .sort((a, b) => b.length - a.length)
   .map(escapeRegex)
-  .join("|");
+  .join("|")
 
-const RADIUS_ALTERNATION = RADIUS_SIZES.join("|");
+const RADIUS_ALTERNATION = RADIUS_SIZES.join("|")
 
 function makeThemeUtilityRegex(prefix) {
   /**
@@ -385,7 +384,7 @@ function makeThemeUtilityRegex(prefix) {
       prefix
     )}-)?(${TOKEN_ALTERNATION})(?![\w-])`,
     "g"
-  );
+  )
 }
 
 function makeRadiusUtilityRegex(prefix) {
@@ -394,7 +393,7 @@ function makeRadiusUtilityRegex(prefix) {
       prefix
     )}-)?(${RADIUS_ALTERNATION})(?![\w-])`,
     "g"
-  );
+  )
 }
 
 function makeThemeVariableRegex(prefix) {
@@ -415,7 +414,7 @@ function makeThemeVariableRegex(prefix) {
       prefix
     )}-)?(${TOKEN_ALTERNATION})(?![\w-])`,
     "g"
-  );
+  )
 }
 
 function makeRadiusVariableRegex(prefix) {
@@ -435,7 +434,7 @@ function makeRadiusVariableRegex(prefix) {
       prefix
     )}-radius-(${RADIUS_ALTERNATION}))(?![\w-])`,
     "g"
-  );
+  )
 }
 
 // -----------------------------------------------------------------------------
@@ -443,41 +442,41 @@ function makeRadiusVariableRegex(prefix) {
 // -----------------------------------------------------------------------------
 
 function collectThemeDefinitions(files, prefix) {
-  const definitions = new Set();
+  const definitions = new Set()
 
   const definitionRegex = new RegExp(
     String.raw`(?<![\w-])--${escapeRegex(
       prefix
     )}-(${TOKEN_ALTERNATION})(?![\w-])\s*:`,
     "g"
-  );
+  )
 
   for (const file of files) {
     if (path.extname(file) !== ".css") {
-      continue;
+      continue
     }
 
-    const source = readFile(file);
+    const source = readFile(file)
 
     if (source === null) {
-      continue;
+      continue
     }
 
     for (const match of source.matchAll(definitionRegex)) {
-      definitions.add(match[1]);
+      definitions.add(match[1])
     }
   }
 
-  return definitions;
+  return definitions
 }
 
 function scanThemeUtilities({ file, source, prefix, issues }) {
-  const regex = makeThemeUtilityRegex(prefix);
+  const regex = makeThemeUtilityRegex(prefix)
 
   for (const match of source.matchAll(regex)) {
-    const [fullMatch, utility, matchedPrefix, token] = match;
+    const [fullMatch, utility, matchedPrefix, token] = match
 
-    const line = getLineNumber(source, match.index);
+    const line = getLineNumber(source, match.index)
 
     if (!matchedPrefix) {
       addIssue(
@@ -491,9 +490,9 @@ function scanThemeUtilities({ file, source, prefix, issues }) {
           message: `Theme utility is missing the "${prefix}" prefix.`,
           suggestion: `${utility}-${prefix}-${token}`,
         })
-      );
+      )
 
-      continue;
+      continue
     }
 
     // Correctly prefixed utility.
@@ -515,7 +514,7 @@ function scanMalformedPrefixes({ file, source, prefix, issues }) {
       prefix
     )}-(?:${escapeRegex(prefix)}-)+(${TOKEN_ALTERNATION})(?![\w-])`,
     "g"
-  );
+  )
 
   for (const match of source.matchAll(duplicatePrefixRegex)) {
     addIssue(
@@ -528,7 +527,7 @@ function scanMalformedPrefixes({ file, source, prefix, issues }) {
         value: match[0],
         message: "Theme utility contains a duplicated prefix.",
       })
-    );
+    )
   }
 
   /**
@@ -547,10 +546,10 @@ function scanMalformedPrefixes({ file, source, prefix, issues }) {
       prefix
     )}-(foreground)(?![\w-])`,
     "g"
-  );
+  )
 
   for (const match of source.matchAll(malformedSidebarRegex)) {
-    const corrected = `${match[1]}-${prefix}-${match[2]}${match[4]}`;
+    const corrected = `${match[1]}-${prefix}-${match[2]}${match[4]}`
 
     addIssue(
       issues,
@@ -563,15 +562,15 @@ function scanMalformedPrefixes({ file, source, prefix, issues }) {
         message: "The theme prefix was inserted inside a compound token.",
         suggestion: corrected,
       })
-    );
+    )
   }
 }
 
 function scanRadiusUtilities({ file, source, prefix, issues }) {
-  const regex = makeRadiusUtilityRegex(prefix);
+  const regex = makeRadiusUtilityRegex(prefix)
 
   for (const match of source.matchAll(regex)) {
-    const [fullMatch, matchedPrefix, size] = match;
+    const [fullMatch, matchedPrefix, size] = match
 
     if (!matchedPrefix) {
       addIssue(
@@ -585,20 +584,20 @@ function scanRadiusUtilities({ file, source, prefix, issues }) {
           message: `Radius utility is missing the "${prefix}" prefix.`,
           suggestion: `rounded-${prefix}-${size}`,
         })
-      );
+      )
     }
   }
 }
 
 function scanThemeVariables({ file, source, prefix, definitions, issues }) {
-  const regex = makeThemeVariableRegex(prefix);
+  const regex = makeThemeVariableRegex(prefix)
 
   for (const match of source.matchAll(regex)) {
-    const [fullMatch, token] = match;
+    const [fullMatch, token] = match
 
-    const isNamespaced = fullMatch.startsWith(`--${prefix}-`);
+    const isNamespaced = fullMatch.startsWith(`--${prefix}-`)
 
-    const line = getLineNumber(source, match.index);
+    const line = getLineNumber(source, match.index)
 
     if (!isNamespaced) {
       addIssue(
@@ -612,9 +611,9 @@ function scanThemeVariables({ file, source, prefix, definitions, issues }) {
           message: `Theme variable is missing the "${prefix}" prefix.`,
           suggestion: `--${prefix}-${token}`,
         })
-      );
+      )
 
-      continue;
+      continue
     }
 
     /**
@@ -623,12 +622,12 @@ function scanThemeVariables({ file, source, prefix, definitions, issues }) {
      * A variable reference may appear in a component file, while
      * its definition lives in a separate CSS file.
      */
-    const afterVariable = source.slice(match.index + fullMatch.length);
+    const afterVariable = source.slice(match.index + fullMatch.length)
 
-    const isDefinition = /^\s*:/.test(afterVariable);
+    const isDefinition = /^\s*:/.test(afterVariable)
 
     if (isDefinition) {
-      continue;
+      continue
     }
 
     if (definitions.size > 0 && !definitions.has(token)) {
@@ -642,28 +641,28 @@ function scanThemeVariables({ file, source, prefix, definitions, issues }) {
           value: fullMatch,
           message: `No matching --${prefix}-${token} definition was found in the scanned CSS files.`,
         })
-      );
+      )
     }
   }
 }
 
 function scanRadiusVariables({ file, source, prefix, issues }) {
-  const regex = makeRadiusVariableRegex(prefix);
+  const regex = makeRadiusVariableRegex(prefix)
 
   for (const match of source.matchAll(regex)) {
-    const fullMatch = match[0];
+    const fullMatch = match[0]
 
     // Correct convention:
     // --radius-material-md
-    const isCorrect = fullMatch.startsWith(`--radius-${prefix}-`);
+    const isCorrect = fullMatch.startsWith(`--radius-${prefix}-`)
 
     if (isCorrect) {
-      continue;
+      continue
     }
 
-    const size = match[2] ?? match[3];
+    const size = match[2] ?? match[3]
 
-    const suggestion = size ? `--radius-${prefix}-${size}` : null;
+    const suggestion = size ? `--radius-${prefix}-${size}` : null
 
     addIssue(
       issues,
@@ -677,7 +676,7 @@ function scanRadiusVariables({ file, source, prefix, issues }) {
           "Radius variable does not follow the configured --radius-{prefix}-{size} convention.",
         suggestion,
       })
-    );
+    )
   }
 }
 
@@ -686,8 +685,8 @@ function scanRadiusVariables({ file, source, prefix, issues }) {
 // -----------------------------------------------------------------------------
 
 function extractThemeUtilities(source, prefix) {
-  const regex = makeThemeUtilityRegex(prefix);
-  const results = [];
+  const regex = makeThemeUtilityRegex(prefix)
+  const results = []
 
   for (const match of source.matchAll(regex)) {
     results.push({
@@ -695,42 +694,42 @@ function extractThemeUtilities(source, prefix) {
       token: match[3],
       prefixed: Boolean(match[2]),
       value: match[0],
-    });
+    })
   }
 
-  return results;
+  return results
 }
 
 function compareWithDefault({ styleName, prefix, styleFiles, issues }) {
-  const defaultUi = path.join(STYLES_ROOT, "default-v4", "ui");
+  const defaultUi = path.join(STYLES_ROOT, "default-v4", "ui")
 
   if (!fs.existsSync(defaultUi) || styleName === "default-v4") {
-    return;
+    return
   }
 
-  let comparisonCount = 0;
+  let comparisonCount = 0
 
   for (const styleFile of styleFiles) {
-    const fileName = path.basename(styleFile);
+    const fileName = path.basename(styleFile)
 
-    const originalFile = path.join(defaultUi, fileName);
+    const originalFile = path.join(defaultUi, fileName)
 
     if (!fs.existsSync(originalFile)) {
-      continue;
+      continue
     }
 
-    const originalSource = readFile(originalFile);
-    const convertedSource = readFile(styleFile);
+    const originalSource = readFile(originalFile)
+    const convertedSource = readFile(styleFile)
 
     if (originalSource === null || convertedSource === null) {
-      continue;
+      continue
     }
 
-    comparisonCount++;
+    comparisonCount++
 
-    const originalUtilities = extractThemeUtilities(originalSource, "dft");
+    const originalUtilities = extractThemeUtilities(originalSource, "dft")
 
-    const convertedUtilities = extractThemeUtilities(convertedSource, prefix);
+    const convertedUtilities = extractThemeUtilities(convertedSource, prefix)
 
     /**
      * This comparison is intentionally conservative.
@@ -739,22 +738,22 @@ function compareWithDefault({ styleName, prefix, styleFiles, issues }) {
      * string positions, since styles may intentionally change.
      */
     const countPairs = (utilities) => {
-      const counts = new Map();
+      const counts = new Map()
 
       for (const item of utilities) {
-        const key = `${item.utility}:${item.token}`;
+        const key = `${item.utility}:${item.token}`
 
-        counts.set(key, (counts.get(key) ?? 0) + 1);
+        counts.set(key, (counts.get(key) ?? 0) + 1)
       }
 
-      return counts;
-    };
+      return counts
+    }
 
-    const originalCounts = countPairs(originalUtilities);
-    const convertedCounts = countPairs(convertedUtilities);
+    const originalCounts = countPairs(originalUtilities)
+    const convertedCounts = countPairs(convertedUtilities)
 
     for (const [key, originalCount] of originalCounts) {
-      const convertedCount = convertedCounts.get(key) ?? 0;
+      const convertedCount = convertedCounts.get(key) ?? 0
 
       if (convertedCount < originalCount) {
         addIssue(
@@ -769,7 +768,7 @@ function compareWithDefault({ styleName, prefix, styleFiles, issues }) {
               `while the converted component contains ${convertedCount}. ` +
               "This may be intentional; review if unexpected.",
           })
-        );
+        )
       }
     }
   }
@@ -781,7 +780,7 @@ function compareWithDefault({ styleName, prefix, styleFiles, issues }) {
         code: "NO_COMPARISON_FILES",
         message: `No matching UI files were found under ${relativePath(defaultUi)}.`,
       })
-    );
+    )
   }
 }
 
@@ -790,11 +789,11 @@ function compareWithDefault({ styleName, prefix, styleFiles, issues }) {
 // -----------------------------------------------------------------------------
 
 function validateStyle(styleName, prefix, options) {
-  const styleRoot = path.join(STYLES_ROOT, styleName);
+  const styleRoot = path.join(STYLES_ROOT, styleName)
 
-  const uiDirectory = path.join(styleRoot, "ui");
+  const uiDirectory = path.join(styleRoot, "ui")
 
-  const issues = [];
+  const issues = []
 
   if (!fs.existsSync(styleRoot)) {
     addIssue(
@@ -804,14 +803,14 @@ function validateStyle(styleName, prefix, options) {
         code: "STYLE_DIRECTORY_NOT_FOUND",
         message: `Style directory does not exist: ${relativePath(styleRoot)}`,
       })
-    );
+    )
 
     return {
       style: styleName,
       prefix,
       filesScanned: 0,
       issues,
-    };
+    }
   }
 
   if (!fs.existsSync(uiDirectory)) {
@@ -822,18 +821,18 @@ function validateStyle(styleName, prefix, options) {
         code: "UI_DIRECTORY_NOT_FOUND",
         message: `UI directory does not exist: ${relativePath(uiDirectory)}`,
       })
-    );
+    )
 
     return {
       style: styleName,
       prefix,
       filesScanned: 0,
       issues,
-    };
+    }
   }
 
-  const uiFiles = walkFiles(uiDirectory);
-  const styleFiles = walkFiles(styleRoot);
+  const uiFiles = walkFiles(uiDirectory)
+  const styleFiles = walkFiles(styleRoot)
 
   /**
    * Scan CSS under the style directory for variable definitions.
@@ -841,13 +840,13 @@ function validateStyle(styleName, prefix, options) {
    * This does not assume that a variable must be defined in the
    * same file where it is referenced.
    */
-  const definitions = collectThemeDefinitions(styleFiles, prefix);
+  const definitions = collectThemeDefinitions(styleFiles, prefix)
 
   for (const file of uiFiles) {
-    const source = readFile(file);
+    const source = readFile(file)
 
     if (source === null) {
-      continue;
+      continue
     }
 
     scanThemeUtilities({
@@ -855,21 +854,21 @@ function validateStyle(styleName, prefix, options) {
       source,
       prefix,
       issues,
-    });
+    })
 
     scanMalformedPrefixes({
       file,
       source,
       prefix,
       issues,
-    });
+    })
 
     scanRadiusUtilities({
       file,
       source,
       prefix,
       issues,
-    });
+    })
 
     scanThemeVariables({
       file,
@@ -877,14 +876,14 @@ function validateStyle(styleName, prefix, options) {
       prefix,
       definitions,
       issues,
-    });
+    })
 
     scanRadiusVariables({
       file,
       source,
       prefix,
       issues,
-    });
+    })
   }
 
   if (options.compare) {
@@ -893,7 +892,7 @@ function validateStyle(styleName, prefix, options) {
       prefix,
       styleFiles: uiFiles,
       issues,
-    });
+    })
   }
 
   return {
@@ -902,7 +901,7 @@ function validateStyle(styleName, prefix, options) {
     filesScanned: uiFiles.length,
     variablesDefined: definitions.size,
     issues,
-  };
+  }
 }
 
 // -----------------------------------------------------------------------------
@@ -910,77 +909,77 @@ function validateStyle(styleName, prefix, options) {
 // -----------------------------------------------------------------------------
 
 function printTextReport(results) {
-  let totalFiles = 0;
-  let totalErrors = 0;
-  let totalWarnings = 0;
-  let totalInfo = 0;
+  let totalFiles = 0
+  let totalErrors = 0
+  let totalWarnings = 0
+  let totalInfo = 0
 
-  console.log("\nTheme Prefix Validation");
-  console.log("=======================");
+  console.log("\nTheme Prefix Validation")
+  console.log("=======================")
 
   for (const result of results) {
-    totalFiles += result.filesScanned;
+    totalFiles += result.filesScanned
 
-    console.log(`\n${result.style.toUpperCase()} (prefix: ${result.prefix})`);
+    console.log(`\n${result.style.toUpperCase()} (prefix: ${result.prefix})`)
 
-    console.log(`Files scanned: ${result.filesScanned}`);
+    console.log(`Files scanned: ${result.filesScanned}`)
 
     if (result.variablesDefined !== undefined) {
-      console.log(`Theme variables defined: ${result.variablesDefined}`);
+      console.log(`Theme variables defined: ${result.variablesDefined}`)
     }
 
     if (result.issues.length === 0) {
-      console.log("✓ No issues found.");
-      continue;
+      console.log("✓ No issues found.")
+      continue
     }
 
     for (const issue of result.issues) {
       if (issue.severity === "error") {
-        totalErrors++;
+        totalErrors++
       } else if (issue.severity === "warning") {
-        totalWarnings++;
+        totalWarnings++
       } else {
-        totalInfo++;
+        totalInfo++
       }
 
       const location = issue.file
         ? `${issue.file}${issue.line ? `:${issue.line}` : ""}`
-        : "";
+        : ""
 
       console.log(
         `\n  [${SEVERITY[issue.severity] ?? issue.severity}] ${issue.code}`
-      );
+      )
 
       if (location) {
-        console.log(`  File: ${location}`);
+        console.log(`  File: ${location}`)
       }
 
       if (issue.value) {
-        console.log(`  Found: ${issue.value}`);
+        console.log(`  Found: ${issue.value}`)
       }
 
-      console.log(`  ${issue.message}`);
+      console.log(`  ${issue.message}`)
 
       if (issue.suggestion) {
-        console.log(`  Suggested: ${issue.suggestion}`);
+        console.log(`  Suggested: ${issue.suggestion}`)
       }
     }
   }
 
-  console.log("\nSummary");
-  console.log("=======");
+  console.log("\nSummary")
+  console.log("=======")
 
-  console.log(`Styles checked: ${results.length}`);
-  console.log(`Files scanned:  ${totalFiles}`);
-  console.log(`Errors:         ${totalErrors}`);
-  console.log(`Warnings:       ${totalWarnings}`);
-  console.log(`Info:           ${totalInfo}`);
+  console.log(`Styles checked: ${results.length}`)
+  console.log(`Files scanned:  ${totalFiles}`)
+  console.log(`Errors:         ${totalErrors}`)
+  console.log(`Warnings:       ${totalWarnings}`)
+  console.log(`Info:           ${totalInfo}`)
 
   console.log(
     totalErrors === 0 && totalWarnings === 0
       ? "\n✓ Validation completed without errors or warnings."
       : "\nReview the reported issues before considering the style validated."
-  );
+  )
 }
 
 function printJsonReport(results) {
@@ -1015,7 +1014,7 @@ function printJsonReport(results) {
       null,
       2
     )
-  );
+  )
 }
 
 // -----------------------------------------------------------------------------
@@ -1023,48 +1022,48 @@ function printJsonReport(results) {
 // -----------------------------------------------------------------------------
 
 function main() {
-  let options;
+  let options
 
   try {
-    options = parseArgs(process.argv.slice(2));
+    options = parseArgs(process.argv.slice(2))
   } catch (error) {
-    console.error(`\nError: ${error.message}\n`);
-    console.error("Run with --help to see available options.");
+    console.error(`\nError: ${error.message}\n`)
+    console.error("Run with --help to see available options.")
 
-    process.exitCode = 2;
-    return;
+    process.exitCode = 2
+    return
   }
 
   if (options.help) {
-    printHelp();
-    return;
+    printHelp()
+    return
   }
 
   const selectedStyles = options.all
     ? Object.entries(STYLES)
-    : [[options.style, STYLES[options.style]]];
+    : [[options.style, STYLES[options.style]]]
 
   const results = selectedStyles.map(([styleName, prefix]) =>
     validateStyle(styleName, prefix, options)
-  );
+  )
 
   if (options.json) {
-    printJsonReport(results);
+    printJsonReport(results)
   } else {
-    printTextReport(results);
+    printTextReport(results)
   }
 
   const hasErrors = results.some((result) =>
     result.issues.some((issue) => issue.severity === "error")
-  );
+  )
 
   const hasWarnings = results.some((result) =>
     result.issues.some((issue) => issue.severity === "warning")
-  );
+  )
 
   if (hasErrors || (options.strict && hasWarnings)) {
-    process.exitCode = 1;
+    process.exitCode = 1
   }
 }
 
-main();
+main()

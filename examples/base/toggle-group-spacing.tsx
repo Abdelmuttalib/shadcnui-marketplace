@@ -1,7 +1,7 @@
 import {
   ToggleGroup,
   ToggleGroupItem,
-} from "@/registry/bases/base/styles/default/ui/toggle-group";
+} from "@/registry/bases/base/styles/default/ui/toggle-group"
 
 export function ToggleGroupSpacing() {
   return (
@@ -19,5 +19,5 @@ export function ToggleGroupSpacing() {
         Right
       </ToggleGroupItem>
     </ToggleGroup>
-  );
+  )
 }

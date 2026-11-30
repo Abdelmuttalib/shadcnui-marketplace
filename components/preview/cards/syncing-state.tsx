@@ -1,8 +1,5 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import {
-  Card,
-  CardContent,
-} from "@/registry/bases/base/styles/default/ui/card";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { Card, CardContent } from "@/registry/bases/base/styles/default/ui/card"
 import {
   Empty,
   EmptyContent,
@@ -10,8 +7,8 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/registry/bases/base/styles/default/ui/empty";
-import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner";
+} from "@/registry/bases/base/styles/default/ui/empty"
+import { Spinner } from "@/registry/bases/base/styles/default/ui/spinner"
 
 export function SyncingState() {
   return (
@@ -34,5 +31,5 @@ export function SyncingState() {
         </Empty>
       </CardContent>
     </Card>
-  );
+  )
 }

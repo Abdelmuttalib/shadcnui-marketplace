@@ -1,12 +1,12 @@
-import { SaveIcon } from "lucide-react";
+import { SaveIcon } from "lucide-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import { Kbd } from "@/registry/bases/base/styles/default/ui/kbd";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { Kbd } from "@/registry/bases/base/styles/default/ui/kbd"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/bases/base/styles/default/ui/tooltip";
+} from "@/registry/bases/base/styles/default/ui/tooltip"
 
 export function TooltipKeyboard() {
   return (
@@ -18,5 +18,5 @@ export function TooltipKeyboard() {
         Save Changes <Kbd>S</Kbd>
       </TooltipContent>
     </Tooltip>
-  );
+  )
 }

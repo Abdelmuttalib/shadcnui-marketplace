@@ -1,11 +1,11 @@
 import {
   Field,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@/registry/bases/base/styles/default/ui/radio-group";
+} from "@/registry/bases/base/styles/default/ui/radio-group"
 
 export function RadioGroupDisabled() {
   return (
@@ -29,5 +29,5 @@ export function RadioGroupDisabled() {
         </FieldLabel>
       </Field>
     </RadioGroup>
-  );
+  )
 }

@@ -1,11 +1,12 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function ButtonExample() {
   return (
@@ -17,11 +18,11 @@ export default function ButtonExample() {
       <ButtonInvalidStates />
       <ButtonExamples />
     </ExampleWrapper>
-  );
+  )
 }
 
 function ButtonVariantsAndSizes() {
-  const { Button } = useDesignSystem();
+  const { Button } = useDesignSystem()
 
   return (
     <Example title="Variants & Sizes">
@@ -88,11 +89,11 @@ function ButtonVariantsAndSizes() {
         </Button>
       </div>
     </Example>
-  );
+  )
 }
 
 function ButtonIconRight() {
-  const { Button } = useDesignSystem();
+  const { Button } = useDesignSystem()
 
   return (
     <Example title="Icon Right">
@@ -368,11 +369,11 @@ function ButtonIconRight() {
         </Button>
       </div>
     </Example>
-  );
+  )
 }
 
 function ButtonIconLeft() {
-  const { Button } = useDesignSystem();
+  const { Button } = useDesignSystem()
 
   return (
     <Example title="Icon Left">
@@ -649,11 +650,11 @@ function ButtonIconLeft() {
         </Button>
       </div>
     </Example>
-  );
+  )
 }
 
 function ButtonIconOnly() {
-  const { Button } = useDesignSystem();
+  const { Button } = useDesignSystem()
 
   return (
     <Example title="Icon Only">
@@ -882,11 +883,11 @@ function ButtonIconOnly() {
         </Button>
       </div>
     </Example>
-  );
+  )
 }
 
 function ButtonExamples() {
-  const { Button, buttonVariants } = useDesignSystem();
+  const { Button, buttonVariants } = useDesignSystem()
 
   return (
     <Example title="Examples">
@@ -923,11 +924,11 @@ function ButtonExamples() {
         </a>
       </div>
     </Example>
-  );
+  )
 }
 
 function ButtonInvalidStates() {
-  const { Button } = useDesignSystem();
+  const { Button } = useDesignSystem()
 
   return (
     <Example title="Invalid States">
@@ -1010,5 +1011,5 @@ function ButtonInvalidStates() {
         </Button>
       </div>
     </Example>
-  );
+  )
 }

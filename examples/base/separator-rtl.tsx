@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
-  type Translations,
   useTranslation,
-} from "@/components/language-selector";
-import { Separator } from "@/registry/bases/base/styles/default/ui/separator";
+  type Translations,
+} from "@/components/language-selector"
+import { Separator } from "@/registry/bases/base/styles/default/ui/separator"
 
 const translations: Translations = {
   en: {
@@ -36,10 +36,10 @@ const translations: Translations = {
         "סט של רכיבים מעוצבים בצורה יפה שאתה יכול להתאים אישית, להרחיב ולבנות עליהם.",
     },
   },
-};
+}
 
 export function SeparatorRtl() {
-  const { dir, t } = useTranslation(translations, "ar");
+  const { dir, t } = useTranslation(translations, "ar")
 
   return (
     <div className="flex max-w-sm flex-col gap-4 text-sm" dir={dir}>
@@ -50,5 +50,5 @@ export function SeparatorRtl() {
       <Separator />
       <div>{t.description}</div>
     </div>
-  );
+  )
 }

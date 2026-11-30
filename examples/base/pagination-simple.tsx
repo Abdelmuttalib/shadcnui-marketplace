@@ -3,7 +3,7 @@ import {
   PaginationContent,
   PaginationItem,
   PaginationLink,
-} from "@/registry/bases/base/styles/default/ui/pagination";
+} from "@/registry/bases/base/styles/default/ui/pagination"
 
 export function PaginationSimple() {
   return (
@@ -28,5 +28,5 @@ export function PaginationSimple() {
         </PaginationItem>
       </PaginationContent>
     </Pagination>
-  );
+  )
 }

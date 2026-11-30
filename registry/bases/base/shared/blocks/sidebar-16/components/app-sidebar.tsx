@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { NavMain } from "@/registry/bases/base/shared/blocks/sidebar-16/components/nav-main";
-import { NavProjects } from "@/registry/bases/base/shared/blocks/sidebar-16/components/nav-projects";
-import { NavSecondary } from "@/registry/bases/base/shared/blocks/sidebar-16/components/nav-secondary";
-import { NavUser } from "@/registry/bases/base/shared/blocks/sidebar-16/components/nav-user";
+import { NavMain } from "@/registry/bases/base/shared/blocks/sidebar-16/components/nav-main"
+import { NavProjects } from "@/registry/bases/base/shared/blocks/sidebar-16/components/nav-projects"
+import { NavSecondary } from "@/registry/bases/base/shared/blocks/sidebar-16/components/nav-secondary"
+import { NavUser } from "@/registry/bases/base/shared/blocks/sidebar-16/components/nav-user"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const data = {
   user: {
@@ -204,7 +204,7 @@ const data = {
       ),
     },
   ],
-};
+}
 export function AppSidebar({ ...props }: React.ComponentProps<any>) {
   const {
     Sidebar,
@@ -214,7 +214,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Sidebar
@@ -225,7 +225,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" render={<a href="#" />}>
-              <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
+              <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                 <IconPlaceholder
                   lucide="TerminalIcon"
                   tabler="IconCommand"
@@ -252,5 +252,5 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
         <NavUser user={data.user} />
       </SidebarFooter>
     </Sidebar>
-  );
+  )
 }

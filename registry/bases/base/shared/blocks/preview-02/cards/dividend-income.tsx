@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import { Bar, BarChart, XAxis } from "recharts";
+import { Bar, BarChart, XAxis } from "recharts"
 
-import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const HOLDINGS = [
   {
@@ -52,14 +52,14 @@ const HOLDINGS = [
       { q: "Q4", value: 360 },
     ],
   },
-];
+]
 
 const miniChartConfig = {
   value: {
     label: "Dividend",
     color: "var(--chart-2)",
   },
-} satisfies any;
+} satisfies any
 
 export function DividendIncome() {
   const {
@@ -79,10 +79,10 @@ export function DividendIncome() {
     ItemDescription,
     ItemGroup,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
-  const [params] = useDesignSystemSearchParams();
-  const isRounded = !["lyra", "sera"].includes(params.style);
+  const [params] = useDesignSystemSearchParams()
+  const isRounded = !["lyra", "sera"].includes(params.style)
 
   return (
     <Card>
@@ -138,5 +138,5 @@ export function DividendIncome() {
         </ItemGroup>
       </CardContent>
     </Card>
-  );
+  )
 }

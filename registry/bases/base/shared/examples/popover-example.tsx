@@ -1,9 +1,9 @@
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function PopoverExample() {
   return (
@@ -14,7 +14,7 @@ export default function PopoverExample() {
       <PopoverAlignments />
       <PopoverInDialog />
     </ExampleWrapper>
-  );
+  )
 }
 
 function PopoverBasic() {
@@ -26,7 +26,7 @@ function PopoverBasic() {
     PopoverHeader,
     PopoverTitle,
     PopoverTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -44,7 +44,7 @@ function PopoverBasic() {
         </PopoverContent>
       </Popover>
     </Example>
-  );
+  )
 }
 
 function PopoverSides() {
@@ -54,7 +54,7 @@ function PopoverSides() {
     Popover,
     PopoverContent,
     PopoverTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Sides">
@@ -93,7 +93,7 @@ function PopoverSides() {
         </div>
       </div>
     </Example>
-  );
+  )
 }
 
 function PopoverWithForm() {
@@ -109,7 +109,7 @@ function PopoverWithForm() {
     PopoverHeader,
     PopoverTitle,
     PopoverTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Form">
@@ -141,11 +141,11 @@ function PopoverWithForm() {
         </PopoverContent>
       </Popover>
     </Example>
-  );
+  )
 }
 
 function PopoverAlignments() {
-  const { Button, Popover, PopoverContent, PopoverTrigger } = useDesignSystem();
+  const { Button, Popover, PopoverContent, PopoverTrigger } = useDesignSystem()
 
   return (
     <Example title="Alignments">
@@ -176,7 +176,7 @@ function PopoverAlignments() {
         </Popover>
       </div>
     </Example>
-  );
+  )
 }
 
 function PopoverInDialog() {
@@ -195,7 +195,7 @@ function PopoverInDialog() {
     PopoverHeader,
     PopoverTitle,
     PopoverTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="In Dialog">
@@ -229,5 +229,5 @@ function PopoverInDialog() {
         </DialogContent>
       </Dialog>
     </Example>
-  );
+  )
 }

@@ -1,4 +1,4 @@
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function SidebarOptInForm() {
   const {
@@ -9,7 +9,7 @@ export function SidebarOptInForm() {
     CardDescription,
     CardHeader,
     CardTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card className="gap-2 py-4 shadow-none">
@@ -23,12 +23,12 @@ export function SidebarOptInForm() {
         <form>
           <div className="grid gap-2.5">
             <SidebarInput type="email" placeholder="Email" />
-            <Button className="bg-sidebar-primary text-sidebar-primary-foreground w-full shadow-none">
+            <Button className="w-full bg-sidebar-primary text-sidebar-primary-foreground shadow-none">
               Subscribe
             </Button>
           </div>
         </form>
       </CardContent>
     </Card>
-  );
+  )
 }

@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { Area, AreaChart, CartesianGrid } from "recharts";
+import * as React from "react"
+import { Area, AreaChart, CartesianGrid } from "recharts"
 
 import {
   Card,
@@ -9,13 +9,13 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/registry/bases/base/styles/default/ui/chart";
+} from "@/registry/bases/base/styles/default/ui/chart"
 import {
   Combobox,
   ComboboxContent,
@@ -23,15 +23,15 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from "@/registry/bases/base/styles/default/ui/combobox";
+} from "@/registry/bases/base/styles/default/ui/combobox"
 import {
   Field,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Separator } from "@/registry/bases/base/styles/default/ui/separator";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Separator } from "@/registry/bases/base/styles/default/ui/separator"
 
-const TICKERS = ["VOO", "VIG", "AAPL", "MSFT", "GOOGL", "AMZN", "TSLA"];
+const TICKERS = ["VOO", "VIG", "AAPL", "MSFT", "GOOGL", "AMZN", "TSLA"]
 
 const CHART_DATA: Record<string, { month: string; price: number }[]> = {
   VOO: [
@@ -50,7 +50,7 @@ const CHART_DATA: Record<string, { month: string; price: number }[]> = {
     { month: "May", price: 178 },
     { month: "Jun", price: 215 },
   ],
-};
+}
 
 const DEFAULT_DATA = [
   { month: "Jan", price: 100 },
@@ -59,19 +59,19 @@ const DEFAULT_DATA = [
   { month: "Apr", price: 125 },
   { month: "May", price: 108 },
   { month: "Jun", price: 130 },
-];
+]
 
 const chartConfig = {
   price: {
     label: "Price",
     color: "var(--chart-1)",
   },
-} satisfies ChartConfig;
+} satisfies ChartConfig
 
 export function StockPerformance() {
-  const [ticker, setTicker] = React.useState("VOO");
+  const [ticker, setTicker] = React.useState("VOO")
 
-  const data = CHART_DATA[ticker] ?? DEFAULT_DATA;
+  const data = CHART_DATA[ticker] ?? DEFAULT_DATA
 
   return (
     <Card>
@@ -87,7 +87,7 @@ export function StockPerformance() {
               items={TICKERS}
               value={ticker}
               onValueChange={(value) => {
-                if (value !== null) setTicker(value);
+                if (value !== null) setTicker(value)
               }}
             >
               <ComboboxInput
@@ -144,5 +144,5 @@ export function StockPerformance() {
         </ChartContainer>
       </CardContent>
     </Card>
-  );
+  )
 }

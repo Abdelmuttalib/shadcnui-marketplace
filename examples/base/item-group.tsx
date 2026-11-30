@@ -1,12 +1,12 @@
-import { PlusIcon } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { PlusIcon } from "lucide-react"
 
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/bases/base/styles/default/ui/avatar";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+} from "@/registry/bases/base/styles/default/ui/avatar"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Item,
   ItemActions,
@@ -16,7 +16,7 @@ import {
   ItemMedia,
   ItemSeparator,
   ItemTitle,
-} from "@/registry/bases/base/styles/default/ui/item";
+} from "@/registry/bases/base/styles/default/ui/item"
 
 const people = [
   {
@@ -34,7 +34,7 @@ const people = [
     avatar: "https://github.com/evilrabbit.png",
     email: "evilrabbit@vercel.com",
   },
-];
+]
 
 export function ItemGroupExample() {
   return (
@@ -59,5 +59,5 @@ export function ItemGroupExample() {
         </Item>
       ))}
     </ItemGroup>
-  );
+  )
 }

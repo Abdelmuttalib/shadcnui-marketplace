@@ -1,7 +1,8 @@
-"use client";
+"use client"
 
-import { STYLES } from "@/registry/styles";
-import Link from "next/link";
+import Link from "next/link"
+
+import { STYLES } from "@/registry/styles"
 
 export function StylesColorsNav() {
   return (
@@ -9,11 +10,11 @@ export function StylesColorsNav() {
       {STYLES.map((style) => (
         <Link
           href={`#${style.name}-colors`}
-          className="bg-accent/20 rounded-md border p-1.5 px-2.5 text-sm backdrop-blur-xl"
+          className="rounded-md border bg-accent/20 p-1.5 px-2.5 text-sm backdrop-blur-xl"
         >
           <span className="capitalize">{style.name}</span> colors
         </Link>
       ))}
     </div>
-  );
+  )
 }

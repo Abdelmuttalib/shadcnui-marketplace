@@ -1,8 +1,9 @@
-import * as React from "react";
+import * as React from "react"
 
-import { SearchForm } from "@/registry/bases/base/shared/blocks/sidebar-01/components/search-form";
-import { VersionSwitcher } from "@/registry/bases/base/shared/blocks/sidebar-01/components/version-switcher";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { SearchForm } from "@/registry/bases/base/shared/blocks/sidebar-01/components/search-form"
+import { VersionSwitcher } from "@/registry/bases/base/shared/blocks/sidebar-01/components/version-switcher"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 // This is sample data.
 const data = {
@@ -134,7 +135,7 @@ const data = {
       ],
     },
   ],
-};
+}
 export function AppSidebar({ ...props }: React.ComponentProps<any>) {
   const {
     Sidebar,
@@ -147,7 +148,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
     SidebarMenuButton,
     SidebarMenuItem,
     SidebarRail,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Sidebar {...props}>
@@ -181,5 +182,5 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
       </SidebarContent>
       <SidebarRail />
     </Sidebar>
-  );
+  )
 }

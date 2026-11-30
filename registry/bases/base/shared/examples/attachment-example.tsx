@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function AttachmentExample() {
   return (
@@ -22,7 +22,7 @@ export default function AttachmentExample() {
       <AttachmentScrollableGroup />
       <AttachmentTriggers />
     </ExampleWrapper>
-  );
+  )
 }
 
 function AttachmentFiles() {
@@ -35,12 +35,12 @@ function AttachmentFiles() {
     AttachmentGroup,
     AttachmentMedia,
     AttachmentTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Files" className="gap-8">
       <div className="flex w-full flex-col gap-2">
-        <div className="text-muted-foreground px-1 text-xs font-medium">
+        <div className="px-1 text-xs font-medium text-muted-foreground">
           Horizontal
         </div>
         <div className="flex flex-col gap-3">
@@ -125,7 +125,7 @@ function AttachmentFiles() {
         </div>
       </div>
       <div className="flex w-full flex-col gap-2">
-        <div className="text-muted-foreground px-1 text-xs font-medium">
+        <div className="px-1 text-xs font-medium text-muted-foreground">
           Vertical
         </div>
         <AttachmentGroup className="w-full">
@@ -262,7 +262,7 @@ function AttachmentFiles() {
         </AttachmentGroup>
       </div>
     </Example>
-  );
+  )
 }
 
 function AttachmentContentOnly() {
@@ -274,12 +274,12 @@ function AttachmentContentOnly() {
     AttachmentDescription,
     AttachmentTitle,
     AttachmentTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Content Only" className="gap-8">
       <div className="flex w-full flex-col gap-2">
-        <div className="text-muted-foreground px-1 text-xs font-medium">
+        <div className="px-1 text-xs font-medium text-muted-foreground">
           Title
         </div>
         <div className="flex flex-col gap-3">
@@ -333,7 +333,7 @@ function AttachmentContentOnly() {
         </div>
       </div>
       <div className="flex w-full flex-col gap-2">
-        <div className="text-muted-foreground px-1 text-xs font-medium">
+        <div className="px-1 text-xs font-medium text-muted-foreground">
           Title and Description
         </div>
         <div className="flex flex-col gap-3">
@@ -392,7 +392,7 @@ function AttachmentContentOnly() {
         </div>
       </div>
     </Example>
-  );
+  )
 }
 
 function AttachmentStates() {
@@ -406,12 +406,12 @@ function AttachmentStates() {
     AttachmentGroup,
     AttachmentMedia,
     Spinner,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="States" className="gap-8">
       <div className="flex w-full flex-col gap-3">
-        <div className="text-muted-foreground px-1 text-xs font-medium">
+        <div className="px-1 text-xs font-medium text-muted-foreground">
           Horizontal
         </div>
         <div className="flex flex-col gap-2">
@@ -553,7 +553,7 @@ function AttachmentStates() {
         </div>
       </div>
       <div className="flex w-full flex-col gap-3">
-        <div className="text-muted-foreground px-1 text-xs font-medium">
+        <div className="px-1 text-xs font-medium text-muted-foreground">
           Vertical
         </div>
         <AttachmentGroup className="w-full">
@@ -693,7 +693,7 @@ function AttachmentStates() {
         </AttachmentGroup>
       </div>
     </Example>
-  );
+  )
 }
 
 function AttachmentImages() {
@@ -707,12 +707,12 @@ function AttachmentImages() {
     AttachmentMedia,
     AttachmentGroup,
     AttachmentTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Images" className="gap-8">
       <div className="flex w-full flex-col gap-3">
-        <div className="text-muted-foreground px-1 text-xs font-medium">
+        <div className="px-1 text-xs font-medium text-muted-foreground">
           Horizontal
         </div>
         <div className="flex flex-col gap-2">
@@ -818,7 +818,7 @@ function AttachmentImages() {
         </div>
       </div>
       <div className="flex w-full flex-col gap-2">
-        <div className="text-muted-foreground px-1 text-xs font-medium">
+        <div className="px-1 text-xs font-medium text-muted-foreground">
           Vertical
         </div>
         <AttachmentGroup className="w-full">
@@ -990,7 +990,7 @@ function AttachmentImages() {
         </AttachmentGroup>
       </div>
     </Example>
-  );
+  )
 }
 
 function AttachmentImageStates() {
@@ -1003,12 +1003,12 @@ function AttachmentImageStates() {
     AttachmentTitle,
     AttachmentGroup,
     AttachmentMedia,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Image States" className="gap-8">
       <div className="flex w-full flex-col gap-3">
-        <div className="text-muted-foreground px-1 text-xs font-medium">
+        <div className="px-1 text-xs font-medium text-muted-foreground">
           Horizontal
         </div>
         <div className="flex flex-col gap-2">
@@ -1139,7 +1139,7 @@ function AttachmentImageStates() {
         </div>
       </div>
       <div className="flex w-full flex-col gap-2">
-        <div className="text-muted-foreground px-1 text-xs font-medium">
+        <div className="px-1 text-xs font-medium text-muted-foreground">
           Vertical
         </div>
         <AttachmentGroup className="w-full">
@@ -1270,7 +1270,7 @@ function AttachmentImageStates() {
         </AttachmentGroup>
       </div>
     </Example>
-  );
+  )
 }
 
 function AttachmentSizes() {
@@ -1280,7 +1280,7 @@ function AttachmentSizes() {
     AttachmentDescription,
     AttachmentTitle,
     AttachmentMedia,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Sizes" className="gap-3">
@@ -1329,7 +1329,7 @@ function AttachmentSizes() {
         </AttachmentContent>
       </Attachment>
     </Example>
-  );
+  )
 }
 
 function AttachmentScrollableGroup() {
@@ -1342,7 +1342,7 @@ function AttachmentScrollableGroup() {
     AttachmentTitle,
     AttachmentGroup,
     AttachmentMedia,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Scrollable Group" className="gap-4">
@@ -1576,11 +1576,11 @@ function AttachmentScrollableGroup() {
         </Attachment>
       </AttachmentGroup>
     </Example>
-  );
+  )
 }
 
 function AttachmentTriggers() {
-  const [isVisible, setIsVisible] = React.useState(true);
+  const [isVisible, setIsVisible] = React.useState(true)
 
   const {
     Attachment,
@@ -1600,7 +1600,7 @@ function AttachmentTriggers() {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Triggers" className="gap-3">
@@ -1710,5 +1710,5 @@ function AttachmentTriggers() {
         </DialogContent>
       </Dialog>
     </Example>
-  );
+  )
 }

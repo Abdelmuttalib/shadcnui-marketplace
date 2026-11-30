@@ -1,22 +1,23 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { useDesignSystem } from "../components/design-system-provider";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export function Demo() {
-  const [sliderValue, setSliderValue] = React.useState<number[]>([500]);
+  const [sliderValue, setSliderValue] = React.useState<number[]>([500])
   const handleSliderValueChange = React.useCallback(
     (value: number | readonly number[]) => {
       if (typeof value === "number") {
-        setSliderValue([value]);
+        setSliderValue([value])
       } else {
-        setSliderValue([...value]);
+        setSliderValue([...value])
       }
     },
     []
-  );
+  )
 
   const {
     AlertDialog,
@@ -60,10 +61,10 @@ export function Demo() {
     Slider,
     Switch,
     Textarea,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
-    <div className="bg-muted dark:bg-background flex min-h-screen w-full flex-col items-center justify-center p-4 sm:p-6 lg:p-12">
+    <div className="flex min-h-screen w-full flex-col items-center justify-center bg-muted p-4 sm:p-6 lg:p-12 dark:bg-background">
       <div className="grid max-w-3xl gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-4">
           <Card>
@@ -95,7 +96,7 @@ export function Demo() {
                     className="flex flex-col flex-wrap items-center gap-2"
                   >
                     <div
-                      className="after:border-border relative aspect-square w-full rounded-lg bg-(--color) after:absolute after:inset-0 after:rounded-lg after:border after:mix-blend-darken dark:after:mix-blend-lighten"
+                      className="relative aspect-square w-full rounded-lg bg-(--color) after:absolute after:inset-0 after:rounded-lg after:border after:border-border after:mix-blend-darken dark:after:mix-blend-lighten"
                       style={
                         {
                           "--color": `var(${variant})`,
@@ -403,5 +404,5 @@ export function Demo() {
         </div>
       </div>
     </div>
-  );
+  )
 }

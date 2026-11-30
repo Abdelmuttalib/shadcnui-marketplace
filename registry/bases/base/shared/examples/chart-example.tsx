@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 import {
   Area,
   AreaChart,
@@ -20,15 +20,16 @@ import {
   RadialBar,
   RadialBarChart,
   XAxis,
-} from "recharts";
+} from "recharts"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { type ChartConfig } from "@/registry/bases/base/styles/default/ui/chart";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+import { type ChartConfig } from "@/registry/bases/base/styles/default/ui/chart"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 const areaChartData = [
   { month: "January", desktop: 186 },
@@ -37,14 +38,14 @@ const areaChartData = [
   { month: "April", desktop: 73 },
   { month: "May", desktop: 209 },
   { month: "June", desktop: 214 },
-];
+]
 
 const areaChartConfig = {
   desktop: {
     label: "Desktop",
     color: "var(--chart-1)",
   },
-} satisfies ChartConfig;
+} satisfies ChartConfig
 
 export default function ChartExample() {
   return (
@@ -56,7 +57,7 @@ export default function ChartExample() {
       <ChartRadialExample />
       <ChartRadarExample />
     </ExampleWrapper>
-  );
+  )
 }
 
 function ChartAreaExample() {
@@ -70,7 +71,7 @@ function ChartAreaExample() {
     ChartContainer,
     ChartTooltip,
     ChartTooltipContent,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Area Chart">
@@ -127,7 +128,7 @@ function ChartAreaExample() {
                   className="size-4"
                 />
               </div>
-              <div className="text-muted-foreground flex items-center gap-2 leading-none">
+              <div className="flex items-center gap-2 leading-none text-muted-foreground">
                 January - June 2024
               </div>
             </div>
@@ -135,7 +136,7 @@ function ChartAreaExample() {
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }
 
 const barChartData = [
@@ -145,7 +146,7 @@ const barChartData = [
   { month: "April", desktop: 73, mobile: 190 },
   { month: "May", desktop: 209, mobile: 130 },
   { month: "June", desktop: 214, mobile: 140 },
-];
+]
 
 const barChartConfig = {
   desktop: {
@@ -156,7 +157,7 @@ const barChartConfig = {
     label: "Mobile",
     color: "var(--chart-2)",
   },
-} satisfies ChartConfig;
+} satisfies ChartConfig
 
 const {
   Card,
@@ -168,7 +169,7 @@ const {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-} = useDesignSystem();
+} = useDesignSystem()
 
 function ChartBarExample() {
   return (
@@ -210,13 +211,13 @@ function ChartBarExample() {
               className="size-4"
             />
           </div>
-          <div className="text-muted-foreground leading-none">
+          <div className="leading-none text-muted-foreground">
             Showing total visitors for the last 6 months
           </div>
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }
 
 const lineChartData = [
@@ -226,7 +227,7 @@ const lineChartData = [
   { month: "April", desktop: 73, mobile: 190 },
   { month: "May", desktop: 209, mobile: 130 },
   { month: "June", desktop: 214, mobile: 140 },
-];
+]
 
 const lineChartConfig = {
   desktop: {
@@ -237,7 +238,7 @@ const lineChartConfig = {
     label: "Mobile",
     color: "var(--chart-2)",
   },
-} satisfies ChartConfig;
+} satisfies ChartConfig
 
 function ChartLineExample() {
   const {
@@ -250,7 +251,7 @@ function ChartLineExample() {
     ChartContainer,
     ChartTooltip,
     ChartTooltipContent,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Line Chart">
@@ -309,7 +310,7 @@ function ChartLineExample() {
                   className="size-4"
                 />
               </div>
-              <div className="text-muted-foreground flex items-center gap-2 leading-none">
+              <div className="flex items-center gap-2 leading-none text-muted-foreground">
                 Showing total visitors for the last 6 months
               </div>
             </div>
@@ -317,7 +318,7 @@ function ChartLineExample() {
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }
 
 const pieChartData = [
@@ -326,7 +327,7 @@ const pieChartData = [
   { browser: "firefox", visitors: 287, fill: "var(--color-firefox)" },
   { browser: "edge", visitors: 173, fill: "var(--color-edge)" },
   { browser: "other", visitors: 190, fill: "var(--color-other)" },
-];
+]
 
 const pieChartConfig = {
   visitors: {
@@ -352,12 +353,12 @@ const pieChartConfig = {
     label: "Other",
     color: "var(--chart-5)",
   },
-} satisfies ChartConfig;
+} satisfies ChartConfig
 
 function ChartPieExample() {
   const totalVisitors = React.useMemo(() => {
-    return pieChartData.reduce((acc, curr) => acc + curr.visitors, 0);
-  }, []);
+    return pieChartData.reduce((acc, curr) => acc + curr.visitors, 0)
+  }, [])
 
   const {
     Card,
@@ -369,7 +370,7 @@ function ChartPieExample() {
     ChartContainer,
     ChartTooltip,
     ChartTooltipContent,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Pie Chart">
@@ -420,7 +421,7 @@ function ChartPieExample() {
                             Visitors
                           </tspan>
                         </text>
-                      );
+                      )
                     }
                   }}
                 />
@@ -440,13 +441,13 @@ function ChartPieExample() {
               className="size-4"
             />
           </div>
-          <div className="text-muted-foreground leading-none">
+          <div className="leading-none text-muted-foreground">
             Showing total visitors for the last 6 months
           </div>
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }
 
 const radarChartData = [
@@ -456,7 +457,7 @@ const radarChartData = [
   { month: "April", desktop: 73, mobile: 190 },
   { month: "May", desktop: 209, mobile: 130 },
   { month: "June", desktop: 214, mobile: 140 },
-];
+]
 
 const radarChartConfig = {
   desktop: {
@@ -467,7 +468,7 @@ const radarChartConfig = {
     label: "Mobile",
     color: "var(--chart-2)",
   },
-} satisfies ChartConfig;
+} satisfies ChartConfig
 
 function ChartRadarExample() {
   const {
@@ -480,7 +481,7 @@ function ChartRadarExample() {
     ChartContainer,
     ChartTooltip,
     ChartTooltipContent,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Radar Chart">
@@ -524,18 +525,18 @@ function ChartRadarExample() {
               className="size-4"
             />
           </div>
-          <div className="text-muted-foreground flex items-center gap-2 leading-none">
+          <div className="flex items-center gap-2 leading-none text-muted-foreground">
             January - June 2024
           </div>
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }
 
 const radialChartData = [
   { browser: "safari", visitors: 1260, fill: "var(--color-safari)" },
-];
+]
 
 const radialChartConfig = {
   visitors: {
@@ -545,7 +546,7 @@ const radialChartConfig = {
     label: "Safari",
     color: "var(--chart-2)",
   },
-} satisfies ChartConfig;
+} satisfies ChartConfig
 
 function ChartRadialExample() {
   const {
@@ -556,7 +557,7 @@ function ChartRadialExample() {
     CardHeader,
     CardTitle,
     ChartContainer,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Radial Chart">
@@ -610,7 +611,7 @@ function ChartRadialExample() {
                             Visitors
                           </tspan>
                         </text>
-                      );
+                      )
                     }
                   }}
                 />
@@ -630,11 +631,11 @@ function ChartRadialExample() {
               className="size-4"
             />
           </div>
-          <div className="text-muted-foreground leading-none">
+          <div className="leading-none text-muted-foreground">
             Showing total visitors for the last 6 months
           </div>
         </CardFooter>
       </Card>
     </Example>
-  );
+  )
 }

@@ -1,4 +1,4 @@
-import { CircleFadingPlusIcon } from "lucide-react";
+import { CircleFadingPlusIcon } from "lucide-react"
 
 import {
   AlertDialog,
@@ -11,8 +11,8 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/registry/bases/base/styles/default/ui/alert-dialog";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+} from "@/registry/bases/base/styles/default/ui/alert-dialog"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 
 export function AlertDialogWithMedia() {
   return (
@@ -36,5 +36,5 @@ export function AlertDialogWithMedia() {
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  );
+  )
 }

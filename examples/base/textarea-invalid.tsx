@@ -2,8 +2,8 @@ import {
   Field,
   FieldDescription,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Textarea } from "@/registry/bases/base/styles/default/ui/textarea";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Textarea } from "@/registry/bases/base/styles/default/ui/textarea"
 
 export function TextareaInvalid() {
   return (
@@ -16,5 +16,5 @@ export function TextareaInvalid() {
       />
       <FieldDescription>Please enter a valid message.</FieldDescription>
     </Field>
-  );
+  )
 }

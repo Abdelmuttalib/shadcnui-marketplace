@@ -7,6 +7,6 @@ export const STYLES = [
   "luma",
   "sera",
   "rhea",
-] as const;
+] as const
 
-export type StyleName = (typeof STYLES)[number];
+export type StyleName = (typeof STYLES)[number]

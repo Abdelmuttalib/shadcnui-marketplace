@@ -1,8 +1,9 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { Badge } from "@/registry/bases/base/styles/default/ui/badge";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { Badge } from "@/registry/bases/base/styles/default/ui/badge"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 // Agent feature descriptions.
 const agentFeatures = [
@@ -36,7 +37,7 @@ const agentFeatures = [
       </>
     ),
   },
-];
+]
 
 export function ActivateAgentDialog() {
   const {
@@ -56,7 +57,7 @@ export function ActivateAgentDialog() {
     ItemGroup,
     ItemMedia,
     ItemTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -79,11 +80,11 @@ export function ActivateAgentDialog() {
                   hugeicons="CheckmarkCircle02Icon"
                   phosphor="CheckCircleIcon"
                   remixicon="RiCheckboxCircleLine"
-                  className="fill-primary text-primary-foreground size-5"
+                  className="size-5 fill-primary text-primary-foreground"
                 />
               </ItemMedia>
               <ItemContent>
-                <ItemTitle className="text-muted-foreground *:[strong]:text-foreground inline leading-relaxed font-normal *:[strong]:font-medium">
+                <ItemTitle className="inline leading-relaxed font-normal text-muted-foreground *:[strong]:font-medium *:[strong]:text-foreground">
                   {feature.content}
                 </ItemTitle>
               </ItemContent>
@@ -104,5 +105,5 @@ export function ActivateAgentDialog() {
         <Button className="style-sera:w-full">Enable with $100 credits</Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

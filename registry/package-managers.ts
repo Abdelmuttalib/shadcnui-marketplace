@@ -1,14 +1,14 @@
-export const PACKAGE_MANAGERS = ["pnpm", "npm", "yarn", "bun"] as const;
+export const PACKAGE_MANAGERS = ["pnpm", "npm", "yarn", "bun"] as const
 
-export type PackageManager = (typeof PACKAGE_MANAGERS)[number];
+export type PackageManager = (typeof PACKAGE_MANAGERS)[number]
 
-export const DEFAULT_PACKAGE_MANAGER: PackageManager = "pnpm";
+export const DEFAULT_PACKAGE_MANAGER: PackageManager = "pnpm"
 
 export const PACKAGE_MANAGER_COMMANDS: Record<
   PackageManager,
   {
-    dlx: string;
-    local: string;
+    dlx: string
+    local: string
   }
 > = {
   pnpm: {
@@ -27,7 +27,7 @@ export const PACKAGE_MANAGER_COMMANDS: Record<
     dlx: "bunx --bun",
     local: "bun",
   },
-};
+}
 
 export function getPackageManagerCommand(
   manager: PackageManager,
@@ -40,9 +40,9 @@ export function getPackageManagerCommand(
   //   bun: "bunx --bun shadcn@latest add",
   // };
 
-  return PACKAGE_MANAGER_COMMANDS[manager][local ? "local" : "dlx"];
+  return PACKAGE_MANAGER_COMMANDS[manager][local ? "local" : "dlx"]
 }
 
 export function getShadcnCommand(version?: string) {
-  return version ? `shadcn@${version} add` : `shadcn add`;
+  return version ? `shadcn@${version} add` : `shadcn add`
 }

@@ -1,8 +1,7 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import {
-  Card,
-  CardContent,
-} from "@/registry/bases/base/styles/default/ui/card";
+import { IconPlaceholder } from "@tabler/icons-react"
+
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { Card, CardContent } from "@/registry/bases/base/styles/default/ui/card"
 import {
   Empty,
   EmptyContent,
@@ -10,8 +9,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/registry/bases/base/styles/default/ui/empty";
-import { IconPlaceholder } from "@tabler/icons-react";
+} from "@/registry/bases/base/styles/default/ui/empty"
 
 export function EmptyDistributeTrack() {
   return (
@@ -34,5 +32,5 @@ export function EmptyDistributeTrack() {
         </Empty>
       </CardContent>
     </Card>
-  );
+  )
 }

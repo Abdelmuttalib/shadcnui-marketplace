@@ -1,6 +1,6 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
-import { Label } from "@/registry/bases/base/styles/default/ui/label";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
+import { Label } from "@/registry/bases/base/styles/default/ui/label"
 import {
   Sheet,
   SheetClose,
@@ -10,7 +10,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/registry/bases/base/styles/default/ui/sheet";
+} from "@/registry/bases/base/styles/default/ui/sheet"
 
 export default function SheetDemo() {
   return (
@@ -39,5 +39,5 @@ export default function SheetDemo() {
         </SheetFooter>
       </SheetContent>
     </Sheet>
-  );
+  )
 }

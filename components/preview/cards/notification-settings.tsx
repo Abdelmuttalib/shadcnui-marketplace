@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardContent,
@@ -10,15 +10,15 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
-import { Checkbox } from "@/registry/bases/base/styles/default/ui/checkbox";
+} from "@/registry/bases/base/styles/default/ui/card"
+import { Checkbox } from "@/registry/bases/base/styles/default/ui/checkbox"
 import {
   Field,
   FieldContent,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 
 const NOTIFICATIONS = [
   {
@@ -45,23 +45,23 @@ const NOTIFICATIONS = [
     description: "Daily portfolio summary and price alerts.",
     defaultChecked: false,
   },
-];
+]
 
 export function NotificationSettings() {
   const [checked, setChecked] = React.useState<Record<string, boolean>>(
     Object.fromEntries(NOTIFICATIONS.map((n) => [n.id, n.defaultChecked]))
-  );
+  )
 
-  const allChecked = NOTIFICATIONS.every((n) => checked[n.id]);
-  const someChecked = NOTIFICATIONS.some((n) => checked[n.id]) && !allChecked;
+  const allChecked = NOTIFICATIONS.every((n) => checked[n.id])
+  const someChecked = NOTIFICATIONS.some((n) => checked[n.id]) && !allChecked
 
   const handleSelectAll = (value: boolean) => {
-    setChecked(Object.fromEntries(NOTIFICATIONS.map((n) => [n.id, value])));
-  };
+    setChecked(Object.fromEntries(NOTIFICATIONS.map((n) => [n.id, value])))
+  }
 
   const handleToggle = (id: string, value: boolean) => {
-    setChecked((prev) => ({ ...prev, [id]: value }));
-  };
+    setChecked((prev) => ({ ...prev, [id]: value }))
+  }
 
   return (
     <Card>
@@ -103,5 +103,5 @@ export function NotificationSettings() {
         <Button className="w-full">Save Preferences</Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

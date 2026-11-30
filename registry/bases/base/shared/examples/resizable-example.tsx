@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import type { Layout } from "react-resizable-panels";
+import * as React from "react"
+import type { Layout } from "react-resizable-panels"
 
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function ResizableExample() {
   return (
@@ -19,12 +19,12 @@ export default function ResizableExample() {
       <ResizableNested />
       <ResizableControlled />
     </ExampleWrapper>
-  );
+  )
 }
 
 function ResizableHorizontal() {
   const { ResizableHandle, ResizablePanel, ResizablePanelGroup } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Horizontal">
@@ -45,12 +45,12 @@ function ResizableHorizontal() {
         </ResizablePanel>
       </ResizablePanelGroup>
     </Example>
-  );
+  )
 }
 
 function ResizableVertical() {
   const { ResizableHandle, ResizablePanel, ResizablePanelGroup } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Vertical">
@@ -71,12 +71,12 @@ function ResizableVertical() {
         </ResizablePanel>
       </ResizablePanelGroup>
     </Example>
-  );
+  )
 }
 
 function ResizableWithHandle() {
   const { ResizableHandle, ResizablePanel, ResizablePanelGroup } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="With Handle">
@@ -97,12 +97,12 @@ function ResizableWithHandle() {
         </ResizablePanel>
       </ResizablePanelGroup>
     </Example>
-  );
+  )
 }
 
 function ResizableNested() {
   const { ResizableHandle, ResizablePanel, ResizablePanelGroup } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Nested">
@@ -133,14 +133,14 @@ function ResizableNested() {
         </ResizablePanel>
       </ResizablePanelGroup>
     </Example>
-  );
+  )
 }
 
 function ResizableControlled() {
-  const [layout, setLayout] = React.useState<Layout>({});
+  const [layout, setLayout] = React.useState<Layout>({})
 
   const { ResizableHandle, ResizablePanel, ResizablePanelGroup } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Controlled">
@@ -166,5 +166,5 @@ function ResizableControlled() {
         </ResizablePanel>
       </ResizablePanelGroup>
     </Example>
-  );
+  )
 }

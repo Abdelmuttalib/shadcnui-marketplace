@@ -1,24 +1,24 @@
-"use client";
+"use client"
 
-import { AudioLinesIcon, PlusIcon } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { AudioLinesIcon, PlusIcon } from "lucide-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import { ButtonGroup } from "@/registry/bases/base/styles/default/ui/button-group";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { ButtonGroup } from "@/registry/bases/base/styles/default/ui/button-group"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@/registry/bases/base/styles/default/ui/input-group";
+} from "@/registry/bases/base/styles/default/ui/input-group"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/bases/base/styles/default/ui/tooltip";
+} from "@/registry/bases/base/styles/default/ui/tooltip"
 
 export default function ButtonGroupInputGroup() {
-  const [voiceEnabled, setVoiceEnabled] = React.useState(false);
+  const [voiceEnabled, setVoiceEnabled] = React.useState(false)
 
   return (
     <ButtonGroup className="[--radius:9999rem]">
@@ -56,5 +56,5 @@ export default function ButtonGroupInputGroup() {
         </InputGroup>
       </ButtonGroup>
     </ButtonGroup>
-  );
+  )
 }

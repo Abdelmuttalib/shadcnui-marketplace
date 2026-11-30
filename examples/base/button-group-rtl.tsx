@@ -1,5 +1,6 @@
-"use client";
+"use client"
 
+import * as React from "react"
 import {
   ArchiveIcon,
   ArrowLeftIcon,
@@ -10,15 +11,14 @@ import {
   MoreHorizontalIcon,
   TagIcon,
   Trash2Icon,
-} from "lucide-react";
-import * as React from "react";
+} from "lucide-react"
 
 import {
-  type Translations,
   useTranslation,
-} from "@/components/language-selector";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import { ButtonGroup } from "@/registry/bases/base/styles/default/ui/button-group";
+  type Translations,
+} from "@/components/language-selector"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { ButtonGroup } from "@/registry/bases/base/styles/default/ui/button-group"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,7 +31,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/styles/default/ui/dropdown-menu";
+} from "@/registry/bases/base/styles/default/ui/dropdown-menu"
 
 const translations: Translations = {
   en: {
@@ -82,11 +82,11 @@ const translations: Translations = {
       trash: "פח",
     },
   },
-};
+}
 
 export function ButtonGroupRtl() {
-  const { dir, t, language } = useTranslation(translations, "ar");
-  const [label, setLabel] = React.useState("personal");
+  const { dir, t, language } = useTranslation(translations, "ar")
+  const [label, setLabel] = React.useState("personal")
 
   return (
     <div dir={dir}>
@@ -182,5 +182,5 @@ export function ButtonGroupRtl() {
         </ButtonGroup>
       </ButtonGroup>
     </div>
-  );
+  )
 }

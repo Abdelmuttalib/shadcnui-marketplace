@@ -1,9 +1,9 @@
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function LabelExample() {
   return (
@@ -13,11 +13,11 @@ export default function LabelExample() {
       <LabelDisabled />
       <LabelWithTextarea />
     </ExampleWrapper>
-  );
+  )
 }
 
 function LabelWithCheckbox() {
-  const { Checkbox, Field, Label } = useDesignSystem();
+  const { Checkbox, Field, Label } = useDesignSystem()
 
   return (
     <Example title="With Checkbox">
@@ -26,11 +26,11 @@ function LabelWithCheckbox() {
         <Label htmlFor="label-demo-terms">Accept terms and conditions</Label>
       </Field>
     </Example>
-  );
+  )
 }
 
 function LabelWithInput() {
-  const { Field, Input, Label } = useDesignSystem();
+  const { Field, Input, Label } = useDesignSystem()
 
   return (
     <Example title="With Input">
@@ -39,11 +39,11 @@ function LabelWithInput() {
         <Input id="label-demo-username" placeholder="Username" />
       </Field>
     </Example>
-  );
+  )
 }
 
 function LabelDisabled() {
-  const { Field, Input, Label } = useDesignSystem();
+  const { Field, Input, Label } = useDesignSystem()
 
   return (
     <Example title="Disabled">
@@ -52,11 +52,11 @@ function LabelDisabled() {
         <Input id="label-demo-disabled" placeholder="Disabled" disabled />
       </Field>
     </Example>
-  );
+  )
 }
 
 function LabelWithTextarea() {
-  const { Field, Label, Textarea } = useDesignSystem();
+  const { Field, Label, Textarea } = useDesignSystem()
 
   return (
     <Example title="With Textarea">
@@ -65,5 +65,5 @@ function LabelWithTextarea() {
         <Textarea id="label-demo-message" placeholder="Message" />
       </Field>
     </Example>
-  );
+  )
 }

@@ -10,7 +10,7 @@ export type ThemeRadius =
   | "0.75rem"
   | "0.8rem"
   | "0.9rem"
-  | "1rem";
+  | "1rem"
 
 export const RADIIS: ThemeRadius[] = [
   "0rem",
@@ -25,14 +25,14 @@ export const RADIIS: ThemeRadius[] = [
   "0.8rem",
   "0.9rem",
   "1rem",
-];
+]
 
-export const DEFAULT_RADIUS = null;
+export const DEFAULT_RADIUS = null
 
 export function isThemeRadius(value: string): value is ThemeRadius {
-  return RADIIS.includes(value as ThemeRadius);
+  return RADIIS.includes(value as ThemeRadius)
 }
 
 export function isRadius(value: string): value is ThemeRadius {
-  return RADIIS.includes(value as ThemeRadius);
+  return RADIIS.includes(value as ThemeRadius)
 }

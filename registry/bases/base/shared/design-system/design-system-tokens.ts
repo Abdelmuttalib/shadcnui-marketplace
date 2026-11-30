@@ -44,4 +44,4 @@ export const designSystemTokens = {
 
   sidebarBorder: "sidebar-border",
   sidebarRing: "sidebar-ring",
-} as const;
+} as const

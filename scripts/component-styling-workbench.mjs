@@ -33,17 +33,16 @@
  * The --baseline and --styled arguments should point to the
  * respective ui directories, not their parent style directories.
  */
-
-import fs from "node:fs";
-import path from "node:path";
-import process from "node:process";
-import { fileURLToPath } from "node:url";
+import fs from "node:fs"
+import path from "node:path"
+import process from "node:process"
+import { fileURLToPath } from "node:url"
 
 // ============================================================
 // CONFIGURATION
 // ============================================================
 
-const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url))
 
 const DEFAULTS = {
   changes: "",
@@ -53,14 +52,14 @@ const DEFAULTS = {
   style: "",
   includeIdentical: false,
   contextLines: 5,
-};
+}
 
 const CONFIG = {
   ...DEFAULTS,
   ...parseArguments(process.argv.slice(2)),
-};
+}
 
-const CLASS_ATTRIBUTES = new Set(["className", "class"]);
+const CLASS_ATTRIBUTES = new Set(["className", "class"])
 
 const STYLE_PROP_NAMES = new Set([
   "className",
@@ -69,7 +68,7 @@ const STYLE_PROP_NAMES = new Set([
   "variants",
   "defaultVariants",
   "compoundVariants",
-]);
+])
 
 const IGNORED_DIRECTORIES = new Set([
   "node_modules",
@@ -78,14 +77,14 @@ const IGNORED_DIRECTORIES = new Set([
   "dist",
   "build",
   "coverage",
-]);
+])
 
 // ============================================================
 // CLI
 // ============================================================
 
 function parseArguments(args) {
-  const result = {};
+  const result = {}
 
   const aliases = {
     "--changes": "changes",
@@ -95,39 +94,39 @@ function parseArguments(args) {
     "--style": "style",
     "--context-lines": "contextLines",
     "--include-identical": "includeIdentical",
-  };
+  }
 
   for (let i = 0; i < args.length; i++) {
-    const argument = args[i];
+    const argument = args[i]
 
     if (argument === "--help" || argument === "-h") {
-      printHelp();
-      process.exit(0);
+      printHelp()
+      process.exit(0)
     }
 
     if (argument === "--include-identical") {
-      result.includeIdentical = true;
-      continue;
+      result.includeIdentical = true
+      continue
     }
 
-    const key = aliases[argument];
+    const key = aliases[argument]
 
     if (!key) {
-      throw new Error(`Unknown argument: ${argument}`);
+      throw new Error(`Unknown argument: ${argument}`)
     }
 
-    const value = args[i + 1];
+    const value = args[i + 1]
 
     if (value == null || value.startsWith("--")) {
-      throw new Error(`Missing value for ${argument}`);
+      throw new Error(`Missing value for ${argument}`)
     }
 
-    result[key] = key === "contextLines" ? Number(value) : value;
+    result[key] = key === "contextLines" ? Number(value) : value
 
-    i++;
+    i++
   }
 
-  return result;
+  return result
 }
 
 function printHelp() {
@@ -153,7 +152,7 @@ Example:
     --baseline ./registry/default/ui \\
     --styled ./registry/modern/ui \\
     --out ./reports/styling-workbench
-`);
+`)
 }
 
 // ============================================================
@@ -161,89 +160,89 @@ Example:
 // ============================================================
 
 function readText(filePath) {
-  return fs.readFileSync(filePath, "utf8");
+  return fs.readFileSync(filePath, "utf8")
 }
 
 function readJson(filePath) {
-  return JSON.parse(readText(filePath));
+  return JSON.parse(readText(filePath))
 }
 
 function writeText(filePath, content) {
-  fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  fs.writeFileSync(filePath, content, "utf8");
+  fs.mkdirSync(path.dirname(filePath), { recursive: true })
+  fs.writeFileSync(filePath, content, "utf8")
 }
 
 function writeJson(filePath, value) {
-  writeText(filePath, JSON.stringify(value, null, 2) + "\n");
+  writeText(filePath, JSON.stringify(value, null, 2) + "\n")
 }
 
 function exists(filePath) {
   try {
-    return fs.existsSync(filePath);
+    return fs.existsSync(filePath)
   } catch {
-    return false;
+    return false
   }
 }
 
 function resolvePath(value) {
-  return path.resolve(process.cwd(), value);
+  return path.resolve(process.cwd(), value)
 }
 
 function normalizePath(value) {
-  return String(value || "").replaceAll("\\", "/");
+  return String(value || "").replaceAll("\\", "/")
 }
 
 function toRelativePath(value) {
-  if (!value) return null;
+  if (!value) return null
 
-  return normalizePath(path.relative(process.cwd(), path.resolve(value)));
+  return normalizePath(path.relative(process.cwd(), path.resolve(value)))
 }
 
 function assertFile(filePath, description) {
   if (!exists(filePath) || !fs.statSync(filePath).isFile()) {
-    throw new Error(`${description} does not exist: ${filePath}`);
+    throw new Error(`${description} does not exist: ${filePath}`)
   }
 }
 
 function assertDirectory(directory, description) {
   if (!exists(directory) || !fs.statSync(directory).isDirectory()) {
-    throw new Error(`${description} does not exist: ${directory}`);
+    throw new Error(`${description} does not exist: ${directory}`)
   }
 }
 
 function listSourceFiles(directory) {
-  if (!exists(directory)) return [];
+  if (!exists(directory)) return []
 
-  const output = [];
+  const output = []
 
   function visit(current) {
     const entries = fs.readdirSync(current, {
       withFileTypes: true,
-    });
+    })
 
     for (const entry of entries) {
       if (entry.isDirectory() && IGNORED_DIRECTORIES.has(entry.name)) {
-        continue;
+        continue
       }
 
-      const absolute = path.join(current, entry.name);
+      const absolute = path.join(current, entry.name)
 
       if (entry.isDirectory()) {
-        visit(absolute);
-        continue;
+        visit(absolute)
+        continue
       }
 
-      if (!entry.isFile()) continue;
+      if (!entry.isFile()) continue
 
-      if (!/\.(tsx?|jsx?)$/i.test(entry.name)) continue;
+      if (!/\.(tsx?|jsx?)$/i.test(entry.name)) continue
 
-      output.push(absolute);
+      output.push(absolute)
     }
   }
 
-  visit(directory);
+  visit(directory)
 
-  return output.sort();
+  return output.sort()
 }
 
 // ============================================================
@@ -256,11 +255,11 @@ function escapeHtml(value) {
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
+    .replaceAll("'", "&#39;")
 }
 
 function escapeAttribute(value) {
-  return escapeHtml(value);
+  return escapeHtml(value)
 }
 
 // function escapeMarkdown(value) {
@@ -282,7 +281,7 @@ function escapeMarkdown(value) {
     .replace(/\]/g, "\\]")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/\|/g, "\\|");
+    .replace(/\|/g, "\\|")
 }
 
 // ============================================================
@@ -290,36 +289,36 @@ function escapeMarkdown(value) {
 // ============================================================
 
 function lineStarts(source) {
-  const starts = [0];
+  const starts = [0]
 
   for (let i = 0; i < source.length; i++) {
     if (source[i] === "\n") {
-      starts.push(i + 1);
+      starts.push(i + 1)
     }
   }
 
-  return starts;
+  return starts
 }
 
 function offsetToLine(starts, offset) {
-  let low = 0;
-  let high = starts.length - 1;
+  let low = 0
+  let high = starts.length - 1
 
   while (low <= high) {
-    const middle = Math.floor((low + high) / 2);
+    const middle = Math.floor((low + high) / 2)
 
     if (starts[middle] <= offset) {
-      low = middle + 1;
+      low = middle + 1
     } else {
-      high = middle - 1;
+      high = middle - 1
     }
   }
 
-  return Math.max(1, high + 1);
+  return Math.max(1, high + 1)
 }
 
 function getSourceLines(source) {
-  return source.split(/\r?\n/);
+  return source.split(/\r?\n/)
 }
 
 function getSourceContext(
@@ -327,29 +326,29 @@ function getSourceContext(
   lineNumber,
   contextLines = CONFIG.contextLines
 ) {
-  const lines = getSourceLines(source);
+  const lines = getSourceLines(source)
 
-  const start = Math.max(1, lineNumber - contextLines);
-  const end = Math.min(lines.length, lineNumber + contextLines);
+  const start = Math.max(1, lineNumber - contextLines)
+  const end = Math.min(lines.length, lineNumber + contextLines)
 
   return lines.slice(start - 1, end).map((content, index) => ({
     lineNumber: start + index,
     content,
     changed: start + index === lineNumber,
-  }));
+  }))
 }
 
 function getLineRange(lines) {
-  if (!lines?.length) return null;
+  if (!lines?.length) return null
 
-  const numbers = lines.map((line) => line.lineNumber).filter(Number.isFinite);
+  const numbers = lines.map((line) => line.lineNumber).filter(Number.isFinite)
 
-  if (!numbers.length) return null;
+  if (!numbers.length) return null
 
   return {
     start: Math.min(...numbers),
     end: Math.max(...numbers),
-  };
+  }
 }
 
 // ============================================================
@@ -366,18 +365,18 @@ function getLineRange(lines) {
  */
 
 const CLASS_TOKEN_REGEX =
-  /(?:[A-Za-z0-9_$-]*\[[^\]\r\n]+\][A-Za-z0-9_$:/!%#.,-]*|[A-Za-z0-9_$-]+(?:\/[A-Za-z0-9_$.-]+)?(?::[A-Za-z0-9_$./!%#,[\]-]+)*(?:\([^()\r\n]*\))?)/g;
+  /(?:[A-Za-z0-9_$-]*\[[^\]\r\n]+\][A-Za-z0-9_$:/!%#.,-]*|[A-Za-z0-9_$-]+(?:\/[A-Za-z0-9_$.-]+)?(?::[A-Za-z0-9_$./!%#,[\]-]+)*(?:\([^()\r\n]*\))?)/g
 
 function extractTokens(value) {
   return [
     ...new Set(
       (String(value ?? "").match(CLASS_TOKEN_REGEX) || []).filter(Boolean)
     ),
-  ];
+  ]
 }
 
 function isLikelyUtilityClass(token) {
-  if (!token) return false;
+  if (!token) return false
 
   if (
     token.startsWith("http:") ||
@@ -385,11 +384,11 @@ function isLikelyUtilityClass(token) {
     token.startsWith("import") ||
     token.startsWith("export")
   ) {
-    return false;
+    return false
   }
 
   if (/^[A-Z][A-Za-z0-9_$]*$/.test(token)) {
-    return false;
+    return false
   }
 
   if (
@@ -397,22 +396,22 @@ function isLikelyUtilityClass(token) {
       token
     )
   ) {
-    return false;
+    return false
   }
 
-  return true;
+  return true
 }
 
 function unique(items) {
-  return [...new Set(items)];
+  return [...new Set(items)]
 }
 
 function extractClassTokens(value) {
-  return extractTokens(value).filter(isLikelyUtilityClass);
+  return extractTokens(value).filter(isLikelyUtilityClass)
 }
 
 function collectLineText(lines) {
-  return (lines || []).map((line) => line.content || "").join("\n");
+  return (lines || []).map((line) => line.content || "").join("\n")
 }
 
 // ============================================================
@@ -435,138 +434,138 @@ function collectLineText(lines) {
  */
 
 function isIdentifierStart(character) {
-  return Boolean(character) && /[A-Za-z_$]/.test(character);
+  return Boolean(character) && /[A-Za-z_$]/.test(character)
 }
 
 function isIdentifierPart(character) {
-  return Boolean(character) && /[A-Za-z0-9_$]/.test(character);
+  return Boolean(character) && /[A-Za-z0-9_$]/.test(character)
 }
 
 function skipWhitespace(source, index) {
   while (index < source.length && /\s/.test(source[index])) {
-    index++;
+    index++
   }
 
-  return index;
+  return index
 }
 
 function readIdentifier(source, index) {
-  if (!isIdentifierStart(source[index])) return null;
+  if (!isIdentifierStart(source[index])) return null
 
-  let end = index + 1;
+  let end = index + 1
 
   while (isIdentifierPart(source[end])) {
-    end++;
+    end++
   }
 
   return {
     name: source.slice(index, end),
     start: index,
     end,
-  };
+  }
 }
 
 function skipQuotedString(source, index) {
-  const quote = source[index];
+  const quote = source[index]
 
-  let i = index + 1;
+  let i = index + 1
 
   while (i < source.length) {
     if (source[i] === "\\") {
-      i += 2;
-      continue;
+      i += 2
+      continue
     }
 
     if (source[i] === quote) {
-      return i + 1;
+      return i + 1
     }
 
-    i++;
+    i++
   }
 
-  return source.length;
+  return source.length
 }
 
 function skipTemplateString(source, index) {
-  let i = index + 1;
+  let i = index + 1
 
   while (i < source.length) {
     if (source[i] === "\\") {
-      i += 2;
-      continue;
+      i += 2
+      continue
     }
 
     if (source[i] === "`") {
-      return i + 1;
+      return i + 1
     }
 
-    i++;
+    i++
   }
 
-  return source.length;
+  return source.length
 }
 
 function skipLineComment(source, index) {
-  const end = source.indexOf("\n", index + 2);
+  const end = source.indexOf("\n", index + 2)
 
-  return end === -1 ? source.length : end + 1;
+  return end === -1 ? source.length : end + 1
 }
 
 function skipBlockComment(source, index) {
-  const end = source.indexOf("*/", index + 2);
+  const end = source.indexOf("*/", index + 2)
 
-  return end === -1 ? source.length : end + 2;
+  return end === -1 ? source.length : end + 2
 }
 
 function findMatchingDelimiter(source, start, opening, closing) {
-  if (source[start] !== opening) return -1;
+  if (source[start] !== opening) return -1
 
-  let depth = 0;
-  let i = start;
+  let depth = 0
+  let i = start
 
   while (i < source.length) {
-    const character = source[i];
+    const character = source[i]
 
     if (character === "'" || character === '"') {
-      i = skipQuotedString(source, i);
-      continue;
+      i = skipQuotedString(source, i)
+      continue
     }
 
     if (character === "`") {
-      i = skipTemplateString(source, i);
-      continue;
+      i = skipTemplateString(source, i)
+      continue
     }
 
     if (character === "/" && source[i + 1] === "/") {
-      i = skipLineComment(source, i);
-      continue;
+      i = skipLineComment(source, i)
+      continue
     }
 
     if (character === "/" && source[i + 1] === "*") {
-      i = skipBlockComment(source, i);
-      continue;
+      i = skipBlockComment(source, i)
+      continue
     }
 
-    if (character === opening) depth++;
+    if (character === opening) depth++
 
     if (character === closing) {
-      depth--;
+      depth--
 
-      if (depth === 0) return i;
+      if (depth === 0) return i
     }
 
-    i++;
+    i++
   }
 
-  return -1;
+  return -1
 }
 
 function findMatchingBrace(source, start) {
-  return findMatchingDelimiter(source, start, "{", "}");
+  return findMatchingDelimiter(source, start, "{", "}")
 }
 
 function readExpression(source, openingBrace) {
-  const end = findMatchingBrace(source, openingBrace);
+  const end = findMatchingBrace(source, openingBrace)
 
   if (end === -1) {
     return {
@@ -574,7 +573,7 @@ function readExpression(source, openingBrace) {
       end: source.length,
       value: source.slice(openingBrace + 1),
       complete: false,
-    };
+    }
   }
 
   return {
@@ -582,31 +581,31 @@ function readExpression(source, openingBrace) {
     end: end + 1,
     value: source.slice(openingBrace + 1, end),
     complete: true,
-  };
+  }
 }
 
 /**
  * Reads JSX attributes without interpreting their expressions.
  */
 function parseJsxOpeningTag(source, start) {
-  if (source[start] !== "<") return null;
+  if (source[start] !== "<") return null
 
-  const first = source[start + 1];
+  const first = source[start + 1]
 
-  if (!isIdentifierStart(first)) return null;
+  if (!isIdentifierStart(first)) return null
 
-  const nameStart = start + 1;
-  let i = nameStart;
+  const nameStart = start + 1
+  let i = nameStart
 
   while (i < source.length && /[A-Za-z0-9_$.:-]/.test(source[i])) {
-    i++;
+    i++
   }
 
-  const tagName = source.slice(nameStart, i);
-  const attributes = [];
+  const tagName = source.slice(nameStart, i)
+  const attributes = []
 
   while (i < source.length) {
-    i = skipWhitespace(source, i);
+    i = skipWhitespace(source, i)
 
     if (source[i] === ">") {
       return {
@@ -617,7 +616,7 @@ function parseJsxOpeningTag(source, start) {
         selfClosing: false,
         attributes,
         complete: true,
-      };
+      }
     }
 
     if (source[i] === "/" && source[i + 1] === ">") {
@@ -629,30 +628,30 @@ function parseJsxOpeningTag(source, start) {
         selfClosing: true,
         attributes,
         complete: true,
-      };
+      }
     }
 
-    if (i >= source.length) break;
+    if (i >= source.length) break
 
     if (source[i] === "{") {
-      const expression = readExpression(source, i);
+      const expression = readExpression(source, i)
 
       attributes.push({
         name: "{...expression}",
         start: i,
         end: expression.end,
         expression: expression.value,
-      });
+      })
 
-      i = expression.end;
-      continue;
+      i = expression.end
+      continue
     }
 
-    const identifier = readIdentifier(source, i);
+    const identifier = readIdentifier(source, i)
 
     if (!identifier) {
-      i++;
-      continue;
+      i++
+      continue
     }
 
     const attribute = {
@@ -663,45 +662,45 @@ function parseJsxOpeningTag(source, start) {
       valueStart: null,
       valueEnd: null,
       expression: null,
-    };
+    }
 
-    i = skipWhitespace(source, identifier.end);
+    i = skipWhitespace(source, identifier.end)
 
     if (source[i] === "=") {
-      i = skipWhitespace(source, i + 1);
+      i = skipWhitespace(source, i + 1)
 
       if (source[i] === '"' || source[i] === "'") {
-        const valueStart = i;
+        const valueStart = i
 
-        i = skipQuotedString(source, i);
+        i = skipQuotedString(source, i)
 
-        attribute.valueStart = valueStart;
-        attribute.valueEnd = i;
-        attribute.value = source.slice(valueStart + 1, i - 1);
-        attribute.end = i;
+        attribute.valueStart = valueStart
+        attribute.valueEnd = i
+        attribute.value = source.slice(valueStart + 1, i - 1)
+        attribute.end = i
       } else if (source[i] === "{") {
-        const expression = readExpression(source, i);
+        const expression = readExpression(source, i)
 
-        attribute.valueStart = i;
-        attribute.valueEnd = expression.end;
-        attribute.value = expression.value;
-        attribute.expression = expression.value;
-        attribute.end = expression.end;
+        attribute.valueStart = i
+        attribute.valueEnd = expression.end
+        attribute.value = expression.value
+        attribute.expression = expression.value
+        attribute.end = expression.end
 
-        i = expression.end;
+        i = expression.end
       } else if (source[i] === "`") {
-        const valueStart = i;
+        const valueStart = i
 
-        i = skipTemplateString(source, i);
+        i = skipTemplateString(source, i)
 
-        attribute.valueStart = valueStart;
-        attribute.valueEnd = i;
-        attribute.value = source.slice(valueStart + 1, i - 1);
-        attribute.end = i;
+        attribute.valueStart = valueStart
+        attribute.valueEnd = i
+        attribute.value = source.slice(valueStart + 1, i - 1)
+        attribute.end = i
       }
     }
 
-    attributes.push(attribute);
+    attributes.push(attribute)
   }
 
   return {
@@ -712,38 +711,38 @@ function parseJsxOpeningTag(source, start) {
     selfClosing: false,
     attributes,
     complete: false,
-  };
+  }
 }
 
 /**
  * Locates JSX tags while skipping strings and comments.
  */
 function parseJsxElements(source) {
-  const elements = [];
+  const elements = []
 
-  let i = 0;
+  let i = 0
 
   while (i < source.length) {
-    const character = source[i];
+    const character = source[i]
 
     if (character === "'" || character === '"') {
-      i = skipQuotedString(source, i);
-      continue;
+      i = skipQuotedString(source, i)
+      continue
     }
 
     if (character === "`") {
-      i = skipTemplateString(source, i);
-      continue;
+      i = skipTemplateString(source, i)
+      continue
     }
 
     if (character === "/" && source[i + 1] === "/") {
-      i = skipLineComment(source, i);
-      continue;
+      i = skipLineComment(source, i)
+      continue
     }
 
     if (character === "/" && source[i + 1] === "*") {
-      i = skipBlockComment(source, i);
-      continue;
+      i = skipBlockComment(source, i)
+      continue
     }
 
     if (
@@ -752,62 +751,62 @@ function parseJsxElements(source) {
       source[i + 1] !== "!" &&
       source[i + 1] !== "="
     ) {
-      const element = parseJsxOpeningTag(source, i);
+      const element = parseJsxOpeningTag(source, i)
 
       if (element?.complete) {
-        elements.push(element);
-        i = element.openEnd;
-        continue;
+        elements.push(element)
+        i = element.openEnd
+        continue
       }
     }
 
-    i++;
+    i++
   }
 
-  return buildElementRelationships(source, elements);
+  return buildElementRelationships(source, elements)
 }
 
 /**
  * Associates opening tags with closing tags and parent elements.
  */
 function buildElementRelationships(source, elements) {
-  const stack = [];
+  const stack = []
 
   for (const element of elements) {
     while (stack.length && stack[stack.length - 1].selfClosing) {
-      stack.pop();
+      stack.pop()
     }
 
-    const parent = stack.length ? stack[stack.length - 1] : null;
+    const parent = stack.length ? stack[stack.length - 1] : null
 
-    element.parent = parent;
-    element.parentTag = parent?.tagName || null;
+    element.parent = parent
+    element.parentTag = parent?.tagName || null
 
     if (parent) {
-      parent.children ||= [];
-      parent.children.push(element);
+      parent.children ||= []
+      parent.children.push(element)
     }
 
     if (!element.selfClosing) {
-      const closingTag = `</${element.tagName}`;
+      const closingTag = `</${element.tagName}`
 
-      const closeStart = source.indexOf(closingTag, element.openEnd);
+      const closeStart = source.indexOf(closingTag, element.openEnd)
 
       if (closeStart !== -1) {
-        const closeEnd = source.indexOf(">", closeStart);
+        const closeEnd = source.indexOf(">", closeStart)
 
-        element.end = closeEnd === -1 ? source.length : closeEnd + 1;
+        element.end = closeEnd === -1 ? source.length : closeEnd + 1
       } else {
-        element.end = source.length;
+        element.end = source.length
       }
 
-      stack.push(element);
+      stack.push(element)
     } else {
-      element.end = element.openEnd;
+      element.end = element.openEnd
     }
   }
 
-  return elements;
+  return elements
 }
 
 // ============================================================
@@ -815,22 +814,22 @@ function buildElementRelationships(source, elements) {
 // ============================================================
 
 function findBraceBody(source, start) {
-  const brace = source.indexOf("{", start);
+  const brace = source.indexOf("{", start)
 
-  if (brace === -1) return null;
+  if (brace === -1) return null
 
-  const end = findMatchingBrace(source, brace);
+  const end = findMatchingBrace(source, brace)
 
-  if (end === -1) return null;
+  if (end === -1) return null
 
   return {
     start: brace,
     end: end + 1,
-  };
+  }
 }
 
 function discoverComponents(source) {
-  const definitions = [];
+  const definitions = []
 
   const patterns = [
     {
@@ -848,45 +847,45 @@ function discoverComponents(source) {
       regex:
         /\b(?:export\s+)?(?:const|let|var)\s+([A-Z][A-Za-z0-9_$]*)\s*=\s*(?:React\.memo\s*\(\s*)?(?:React\.forwardRef\s*\(\s*)?\(/g,
     },
-  ];
+  ]
 
   for (const pattern of patterns) {
-    pattern.regex.lastIndex = 0;
+    pattern.regex.lastIndex = 0
 
-    let match;
+    let match
 
     while ((match = pattern.regex.exec(source))) {
-      const name = match[1];
-      const declarationStart = match.index;
+      const name = match[1]
+      const declarationStart = match.index
 
-      let bodySearchStart = pattern.regex.lastIndex;
+      let bodySearchStart = pattern.regex.lastIndex
 
       if (pattern.type === "function") {
-        const paramsStart = source.indexOf("(", match.index);
+        const paramsStart = source.indexOf("(", match.index)
 
-        const paramsEnd = findMatchingDelimiter(source, paramsStart, "(", ")");
+        const paramsEnd = findMatchingDelimiter(source, paramsStart, "(", ")")
 
-        if (paramsEnd === -1) continue;
+        if (paramsEnd === -1) continue
 
-        bodySearchStart = paramsEnd + 1;
+        bodySearchStart = paramsEnd + 1
 
         // Skip common TypeScript return annotations.
-        const arrowOrBody = source.indexOf("{", bodySearchStart);
+        const arrowOrBody = source.indexOf("{", bodySearchStart)
 
-        if (arrowOrBody === -1) continue;
+        if (arrowOrBody === -1) continue
 
-        bodySearchStart = arrowOrBody;
+        bodySearchStart = arrowOrBody
       } else {
-        const arrowIndex = source.indexOf("=>", match.index);
+        const arrowIndex = source.indexOf("=>", match.index)
 
-        if (arrowIndex === -1) continue;
+        if (arrowIndex === -1) continue
 
-        bodySearchStart = arrowIndex + 2;
+        bodySearchStart = arrowIndex + 2
       }
 
-      const body = findBraceBody(source, bodySearchStart);
+      const body = findBraceBody(source, bodySearchStart)
 
-      if (!body) continue;
+      if (!body) continue
 
       definitions.push({
         name,
@@ -894,7 +893,7 @@ function discoverComponents(source) {
         start: declarationStart,
         bodyStart: body.start,
         end: body.end,
-      });
+      })
     }
   }
 
@@ -904,20 +903,20 @@ function discoverComponents(source) {
   return uniqueBy(
     definitions.sort((a, b) => a.start - b.start),
     (item) => `${item.name}:${item.start}`
-  );
+  )
 }
 
 function uniqueBy(items, keyFunction) {
-  const seen = new Set();
+  const seen = new Set()
 
   return items.filter((item) => {
-    const key = keyFunction(item);
+    const key = keyFunction(item)
 
-    if (seen.has(key)) return false;
+    if (seen.has(key)) return false
 
-    seen.add(key);
-    return true;
-  });
+    seen.add(key)
+    return true
+  })
 }
 
 function getOwningComponent(element, components) {
@@ -926,34 +925,34 @@ function getOwningComponent(element, components) {
       (component) =>
         element.start >= component.bodyStart && element.start < component.end
     )
-    .sort((a, b) => a.end - a.bodyStart - (b.end - b.bodyStart));
+    .sort((a, b) => a.end - a.bodyStart - (b.end - b.bodyStart))
 
-  return candidates[0] || null;
+  return candidates[0] || null
 }
 
 function getElementLabel(element) {
-  if (!element) return "Unknown JSX element";
+  if (!element) return "Unknown JSX element"
 
-  const name = element.tagName;
+  const name = element.tagName
 
   if (/^[A-Z]/.test(name)) {
-    return name;
+    return name
   }
 
-  return `DOM <${name}>`;
+  return `DOM <${name}>`
 }
 
 function getComponentChain(element) {
-  const chain = [];
+  const chain = []
 
-  let current = element;
+  let current = element
 
   while (current) {
-    chain.unshift(current.tagName);
-    current = current.parent;
+    chain.unshift(current.tagName)
+    current = current.parent
   }
 
-  return chain;
+  return chain
 }
 
 // ============================================================
@@ -961,40 +960,40 @@ function getComponentChain(element) {
 // ============================================================
 
 function analyzeSourceFile(filePath, rootDirectory) {
-  if (!filePath || !exists(filePath)) return null;
+  if (!filePath || !exists(filePath)) return null
 
-  const source = readText(filePath);
-  const starts = lineStarts(source);
+  const source = readText(filePath)
+  const starts = lineStarts(source)
 
-  const components = discoverComponents(source);
-  const elements = parseJsxElements(source);
+  const components = discoverComponents(source)
+  const elements = parseJsxElements(source)
 
-  const componentByName = new Map();
+  const componentByName = new Map()
 
   for (const component of components) {
     if (!componentByName.has(component.name)) {
-      componentByName.set(component.name, []);
+      componentByName.set(component.name, [])
     }
 
-    componentByName.get(component.name).push(component);
+    componentByName.get(component.name).push(component)
   }
 
-  const classAttributes = [];
-  const elementByOpeningOffset = new Map();
+  const classAttributes = []
+  const elementByOpeningOffset = new Map()
 
   for (const element of elements) {
-    element.lineNumber = offsetToLine(starts, element.start);
-    element.endLineNumber = offsetToLine(starts, element.end);
+    element.lineNumber = offsetToLine(starts, element.start)
+    element.endLineNumber = offsetToLine(starts, element.end)
 
-    element.owner = getOwningComponent(element, components);
-    element.chain = getComponentChain(element);
+    element.owner = getOwningComponent(element, components)
+    element.chain = getComponentChain(element)
 
-    elementByOpeningOffset.set(element.start, element);
+    elementByOpeningOffset.set(element.start, element)
 
     for (const attribute of element.attributes) {
-      if (!CLASS_ATTRIBUTES.has(attribute.name)) continue;
+      if (!CLASS_ATTRIBUTES.has(attribute.name)) continue
 
-      const value = attribute.value || "";
+      const value = attribute.value || ""
 
       classAttributes.push({
         tagName: element.tagName,
@@ -1015,16 +1014,16 @@ function analyzeSourceFile(filePath, rootDirectory) {
         tokens: extractClassTokens(value),
 
         jsxChain: element.chain,
-      });
+      })
     }
   }
 
-  const styleDefinitions = [];
+  const styleDefinitions = []
 
   const stylePattern =
-    /\b(cva|cx|cn|clsx|twMerge|tv|variants|defaultVariants|compoundVariants)\b/g;
+    /\b(cva|cx|cn|clsx|twMerge|tv|variants|defaultVariants|compoundVariants)\b/g
 
-  let styleMatch;
+  let styleMatch
 
   while ((styleMatch = stylePattern.exec(source))) {
     styleDefinitions.push({
@@ -1036,7 +1035,7 @@ function analyzeSourceFile(filePath, rootDirectory) {
         offsetToLine(starts, styleMatch.index),
         2
       ),
-    });
+    })
   }
 
   return {
@@ -1055,7 +1054,7 @@ function analyzeSourceFile(filePath, rootDirectory) {
     classAttributes,
     styleDefinitions,
     componentByName,
-  };
+  }
 }
 
 // ============================================================
@@ -1063,20 +1062,20 @@ function analyzeSourceFile(filePath, rootDirectory) {
 // ============================================================
 
 function getChangeLines(change) {
-  return [...(change.removedLines || []), ...(change.addedLines || [])];
+  return [...(change.removedLines || []), ...(change.addedLines || [])]
 }
 
 function findChangedSourceOffset(source, lineNumber) {
-  const starts = lineStarts(source);
+  const starts = lineStarts(source)
 
-  return starts[Math.max(0, Math.min(starts.length - 1, lineNumber - 1))];
+  return starts[Math.max(0, Math.min(starts.length - 1, lineNumber - 1))]
 }
 
 function distanceToRange(offset, start, end) {
-  if (offset < start) return start - offset;
-  if (offset > end) return offset - end;
+  if (offset < start) return start - offset
+  if (offset > end) return offset - end
 
-  return 0;
+  return 0
 }
 
 /**
@@ -1095,35 +1094,35 @@ function findLikelyElement(sourceInfo, changeLines) {
       element: null,
       confidence: "UNKNOWN",
       reason: "No JSX element could be identified.",
-    };
+    }
   }
 
   const lineNumbers = changeLines
     .map((line) => line.lineNumber)
-    .filter(Number.isFinite);
+    .filter(Number.isFinite)
 
   if (!lineNumbers.length) {
     return {
       element: null,
       confidence: "UNKNOWN",
       reason: "The change does not contain usable source line numbers.",
-    };
+    }
   }
 
   const candidateOffsets = lineNumbers.map((lineNumber) =>
     findChangedSourceOffset(sourceInfo.source, lineNumber)
-  );
+  )
 
   const candidates = sourceInfo.elements.map((element) => {
     const openingDistance = Math.min(
       ...candidateOffsets.map((offset) =>
         distanceToRange(offset, element.start, element.openEnd)
       )
-    );
+    )
 
     const classAttributes = sourceInfo.classAttributes.filter(
       (attribute) => attribute.elementStart === element.start
-    );
+    )
 
     const classDistance = classAttributes.length
       ? Math.min(
@@ -1139,11 +1138,11 @@ function findLikelyElement(sourceInfo, changeLines) {
             )
           )
         )
-      : Number.MAX_SAFE_INTEGER;
+      : Number.MAX_SAFE_INTEGER
 
     const insideElement = candidateOffsets.some(
       (offset) => offset >= element.start && offset <= element.end
-    );
+    )
 
     return {
       element,
@@ -1156,25 +1155,25 @@ function findLikelyElement(sourceInfo, changeLines) {
       classDistance,
       openingDistance,
       insideElement,
-    };
-  });
+    }
+  })
 
   candidates.sort((a, b) => {
     if (a.classDistance !== b.classDistance) {
-      return a.classDistance - b.classDistance;
+      return a.classDistance - b.classDistance
     }
 
-    return a.score - b.score;
-  });
+    return a.score - b.score
+  })
 
-  const best = candidates[0];
+  const best = candidates[0]
 
   if (!best) {
     return {
       element: null,
       confidence: "UNKNOWN",
       reason: "No suitable JSX element was found.",
-    };
+    }
   }
 
   if (best.classDistance === 0) {
@@ -1182,7 +1181,7 @@ function findLikelyElement(sourceInfo, changeLines) {
       element: best.element,
       confidence: "HIGH",
       reason: "The changed line intersects the JSX element's class attribute.",
-    };
+    }
   }
 
   if (best.openingDistance === 0) {
@@ -1190,7 +1189,7 @@ function findLikelyElement(sourceInfo, changeLines) {
       element: best.element,
       confidence: "HIGH",
       reason: "The changed line intersects the JSX opening tag.",
-    };
+    }
   }
 
   if (best.insideElement) {
@@ -1198,14 +1197,14 @@ function findLikelyElement(sourceInfo, changeLines) {
       element: best.element,
       confidence: "MEDIUM",
       reason: "The changed line falls inside this JSX element's source range.",
-    };
+    }
   }
 
   return {
     element: best.element,
     confidence: "LOW",
     reason: "This is the nearest JSX element; ownership is inferred.",
-  };
+  }
 }
 
 // ============================================================
@@ -1213,76 +1212,76 @@ function findLikelyElement(sourceInfo, changeLines) {
 // ============================================================
 
 function classifyToken(token) {
-  const value = String(token || "");
+  const value = String(token || "")
 
   const prefix = value.match(
     /^(?:(?:dark|light|hover|focus|active|disabled|enabled|visited|checked|first|last|odd|even|group-hover|group-focus|focus-visible|focus-within|aria-[^:]+|data-[^:]+|sm|md|lg|xl|2xl|motion-reduce|motion-safe|print|portrait|landscape):)+/
-  );
+  )
 
-  const variant = prefix?.[0] || "";
+  const variant = prefix?.[0] || ""
 
-  const utility = value.slice(variant.length);
+  const utility = value.slice(variant.length)
 
-  let category = "UTILITY";
+  let category = "UTILITY"
 
   if (
     /^(p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|space-[xy])(?:-|$)/.test(
       utility
     )
   ) {
-    category = "SPACING";
+    category = "SPACING"
   } else if (
     /^(w|h|min-w|min-h|max-w|max-h|size|basis|grow|shrink)(-|$)/.test(utility)
   ) {
-    category = "SIZE";
+    category = "SIZE"
   } else if (
     /^(flex|inline-flex|inline|block|grid|inline-grid|hidden|contents|table)(-|$)/.test(
       utility
     )
   ) {
-    category = "LAYOUT";
+    category = "LAYOUT"
   } else if (
     /^(items|justify|content|self|place|flex|grid-cols|grid-rows|col-span|row-span)(-|$)/.test(
       utility
     )
   ) {
-    category = "ALIGNMENT";
+    category = "ALIGNMENT"
   } else if (
     /^(bg|text|fill|stroke|from|via|to|decoration|accent|caret|placeholder)(-|$)/.test(
       utility
     )
   ) {
-    category = "COLOR";
+    category = "COLOR"
   } else if (
     /^(border|rounded|ring|outline|divide|shadow)(-|$)/.test(utility)
   ) {
-    category = "BORDER_AND_DEPTH";
+    category = "BORDER_AND_DEPTH"
   } else if (
     /^(font|text-(xs|sm|base|lg|xl)|leading|tracking|italic|not-italic|uppercase|lowercase|capitalize|normal-case|underline|no-underline|truncate|whitespace|break-words)(-|$)/.test(
       utility
     )
   ) {
-    category = "TYPOGRAPHY";
+    category = "TYPOGRAPHY"
   } else if (
     /^(opacity|transition|duration|ease|animate|transform|translate|rotate|scale|origin)(-|$)/.test(
       utility
     )
   ) {
-    category = "MOTION";
+    category = "MOTION"
   } else if (/^(overflow|overscroll|scroll|snap)(-|$)/.test(utility)) {
-    category = "OVERFLOW_AND_SCROLL";
+    category = "OVERFLOW_AND_SCROLL"
   } else if (
     /^(cursor|pointer-events|select|resize|touch|appearance)(-|$)/.test(utility)
   ) {
-    category = "INTERACTION";
+    category = "INTERACTION"
   } else if (
     /^(z|relative|absolute|fixed|sticky|inset|top|right|bottom|left|start|end)(-|$)/.test(
       utility
     )
   ) {
-    category = "POSITIONING";
+    category = "POSITIONING"
   } else if (/^(sr-only|not-sr-only|visible|invisible)(-|$)/.test(utility)) {
-    category = "ACCESSIBILITY_AND_VISIBILITY";
+    category = "ACCESSIBILITY_AND_VISIBILITY"
   }
 
   return {
@@ -1290,21 +1289,21 @@ function classifyToken(token) {
     variant,
     utility,
     category,
-  };
+  }
 }
 
 function classifyChange(change, tokens) {
   const combined = [
     ...(change.removedLines || []).map((line) => line.content),
     ...(change.addedLines || []).map((line) => line.content),
-  ].join("\n");
+  ].join("\n")
 
-  const allTokens = tokens.map(classifyToken);
+  const allTokens = tokens.map(classifyToken)
 
-  const categories = unique(allTokens.map((item) => item.category));
+  const categories = unique(allTokens.map((item) => item.category))
 
   if (/\b(cva|variants|defaultVariants|compoundVariants)\b/.test(combined)) {
-    categories.push("VARIANTS");
+    categories.push("VARIANTS")
   }
 
   if (
@@ -1312,7 +1311,7 @@ function classifyChange(change, tokens) {
       combined
     )
   ) {
-    categories.push("INTERACTION_AND_ACCESSIBILITY");
+    categories.push("INTERACTION_AND_ACCESSIBILITY")
   }
 
   if (
@@ -1320,10 +1319,10 @@ function classifyChange(change, tokens) {
       combined
     )
   ) {
-    categories.push("STATE_AND_ANIMATION");
+    categories.push("STATE_AND_ANIMATION")
   }
 
-  return unique(categories.length ? categories : ["SOURCE_CHANGE"]);
+  return unique(categories.length ? categories : ["SOURCE_CHANGE"])
 }
 
 function getPriority(categories, tokenChanges) {
@@ -1332,21 +1331,21 @@ function getPriority(categories, tokenChanges) {
     categories.includes("COLOR") ||
     categories.includes("BORDER_AND_DEPTH")
   ) {
-    return "HIGH";
+    return "HIGH"
   }
 
   if (
     categories.includes("VARIANTS") ||
     categories.includes("INTERACTION_AND_ACCESSIBILITY")
   ) {
-    return "HIGH";
+    return "HIGH"
   }
 
   if (tokenChanges.added.length || tokenChanges.removed.length) {
-    return "MEDIUM";
+    return "MEDIUM"
   }
 
-  return "LOW";
+  return "LOW"
 }
 
 // ============================================================
@@ -1386,17 +1385,17 @@ function describeCategory(category) {
     SOURCE_CHANGE:
       "Inspect the source change manually to determine the appropriate styling action.",
     UTILITY: "Inspect this utility in the context of the component.",
-  };
+  }
 
-  return descriptions[category] || descriptions.SOURCE_CHANGE;
+  return descriptions[category] || descriptions.SOURCE_CHANGE
 }
 
 function describeRole(element) {
   if (!element) {
-    return "The exact visual responsibility could not be determined automatically.";
+    return "The exact visual responsibility could not be determined automatically."
   }
 
-  const name = element.tagName.toLowerCase();
+  const name = element.tagName.toLowerCase()
 
   const roles = {
     button: "Clickable button or trigger.",
@@ -1424,38 +1423,38 @@ function describeRole(element) {
     tr: "Table row.",
     td: "Table cell.",
     th: "Table heading cell.",
-  };
+  }
 
   return (
     roles[name] ||
     (/^[A-Z]/.test(element.tagName)
       ? `React component element: ${element.tagName}.`
       : `HTML element: <${element.tagName}>.`)
-  );
+  )
 }
 
 function describeChange(change, componentName, elementName, categories) {
   const added =
     change.tokenChanges
       ?.filter((item) => item.type === "ADDED")
-      .map((item) => item.token) || [];
+      .map((item) => item.token) || []
 
   const removed =
     change.tokenChanges
       ?.filter((item) => item.type === "REMOVED")
-      .map((item) => item.token) || [];
+      .map((item) => item.token) || []
 
-  const hasClassChanges = added.length || removed.length;
+  const hasClassChanges = added.length || removed.length
 
   if (categories.includes("VARIANTS")) {
-    return `Review the variant definitions associated with ${componentName}. Confirm that the affected variant is applied to ${elementName} and that defaults remain correct.`;
+    return `Review the variant definitions associated with ${componentName}. Confirm that the affected variant is applied to ${elementName} and that defaults remain correct.`
   }
 
   if (hasClassChanges) {
-    return `Update the styling associated with ${elementName} in ${componentName}. Apply the added utilities, remove obsolete utilities, and verify the resulting visual behavior.`;
+    return `Update the styling associated with ${elementName} in ${componentName}. Apply the added utilities, remove obsolete utilities, and verify the resulting visual behavior.`
   }
 
-  return `Review the source change in ${componentName} and determine whether it requires a visual adjustment, a behavioral adjustment, or no styling change.`;
+  return `Review the source change in ${componentName} and determine whether it requires a visual adjustment, a behavioral adjustment, or no styling change.`
 }
 
 // ============================================================
@@ -1463,46 +1462,46 @@ function describeChange(change, componentName, elementName, categories) {
 // ============================================================
 
 function buildSourceIndex(directory) {
-  const index = new Map();
+  const index = new Map()
 
   for (const absolutePath of listSourceFiles(directory)) {
-    const relativePath = normalizePath(path.relative(directory, absolutePath));
+    const relativePath = normalizePath(path.relative(directory, absolutePath))
 
-    index.set(relativePath, absolutePath);
+    index.set(relativePath, absolutePath)
   }
 
-  return index;
+  return index
 }
 
 function findSourceFile(relativePath, index, root) {
-  if (!relativePath) return null;
+  if (!relativePath) return null
 
-  const normalized = normalizePath(relativePath).replace(/^\.\/+/, "");
+  const normalized = normalizePath(relativePath).replace(/^\.\/+/, "")
 
-  const direct = index.get(normalized);
+  const direct = index.get(normalized)
 
-  if (direct) return direct;
+  if (direct) return direct
 
   const suffixMatches = [...index.entries()].filter(
     ([candidate]) =>
       candidate === normalized || candidate.endsWith(`/${normalized}`)
-  );
+  )
 
   if (suffixMatches.length === 1) {
-    return suffixMatches[0][1];
+    return suffixMatches[0][1]
   }
 
-  const absolute = path.resolve(root, normalized);
+  const absolute = path.resolve(root, normalized)
 
   if (
     absolute.startsWith(path.resolve(root) + path.sep) &&
     exists(absolute) &&
     fs.statSync(absolute).isFile()
   ) {
-    return absolute;
+    return absolute
   }
 
-  return null;
+  return null
 }
 
 // ============================================================
@@ -1510,13 +1509,13 @@ function findSourceFile(relativePath, index, root) {
 // ============================================================
 
 function normalizeInputChanges(document, styleName) {
-  const changes = Array.isArray(document.changes) ? document.changes : [];
+  const changes = Array.isArray(document.changes) ? document.changes : []
 
   return changes.map((change, index) => {
-    const removedLines = change.removedLines || [];
-    const addedLines = change.addedLines || [];
+    const removedLines = change.removedLines || []
+    const addedLines = change.addedLines || []
 
-    const suppliedTokens = change.tokens || change.tokenChanges || [];
+    const suppliedTokens = change.tokens || change.tokenChanges || []
 
     const addedTokens = unique([
       ...suppliedTokens
@@ -1524,7 +1523,7 @@ function normalizeInputChanges(document, styleName) {
         .map((item) => item.token),
 
       ...(change.tokenSummary?.added || []),
-    ]);
+    ])
 
     const removedTokens = unique([
       ...suppliedTokens
@@ -1532,19 +1531,19 @@ function normalizeInputChanges(document, styleName) {
         .map((item) => item.token),
 
       ...(change.tokenSummary?.removed || []),
-    ]);
+    ])
 
-    const fallbackAdded = extractClassTokens(collectLineText(addedLines));
+    const fallbackAdded = extractClassTokens(collectLineText(addedLines))
 
-    const fallbackRemoved = extractClassTokens(collectLineText(removedLines));
+    const fallbackRemoved = extractClassTokens(collectLineText(removedLines))
 
     const effectiveAdded = unique(
       addedTokens.length ? addedTokens : fallbackAdded
-    );
+    )
 
     const effectiveRemoved = unique(
       removedTokens.length ? removedTokens : fallbackRemoved
-    );
+    )
 
     return {
       id: `${styleName}:${change.component || "unknown"}:${index + 1}`,
@@ -1578,8 +1577,8 @@ function normalizeInputChanges(document, styleName) {
       },
 
       raw: change,
-    };
-  });
+    }
+  })
 }
 
 // ============================================================
@@ -1593,46 +1592,46 @@ function analyzeChanges(
   baselineIndex,
   styledIndex
 ) {
-  const sourceCache = new Map();
+  const sourceCache = new Map()
 
   function getAnalysis(filePath, root) {
-    if (!filePath) return null;
+    if (!filePath) return null
 
-    const cacheKey = path.resolve(filePath);
+    const cacheKey = path.resolve(filePath)
 
     if (!sourceCache.has(cacheKey)) {
-      sourceCache.set(cacheKey, analyzeSourceFile(filePath, root));
+      sourceCache.set(cacheKey, analyzeSourceFile(filePath, root))
     }
 
-    return sourceCache.get(cacheKey);
+    return sourceCache.get(cacheKey)
   }
 
-  const tasks = [];
+  const tasks = []
 
   for (const change of changes) {
     const baselinePath = findSourceFile(
       change.baselineFile || change.component,
       baselineIndex,
       baselineRoot
-    );
+    )
 
     const styledPath = findSourceFile(
       change.styledFile || change.component,
       styledIndex,
       styledRoot
-    );
+    )
 
-    const baselineAnalysis = getAnalysis(baselinePath, baselineRoot);
+    const baselineAnalysis = getAnalysis(baselinePath, baselineRoot)
 
-    const styledAnalysis = getAnalysis(styledPath, styledRoot);
+    const styledAnalysis = getAnalysis(styledPath, styledRoot)
 
-    const changedSource = styledAnalysis || baselineAnalysis;
+    const changedSource = styledAnalysis || baselineAnalysis
 
-    const target = findLikelyElement(changedSource, getChangeLines(change));
+    const target = findLikelyElement(changedSource, getChangeLines(change))
 
-    const element = target.element;
+    const element = target.element
 
-    const owner = element?.owner || null;
+    const owner = element?.owner || null
 
     const componentName =
       owner?.name ||
@@ -1640,11 +1639,11 @@ function analyzeChanges(
         .basename(change.component || "Unknown component")
         .replace(/\.(tsx?|jsx?)$/i, "")
         .replace(/[^A-Za-z0-9_$]/g, "") ||
-      "UnknownComponent";
+      "UnknownComponent"
 
     const elementName = element
       ? getElementLabel(element)
-      : "Unresolved JSX element";
+      : "Unresolved JSX element"
 
     const categories = classifyChange(
       {
@@ -1652,9 +1651,9 @@ function analyzeChanges(
         addedLines: change.addedLines,
       },
       [...change.tokenChanges.added, ...change.tokenChanges.removed]
-    );
+    )
 
-    const priority = getPriority(categories, change.tokenChanges);
+    const priority = getPriority(categories, change.tokenChanges)
 
     const baselineContext =
       change.baselineLineRange && baselineAnalysis
@@ -1662,14 +1661,14 @@ function analyzeChanges(
             baselineAnalysis.source,
             change.baselineLineRange.start
           )
-        : [];
+        : []
 
     const styledContext =
       change.styledLineRange && styledAnalysis
         ? getSourceContext(styledAnalysis.source, change.styledLineRange.start)
-        : [];
+        : []
 
-    const componentDefinitions = changedSource?.components || [];
+    const componentDefinitions = changedSource?.components || []
 
     const componentDefinition = owner
       ? {
@@ -1678,20 +1677,20 @@ function analyzeChanges(
           startLine: offsetToLine(changedSource.starts, owner.start),
           endLine: offsetToLine(changedSource.starts, owner.end),
         }
-      : null;
+      : null
 
     const matchingStyleDefinitions = (
       changedSource?.styleDefinitions || []
     ).filter(
       (definition) =>
         Math.abs(definition.lineNumber - (element?.lineNumber || 1)) <= 80
-    );
+    )
 
     const nearbyClassAttributes = (changedSource?.classAttributes || []).filter(
       (attribute) =>
         attribute.component === componentName ||
         attribute.jsxChain.includes(element?.tagName)
-    );
+    )
 
     const task = {
       id: change.id,
@@ -1794,12 +1793,12 @@ function analyzeChanges(
           ? "Styled source file was found."
           : "Styled source file was not found.",
       ],
-    };
+    }
 
-    tasks.push(task);
+    tasks.push(task)
   }
 
-  return tasks;
+  return tasks
 }
 
 // ============================================================
@@ -1807,10 +1806,10 @@ function analyzeChanges(
 // ============================================================
 
 function buildActions(change, categories, componentName, elementName) {
-  const actions = [];
+  const actions = []
 
-  const added = change.tokenChanges.added;
-  const removed = change.tokenChanges.removed;
+  const added = change.tokenChanges.added
+  const removed = change.tokenChanges.removed
 
   if (added.length) {
     actions.push({
@@ -1821,7 +1820,7 @@ function buildActions(change, categories, componentName, elementName) {
       detail:
         `Add these utilities to the correct styling location for ${elementName}. ` +
         "Prefer the existing className, variant, or compound-variant definition when applicable.",
-    });
+    })
   }
 
   if (removed.length) {
@@ -1832,7 +1831,7 @@ function buildActions(change, categories, componentName, elementName) {
       classes: removed,
       detail:
         "Remove these utilities only if the styled version is intended to replace the baseline behavior. Check for overlapping or conflicting utilities first.",
-    });
+    })
   }
 
   if (
@@ -1846,7 +1845,7 @@ function buildActions(change, categories, componentName, elementName) {
       classes: [],
       detail:
         "Check default variants, compound variants, disabled states, focus behavior, and accessibility attributes before considering the component complete.",
-    });
+    })
   }
 
   if (!actions.length) {
@@ -1857,7 +1856,7 @@ function buildActions(change, categories, componentName, elementName) {
       classes: [],
       detail:
         "No reliable class addition or removal was extracted. Inspect the exact source diff and determine whether the change requires styling work.",
-    });
+    })
   }
 
   actions.push({
@@ -1867,9 +1866,9 @@ function buildActions(change, categories, componentName, elementName) {
     classes: [],
     detail:
       "Compare the baseline and styled implementation. Check responsive behavior, interaction states, nested components, and visual consistency.",
-  });
+  })
 
-  return actions;
+  return actions
 }
 
 // ============================================================
@@ -1877,32 +1876,32 @@ function buildActions(change, categories, componentName, elementName) {
 // ============================================================
 
 function groupTasks(tasks, keyFunction) {
-  const groups = new Map();
+  const groups = new Map()
 
   for (const task of tasks) {
-    const key = keyFunction(task);
+    const key = keyFunction(task)
 
     if (!groups.has(key)) {
-      groups.set(key, []);
+      groups.set(key, [])
     }
 
-    groups.get(key).push(task);
+    groups.get(key).push(task)
   }
 
-  return groups;
+  return groups
 }
 
 function buildWorkbenchDocument(style, baselineRoot, styledRoot, tasks) {
-  const byFile = groupTasks(tasks, (task) => task.file);
+  const byFile = groupTasks(tasks, (task) => task.file)
 
   const byComponent = groupTasks(
     tasks,
     (task) => `${task.file}::${task.component.name}`
-  );
+  )
 
-  const byCategory = groupTasks(tasks, (task) => task.categories.join(", "));
+  const byCategory = groupTasks(tasks, (task) => task.categories.join(", "))
 
-  const byPriority = groupTasks(tasks, (task) => task.priority);
+  const byPriority = groupTasks(tasks, (task) => task.priority)
 
   return {
     metadata: {
@@ -1963,7 +1962,7 @@ function buildWorkbenchDocument(style, baselineRoot, styledRoot, tasks) {
         })
       ),
     },
-  };
+  }
 }
 
 // ============================================================
@@ -1972,7 +1971,7 @@ function buildWorkbenchDocument(style, baselineRoot, styledRoot, tasks) {
 
 function renderCodeLines(lines, kind = "") {
   if (!lines?.length) {
-    return `<p class="muted">No source lines available.</p>`;
+    return `<p class="muted">No source lines available.</p>`
   }
 
   return `
@@ -1988,12 +1987,12 @@ function renderCodeLines(lines, kind = "") {
         )
         .join("")}
     </div>
-  `;
+  `
 }
 
 function renderChangeLines(lines, kind) {
   if (!lines?.length) {
-    return `<p class="muted">None.</p>`;
+    return `<p class="muted">None.</p>`
   }
 
   return `
@@ -2009,19 +2008,19 @@ function renderChangeLines(lines, kind) {
         )
         .join("")}
     </div>
-  `;
+  `
 }
 
 function renderClassList(classes, kind) {
   if (!classes?.length) {
-    return `<p class="muted">No classes in this category.</p>`;
+    return `<p class="muted">No classes in this category.</p>`
   }
 
   return `
     <div class="class-list">
       ${classes
         .map((item) => {
-          const parsed = typeof item === "string" ? classifyToken(item) : item;
+          const parsed = typeof item === "string" ? classifyToken(item) : item
 
           return `
           <div class="class-item ${kind}">
@@ -2033,11 +2032,11 @@ function renderClassList(classes, kind) {
                 : ""
             }
           </div>
-        `;
+        `
         })
         .join("")}
     </div>
-  `;
+  `
 }
 
 function renderActions(task) {
@@ -2067,12 +2066,12 @@ function renderActions(task) {
         )
         .join("")}
     </div>
-  `;
+  `
 }
 
 function renderRelatedAttributes(task) {
   if (!task.relatedClassAttributes.length) {
-    return `<p class="muted">No related className attributes were detected.</p>`;
+    return `<p class="muted">No related className attributes were detected.</p>`
   }
 
   return `
@@ -2103,11 +2102,11 @@ function renderRelatedAttributes(task) {
         )
         .join("")}
     </div>
-  `;
+  `
 }
 
 function renderTask(task, index) {
-  const taskId = `task-${index}`;
+  const taskId = `task-${index}`
 
   return `
     <article
@@ -2265,7 +2264,7 @@ function renderTask(task, index) {
         Mark this styling task complete
       </label>
     </article>
-  `;
+  `
 }
 
 function getHtmlStyles() {
@@ -2772,7 +2771,7 @@ function getHtmlStyles() {
         position: relative;
       }
     }
-  `;
+  `
 }
 
 // ```js
@@ -2807,12 +2806,12 @@ function getHtmlStyles() {
 
 function formatMarkdownClasses(classes) {
   if (!Array.isArray(classes) || classes.length === 0) {
-    return "- None detected.";
+    return "- None detected."
   }
 
   return classes
     .map((item) => {
-      let parsed;
+      let parsed
 
       if (typeof item === "string") {
         // Support plain strings by classifying them.
@@ -2823,37 +2822,37 @@ function formatMarkdownClasses(classes) {
                 token: item,
                 category: "Uncategorized",
                 variant: null,
-              };
+              }
       } else if (item && typeof item === "object") {
         // Support pre-classified token objects.
-        parsed = item;
+        parsed = item
       } else {
         // Ignore invalid entries.
-        return null;
+        return null
       }
 
       // Normalize the expected properties.
-      const token = parsed.token ?? parsed.className ?? "";
-      const category = parsed.category ?? "Uncategorized";
-      const variant = parsed.variant ?? null;
+      const token = parsed.token ?? parsed.className ?? ""
+      const category = parsed.category ?? "Uncategorized"
+      const variant = parsed.variant ?? null
 
       if (!token) {
-        return null;
+        return null
       }
 
       return (
         `- \`${escapeMarkdown(token)}\`` +
         ` — ${escapeMarkdown(category)}` +
         (variant ? `; variant: \`${escapeMarkdown(variant)}\`` : "")
-      );
+      )
     })
     .filter(Boolean)
-    .join("\n");
+    .join("\n")
 }
 
 function formatMarkdownSource(lines) {
   if (!lines?.length) {
-    return "_No source lines available._";
+    return "_No source lines available._"
   }
 
   return [
@@ -2863,7 +2862,7 @@ function formatMarkdownSource(lines) {
         `${String(line.lineNumber ?? "—").padStart(5)} | ${line.content}`
     ),
     "```",
-  ].join("\n");
+  ].join("\n")
 }
 
 function renderTaskMarkdown(task) {
@@ -2935,7 +2934,7 @@ function renderTaskMarkdown(task) {
     "",
     "## Related className attributes",
     "",
-  ];
+  ]
 
   if (task.relatedClassAttributes.length) {
     for (const attribute of task.relatedClassAttributes) {
@@ -2950,10 +2949,10 @@ function renderTaskMarkdown(task) {
         "",
         `JSX hierarchy: \`${attribute.jsxChain.join(" → ")}\``,
         ""
-      );
+      )
     }
   } else {
-    output.push("_No related className attributes were detected._", "");
+    output.push("_No related className attributes were detected._", "")
   }
 
   output.push(
@@ -2971,9 +2970,9 @@ function renderTaskMarkdown(task) {
     "- [ ] Check hover, focus, disabled, and expanded states where applicable.",
     "- [ ] Compare the final component against the intended design.",
     ""
-  );
+  )
 
-  return output.join("\n");
+  return output.join("\n")
 }
 
 function generateMarkdownReport(document, outputDirectory) {
@@ -2995,17 +2994,17 @@ function generateMarkdownReport(document, outputDirectory) {
     "",
     "## Styling checklist",
     "",
-  ];
+  ]
 
-  const fileGroups = groupTasks(document.tasks, (task) => task.file);
+  const fileGroups = groupTasks(document.tasks, (task) => task.file)
 
   for (const [file, tasks] of fileGroups) {
-    output.push(`### ${file}`, "", `Tasks: ${tasks.length}`, "");
+    output.push(`### ${file}`, "", `Tasks: ${tasks.length}`, "")
 
-    const componentGroups = groupTasks(tasks, (task) => task.component.name);
+    const componentGroups = groupTasks(tasks, (task) => task.component.name)
 
     for (const [componentName, componentTasks] of componentGroups) {
-      output.push(`#### ${componentName}`, "");
+      output.push(`#### ${componentName}`, "")
 
       for (const task of componentTasks) {
         output.push(
@@ -3024,16 +3023,16 @@ function generateMarkdownReport(document, outputDirectory) {
           `  - Context: ${task.guidance.summary}`,
           `  - Detailed task: [${task.id}](component-tasks/${safeFilename(task.id)}.md)`,
           ""
-        );
+        )
       }
     }
   }
 
-  const reportPath = path.join(outputDirectory, "styling-workbench.md");
+  const reportPath = path.join(outputDirectory, "styling-workbench.md")
 
-  writeText(reportPath, output.join("\n"));
+  writeText(reportPath, output.join("\n"))
 
-  return reportPath;
+  return reportPath
 }
 
 // ============================================================
@@ -3046,22 +3045,22 @@ function safeFilename(value) {
       .replace(/[^A-Za-z0-9._-]+/g, "-")
       .replace(/^-+|-+$/g, "")
       .slice(0, 180) || "component-task"
-  );
+  )
 }
 
 function generateIndividualTaskFiles(document, outputDirectory) {
-  const tasksDirectory = path.join(outputDirectory, "component-tasks");
+  const tasksDirectory = path.join(outputDirectory, "component-tasks")
 
-  fs.mkdirSync(tasksDirectory, { recursive: true });
+  fs.mkdirSync(tasksDirectory, { recursive: true })
 
-  const manifest = [];
+  const manifest = []
 
   for (const task of document.tasks) {
-    const filename = `${safeFilename(task.id)}.md`;
+    const filename = `${safeFilename(task.id)}.md`
 
-    const filePath = path.join(tasksDirectory, filename);
+    const filePath = path.join(tasksDirectory, filename)
 
-    writeText(filePath, renderTaskMarkdown(task));
+    writeText(filePath, renderTaskMarkdown(task))
 
     manifest.push({
       id: task.id,
@@ -3070,15 +3069,15 @@ function generateIndividualTaskFiles(document, outputDirectory) {
       target: task.target.name,
       priority: task.priority,
       path: toRelativePath(filePath),
-    });
+    })
   }
 
-  writeJson(path.join(tasksDirectory, "manifest.json"), manifest);
+  writeJson(path.join(tasksDirectory, "manifest.json"), manifest)
 
   return {
     tasksDirectory,
     count: manifest.length,
-  };
+  }
 }
 
 // ============================================================
@@ -3088,7 +3087,7 @@ function generateIndividualTaskFiles(document, outputDirectory) {
 function generateHtmlReport(document, outputDirectory) {
   const tasksHtml = document.tasks
     .map((task, index) => renderTask(task, index))
-    .join("");
+    .join("")
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -3322,7 +3321,7 @@ function generateHtmlReport(document, outputDirectory) {
 
       <div id="task-container">
         ${(() => {
-          const grouped = groupTasks(document.tasks, (task) => task.file);
+          const grouped = groupTasks(document.tasks, (task) => task.file)
 
           return [...grouped.entries()]
             .map(
@@ -3343,7 +3342,7 @@ function generateHtmlReport(document, outputDirectory) {
             </section>
           `
             )
-            .join("");
+            .join("")
         })()}
       </div>
     </section>
@@ -3503,16 +3502,16 @@ function generateHtmlReport(document, outputDirectory) {
     })();
   </script>
 </body>
-</html>`;
+</html>`
 
-  const reportPath = path.join(outputDirectory, "styling-workbench.html");
+  const reportPath = path.join(outputDirectory, "styling-workbench.html")
 
-  writeText(reportPath, html);
+  writeText(reportPath, html)
 
   // A convenient default entry point for opening the workbench.
-  writeText(path.join(outputDirectory, "index.html"), html);
+  writeText(path.join(outputDirectory, "index.html"), html)
 
-  return reportPath;
+  return reportPath
 }
 
 // ============================================================
@@ -3520,7 +3519,7 @@ function generateHtmlReport(document, outputDirectory) {
 // ============================================================
 
 function buildFileSummary(document) {
-  const groups = groupTasks(document.tasks, (task) => task.file);
+  const groups = groupTasks(document.tasks, (task) => task.file)
 
   return [...groups.entries()].map(([file, tasks]) => ({
     file,
@@ -3546,7 +3545,7 @@ function buildFileSummary(document) {
         task.tokenChanges.removed.map((item) => item.token)
       )
     ),
-  }));
+  }))
 }
 
 // ============================================================
@@ -3557,38 +3556,38 @@ function main() {
   if (!CONFIG.changes) {
     throw new Error(
       "Missing --changes. Provide the JSON report generated by your existing diff script."
-    );
+    )
   }
 
   if (!CONFIG.baseline) {
-    throw new Error("Missing --baseline. Provide the baseline ui directory.");
+    throw new Error("Missing --baseline. Provide the baseline ui directory.")
   }
 
   if (!CONFIG.styled) {
-    throw new Error("Missing --styled. Provide the styled ui directory.");
+    throw new Error("Missing --styled. Provide the styled ui directory.")
   }
 
-  const changesPath = resolvePath(CONFIG.changes);
-  const baselineRoot = resolvePath(CONFIG.baseline);
-  const styledRoot = resolvePath(CONFIG.styled);
-  const outputDirectory = resolvePath(CONFIG.out);
+  const changesPath = resolvePath(CONFIG.changes)
+  const baselineRoot = resolvePath(CONFIG.baseline)
+  const styledRoot = resolvePath(CONFIG.styled)
+  const outputDirectory = resolvePath(CONFIG.out)
 
-  assertFile(changesPath, "Changes JSON");
-  assertDirectory(baselineRoot, "Baseline UI directory");
-  assertDirectory(styledRoot, "Styled UI directory");
+  assertFile(changesPath, "Changes JSON")
+  assertDirectory(baselineRoot, "Baseline UI directory")
+  assertDirectory(styledRoot, "Styled UI directory")
 
-  const inputDocument = readJson(changesPath);
+  const inputDocument = readJson(changesPath)
 
   const style =
     CONFIG.style ||
     inputDocument.metadata?.style ||
     path.basename(changesPath).replace(/\.changes\.json$/i, "") ||
-    "style";
+    "style"
 
-  const normalizedChanges = normalizeInputChanges(inputDocument, style);
+  const normalizedChanges = normalizeInputChanges(inputDocument, style)
 
-  const baselineIndex = buildSourceIndex(baselineRoot);
-  const styledIndex = buildSourceIndex(styledRoot);
+  const baselineIndex = buildSourceIndex(baselineRoot)
+  const styledIndex = buildSourceIndex(styledRoot)
 
   const tasks = analyzeChanges(
     normalizedChanges,
@@ -3596,78 +3595,75 @@ function main() {
     styledRoot,
     baselineIndex,
     styledIndex
-  );
+  )
 
   const document = buildWorkbenchDocument(
     style,
     baselineRoot,
     styledRoot,
     tasks
-  );
+  )
 
-  document.files = buildFileSummary(document);
+  document.files = buildFileSummary(document)
 
-  fs.mkdirSync(outputDirectory, { recursive: true });
+  fs.mkdirSync(outputDirectory, { recursive: true })
 
   // Structured output.
-  const jsonPath = path.join(outputDirectory, "styling-workbench.json");
+  const jsonPath = path.join(outputDirectory, "styling-workbench.json")
 
-  writeJson(jsonPath, document);
+  writeJson(jsonPath, document)
 
   // Human-readable checklist.
-  const markdownPath = generateMarkdownReport(document, outputDirectory);
+  const markdownPath = generateMarkdownReport(document, outputDirectory)
 
   // Individual tasks.
-  const individualTasks = generateIndividualTaskFiles(
-    document,
-    outputDirectory
-  );
+  const individualTasks = generateIndividualTaskFiles(document, outputDirectory)
 
   // Main browser interface.
-  const htmlPath = generateHtmlReport(document, outputDirectory);
+  const htmlPath = generateHtmlReport(document, outputDirectory)
 
   // Machine-readable task summary.
-  writeJson(path.join(outputDirectory, "file-summary.json"), document.files);
+  writeJson(path.join(outputDirectory, "file-summary.json"), document.files)
 
   writeJson(path.join(outputDirectory, "summary.json"), {
     metadata: document.metadata,
     summary: document.summary,
     files: document.files,
-  });
+  })
 
-  console.log("");
-  console.log("============================================================");
-  console.log("COMPONENT STYLING WORKBENCH");
-  console.log("============================================================");
-  console.log("");
+  console.log("")
+  console.log("============================================================")
+  console.log("COMPONENT STYLING WORKBENCH")
+  console.log("============================================================")
+  console.log("")
 
-  console.log(`Style:                ${style}`);
-  console.log(`Input changes:        ${changesPath}`);
-  console.log(`Baseline source:      ${baselineRoot}`);
-  console.log(`Styled source:        ${styledRoot}`);
-  console.log(`Output directory:     ${outputDirectory}`);
-  console.log("");
+  console.log(`Style:                ${style}`)
+  console.log(`Input changes:        ${changesPath}`)
+  console.log(`Baseline source:      ${baselineRoot}`)
+  console.log(`Styled source:        ${styledRoot}`)
+  console.log(`Output directory:     ${outputDirectory}`)
+  console.log("")
 
-  console.log(`Files with tasks:     ${document.summary.files}`);
-  console.log(`Component groups:     ${document.summary.components}`);
-  console.log(`Total tasks:          ${document.summary.tasks}`);
-  console.log(`High priority:        ${document.summary.highPriority}`);
-  console.log(`Medium priority:      ${document.summary.mediumPriority}`);
-  console.log(`Low priority:         ${document.summary.lowPriority}`);
-  console.log(`Added classes:        ${document.summary.addedClasses}`);
-  console.log(`Removed classes:      ${document.summary.removedClasses}`);
-  console.log("");
+  console.log(`Files with tasks:     ${document.summary.files}`)
+  console.log(`Component groups:     ${document.summary.components}`)
+  console.log(`Total tasks:          ${document.summary.tasks}`)
+  console.log(`High priority:        ${document.summary.highPriority}`)
+  console.log(`Medium priority:      ${document.summary.mediumPriority}`)
+  console.log(`Low priority:         ${document.summary.lowPriority}`)
+  console.log(`Added classes:        ${document.summary.addedClasses}`)
+  console.log(`Removed classes:      ${document.summary.removedClasses}`)
+  console.log("")
 
-  console.log("GENERATED REPORTS");
-  console.log("-----------------");
-  console.log(`HTML workbench:       ${htmlPath}`);
-  console.log(`Markdown checklist:   ${markdownPath}`);
-  console.log(`JSON workbench:       ${jsonPath}`);
-  console.log(`Individual tasks:     ${individualTasks.tasksDirectory}`);
-  console.log("");
+  console.log("GENERATED REPORTS")
+  console.log("-----------------")
+  console.log(`HTML workbench:       ${htmlPath}`)
+  console.log(`Markdown checklist:   ${markdownPath}`)
+  console.log(`JSON workbench:       ${jsonPath}`)
+  console.log(`Individual tasks:     ${individualTasks.tasksDirectory}`)
+  console.log("")
 
-  console.log("Open index.html in your browser to begin styling.");
-  console.log("");
+  console.log("Open index.html in your browser to begin styling.")
+  console.log("")
 }
 
 // ============================================================
@@ -3675,12 +3671,12 @@ function main() {
 // ============================================================
 
 try {
-  main();
+  main()
 } catch (error) {
-  console.error("");
-  console.error("Component Styling Workbench failed.");
-  console.error(error.stack || error.message);
-  console.error("");
+  console.error("")
+  console.error("Component Styling Workbench failed.")
+  console.error(error.stack || error.message)
+  console.error("")
 
-  process.exitCode = 1;
+  process.exitCode = 1
 }

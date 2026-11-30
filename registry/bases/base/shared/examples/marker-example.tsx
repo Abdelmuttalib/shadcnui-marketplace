@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import { toast } from "sonner";
+import { toast } from "sonner"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function MarkerExamples() {
   return (
@@ -19,11 +19,11 @@ export default function MarkerExamples() {
       <MarkerAccordion />
       <MarkerDrawer />
     </ExampleWrapper>
-  );
+  )
 }
 
 function MarkerExample() {
-  const { Marker, MarkerContent, MarkerIcon, Spinner } = useDesignSystem();
+  const { Marker, MarkerContent, MarkerIcon, Spinner } = useDesignSystem()
 
   return (
     <Example title="Markers" className="gap-8">
@@ -75,7 +75,7 @@ function MarkerExample() {
         render={
           <button
             onClick={() => toast("You clicked the button")}
-            className="hover:text-foreground transition-colors"
+            className="transition-colors hover:text-foreground"
           />
         }
       >
@@ -131,11 +131,11 @@ function MarkerExample() {
         <MarkerContent>Marker with icon at the top</MarkerContent>
       </Marker>
     </Example>
-  );
+  )
 }
 
 function MarkerBorder() {
-  const { Marker, MarkerContent, MarkerIcon } = useDesignSystem();
+  const { Marker, MarkerContent, MarkerIcon } = useDesignSystem()
 
   return (
     <Example title="Border" className="gap-3">
@@ -176,12 +176,12 @@ function MarkerBorder() {
         <MarkerContent>Opened implementation notes</MarkerContent>
       </Marker>
     </Example>
-  );
+  )
 }
 
 function MarkerSeparator() {
   const { Button, Marker, MarkerContent, MarkerIcon, Spinner } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Example title="Separator" className="gap-8">
@@ -229,7 +229,7 @@ function MarkerSeparator() {
         </MarkerContent>
       </Marker>
     </Example>
-  );
+  )
 }
 
 function MarkerAccordion() {
@@ -241,7 +241,7 @@ function MarkerAccordion() {
     Marker,
     MarkerContent,
     MarkerIcon,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Accordion" containerClassName="min-h-72">
@@ -262,7 +262,7 @@ function MarkerAccordion() {
             </Marker>
           </AccordionTrigger>
           <AccordionContent>
-            <p className="text-muted-foreground text-sm">
+            <p className="text-sm text-muted-foreground">
               The user asked for a list of all the files in the current
               directory. The assistant responded with a list of all the files in
               the current directory.
@@ -271,7 +271,7 @@ function MarkerAccordion() {
         </AccordionItem>
       </Accordion>
     </Example>
-  );
+  )
 }
 
 function MarkerDrawer() {
@@ -286,7 +286,7 @@ function MarkerDrawer() {
     DrawerTitle,
     DrawerTrigger,
     Marker,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Drawer">
@@ -333,5 +333,5 @@ function MarkerDrawer() {
         </DrawerContent>
       </Drawer>
     </Example>
-  );
+  )
 }

@@ -1,6 +1,6 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
-import { Field } from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
+import { Field } from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 
 export function InputInline() {
   return (
@@ -8,5 +8,5 @@ export function InputInline() {
       <Input type="search" placeholder="Search..." />
       <Button>Search</Button>
     </Field>
-  );
+  )
 }

@@ -1,16 +1,17 @@
 // import { and, asc, desc, eq, gt, lt, or, sql } from "drizzle-orm";
-import { cache } from "react";
-import { type PresetConfig } from "shadcn/preset";
-import { extractStyleFonts, type StyleFonts } from "@/lib/domain/fonts";
+import { cache } from "react"
+import { type PresetConfig } from "shadcn/preset"
+
+import { extractStyleFonts, type StyleFonts } from "@/lib/domain/fonts"
 import {
   extractStyleColorsVariables,
   type StyleColors,
-} from "@/lib/domain/preset-css";
-import type { PresetSort, PresetSource } from "@/lib/domain/source-labels";
-import { DEFAULT_STYLE, Style, StyleName, STYLES } from "@/registry/styles";
+} from "@/lib/domain/preset-css"
+import type { PresetSort, PresetSource } from "@/lib/domain/source-labels"
+import { DEFAULT_STYLE, Style, StyleName, STYLES } from "@/registry/styles"
 
-const FEED_PAGE_SIZE = 24;
-const FEATURED_BRAND_SLUGS = ["vercel", "claude", "linear", "stripe"];
+const FEED_PAGE_SIZE = 24
+const FEATURED_BRAND_SLUGS = ["vercel", "claude", "linear", "stripe"]
 
 // export type PresetWithColors = PresetSummary & {
 //   colors: StyleColors | null;
@@ -18,76 +19,76 @@ const FEATURED_BRAND_SLUGS = ["vercel", "claude", "linear", "stripe"];
 // };
 
 export type StyleWithColors = Style & {
-  colors: StyleColors | null;
-  fonts: StyleFonts | null;
-};
+  colors: StyleColors | null
+  fonts: StyleFonts | null
+}
 
 export function enrichStylesWithColors(
   items: readonly Style[]
 ): StyleWithColors[] {
   return items.map((s) => {
-    const style = STYLES.find((st) => st.name === s.name);
-    if (!style) return { ...s, colors: null, fonts: null };
+    const style = STYLES.find((st) => st.name === s.name)
+    if (!style) return { ...s, colors: null, fonts: null }
     // if (!config) return { ...p, colors: null, fonts: null };
     return {
       ...s,
       colors: extractStyleColorsVariables(style),
       fonts: extractStyleFonts(style),
-    };
-  });
+    }
+  })
 }
 
 export const listStylesWithColors = cache(
   (): {
-    items: StyleWithColors[];
-    nextCursor: string | null;
+    items: StyleWithColors[]
+    nextCursor: string | null
   } => {
-    const { items, nextCursor } = listStyles();
-    return { items: enrichStylesWithColors(items), nextCursor };
+    const { items, nextCursor } = listStyles()
+    return { items: enrichStylesWithColors(items), nextCursor }
   }
-);
+)
 
 // ---------- CRUD ----------
 
 export type PresetSummary = {
-  id: string;
-  code: string;
-  name: string | null;
-  description: string | null;
-  source: PresetSource;
-  brandSlug: string | null;
-  likesCount: number;
-  createdAt: Date;
-};
+  id: string
+  code: string
+  name: string | null
+  description: string | null
+  source: PresetSource
+  brandSlug: string | null
+  likesCount: number
+  createdAt: Date
+}
 
 type ListStylesResult = {
-  items: readonly Style[];
-  nextCursor: string | null;
-};
+  items: readonly Style[]
+  nextCursor: string | null
+}
 
 export function listStyles(): ListStylesResult {
-  const rows = STYLES;
+  const rows = STYLES
 
-  const last = STYLES[STYLES.length - 1];
+  const last = STYLES[STYLES.length - 1]
 
-  const nextCursor = null;
+  const nextCursor = null
 
-  return { items: rows, nextCursor };
+  return { items: rows, nextCursor }
 }
 
 export const getStyleByName = cache((name: string): Style | null => {
-  const style = STYLES.find((s) => s.name === name);
-  return style ?? null;
-});
+  const style = STYLES.find((s) => s.name === name)
+  return style ?? null
+})
 
 export const getDefaultStyle = () => {
-  return DEFAULT_STYLE;
-};
+  return DEFAULT_STYLE
+}
 
 export type AdjacentFilters = {
-  source?: PresetSource;
-  sort?: PresetSort;
-};
+  source?: PresetSource
+  sort?: PresetSort
+}
 
 export const getAdjacentCodes = cache(
   async (
@@ -139,27 +140,27 @@ export const getAdjacentCodes = cache(
     //   .limit(1);
 
     // return { prev: prevRow?.code ?? null, next: nextRow?.code ?? null };
-    return { prev: null, next: null };
+    return { prev: null, next: null }
   }
-);
+)
 
 export function getRandomStyleName(
   options: { exclude?: string; source?: PresetSource } = {}
 ): StyleName | null {
-  const stylesLength: number = STYLES.length;
-  if (stylesLength === 0) return null;
+  const stylesLength: number = STYLES.length
+  if (stylesLength === 0) return null
 
-  let randomIndex = Math.floor(Math.random() * stylesLength);
+  let randomIndex = Math.floor(Math.random() * stylesLength)
   if (options.exclude) {
-    const excludeIndex = STYLES.findIndex((s) => s.name === options.exclude);
+    const excludeIndex = STYLES.findIndex((s) => s.name === options.exclude)
     if (excludeIndex !== -1 && stylesLength > 1) {
       while (randomIndex === excludeIndex) {
-        randomIndex = Math.floor(Math.random() * stylesLength);
+        randomIndex = Math.floor(Math.random() * stylesLength)
       }
     }
   }
 
-  return STYLES[randomIndex].name;
+  return STYLES[randomIndex].name
 }
 
 export async function listFeaturedBrand(): Promise<PresetSummary[]> {
@@ -168,15 +169,15 @@ export async function listFeaturedBrand(): Promise<PresetSummary[]> {
   //   .filter((r) => r.brandSlug && FEATURED_BRAND_SLUGS.includes(r.brandSlug))
   //   .map(rowToSummary);
 
-  return [];
+  return []
 }
 
 export type UpsertBrandInput = {
-  slug: string;
-  name: string;
-  description?: string | null;
-  config: PresetConfig;
-};
+  slug: string
+  name: string
+  description?: string | null
+  config: PresetConfig
+}
 
 export async function upsertBrandPreset(
   input: UpsertBrandInput
@@ -225,13 +226,13 @@ export async function upsertBrandPreset(
     brandSlug: input.slug,
     likesCount: 0,
     createdAt: new Date(),
-  };
+  }
 }
 
 export type InsertRandomInput = {
-  name: string;
-  config: PresetConfig;
-};
+  name: string
+  config: PresetConfig
+}
 
 export async function insertRandomPreset(
   input: InsertRandomInput
@@ -244,15 +245,15 @@ export async function insertRandomPreset(
   //   .returning();
   // const row = inserted[0];
   // return row ? rowToSummary(row) : null;
-  return null;
+  return null
 }
 
 export type CreateCommunityInput = {
-  code: string;
-  name: string;
-  description?: string;
-  userId?: string | null;
-};
+  code: string
+  name: string
+  description?: string
+  userId?: string | null
+}
 
 export async function createCommunityPreset(
   input: CreateCommunityInput
@@ -288,7 +289,7 @@ export async function createCommunityPreset(
       likesCount: 0,
       createdAt: new Date(),
     },
-  };
+  }
 }
 
 export async function listIndexableForSitemap(): Promise<
@@ -299,5 +300,5 @@ export async function listIndexableForSitemap(): Promise<
   //   .from(preset)
   //   .where(sql`${preset.source} <> 'random' OR ${preset.likesCount} > 0`);
   // return rows.map((r) => ({ code: r.code, updatedAt: r.createdAt }));
-  return [];
+  return []
 }

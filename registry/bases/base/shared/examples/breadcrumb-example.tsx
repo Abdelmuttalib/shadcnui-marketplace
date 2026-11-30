@@ -1,11 +1,11 @@
-import Link from "next/link";
+import Link from "next/link"
 
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function BreadcrumbExample() {
   return (
@@ -14,7 +14,7 @@ export default function BreadcrumbExample() {
       <BreadcrumbWithDropdown />
       <BreadcrumbWithLink />
     </ExampleWrapper>
-  );
+  )
 }
 
 function BreadcrumbBasic() {
@@ -25,7 +25,7 @@ function BreadcrumbBasic() {
     BreadcrumbList,
     BreadcrumbPage,
     BreadcrumbSeparator,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Basic" className="items-center justify-center">
@@ -45,7 +45,7 @@ function BreadcrumbBasic() {
         </BreadcrumbList>
       </Breadcrumb>
     </Example>
-  );
+  )
 }
 
 function BreadcrumbWithDropdown() {
@@ -62,7 +62,7 @@ function BreadcrumbWithDropdown() {
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Dropdown" className="items-center justify-center">
@@ -98,7 +98,7 @@ function BreadcrumbWithDropdown() {
         </BreadcrumbList>
       </Breadcrumb>
     </Example>
-  );
+  )
 }
 
 function BreadcrumbWithLink() {
@@ -110,7 +110,7 @@ function BreadcrumbWithLink() {
     BreadcrumbList,
     BreadcrumbPage,
     BreadcrumbSeparator,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Link" className="items-center justify-center">
@@ -134,5 +134,5 @@ function BreadcrumbWithLink() {
         </BreadcrumbList>
       </Breadcrumb>
     </Example>
-  );
+  )
 }

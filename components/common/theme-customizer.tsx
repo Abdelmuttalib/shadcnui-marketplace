@@ -1,11 +1,11 @@
-import { Sparkles, Undo2, X } from "lucide-react";
+import { Sparkles, Undo2, X } from "lucide-react"
 
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { Typography } from "@/components/ui/typography";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { Separator } from "@/components/ui/separator"
+import { Typography } from "@/components/ui/typography"
 
-import { ThemeCustomizerTabs } from "./theme-customizer-tabs";
+import { ThemeCustomizerTabs } from "./theme-customizer-tabs"
 
 // Predefined color palettes
 const COLOR_PALETTES = {
@@ -58,7 +58,7 @@ const COLOR_PALETTES = {
     muted: "hsl(215, 16%, 60%)",
     background: "hsl(222.2, 84%, 4.9%)",
   },
-};
+}
 
 export function ThemeCustomizer() {
   return (
@@ -92,32 +92,32 @@ export function ThemeCustomizer() {
         </Button>
       </div>
     </div>
-  );
+  )
 }
 
 export function ThemeCustomizerDialog({
   _show,
   onClose,
 }: {
-  _show?: boolean;
-  onClose?: () => void;
+  _show?: boolean
+  onClose?: () => void
 }) {
   // const [show, setShow] = React.useState<boolean>(_show || true);
-  const show = true;
+  const show = true
 
   function setShow(value: boolean) {}
 
   function onShow() {
-    setShow(true);
+    setShow(true)
   }
 
   function onHide() {
-    setShow(false);
+    setShow(false)
   }
 
   return (
     <>
-      <div className="fixed right-0 top-16 z-50 flex items-center justify-center">
+      <div className="fixed top-16 right-0 z-50 flex items-center justify-center">
         <div>
           <Button
             variant="outline"
@@ -137,8 +137,8 @@ export function ThemeCustomizerDialog({
 
       <div
         className={cn(
-          "hide-scrollbar fixed bottom-0 left-0 right-0 z-50 hidden w-full gap-4 overflow-y-auto rounded-t-lg border bg-card/[0.5] p-4 font-sans shadow-lg backdrop-blur-xl md:bottom-0 md:left-0 md:right-auto md:top-0 md:my-auto md:mr-2 md:h-screen md:max-h-[80%] md:max-w-sm md:rounded-lg md:p-6",
-          "translate-x-0 transition-all duration-300 ease-in-out animate-in fade-in-90 slide-in-from-right-0",
+          "fixed right-0 bottom-0 left-0 z-50 hide-scrollbar hidden w-full gap-4 overflow-y-auto rounded-t-lg border bg-card/[0.5] p-4 font-sans shadow-lg backdrop-blur-xl md:top-0 md:right-auto md:bottom-0 md:left-0 md:my-auto md:mr-2 md:h-screen md:max-h-[80%] md:max-w-sm md:rounded-lg md:p-6",
+          "translate-x-0 animate-in transition-all duration-300 ease-in-out fade-in-90 slide-in-from-right-0",
           {
             grid: show,
           }
@@ -146,7 +146,7 @@ export function ThemeCustomizerDialog({
         )}
       >
         {/* close */}
-        <div className="absolute right-2 top-2">
+        <div className="absolute top-2 right-2">
           <Button variant="outline" size={"icon-sm"} onClick={onHide}>
             <X className="h-4 w-4" />
           </Button>
@@ -181,5 +181,5 @@ export function ThemeCustomizerDialog({
         </div>
       </div>
     </>
-  );
+  )
 }

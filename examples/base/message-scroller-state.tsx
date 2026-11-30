@@ -1,20 +1,20 @@
-"use client";
+"use client"
 
 import {
   Bubble,
   BubbleContent,
-} from "@/registry/bases/base/styles/default/ui/bubble";
+} from "@/registry/bases/base/styles/default/ui/bubble"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   Message,
   MessageContent,
-} from "@/registry/bases/base/styles/default/ui/message";
+} from "@/registry/bases/base/styles/default/ui/message"
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -23,7 +23,7 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
   useMessageScrollerScrollable,
-} from "@/registry/bases/base/styles/default/ui/message-scroller";
+} from "@/registry/bases/base/styles/default/ui/message-scroller"
 
 const messages = Array.from({ length: 12 }, (_, index) => ({
   id: `state-${index + 1}`,
@@ -35,10 +35,10 @@ const messages = Array.from({ length: 12 }, (_, index) => ({
           index + 1
         } is ready. Scroll state updates without rerendering the rows.`,
 })) satisfies Array<{
-  id: string;
-  role: "user" | "assistant";
-  text: string;
-}>;
+  id: string
+  role: "user" | "assistant"
+  text: string
+}>
 
 export function MessageScrollerState() {
   return (
@@ -81,17 +81,17 @@ export function MessageScrollerState() {
         </MessageScrollerProvider>
       </CardContent>
     </Card>
-  );
+  )
 }
 
 function StatusBar() {
-  const { start, end } = useMessageScrollerScrollable();
+  const { start, end } = useMessageScrollerScrollable()
   const states = [
     { label: "At top", on: !start },
     { label: "At bottom", on: !end },
     { label: "Older above", on: start },
     { label: "Newer below", on: end },
-  ];
+  ]
 
   return (
     <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex flex-wrap gap-1.5">
@@ -99,11 +99,11 @@ function StatusBar() {
         <span
           key={state.label}
           data-on={state.on}
-          className="bg-background text-muted-foreground data-[on=true]:bg-primary data-[on=true]:text-primary-foreground rounded-full border px-2 py-0.5 text-xs data-[on=true]:border-transparent"
+          className="rounded-full border bg-background px-2 py-0.5 text-xs text-muted-foreground data-[on=true]:border-transparent data-[on=true]:bg-primary data-[on=true]:text-primary-foreground"
         >
           {state.label}
         </span>
       ))}
     </div>
-  );
+  )
 }

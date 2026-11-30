@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const GENERAL_QUESTIONS = [
   {
@@ -15,7 +15,7 @@ const GENERAL_QUESTIONS = [
     q: "Can I export my data for tax purposes?",
     a: "Yes. Navigate to Reports > Tax Export to download a CSV or PDF summary of your transactions, dividends, and capital gains for any tax year.",
   },
-];
+]
 
 const BILLING_QUESTIONS = [
   {
@@ -30,7 +30,7 @@ const BILLING_QUESTIONS = [
     q: "Do you offer a free trial?",
     a: "Yes. All new accounts start with a 14-day Pro trial. No credit card required.",
   },
-];
+]
 
 const GOALS_QUESTIONS = [
   {
@@ -45,15 +45,15 @@ const GOALS_QUESTIONS = [
     q: "How are monthly contributions calculated?",
     a: "We divide the remaining amount by the number of months until your target date, adjusted for your current savings rate and any auto-transfer schedules.",
   },
-];
+]
 
 function QuestionList({
   questions,
 }: {
-  questions: { q: string; a: string }[];
+  questions: { q: string; a: string }[]
 }) {
   const { Accordion, AccordionItem, AccordionTrigger, AccordionContent } =
-    useDesignSystem();
+    useDesignSystem()
 
   return (
     <Accordion defaultValue={[0]}>
@@ -64,7 +64,7 @@ function QuestionList({
         </AccordionItem>
       ))}
     </Accordion>
-  );
+  )
 }
 
 export function Faq() {
@@ -77,7 +77,7 @@ export function Faq() {
     TabsContent,
     TabsList,
     TabsTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -114,5 +114,5 @@ export function Faq() {
         </Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

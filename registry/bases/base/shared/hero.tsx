@@ -1,12 +1,22 @@
-import React from "react";
-import { Bookmark, Check, ChevronsUpDown, HeartIcon } from "lucide-react";
-import { Bar, BarChart, ResponsiveContainer } from "recharts";
-import { Minus, Plus, Bold, Underline, Italic } from "lucide-react";
+import React from "react"
+import {
+  Bold,
+  Bookmark,
+  Check,
+  ChevronsUpDown,
+  HeartIcon,
+  Italic,
+  Minus,
+  Plus,
+  Underline,
+} from "lucide-react"
+import { Bar, BarChart, ResponsiveContainer } from "recharts"
 
-import { DemoDatePicker } from "@/registry/bases/base/shared/components/date-picker";
-import { renderStyleCardShowcase } from "@/registry/styles-components";
-import { useDesignSystem } from "./components/design-system-provider";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
+import { DemoDatePicker } from "@/registry/bases/base/shared/components/date-picker"
+import { renderStyleCardShowcase } from "@/registry/styles-components"
+
+import { useDesignSystem } from "./components/design-system-provider"
 
 const frameworks = [
   {
@@ -29,7 +39,7 @@ const frameworks = [
     value: "astro",
     label: "Astro",
   },
-];
+]
 
 const data = [
   {
@@ -71,7 +81,7 @@ const data = [
   {
     goal: 349,
   },
-];
+]
 
 export default function HeroUI() {
   const {
@@ -174,15 +184,15 @@ export default function HeroUI() {
     InputOTPGroup,
     InputOTPSeparator,
     InputOTPSlot,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
-  const [open, setOpen] = React.useState(false);
-  const [value, setValue] = React.useState("");
+  const [open, setOpen] = React.useState(false)
+  const [value, setValue] = React.useState("")
 
-  const [goal, setGoal] = React.useState(350);
+  const [goal, setGoal] = React.useState(350)
 
   function onClick(adjustment: number) {
-    setGoal(Math.max(200, Math.min(400, goal + adjustment)));
+    setGoal(Math.max(200, Math.min(400, goal + adjustment)))
   }
 
   return (
@@ -192,7 +202,7 @@ export default function HeroUI() {
       <div className="-ml-[32rem] h-[46.375rem] origin-top select-none sm:-mt-16 sm:-ml-[24rem] sm:h-auto md:-ml-64 lg:mt-0 lg:-ml-16 xl:-mr-4 xl:ml-0">
         <div className="flex justify-end">
           <div className="relative flex items-end">
-            <div className="bg-foreground/10 absolute -inset-x-8 bottom-0 h-px [mask-image:linear-gradient(to_right,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+            <div className="absolute -inset-x-8 bottom-0 h-px bg-foreground/10 [mask-image:linear-gradient(to_right,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
             <div className="absolute top-full left-16 -mt-px h-8 overflow-hidden">
               <div className="-mt-px flex h-[2px] w-56">
                 <div className="w-full flex-none [background-image:linear-gradient(90deg,rgba(56,189,248,0)_0%,#0EA5E9_32.29%,rgba(236,72,153,0.3)_67.19%,rgba(236,72,153,0)_100%)] blur-xs"></div>
@@ -202,24 +212,24 @@ export default function HeroUI() {
             <div>
               <div>
                 <div className="relative ml-auto hidden w-fit justify-end p-4 lg:flex">
-                  <div className="bg-foreground/10 absolute -inset-y-8 right-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                  <div className="bg-foreground/10 absolute -inset-y-8 left-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                  <div className="bg-foreground/10 absolute -inset-x-8 top-0 h-px [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                  <div className="bg-foreground/10 absolute -inset-y-8 right-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                  <div className="bg-foreground/10 absolute -inset-y-8 left-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                  <div className="absolute -inset-y-8 right-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                  <div className="absolute -inset-y-8 left-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                  <div className="absolute -inset-x-8 top-0 h-px bg-foreground/10 [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                  <div className="absolute -inset-y-8 right-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                  <div className="absolute -inset-y-8 left-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
                   <Switch />
                 </div>
               </div>
               <div className="relative p-4">
-                <div className="bg-foreground/10 absolute -inset-y-8 right-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                <div className="bg-foreground/10 absolute -inset-y-8 left-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                <div className="bg-foreground/10 absolute -inset-x-8 top-0 h-px [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                <div className="bg-foreground/10 absolute -inset-x-8 top-0 h-px [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                <div className="bg-foreground/10 absolute -inset-y-8 right-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                <div className="bg-foreground/10 absolute -inset-y-8 left-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                <div className="bg-foreground/10 absolute -inset-y-8 right-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                <div className="bg-foreground/10 absolute -inset-y-8 left-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                <div className="bg-foreground/10 absolute -inset-x-8 bottom-0 h-px [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                <div className="absolute -inset-y-8 right-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                <div className="absolute -inset-y-8 left-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                <div className="absolute -inset-x-8 top-0 h-px bg-foreground/10 [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                <div className="absolute -inset-x-8 top-0 h-px bg-foreground/10 [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                <div className="absolute -inset-y-8 right-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                <div className="absolute -inset-y-8 left-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                <div className="absolute -inset-y-8 right-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                <div className="absolute -inset-y-8 left-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                <div className="absolute -inset-x-8 bottom-0 h-px bg-foreground/10 [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
                 <div className="flex items-center justify-end">
                   <div className="flex flex-wrap gap-2">
                     <Button>Default</Button>
@@ -229,9 +239,9 @@ export default function HeroUI() {
                 </div>
               </div>
               <div className="relative z-10 flex flex-col items-end gap-2 p-4 text-right">
-                <div className="bg-foreground/10 absolute -inset-y-8 right-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                <div className="bg-foreground/10 absolute -inset-y-8 left-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                <div className="bg-foreground/10 absolute -inset-x-8 bottom-0 h-px [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                <div className="absolute -inset-y-8 right-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                <div className="absolute -inset-y-8 left-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                <div className="absolute -inset-x-8 bottom-0 h-px bg-foreground/10 [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
                 {/* <div className="absolute -inset-y-8 left-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
                     <div className="absolute -inset-x-8 top-0 h-px bg-foreground/10 [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
                     <div className="absolute inset-0 -right-px bg-linear-to-br from-white/0 via-white/25 to-white/0"></div> */}
@@ -261,7 +271,7 @@ export default function HeroUI() {
                           <h4 className="leading-none font-medium">
                             Dimensions
                           </h4>
-                          <p className="text-cb-muted-foreground text-sm">
+                          <p className="text-sm text-cb-muted-foreground">
                             Set the dimensions for the layer.
                           </p>
                         </div>
@@ -310,16 +320,16 @@ export default function HeroUI() {
               </div>
             </div>
             <div className="relative z-10 p-4">
-              <div className="bg-foreground/10 absolute -inset-y-8 right-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-              <div className="bg-foreground/10 absolute -inset-y-8 left-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-              <div className="bg-foreground/10 absolute -inset-x-8 top-0 h-px [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+              <div className="absolute -inset-y-8 right-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+              <div className="absolute -inset-y-8 left-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+              <div className="absolute -inset-x-8 top-0 h-px bg-foreground/10 [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
               <div className="absolute bottom-full left-40 -mb-px flex h-8 items-end overflow-hidden">
                 <div className="-mb-px flex h-[2px] w-56">
                   <div className="w-full flex-none [background-image:linear-gradient(90deg,rgba(56,189,248,0)_0%,#0EA5E9_32.29%,oklch(var(--primary))_67.19%,rgba(236,72,153,0)_100%)] blur-xs"></div>
                   <div className="-ml-[100%] w-full flex-none [background-image:linear-gradient(90deg,rgba(56,189,248,0)_0%,#0EA5E9_32.29%,rgba(236,72,153,0.3)_67.19%,rgba(236,72,153,0)_100%)] blur-[1px]"></div>
                 </div>
               </div>
-              <div className="divide-muted-foreground/20 border-input bg-card text-foreground w-[24.5rem] divide-y rounded-lg border text-[0.8125rem]/5 shadow-xl shadow-black/5">
+              <div className="w-[24.5rem] divide-y divide-muted-foreground/20 rounded-lg border border-input bg-card text-[0.8125rem]/5 text-foreground shadow-xl shadow-black/5">
                 <div className="flex items-center p-4">
                   <Avatar className="size-10 flex-none rounded-full">
                     <AvatarImage
@@ -330,7 +340,7 @@ export default function HeroUI() {
                   </Avatar>
                   <div className="ml-4 flex-auto">
                     <div className="font-medium">Leonard Krasner</div>
-                    <div className="text-muted-foreground mt-1">
+                    <div className="mt-1 text-muted-foreground">
                       @leonardkrasner
                     </div>
                   </div>
@@ -348,7 +358,7 @@ export default function HeroUI() {
                   </Avatar>
                   <div className="ml-4 flex-auto">
                     <div className="font-medium">Floyd Miles</div>
-                    <div className="text-muted-foreground mt-1">
+                    <div className="mt-1 text-muted-foreground">
                       @floydmiles
                     </div>
                   </div>
@@ -366,7 +376,7 @@ export default function HeroUI() {
                   </Avatar>
                   <div className="ml-4 flex-auto">
                     <div className="font-medium">Emily Selman</div>
-                    <div className="text-muted-foreground mt-1">
+                    <div className="mt-1 text-muted-foreground">
                       @emilyselman
                     </div>
                   </div>
@@ -385,12 +395,12 @@ export default function HeroUI() {
         </div>
         <div className="flex justify-end">
           <div className="relative z-10 p-4">
-            <div className="bg-foreground/10 absolute -inset-y-8 right-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-            <div className="bg-foreground/10 absolute -inset-y-8 left-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-            <div className="bg-foreground/10 absolute -inset-x-8 top-0 h-px [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-            <div className="bg-foreground/10 absolute -inset-y-8 right-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-            <div className="bg-foreground/10 absolute -inset-y-8 left-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-            <div className="bg-foreground/10 absolute -inset-x-8 bottom-0 h-px [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+            <div className="absolute -inset-y-8 right-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+            <div className="absolute -inset-y-8 left-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+            <div className="absolute -inset-x-8 top-0 h-px bg-foreground/10 [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+            <div className="absolute -inset-y-8 right-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+            <div className="absolute -inset-y-8 left-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+            <div className="absolute -inset-x-8 bottom-0 h-px bg-foreground/10 [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
 
             <div className="flex w-fit items-center gap-2">
               <InputOTP maxLength={6}>
@@ -478,11 +488,11 @@ export default function HeroUI() {
         <div className="flex items-start justify-end">
           <div>
             <div className="relative flex items-end justify-end">
-              <div className="bg-foreground/10 absolute -inset-y-8 right-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-              <div className="bg-foreground/10 absolute -inset-y-8 left-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-              <div className="bg-foreground/10 absolute -inset-x-8 bottom-0 h-px [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-              <div className="bg-foreground/10 absolute -inset-x-8 bottom-0 h-px [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-              <div className="bg-foreground/10 absolute -inset-x-8 top-0 h-px [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+              <div className="absolute -inset-y-8 right-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+              <div className="absolute -inset-y-8 left-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+              <div className="absolute -inset-x-8 bottom-0 h-px bg-foreground/10 [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+              <div className="absolute -inset-x-8 bottom-0 h-px bg-foreground/10 [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+              <div className="absolute -inset-x-8 top-0 h-px bg-foreground/10 [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
               <div>
                 <div className="ml-auto flex flex-col items-end gap-3 p-4">
                   <div className="ml-auto flex justify-end">
@@ -630,7 +640,7 @@ export default function HeroUI() {
                                   <div className="text-7xl font-bold tracking-tighter">
                                     {goal}
                                   </div>
-                                  <div className="text-cb-muted-foreground text-[0.70rem] uppercase">
+                                  <div className="text-[0.70rem] text-cb-muted-foreground uppercase">
                                     Calories/day
                                   </div>
                                 </div>
@@ -726,8 +736,8 @@ export default function HeroUI() {
                                   onSelect={(currentValue: any) => {
                                     setValue(
                                       currentValue === value ? "" : currentValue
-                                    );
-                                    setOpen(false);
+                                    )
+                                    setOpen(false)
                                   }}
                                 >
                                   {framework.label}
@@ -749,9 +759,9 @@ export default function HeroUI() {
                   </div>
                 </div>
                 <div className="relative z-10 p-4">
-                  <div className="bg-foreground/10 absolute -inset-x-8 top-0 h-px [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                  <div className="bg-foreground/10 absolute -inset-y-8 left-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                  <div className="bg-foreground/10 absolute -inset-y-8 right-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                  <div className="absolute -inset-x-8 top-0 h-px bg-foreground/10 [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                  <div className="absolute -inset-y-8 left-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                  <div className="absolute -inset-y-8 right-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
                   <div className="absolute bottom-full left-16 -mb-px flex h-8 items-end overflow-hidden">
                     <div className="-mb-px flex h-[2px] w-56">
                       <div className="w-full flex-none [background-image:linear-gradient(90deg,rgba(56,189,248,0)_0%,#0EA5E9_32.29%,oklch(var(--primary))_67.19%,rgba(236,72,153,0)_100%)] blur-xs"></div>
@@ -764,9 +774,9 @@ export default function HeroUI() {
                 </div>
               </div>
               <div className="relative z-10 p-4">
-                <div className="bg-foreground/10 absolute -inset-y-8 right-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                <div className="bg-foreground/10 absolute -inset-y-8 left-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                <div className="bg-foreground/10 absolute -inset-x-8 bottom-0 h-px [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                <div className="absolute -inset-y-8 right-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                <div className="absolute -inset-y-8 left-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                <div className="absolute -inset-x-8 bottom-0 h-px bg-foreground/10 [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
                 <div className="space-y-4">
                   <div className="flex justify-start gap-2">
                     <div>
@@ -810,9 +820,9 @@ export default function HeroUI() {
                       className={cn("w-[60%]")}
                     />
                   </div>
-                  <div className="border-input bg-card rounded-lg border p-4 shadow-xl shadow-black/5">
+                  <div className="rounded-lg border border-input bg-card p-4 shadow-xl shadow-black/5">
                     <ContextMenu>
-                      <ContextMenuTrigger className="rounded-cb-md border-cb-border flex h-[150px] w-[300px] items-center justify-center border border-dashed text-sm">
+                      <ContextMenuTrigger className="flex h-[150px] w-[300px] items-center justify-center rounded-cb-md border border-dashed border-cb-border text-sm">
                         Right click here
                       </ContextMenuTrigger>
                       <ContextMenuContent className="w-64">
@@ -881,9 +891,9 @@ export default function HeroUI() {
             </div>
             <div className="flex items-start justify-end">
               <div className="relative p-4">
-                <div className="bg-foreground/10 absolute -inset-y-8 right-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                <div className="bg-foreground/10 absolute -inset-y-8 left-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-                <div className="bg-foreground/10 absolute -inset-x-8 bottom-0 h-px [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                <div className="absolute -inset-y-8 right-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                <div className="absolute -inset-y-8 left-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+                <div className="absolute -inset-x-8 bottom-0 h-px bg-foreground/10 [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
                 <div className="absolute -top-px right-16 h-8 overflow-hidden">
                   <div className="-mt-px flex h-[2px] w-56 -scale-x-100">
                     <div className="w-full flex-none [background-image:linear-gradient(90deg,rgba(56,189,248,0)_0%,#0EA5E9_32.29%,rgba(236,72,153,0.3)_67.19%,rgba(236,72,153,0)_100%)] blur-xs"></div>
@@ -902,14 +912,14 @@ export default function HeroUI() {
             </div>
           </div>
           <div className="relative z-10 w-[32.125rem] p-4">
-            <div className="bg-foreground/10 absolute -inset-y-8 right-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-            <div className="bg-foreground/10 absolute -inset-y-8 left-0 w-px [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-            <div className="bg-foreground/10 absolute -inset-x-8 bottom-0 h-px [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+            <div className="absolute -inset-y-8 right-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+            <div className="absolute -inset-y-8 left-0 w-px bg-foreground/10 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
+            <div className="absolute -inset-x-8 bottom-0 h-px bg-foreground/10 [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
 
             {renderStyleCardShowcase("carbon")}
           </div>
         </div>
       </div>
     </>
-  );
+  )
 }

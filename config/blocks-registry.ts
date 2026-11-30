@@ -1,4 +1,4 @@
-import { BlockCategory, BlockData } from "@/registry/registry-blocks";
+import { BlockCategory, BlockData } from "@/registry/registry-blocks"
 
 export const blocksRegistry: Record<BlockCategory, BlockData[]> = {
   "hero-sections": [
@@ -337,4 +337,4 @@ export const blocksRegistry: Record<BlockCategory, BlockData[]> = {
       fileName: "page.tsx",
     },
   ],
-};
+}

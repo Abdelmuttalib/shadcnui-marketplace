@@ -1,12 +1,13 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
-import { useDesignSystem } from "../components/design-system-provider";
+} from "@/registry/bases/base/shared/components/example"
+
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function SliderExample() {
   return (
@@ -18,41 +19,41 @@ export default function SliderExample() {
       <SliderControlled />
       <SliderDisabled />
     </ExampleWrapper>
-  );
+  )
 }
 
 function SliderBasic() {
-  const { Slider } = useDesignSystem();
+  const { Slider } = useDesignSystem()
 
   return (
     <Example title="Basic">
       <Slider defaultValue={50} max={100} step={1} />
     </Example>
-  );
+  )
 }
 
 function SliderRange() {
-  const { Slider } = useDesignSystem();
+  const { Slider } = useDesignSystem()
 
   return (
     <Example title="Range">
       <Slider defaultValue={[25, 50]} max={100} step={5} />
     </Example>
-  );
+  )
 }
 
 function SliderMultiple() {
-  const { Slider } = useDesignSystem();
+  const { Slider } = useDesignSystem()
 
   return (
     <Example title="Multiple Thumbs">
       <Slider defaultValue={[10, 20, 70]} max={100} step={10} />
     </Example>
-  );
+  )
 }
 
 function SliderVertical() {
-  const { Slider } = useDesignSystem();
+  const { Slider } = useDesignSystem()
 
   return (
     <Example title="Vertical">
@@ -73,20 +74,20 @@ function SliderVertical() {
         />
       </div>
     </Example>
-  );
+  )
 }
 
 function SliderControlled() {
-  const [value, setValue] = React.useState([0.3, 0.7]);
+  const [value, setValue] = React.useState([0.3, 0.7])
 
-  const { Slider, Label } = useDesignSystem();
+  const { Slider, Label } = useDesignSystem()
 
   return (
     <Example title="Controlled">
       <div className="grid w-full gap-3">
         <div className="flex items-center justify-between gap-2">
           <Label htmlFor="slider-demo-temperature">Temperature</Label>
-          <span className="text-muted-foreground text-sm">
+          <span className="text-sm text-muted-foreground">
             {value.join(", ")}
           </span>
         </div>
@@ -100,15 +101,15 @@ function SliderControlled() {
         />
       </div>
     </Example>
-  );
+  )
 }
 
 function SliderDisabled() {
-  const { Slider } = useDesignSystem();
+  const { Slider } = useDesignSystem()
 
   return (
     <Example title="Disabled">
       <Slider defaultValue={[50]} max={100} step={1} disabled />
     </Example>
-  );
+  )
 }

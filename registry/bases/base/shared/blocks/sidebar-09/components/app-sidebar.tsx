@@ -1,10 +1,11 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
-import { NavUser } from "@/registry/bases/base/shared/blocks/sidebar-09/components/nav-user";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { NavUser } from "@/registry/bases/base/shared/blocks/sidebar-09/components/nav-user"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 // This is sample data
 const data = {
@@ -167,7 +168,7 @@ const data = {
         "To celebrate our recent project success, I'd like to organize a team dinner.\nAre you available next Friday evening? Please let me know your preferences.",
     },
   ],
-};
+}
 export function AppSidebar({ ...props }: React.ComponentProps<any>) {
   const {
     SidebarMenu,
@@ -183,13 +184,13 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
     SidebarInput,
     Switch,
     Label,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   // Note: I'm using state to show active item.
   // IRL you should use the url/router.
-  const [activeItem, setActiveItem] = React.useState(data.navMain[0]);
-  const [mails, setMails] = React.useState(data.mails);
-  const { setOpen } = useSidebar();
+  const [activeItem, setActiveItem] = React.useState(data.navMain[0])
+  const [mails, setMails] = React.useState(data.mails)
+  const { setOpen } = useSidebar()
 
   return (
     <Sidebar
@@ -212,7 +213,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
                 className="md:h-8 md:p-0"
                 render={<a href="#" />}
               >
-                <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
+                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                   <IconPlaceholder
                     lucide="TerminalIcon"
                     tabler="IconCommand"
@@ -242,15 +243,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
                         hidden: false,
                       }}
                       onClick={() => {
-                        setActiveItem(item);
-                        const mail = data.mails.sort(() => Math.random() - 0.5);
+                        setActiveItem(item)
+                        const mail = data.mails.sort(() => Math.random() - 0.5)
                         setMails(
                           mail.slice(
                             0,
                             Math.max(5, Math.floor(Math.random() * 10) + 1)
                           )
-                        );
-                        setOpen(true);
+                        )
+                        setOpen(true)
                       }}
                       isActive={activeItem?.title === item.title}
                       className="px-2.5 md:px-2"
@@ -274,7 +275,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
       <Sidebar collapsible="none" className="hidden flex-1 md:flex">
         <SidebarHeader className="gap-3.5 border-b p-4">
           <div className="flex w-full items-center justify-between">
-            <div className="text-foreground text-base font-medium">
+            <div className="text-base font-medium text-foreground">
               {activeItem?.title}
             </div>
             <Label className="flex items-center gap-2 text-sm">
@@ -291,7 +292,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
                 <a
                   href="#"
                   key={mail.email}
-                  className="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground flex flex-col items-start gap-2 border-b p-4 text-sm leading-tight whitespace-nowrap last:border-b-0"
+                  className="flex flex-col items-start gap-2 border-b p-4 text-sm leading-tight whitespace-nowrap last:border-b-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                 >
                   <div className="flex w-full items-center gap-2">
                     <span>{mail.name}</span>{" "}
@@ -308,5 +309,5 @@ export function AppSidebar({ ...props }: React.ComponentProps<any>) {
         </SidebarContent>
       </Sidebar>
     </Sidebar>
-  );
+  )
 }

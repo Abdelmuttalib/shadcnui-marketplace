@@ -1,10 +1,10 @@
-import { PreviewFontVariables } from "@/app/(view)/preview/font-variables";
-import { previewFontVariables } from "@/app/(view)/preview/fonts";
+import { PreviewFontVariables } from "@/app/(view)/preview/font-variables"
+import { previewFontVariables } from "@/app/(view)/preview/fonts"
 
 export default function PreviewLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: React.ReactNode
 }) {
   return (
     <>
@@ -13,5 +13,5 @@ export default function PreviewLayout({
         {children}
       </div>
     </>
-  );
+  )
 }

@@ -1,6 +1,6 @@
-import * as React from "react";
+import * as React from "react"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
 function Section({ className, ...props }: React.ComponentProps<"section">) {
   return (
@@ -9,7 +9,7 @@ function Section({ className, ...props }: React.ComponentProps<"section">) {
       className={cn("line-b px-4 py-12 sm:py-24 md:py-32", className)}
       {...props}
     />
-  );
+  )
 }
 
-export { Section };
+export { Section }

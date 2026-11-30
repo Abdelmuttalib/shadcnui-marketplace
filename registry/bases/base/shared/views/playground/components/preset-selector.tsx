@@ -1,22 +1,22 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cn } from "cn";
-import { Check, ChevronsUpDown } from "lucide-react";
-import type { Popover as PopoverPrimitive } from "radix-ui";
+import * as React from "react"
+import { cn } from "cn"
+import { Check, ChevronsUpDown } from "lucide-react"
+import type { Popover as PopoverPrimitive } from "radix-ui"
 
-import { type Preset } from "../data/presets";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
+import { type Preset } from "../data/presets"
 
 interface PresetSelectorProps extends React.ComponentProps<
   typeof PopoverPrimitive.Root
 > {
-  presets: Preset[];
+  presets: Preset[]
 }
 
 export function PresetSelector({ presets, ...props }: PresetSelectorProps) {
-  const [open, setOpen] = React.useState(false);
-  const [selectedPreset, setSelectedPreset] = React.useState<Preset>();
+  const [open, setOpen] = React.useState(false)
+  const [selectedPreset, setSelectedPreset] = React.useState<Preset>()
 
   const {
     Button,
@@ -30,7 +30,7 @@ export function PresetSelector({ presets, ...props }: PresetSelectorProps) {
     CommandItem,
     CommandList,
     CommandSeparator,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Popover open={open} onOpenChange={setOpen} {...props}>
@@ -58,8 +58,8 @@ export function PresetSelector({ presets, ...props }: PresetSelectorProps) {
                 <CommandItem
                   key={preset.id}
                   onSelect={() => {
-                    setSelectedPreset(preset);
-                    setOpen(false);
+                    setSelectedPreset(preset)
+                    setOpen(false)
                   }}
                 >
                   {preset.name}
@@ -82,5 +82,5 @@ export function PresetSelector({ presets, ...props }: PresetSelectorProps) {
         </Command>
       </PopoverContent>
     </Popover>
-  );
+  )
 }

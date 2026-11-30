@@ -1,6 +1,6 @@
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function CoverArt() {
   const {
@@ -12,14 +12,14 @@ export function CoverArt() {
     CardDescription,
     Label,
     Item,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
       <CardContent className="flex flex-col gap-3">
         <Label
           htmlFor="cover-art"
-          className="text-muted-foreground text-center text-xs font-normal tracking-wider uppercase"
+          className="text-center text-xs font-normal tracking-wider text-muted-foreground uppercase"
         >
           Cover Art
         </Label>
@@ -34,7 +34,7 @@ export function CoverArt() {
               hugeicons="Image01Icon"
               phosphor="ImageIcon"
               remixicon="RiImageLine"
-              className="text-muted-foreground/50 size-10"
+              className="size-10 text-muted-foreground/50"
             />
           </label>
         </Item>
@@ -61,5 +61,5 @@ export function CoverArt() {
         </CardDescription>
       </CardFooter>
     </Card>
-  );
+  )
 }

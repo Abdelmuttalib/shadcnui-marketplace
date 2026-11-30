@@ -1,9 +1,9 @@
-"use client";
+"use client"
 
-import { CreditCardIcon, SettingsIcon, UserIcon } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { CreditCardIcon, SettingsIcon, UserIcon } from "lucide-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Command,
   CommandDialog,
@@ -13,10 +13,10 @@ import {
   CommandItem,
   CommandList,
   CommandShortcut,
-} from "@/registry/bases/base/styles/default/ui/command";
+} from "@/registry/bases/base/styles/default/ui/command"
 
 export function CommandWithShortcuts() {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(false)
 
   return (
     <div className="flex flex-col gap-4">
@@ -49,5 +49,5 @@ export function CommandWithShortcuts() {
         </Command>
       </CommandDialog>
     </div>
-  );
+  )
 }

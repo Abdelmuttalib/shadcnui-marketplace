@@ -1,24 +1,23 @@
-import { ArrowRightIcon } from "lucide-react";
-import { Metadata, ResolvingMetadata } from "next";
-import Link from "next/link";
+import { Metadata, ResolvingMetadata } from "next"
+import Link from "next/link"
+import { ArrowRightIcon } from "lucide-react"
 
-import { BlockPreview } from "@/components/common/block-preview";
-import { StringCode } from "@/components/common/string-code";
-import { SuggestedBlocks } from "@/components/suggested-blocks";
-import { Badge } from "@/components/ui/badge";
-import { Typography } from "@/components/ui/typography";
-import { blocksRegistry } from "@/config/blocks-registry";
-import { blockCategories, BlockCategory } from "@/registry/registry-blocks";
-
-import { SignatureMark } from "@/components/landing/signature-mark";
-import Footer from "@/components/landing/footer";
-import { LineFieldBackground } from "@/components/landing/line-field-bg";
+import { blocksRegistry } from "@/config/blocks-registry"
+import { Badge } from "@/components/ui/badge"
+import { Typography } from "@/components/ui/typography"
+import { BlockPreview } from "@/components/common/block-preview"
+import { StringCode } from "@/components/common/string-code"
+import Footer from "@/components/landing/footer"
+import { LineFieldBackground } from "@/components/landing/line-field-bg"
+import { SignatureMark } from "@/components/landing/signature-mark"
+import { SuggestedBlocks } from "@/components/suggested-blocks"
+import { blockCategories, BlockCategory } from "@/registry/registry-blocks"
 
 interface Props {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string }>
   searchParams?: Promise<{
-    [key: string]: string | string[] | undefined;
-  }>;
+    [key: string]: string | string[] | undefined
+  }>
 }
 
 export async function generateMetadata(
@@ -27,25 +26,25 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   // read route params
   // blockCategories
-  const s = await params;
-  const slug = s.slug.toLocaleLowerCase();
+  const s = await params
+  const slug = s.slug.toLocaleLowerCase()
 
-  const isBlock = blockCategories.includes(slug as unknown as BlockCategory);
+  const isBlock = blockCategories.includes(slug as unknown as BlockCategory)
 
   if (!isBlock) {
     return {
       title: "Page not found",
       description: "The page you are looking for does not exist.",
-    };
+    }
   }
 
-  const blocksData = blocksRegistry[slug as BlockCategory];
+  const blocksData = blocksRegistry[slug as BlockCategory]
 
   if (!blocksData) {
     return {
       title: "Page not found",
       description: "The page you are looking for does not exist.",
-    };
+    }
   }
 
   return {
@@ -56,7 +55,7 @@ export async function generateMetadata(
       description: `${slug?.replace("-", " ")} blocks`,
       images: ["/images/og.png"],
     },
-  };
+  }
 }
 
 // export async function generateStaticParams() {
@@ -67,9 +66,9 @@ function CommunityHero({
   title,
   description,
 }: {
-  tag: string;
-  title: string;
-  description: string;
+  tag: string
+  title: string
+  description: string
 }) {
   return (
     <div className="relative flex w-full flex-col justify-center pt-6 pb-6 md:pt-10 lg:h-full lg:pb-0">
@@ -77,56 +76,56 @@ function CommunityHero({
         <div className="space-y-2">
           <div className="flex items-center gap-1.5">
             {/* <UsersIcon className="text-foreground/60 h-4 w-4" /> */}
-            <span className="text-foreground/60 text-sm">{tag}</span>
+            <span className="text-sm text-foreground/60">{tag}</span>
           </div>
           <h1 className="text-2xl leading-tight tracking-tight text-neutral-800 capitalize md:text-3xl xl:text-4xl dark:text-neutral-200">
             {title}
           </h1>
-          <p className="text-foreground/70 dark:text-foreground/50 max-w-[260px] text-sm leading-relaxed">
+          <p className="max-w-[260px] text-sm leading-relaxed text-foreground/70 dark:text-foreground/50">
             {description}
           </p>
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 export default async function ComponentPage({ params }: Props) {
-  const d = await params;
-  const slug = d.slug.toLocaleLowerCase();
+  const d = await params
+  const slug = d.slug.toLocaleLowerCase()
   const BLOCK_PAGE_NAME = blockCategories.includes(
     slug as unknown as BlockCategory
   )
     ? slug
-    : "";
+    : ""
 
   if (!BLOCK_PAGE_NAME) {
-    return <BlocksNotFound slug={slug} />;
+    return <BlocksNotFound slug={slug} />
   }
 
   // Get the component dynamically based on slug
-  const blocksData = blocksRegistry[slug as BlockCategory];
+  const blocksData = blocksRegistry[slug as BlockCategory]
 
   if (!blocksData) {
-    return <BlocksNotFound slug={slug} />;
+    return <BlocksNotFound slug={slug} />
   }
 
-  const blockPageTitle = slug?.replace("-", " ");
+  const blockPageTitle = slug?.replace("-", " ")
 
   return (
     <>
       <div className="relative min-h-dvh pt-14 lg:pt-0">
-        <div className="text-foreground relative">
+        <div className="relative text-foreground">
           <div className="flex flex-col lg:flex-row">
             {/* Left side — Community hero */}
-            <div className="border-foreground/6 relative hidden w-full shrink-0 overflow-clip border-b px-5 sm:px-6 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-[30%] lg:border-r lg:border-b-0 lg:px-10 xl:w-[25%]">
+            <div className="relative hidden w-full shrink-0 overflow-clip border-b border-foreground/6 px-5 sm:px-6 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-[30%] lg:border-r lg:border-b-0 lg:px-10 xl:w-[25%]">
               <div className="hidden lg:block">
                 <LineFieldBackground />
               </div>
 
               <h2 className="mb-4 flex items-center gap-3 font-mono text-sm text-neutral-900 sm:mb-5 sm:text-[15px] dark:text-neutral-100">
                 Blocks
-                <span className="bg-foreground/15 h-px flex-1" />
+                <span className="h-px flex-1 bg-foreground/15" />
               </h2>
               <CommunityHero
                 tag="Blocks"
@@ -139,20 +138,20 @@ export default async function ComponentPage({ params }: Props) {
             </div>
 
             {/* Right side — Stats & platforms */}
-            <div className="no-scrollbar relative w-full overflow-x-hidden lg:w-[70%] xl:w-[75%]">
+            <div className="relative no-scrollbar w-full overflow-x-hidden lg:w-[70%] xl:w-[75%]">
               <div className="space-y-8 px-5 lg:p-8 lg:pt-20">
                 {/* Mobile header */}
-                <div className="border-foreground/6 relative -mx-5 mb-5 overflow-hidden border-b px-5 sm:-mx-6 sm:px-6 lg:hidden">
+                <div className="relative -mx-5 mb-5 overflow-hidden border-b border-foreground/6 px-5 sm:-mx-6 sm:px-6 lg:hidden">
                   <LineFieldBackground />
                   <div className="relative space-y-2 py-16">
                     <div className="flex items-center gap-1.5">
                       {/* <UsersIcon className="text-foreground/60 h-4 w-4" /> */}
-                      <span className="text-foreground/60 text-sm">Blocks</span>
+                      <span className="text-sm text-foreground/60">Blocks</span>
                     </div>
                     <h1 className="text-2xl leading-tight tracking-tight text-neutral-800 capitalize md:text-3xl xl:text-4xl dark:text-neutral-200">
                       {blockPageTitle}{" "}
                     </h1>
-                    <p className="text-foreground/70 dark:text-foreground/50 text-sm leading-relaxed">
+                    <p className="text-sm leading-relaxed text-foreground/70 dark:text-foreground/50">
                       {blockPageTitle} crafted with shadcn ui and tailwindcss.
                       Copy & paste blocks directly to your project.
                     </p>
@@ -161,7 +160,7 @@ export default async function ComponentPage({ params }: Props) {
 
                 <h2 className="mb-4 flex items-center gap-3 font-mono text-sm text-neutral-900 capitalize sm:mb-5 sm:text-[15px] dark:text-neutral-100">
                   {blockPageTitle}
-                  <span className="bg-foreground/15 h-px flex-1" />
+                  <span className="h-px flex-1 bg-foreground/15" />
                 </h2>
 
                 <div className="space-y-20">
@@ -180,7 +179,7 @@ export default async function ComponentPage({ params }: Props) {
                         >
                           <StringCode c={block.code} />
                         </BlockPreview>
-                      );
+                      )
                     })}
                   </div>
 
@@ -198,7 +197,7 @@ export default async function ComponentPage({ params }: Props) {
         </div>
       </div>
     </>
-  );
+  )
 }
 
 // Custom 404 for /blocks
@@ -216,7 +215,7 @@ function BlocksNotFound({ slug }: { slug: string }) {
       title: "Blocks",
       href: "/blocks",
     },
-  ];
+  ]
 
   return (
     <div className="flex h-screen flex-col items-center justify-center">
@@ -228,7 +227,7 @@ function BlocksNotFound({ slug }: { slug: string }) {
                 <Typography
                   as="span"
                   variant="sm/medium"
-                  className="text-primary font-mono"
+                  className="font-mono text-primary"
                 >
                   404 error
                 </Typography>
@@ -236,14 +235,14 @@ function BlocksNotFound({ slug }: { slug: string }) {
               <Typography
                 as="p"
                 variant="4xl/semibold"
-                className="text-foreground mt-4 tracking-tight"
+                className="mt-4 tracking-tight text-foreground"
               >
                 Page not found
               </Typography>
               <Typography
                 as="p"
                 variant="base/normal"
-                className="text-muted-foreground mt-4"
+                className="mt-4 text-muted-foreground"
               >
                 Sorry, we couldn&apos;t find the page you&apos;re looking for.
               </Typography>
@@ -253,7 +252,7 @@ function BlocksNotFound({ slug }: { slug: string }) {
               {suggestedNotFoundLinks.map((link) => (
                 <div
                   key={link.title}
-                  className="bg-card hover:border-primary group relative flex flex-col gap-2 rounded-lg border p-3.5 py-1.5"
+                  className="group relative flex flex-col gap-2 rounded-lg border bg-card p-3.5 py-1.5 hover:border-primary"
                 >
                   <div className="flex items-center gap-4">
                     {/* <span className="text-muted-foreground">
@@ -274,11 +273,11 @@ function BlocksNotFound({ slug }: { slug: string }) {
                     </span> */}
 
                     <div className="flex items-center gap-3">
-                      <h3 className="text-foreground font-medium">
+                      <h3 className="font-medium text-foreground">
                         {link.title}
                       </h3>
 
-                      <ArrowRightIcon className="text-muted-foreground/30 group-hover:text-primary size-4 -rotate-45" />
+                      <ArrowRightIcon className="size-4 -rotate-45 text-muted-foreground/30 group-hover:text-primary" />
                     </div>
                   </div>
 
@@ -300,7 +299,7 @@ function BlocksNotFound({ slug }: { slug: string }) {
         </div>
       </section>
     </div>
-  );
+  )
 }
 
 // Place this function at the **bottom** of the page.tsx file

@@ -1,4 +1,4 @@
-"use client";
+"use client"
 
 import {
   AlertCircle,
@@ -14,9 +14,9 @@ import {
   Info,
   Shield,
   Star,
-} from "lucide-react";
+} from "lucide-react"
 
-import { useDesignSystem } from "./components/design-system-provider";
+import { useDesignSystem } from "./components/design-system-provider"
 
 export default function CardShowcase() {
   const {
@@ -46,7 +46,7 @@ export default function CardShowcase() {
     TooltipTrigger,
 
     Separator,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <div>
@@ -67,7 +67,7 @@ export default function CardShowcase() {
                 CSS.
               </CardDescription>
             </div>
-            <div className="rounded-cb-md bg-cb-secondary text-cb-secondary-foreground flex items-center gap-1">
+            <div className="flex items-center gap-1 rounded-cb-md bg-cb-secondary text-cb-secondary-foreground">
               <Button variant="secondary" size={"sm"}>
                 <Star className="h-4 w-4" />
                 Star
@@ -107,32 +107,32 @@ export default function CardShowcase() {
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="text-cb-muted-foreground flex flex-wrap gap-2 text-sm">
-            <div className="rounded-cb-md border-cb-input/60 bg-cb-muted flex items-center gap-1.5 border p-1 px-2 text-sm">
+          <div className="flex flex-wrap gap-2 text-sm text-cb-muted-foreground">
+            <div className="flex items-center gap-1.5 rounded-cb-md border border-cb-input/60 bg-cb-muted p-1 px-2 text-sm">
               <span>
                 <CircleDot className="h-4 w-4 text-blue-500" />
               </span>
               <span>TypeScript</span>
             </div>
-            <div className="rounded-cb-md border-cb-input/60 bg-cb-muted flex items-center gap-1.5 border p-1 px-2 text-sm">
+            <div className="flex items-center gap-1.5 rounded-cb-md border border-cb-input/60 bg-cb-muted p-1 px-2 text-sm">
               <span>
                 <Star className="h-4 w-4" />
               </span>{" "}
               <span>20.1k stars</span>
             </div>
-            <div className="rounded-cb-md border-cb-input/60 bg-cb-muted flex items-center gap-1.5 border p-1 px-2 text-sm">
+            <div className="flex items-center gap-1.5 rounded-cb-md border border-cb-input/60 bg-cb-muted p-1 px-2 text-sm">
               <span>
                 <GitFork className="h-4 w-4" />
               </span>{" "}
               <span>1.2k forks</span>
             </div>
-            <div className="rounded-cb-md border-cb-input/60 bg-cb-muted flex items-center gap-1.5 border p-1 px-2 text-sm">
+            <div className="flex items-center gap-1.5 rounded-cb-md border border-cb-input/60 bg-cb-muted p-1 px-2 text-sm">
               <span>
                 <Eye className="h-4 w-4" />
               </span>{" "}
               <span>342 watching</span>
             </div>
-            <div className="rounded-cb-md border-cb-input/60 bg-cb-muted flex items-center gap-1.5 border p-1 px-2 text-sm">
+            <div className="flex items-center gap-1.5 rounded-cb-md border border-cb-input/60 bg-cb-muted p-1 px-2 text-sm">
               <span>
                 <AlertCircle className="h-4 w-4" />
               </span>{" "}
@@ -187,31 +187,31 @@ export default function CardShowcase() {
             <div className="flex items-center gap-2">
               <span className="text-sm font-medium">Contributors</span>
               <div className="flex -space-x-2">
-                <Avatar className="border-cb-background h-6 w-6 border-2">
+                <Avatar className="h-6 w-6 border-2 border-cb-background">
                   <AvatarImage src="https://avatar.vercel.sh/SC" />
                   <AvatarFallback className="text-xs">SC</AvatarFallback>
                 </Avatar>
-                <Avatar className="border-cb-background h-6 w-6 border-2">
+                <Avatar className="h-6 w-6 border-2 border-cb-background">
                   <AvatarImage src="https://avatar.vercel.sh/JD" />
                   <AvatarFallback className="text-xs">JD</AvatarFallback>
                 </Avatar>
-                <Avatar className="border-cb-background h-6 w-6 border-2">
+                <Avatar className="h-6 w-6 border-2 border-cb-background">
                   <AvatarImage src="https://avatar.vercel.sh/WK" />
                   <AvatarFallback className="text-xs">WK</AvatarFallback>
                 </Avatar>
-                <Avatar className="border-cb-background h-6 w-6 border-2">
+                <Avatar className="h-6 w-6 border-2 border-cb-background">
                   <AvatarImage src="https://avatar.vercel.sh/BR" />
                   <AvatarFallback className="text-xs">BR</AvatarFallback>
                 </Avatar>
               </div>
             </div>
-            <div className="text-cb-muted-foreground flex items-center gap-1 text-sm">
+            <div className="flex items-center gap-1 text-sm text-cb-muted-foreground">
               <Calendar className="h-3.5 w-3.5" />
               <span>Updated April 2023</span>
             </div>
           </div>
         </CardContent>
-        <CardFooter className="border-t-cb-border flex items-center justify-between border-t pt-4">
+        <CardFooter className="flex items-center justify-between border-t border-t-cb-border pt-4">
           <div className="flex items-center gap-2">
             <TooltipProvider>
               <Tooltip>
@@ -249,5 +249,5 @@ export default function CardShowcase() {
         </CardFooter>
       </Card>
     </div>
-  );
+  )
 }

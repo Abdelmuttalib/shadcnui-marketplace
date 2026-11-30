@@ -1,10 +1,10 @@
-import { Mail } from "./components/mail";
-import { accounts, mails } from "./data";
+import { Mail } from "./components/mail"
+import { accounts, mails } from "./data"
 
 export default function MailPage() {
   return (
     <>
-      <div className="bg-background flex h-full flex-col">
+      <div className="flex h-full flex-col bg-background">
         <Mail
           accounts={accounts}
           mails={mails}
@@ -13,5 +13,5 @@ export default function MailPage() {
         />
       </div>
     </>
-  );
+  )
 }

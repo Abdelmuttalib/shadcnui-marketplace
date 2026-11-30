@@ -1,23 +1,23 @@
-import { ChevronRightIcon, FileIcon, FolderIcon } from "lucide-react";
+import { ChevronRightIcon, FileIcon, FolderIcon } from "lucide-react"
 
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardContent,
   CardHeader,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/registry/bases/base/styles/default/ui/collapsible";
+} from "@/registry/bases/base/styles/default/ui/collapsible"
 import {
   Tabs,
   TabsList,
   TabsTrigger,
-} from "@/registry/bases/base/styles/default/ui/tabs";
+} from "@/registry/bases/base/styles/default/ui/tabs"
 
-type FileTreeItem = { name: string } | { name: string; items: FileTreeItem[] };
+type FileTreeItem = { name: string } | { name: string; items: FileTreeItem[] }
 
 export function CollapsibleFileTree() {
   const fileTree: FileTreeItem[] = [
@@ -70,7 +70,7 @@ export function CollapsibleFileTree() {
     { name: "tsconfig.json" },
     { name: "README.md" },
     { name: ".gitignore" },
-  ];
+  ]
 
   const renderItem = (fileItem: FileTreeItem) => {
     if ("items" in fileItem) {
@@ -81,7 +81,7 @@ export function CollapsibleFileTree() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="hover:bg-accent hover:text-accent-foreground group w-full justify-start transition-none"
+                className="group w-full justify-start transition-none hover:bg-accent hover:text-accent-foreground"
               />
             }
           >
@@ -95,20 +95,20 @@ export function CollapsibleFileTree() {
             </div>
           </CollapsibleContent>
         </Collapsible>
-      );
+      )
     }
     return (
       <Button
         key={fileItem.name}
         variant="link"
         size="sm"
-        className="text-foreground w-full justify-start gap-2"
+        className="w-full justify-start gap-2 text-foreground"
       >
         <FileIcon />
         <span>{fileItem.name}</span>
       </Button>
-    );
-  };
+    )
+  }
 
   return (
     <Card className="mx-auto w-full max-w-[16rem] gap-2" size="sm">
@@ -126,5 +126,5 @@ export function CollapsibleFileTree() {
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }

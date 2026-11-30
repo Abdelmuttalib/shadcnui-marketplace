@@ -1,4 +1,4 @@
-import { Separator } from "@/registry/bases/base/styles/default/ui/separator";
+import { Separator } from "@/registry/bases/base/styles/default/ui/separator"
 
 export function SeparatorVertical() {
   return (
@@ -9,5 +9,5 @@ export function SeparatorVertical() {
       <Separator orientation="vertical" />
       <div>Source</div>
     </div>
-  );
+  )
 }

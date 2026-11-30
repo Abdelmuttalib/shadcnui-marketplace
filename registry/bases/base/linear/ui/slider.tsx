@@ -1,9 +1,9 @@
-"use client";
+"use client"
 
-import * as SliderPrimitive from "@radix-ui/react-slider";
-import * as React from "react";
+import * as React from "react"
+import * as SliderPrimitive from "@radix-ui/react-slider"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
 const Slider = React.forwardRef<
   React.ElementRef<typeof SliderPrimitive.Root>,
@@ -12,7 +12,7 @@ const Slider = React.forwardRef<
   <SliderPrimitive.Root
     ref={ref}
     className={cn(
-      "relative flex w-full touch-none select-none items-center",
+      "relative flex w-full touch-none items-center select-none",
       className
     )}
     {...props}
@@ -20,9 +20,9 @@ const Slider = React.forwardRef<
     <SliderPrimitive.Track className="relative h-2 w-full grow overflow-hidden rounded-full bg-linear-secondary">
       <SliderPrimitive.Range className="absolute h-full bg-linear-primary" />
     </SliderPrimitive.Track>
-    <SliderPrimitive.Thumb className="block h-5 w-5 rounded-full border-2 border-linear-primary bg-linear-background ring-offset-linear-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-linear-ring disabled:pointer-events-none disabled:opacity-50" />
+    <SliderPrimitive.Thumb className="block h-5 w-5 rounded-full border-2 border-linear-primary bg-linear-background ring-offset-linear-background transition-colors focus-visible:ring-2 focus-visible:ring-linear-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50" />
   </SliderPrimitive.Root>
-));
-Slider.displayName = SliderPrimitive.Root.displayName;
+))
+Slider.displayName = SliderPrimitive.Root.displayName
 
-export { Slider };
+export { Slider }

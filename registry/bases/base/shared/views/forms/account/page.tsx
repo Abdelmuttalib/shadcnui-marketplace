@@ -1,14 +1,14 @@
-import { AccountForm } from "./account-form";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
+import { AccountForm } from "./account-form"
 
 export default function SettingsAccountPage() {
-  const { Separator } = useDesignSystem();
+  const { Separator } = useDesignSystem()
 
   return (
     <div className="space-y-6">
       <div>
         <h3 className="text-lg font-medium">Account</h3>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-sm text-muted-foreground">
           Update your account settings. Set your preferred language and
           timezone.
         </p>
@@ -16,5 +16,5 @@ export default function SettingsAccountPage() {
       <Separator />
       <AccountForm />
     </div>
-  );
+  )
 }

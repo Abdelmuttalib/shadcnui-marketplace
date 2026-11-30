@@ -1,10 +1,10 @@
-import { type RegistryItem } from "shadcn/schema";
+import { type RegistryItem } from "shadcn/schema"
 
-export type ThemeName = string;
-export type ChartColorName = Theme["name"];
+export type ThemeName = string
+export type ChartColorName = Theme["name"]
 
 export function getTheme(name: ThemeName) {
-  return THEMES.find((theme) => theme.name === name);
+  return THEMES.find((theme) => theme.name === name)
 }
 
 export const THEMES: RegistryItem[] = [
@@ -1121,6 +1121,6 @@ export const THEMES: RegistryItem[] = [
       },
     },
   },
-] as const satisfies RegistryItem[];
+] as const satisfies RegistryItem[]
 
-export type Theme = (typeof THEMES)[number];
+export type Theme = (typeof THEMES)[number]

@@ -5,7 +5,7 @@ import {
   AvatarGroup,
   AvatarGroupCount,
   AvatarImage,
-} from "@/registry/bases/base/styles/default/ui/avatar";
+} from "@/registry/bases/base/styles/default/ui/avatar"
 
 export default function AvatarDemo() {
   return (
@@ -48,5 +48,5 @@ export default function AvatarDemo() {
         <AvatarGroupCount>+3</AvatarGroupCount>
       </AvatarGroup>
     </div>
-  );
+  )
 }

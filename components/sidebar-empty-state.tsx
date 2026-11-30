@@ -1,21 +1,22 @@
-"use client";
+"use client"
 
-import { useSetAtom } from "jotai";
-import { Button } from "@/components/ui/button";
-import { submitModalOpenAtom } from "@/lib/atoms/submit-modal";
-import type { PresetView } from "@/lib/domain/source-labels";
+import { useSetAtom } from "jotai"
+
+import { submitModalOpenAtom } from "@/lib/atoms/submit-modal"
+import type { PresetView } from "@/lib/domain/source-labels"
+import { Button } from "@/components/ui/button"
 
 type Props = {
-  source: "all" | PresetView;
-  onShowAll: () => void;
-};
+  source: "all" | PresetView
+  onShowAll: () => void
+}
 
 type Copy = {
-  heading: string;
-  description: string;
-  primaryLabel: string;
-  kind: "submit" | "show-all" | "external";
-};
+  heading: string
+  description: string
+  primaryLabel: string
+  kind: "submit" | "show-all" | "external"
+}
 
 const COPY: Record<"all" | PresetView, Copy> = {
   community: {
@@ -48,7 +49,7 @@ const COPY: Record<"all" | PresetView, Copy> = {
     primaryLabel: "Show all presets",
     kind: "show-all",
   },
-};
+}
 
 const SWATCHES = [
   "#0b1020",
@@ -57,19 +58,19 @@ const SWATCHES = [
   "#ec4899",
   "#f97316",
   "#f59e0b",
-];
+]
 
 export function SidebarEmptyState({ source, onShowAll }: Props) {
-  const openSubmit = useSetAtom(submitModalOpenAtom);
-  const copy = COPY[source];
+  const openSubmit = useSetAtom(submitModalOpenAtom)
+  const copy = COPY[source]
 
   const runPrimary = () => {
-    if (copy.kind === "submit") openSubmit(true);
-    else if (copy.kind === "show-all") onShowAll();
-    else window.open("https://ui.shadcn.com/create", "_blank", "noreferrer");
-  };
+    if (copy.kind === "submit") openSubmit(true)
+    else if (copy.kind === "show-all") onShowAll()
+    else window.open("https://ui.shadcn.com/create", "_blank", "noreferrer")
+  }
 
-  const showSecondary = source !== "all" && copy.kind !== "show-all";
+  const showSecondary = source !== "all" && copy.kind !== "show-all"
 
   return (
     <div className="flex h-full flex-col items-center justify-center gap-4 p-5 text-center">
@@ -93,8 +94,8 @@ export function SidebarEmptyState({ source, onShowAll }: Props) {
         </div>
       </div>
       <div className="flex flex-col gap-1">
-        <p className="text-sm font-medium leading-5">{copy.heading}</p>
-        <p className="max-w-[28ch] text-pretty text-xs leading-4 text-muted-foreground">
+        <p className="text-sm leading-5 font-medium">{copy.heading}</p>
+        <p className="max-w-[28ch] text-xs leading-4 text-pretty text-muted-foreground">
           {copy.description}
         </p>
       </div>
@@ -114,5 +115,5 @@ export function SidebarEmptyState({ source, onShowAll }: Props) {
         ) : null}
       </div>
     </div>
-  );
+  )
 }

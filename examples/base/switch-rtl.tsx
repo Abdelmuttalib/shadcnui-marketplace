@@ -1,18 +1,18 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
-  type Translations,
   useTranslation,
-} from "@/components/language-selector";
+  type Translations,
+} from "@/components/language-selector"
 import {
   Field,
   FieldContent,
   FieldDescription,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Switch } from "@/registry/bases/base/styles/default/ui/switch";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Switch } from "@/registry/bases/base/styles/default/ui/switch"
 
 const translations: Translations = {
   en: {
@@ -38,10 +38,10 @@ const translations: Translations = {
       description: "המיקוד משותף בין מכשירים, וכבה כשאתה עוזב את האפליקציה.",
     },
   },
-};
+}
 
 export function SwitchRtl() {
-  const { dir, t } = useTranslation(translations, "ar");
+  const { dir, t } = useTranslation(translations, "ar")
 
   return (
     <Field orientation="horizontal" className="max-w-sm" dir={dir}>
@@ -53,5 +53,5 @@ export function SwitchRtl() {
       </FieldContent>
       <Switch id="switch-focus-mode-rtl" dir={dir} />
     </Field>
-  );
+  )
 }

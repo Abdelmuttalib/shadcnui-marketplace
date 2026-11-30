@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode } from "react"
 
 function StyleIcon() {
   return (
@@ -18,17 +18,17 @@ function StyleIcon() {
         strokeWidth="2"
       />
     </svg>
-  );
+  )
 }
 
 export type StyleDefinition = {
-  name: string;
-  label: string;
-  title: string;
-  description: string;
-  defaultRadius: string;
-  icon: ReactNode;
-};
+  name: string
+  label: string
+  title: string
+  description: string
+  defaultRadius: string
+  icon: ReactNode
+}
 
 export const styles = [
   {
@@ -139,12 +139,12 @@ export const styles = [
     defaultRadius: "0rem",
     icon: <StyleIcon />,
   },
-] satisfies StyleDefinition[];
+] satisfies StyleDefinition[]
 
-export const DEFAULT_STYLE = styles[0];
+export const DEFAULT_STYLE = styles[0]
 
-export const STYLES = styles;
+export const STYLES = styles
 
-export type StyleRegistry = (typeof styles)[number];
+export type StyleRegistry = (typeof styles)[number]
 
-export type Style = StyleRegistry;
+export type Style = StyleRegistry

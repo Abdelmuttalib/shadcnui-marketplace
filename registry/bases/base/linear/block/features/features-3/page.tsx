@@ -1,5 +1,6 @@
-import { cn } from "@/lib/utils";
-import { CloudUpload, Lock, Server } from "lucide-react";
+import { CloudUpload, Lock, Server } from "lucide-react"
+
+import { cn } from "@/lib/utils"
 
 const features = [
   {
@@ -20,20 +21,20 @@ const features = [
       "Ac tincidunt sapien vehicula erat auctor pellentesque rhoncus. Et magna sit morbi lobortis.",
     icon: Server,
   },
-];
+]
 
 export default function Features() {
   return (
     <div className="overflow-hidden bg-background py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none">
-          <div className="lg:pr-8 lg:pt-4">
+          <div className="lg:pt-4 lg:pr-8">
             <div>
               <div className="lg:max-w-lg">
                 <h2 className="text-base/7 font-semibold text-primary">
                   Deploy faster
                 </h2>
-                <p className="mt-2 text-pretty text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+                <p className="mt-2 text-4xl font-semibold tracking-tight text-pretty text-foreground sm:text-5xl">
                   A better workflow
                 </p>
                 <p className="mt-6 text-lg/8 text-muted-foreground">
@@ -47,7 +48,7 @@ export default function Features() {
                   <div
                     key={feature.name}
                     className={cn("relative flex flex-col p-8", {
-                      "border-b lg:border-b-0 lg:border-r":
+                      "border-b lg:border-r lg:border-b-0":
                         index + 1 !== features.length,
                     })}
                   >
@@ -67,5 +68,5 @@ export default function Features() {
         </div>
       </div>
     </div>
-  );
+  )
 }

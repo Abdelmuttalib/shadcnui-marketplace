@@ -1,7 +1,7 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next"
 
 export default function robots(): MetadataRoute.Robots {
-  const BASE_URL = "https://shadcnmarketplace.com";
+  const BASE_URL = "https://shadcnmarketplace.com"
 
   return {
     rules: {
@@ -10,5 +10,5 @@ export default function robots(): MetadataRoute.Robots {
       disallow: [],
     },
     sitemap: `${BASE_URL}/sitemap.xml`,
-  };
+  }
 }

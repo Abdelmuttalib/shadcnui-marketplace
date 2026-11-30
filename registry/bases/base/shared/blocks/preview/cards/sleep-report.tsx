@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { Bar, BarChart } from "recharts";
+import { Bar, BarChart } from "recharts"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const sleepChartData = [
   { hour: "10pm", deep: 0, light: 30, rem: 0 },
@@ -14,7 +14,7 @@ const sleepChartData = [
   { hour: "4am", deep: 15, light: 25, rem: 10 },
   { hour: "5am", deep: 5, light: 35, rem: 15 },
   { hour: "6am", deep: 0, light: 20, rem: 25 },
-];
+]
 
 const sleepChartConfig = {
   deep: {
@@ -29,7 +29,7 @@ const sleepChartConfig = {
     label: "REM",
     color: "var(--chart-3)",
   },
-} satisfies any;
+} satisfies any
 
 export function SleepReport() {
   const {
@@ -42,7 +42,7 @@ export function SleepReport() {
     CardHeader,
     CardTitle,
     ChartContainer,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -87,7 +87,7 @@ export function SleepReport() {
           ].map((s) => (
             <div key={s.label} className="text-center">
               <div className="text-sm font-medium tabular-nums">{s.value}</div>
-              <div className="text-muted-foreground text-xs">{s.label}</div>
+              <div className="text-xs text-muted-foreground">{s.label}</div>
             </div>
           ))}
         </div>
@@ -99,5 +99,5 @@ export function SleepReport() {
         </Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

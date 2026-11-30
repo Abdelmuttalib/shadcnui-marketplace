@@ -1,8 +1,8 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   ButtonGroup,
   ButtonGroupSeparator,
-} from "@/registry/bases/base/styles/default/ui/button-group";
+} from "@/registry/bases/base/styles/default/ui/button-group"
 
 export default function ButtonGroupSeparatorDemo() {
   return (
@@ -15,5 +15,5 @@ export default function ButtonGroupSeparatorDemo() {
         Paste
       </Button>
     </ButtonGroup>
-  );
+  )
 }

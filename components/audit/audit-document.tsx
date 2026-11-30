@@ -1,9 +1,9 @@
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import ReactMarkdown from "react-markdown"
+import remarkGfm from "remark-gfm"
 
 type AuditDocumentProps = {
-  content: string;
-};
+  content: string
+}
 
 export function AuditDocument({ content }: AuditDocumentProps) {
   return (
@@ -86,7 +86,7 @@ export function AuditDocument({ content }: AuditDocumentProps) {
 
           a: ({ href, children }) => {
             const isExternal =
-              href?.startsWith("https://") || href?.startsWith("http://");
+              href?.startsWith("https://") || href?.startsWith("http://")
 
             return (
               <a
@@ -97,21 +97,21 @@ export function AuditDocument({ content }: AuditDocumentProps) {
               >
                 {children}
               </a>
-            );
+            )
           },
 
           code: ({ children, className }) => {
-            const isCodeBlock = Boolean(className);
+            const isCodeBlock = Boolean(className)
 
             if (isCodeBlock) {
-              return <code className={className}>{children}</code>;
+              return <code className={className}>{children}</code>
             }
 
             return (
               <code className="rounded-md border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[0.85em] text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
                 {children}
               </code>
-            );
+            )
           },
 
           pre: ({ children }) => (
@@ -137,5 +137,5 @@ export function AuditDocument({ content }: AuditDocumentProps) {
         {content}
       </ReactMarkdown>
     </article>
-  );
+  )
 }

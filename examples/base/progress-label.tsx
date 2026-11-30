@@ -2,7 +2,7 @@ import {
   Progress,
   ProgressLabel,
   ProgressValue,
-} from "@/registry/bases/base/styles/default/ui/progress";
+} from "@/registry/bases/base/styles/default/ui/progress"
 
 export function ProgressWithLabel() {
   return (
@@ -10,5 +10,5 @@ export function ProgressWithLabel() {
       <ProgressLabel>Upload progress</ProgressLabel>
       <ProgressValue />
     </Progress>
-  );
+  )
 }

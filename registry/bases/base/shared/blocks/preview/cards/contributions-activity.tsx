@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function ContributionsActivity() {
   const {
@@ -22,7 +22,7 @@ export function ContributionsActivity() {
     FieldContent,
     FieldLegend,
     FieldSet,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -64,5 +64,5 @@ export function ContributionsActivity() {
         </Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

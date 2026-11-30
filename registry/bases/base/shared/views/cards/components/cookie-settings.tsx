@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function DemoCookieSettings() {
   const {
@@ -15,7 +15,7 @@ export function DemoCookieSettings() {
 
     Label,
     Switch,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -27,7 +27,7 @@ export function DemoCookieSettings() {
         <div className="flex items-center justify-between space-x-2">
           <Label htmlFor="necessary" className="flex flex-col space-y-1">
             <span>Strictly Necessary</span>
-            <span className="text-muted-foreground leading-snug font-normal">
+            <span className="leading-snug font-normal text-muted-foreground">
               These cookies are essential in order to use the website and use
               its features.
             </span>
@@ -37,7 +37,7 @@ export function DemoCookieSettings() {
         <div className="flex items-center justify-between space-x-2">
           <Label htmlFor="functional" className="flex flex-col space-y-1">
             <span>Functional Cookies</span>
-            <span className="text-muted-foreground leading-snug font-normal">
+            <span className="leading-snug font-normal text-muted-foreground">
               These cookies allow the website to provide personalized
               functionality.
             </span>
@@ -47,7 +47,7 @@ export function DemoCookieSettings() {
         <div className="flex items-center justify-between space-x-2">
           <Label htmlFor="performance" className="flex flex-col space-y-1">
             <span>Performance Cookies</span>
-            <span className="text-muted-foreground leading-snug font-normal">
+            <span className="leading-snug font-normal text-muted-foreground">
               These cookies help to improve the performance of the website.
             </span>
           </Label>
@@ -60,5 +60,5 @@ export function DemoCookieSettings() {
         </Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

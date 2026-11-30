@@ -1,4 +1,4 @@
-"use client";
+"use client"
 
 import {
   Combobox,
@@ -7,7 +7,7 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from "@/registry/bases/base/styles/default/ui/combobox";
+} from "@/registry/bases/base/styles/default/ui/combobox"
 
 const frameworks = [
   "Next.js",
@@ -15,7 +15,7 @@ const frameworks = [
   "Nuxt.js",
   "Remix",
   "Astro",
-] as const;
+] as const
 
 export function ComboboxDisabled() {
   return (
@@ -32,5 +32,5 @@ export function ComboboxDisabled() {
         </ComboboxList>
       </ComboboxContent>
     </Combobox>
-  );
+  )
 }

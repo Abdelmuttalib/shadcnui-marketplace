@@ -20,7 +20,7 @@ export const brandAssetPaths = {
       png: "/branding/png/better-auth-wordmark-dark.png",
     },
   },
-} as const;
+} as const
 
 export const brandLogoPreviews = [
   {
@@ -43,4 +43,4 @@ export const brandLogoPreviews = [
     src: brandAssetPaths.wordmark.dark.svg,
     bg: "bg-white",
   },
-] as const;
+] as const

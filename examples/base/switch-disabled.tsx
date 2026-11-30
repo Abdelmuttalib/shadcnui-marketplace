@@ -1,8 +1,8 @@
 import {
   Field,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Switch } from "@/registry/bases/base/styles/default/ui/switch";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Switch } from "@/registry/bases/base/styles/default/ui/switch"
 
 export function SwitchDisabled() {
   return (
@@ -10,5 +10,5 @@ export function SwitchDisabled() {
       <Switch id="switch-disabled-unchecked" disabled />
       <FieldLabel htmlFor="switch-disabled-unchecked">Disabled</FieldLabel>
     </Field>
-  );
+  )
 }

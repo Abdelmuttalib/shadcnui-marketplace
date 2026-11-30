@@ -1,30 +1,30 @@
-import { ArrowRight } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
+import Image from "next/image"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
-import { Typography } from "@/components/ui/typography";
+import { Badge } from "@/components/ui/badge"
+import { Card, CardContent } from "@/components/ui/card"
+import { Typography } from "@/components/ui/typography"
 
 type BlockCategoryPreviewCardProps = {
   block: {
-    name: string;
-    href: string;
-    image: string;
-    count: number;
-  };
-  newTab?: boolean;
-};
+    name: string
+    href: string
+    image: string
+    count: number
+  }
+  newTab?: boolean
+}
 
 export function BlockCategoryPreviewCard({
   block,
 }: BlockCategoryPreviewCardProps) {
   return (
     <Card
-      className={`bg-background hover:bg-accent/70 overflow-hidden rounded-none py-3 transition-all duration-200`}
+      className={`overflow-hidden rounded-none bg-background py-3 transition-all duration-200 hover:bg-accent/70`}
     >
       <CardContent className="relative p-0 pl-3">
-        <div className="bg-accent/50 relative aspect-video overflow-hidden dark:bg-inherit">
+        <div className="relative aspect-video overflow-hidden bg-accent/50 dark:bg-inherit">
           <Image
             src={`${block.image}-light.png`}
             width={1919 / 2}
@@ -59,14 +59,14 @@ export function BlockCategoryPreviewCard({
                   : `${block.count} Block`}
               </Badge>
             </div>
-            <div className="bg-accent -mt-1 -mr-1 hidden border p-0.5 group-hover:block">
-              <ArrowRight className="text-foreground size-4.5 -rotate-45" />
+            <div className="-mt-1 -mr-1 hidden border bg-accent p-0.5 group-hover:block">
+              <ArrowRight className="size-4.5 -rotate-45 text-foreground" />
             </div>
           </div>
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }
 
 export function BlockCategoryPreviewCardLink({
@@ -77,5 +77,5 @@ export function BlockCategoryPreviewCardLink({
     <Link href={block.href} className="group" target={newTab ? "_blank" : ""}>
       <BlockCategoryPreviewCard block={block} />
     </Link>
-  );
+  )
 }

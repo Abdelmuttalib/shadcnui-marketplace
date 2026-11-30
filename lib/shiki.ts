@@ -1,6 +1,6 @@
-import { createHighlighter, type Highlighter } from "shiki";
+import { createHighlighter, type Highlighter } from "shiki"
 
-let highlighterPromise: Promise<Highlighter> | undefined;
+let highlighterPromise: Promise<Highlighter> | undefined
 
 const SHIKI_LANGUAGES = [
   "bash",
@@ -14,9 +14,9 @@ const SHIKI_LANGUAGES = [
   "html",
   "markdown",
   "text",
-] as const;
+] as const
 
-const SHIKI_THEMES = ["vesper", "github-light"] as const;
+const SHIKI_THEMES = ["vesper", "github-light"] as const
 
 export function getHighlighter() {
   if (!highlighterPromise) {
@@ -25,12 +25,12 @@ export function getHighlighter() {
       langs: [...SHIKI_LANGUAGES],
     }).catch((error) => {
       // Allow retry if initialization fails.
-      highlighterPromise = undefined;
-      throw error;
-    });
+      highlighterPromise = undefined
+      throw error
+    })
   }
 
-  return highlighterPromise;
+  return highlighterPromise
 }
 
 export async function highlightCode({
@@ -38,24 +38,24 @@ export async function highlightCode({
   language = "text",
   theme = "vesper",
 }: {
-  code: string;
-  language?: string;
-  theme?: string;
+  code: string
+  language?: string
+  theme?: string
 }) {
-  const highlighter = await getHighlighter();
+  const highlighter = await getHighlighter()
 
-  const loadedLanguages = highlighter.getLoadedLanguages();
+  const loadedLanguages = highlighter.getLoadedLanguages()
 
   const resolvedLanguage = loadedLanguages.includes(language)
     ? language
-    : "text";
+    : "text"
 
   const resolvedTheme = highlighter.getLoadedThemes().includes(theme)
     ? theme
-    : "github-dark";
+    : "github-dark"
 
   return highlighter.codeToHtml(code, {
     lang: resolvedLanguage,
     theme: resolvedTheme,
-  });
+  })
 }

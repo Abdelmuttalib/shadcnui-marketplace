@@ -2,8 +2,8 @@ import {
   Field,
   FieldDescription,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 
 export function InputDisabled() {
   return (
@@ -17,5 +17,5 @@ export function InputDisabled() {
       />
       <FieldDescription>This field is currently disabled.</FieldDescription>
     </Field>
-  );
+  )
 }

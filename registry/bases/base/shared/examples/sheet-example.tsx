@@ -1,9 +1,9 @@
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 export default function SheetExample() {
   return (
@@ -12,7 +12,7 @@ export default function SheetExample() {
       <SheetNoCloseButton />
       <SheetWithSides />
     </ExampleWrapper>
-  );
+  )
 }
 
 function SheetWithForm() {
@@ -30,7 +30,7 @@ function SheetWithForm() {
     SheetHeader,
     SheetTitle,
     SheetTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="With Form">
@@ -63,7 +63,7 @@ function SheetWithForm() {
         </SheetContent>
       </Sheet>
     </Example>
-  );
+  )
 }
 
 function SheetNoCloseButton() {
@@ -81,7 +81,7 @@ function SheetNoCloseButton() {
     SheetHeader,
     SheetTitle,
     SheetTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="No Close Button">
@@ -100,10 +100,10 @@ function SheetNoCloseButton() {
         </SheetContent>
       </Sheet>
     </Example>
-  );
+  )
 }
 
-const SHEET_SIDES = ["top", "right", "bottom", "left"] as const;
+const SHEET_SIDES = ["top", "right", "bottom", "left"] as const
 
 function SheetWithSides() {
   const {
@@ -120,7 +120,7 @@ function SheetWithSides() {
     SheetHeader,
     SheetTitle,
     SheetTrigger,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Sides">
@@ -143,7 +143,7 @@ function SheetWithSides() {
                   done.
                 </SheetDescription>
               </SheetHeader>
-              <div className="no-scrollbar style-vega:px-4 style-nova:px-4 style-lyra:px-4 style-maia:px-6 style-mira:px-6 style-luma:px-6 style-rhea:px-6 overflow-y-auto">
+              <div className="style-vega:px-4 style-nova:px-4 style-lyra:px-4 style-maia:px-6 style-mira:px-6 style-luma:px-6 style-rhea:px-6 no-scrollbar overflow-y-auto">
                 {Array.from({ length: 10 }).map((_, index) => (
                   <p
                     key={index}
@@ -171,5 +171,5 @@ function SheetWithSides() {
         ))}
       </div>
     </Example>
-  );
+  )
 }

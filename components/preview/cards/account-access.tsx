@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/components/icon-placeholder";
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { IconPlaceholder } from "@/components/icon-placeholder"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardContent,
@@ -9,20 +9,20 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   Field,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Input } from "@/registry/bases/base/styles/default/ui/input";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Input } from "@/registry/bases/base/styles/default/ui/input"
 import {
   Item,
   ItemContent,
   ItemDescription,
   ItemMedia,
   ItemTitle,
-} from "@/registry/bases/base/styles/default/ui/item";
+} from "@/registry/bases/base/styles/default/ui/item"
 
 export function AccountAccess() {
   return (
@@ -50,7 +50,7 @@ export function AccountAccess() {
               </FieldLabel>
               <a
                 href="#"
-                className="text-muted-foreground hover:text-foreground text-xs font-medium tracking-wider uppercase"
+                className="text-xs font-medium tracking-wider text-muted-foreground uppercase hover:text-foreground"
               >
                 Forgot?
               </a>
@@ -102,5 +102,5 @@ export function AccountAccess() {
         </Item>
       </CardFooter>
     </Card>
-  );
+  )
 }

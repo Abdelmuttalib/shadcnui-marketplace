@@ -1,13 +1,13 @@
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const CURRENCIES = [
   { label: "USD — United States Dollar", value: "usd" },
   { label: "EUR — Euro", value: "eur" },
   { label: "GBP — British Pound", value: "gbp" },
   { label: "JPY — Japanese Yen", value: "jpy" },
-];
+]
 
 export function Preferences() {
   const {
@@ -32,7 +32,7 @@ export function Preferences() {
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -104,5 +104,5 @@ export function Preferences() {
         <Button className="ml-auto">Save Preferences</Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

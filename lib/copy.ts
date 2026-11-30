@@ -1,6 +1,6 @@
-import copy from "copy-to-clipboard";
+import copy from "copy-to-clipboard"
 
 export function onCopy(content: string) {
-  copy(content.trim());
+  copy(content.trim())
   // copy(typeof code === "string" ? code.trim() : "");
 }

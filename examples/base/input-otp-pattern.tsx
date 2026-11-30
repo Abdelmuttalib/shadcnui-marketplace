@@ -1,16 +1,16 @@
-"use client";
+"use client"
 
-import { REGEXP_ONLY_DIGITS } from "input-otp";
+import { REGEXP_ONLY_DIGITS } from "input-otp"
 
 import {
   Field,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot,
-} from "@/registry/bases/base/styles/default/ui/input-otp";
+} from "@/registry/bases/base/styles/default/ui/input-otp"
 
 export function InputOTPPattern() {
   return (
@@ -27,5 +27,5 @@ export function InputOTPPattern() {
         </InputOTPGroup>
       </InputOTP>
     </Field>
-  );
+  )
 }

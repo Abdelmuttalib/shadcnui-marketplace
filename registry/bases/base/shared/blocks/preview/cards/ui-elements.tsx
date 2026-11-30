@@ -1,10 +1,10 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function UIElements() {
   const {
@@ -50,19 +50,19 @@ export function UIElements() {
     RadioGroupItem,
     Slider,
     Switch,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
-  const [sliderValue, setSliderValue] = React.useState<number[]>([500]);
+  const [sliderValue, setSliderValue] = React.useState<number[]>([500])
   const handleSliderValueChange = React.useCallback(
     (value: number | readonly number[]) => {
       if (typeof value === "number") {
-        setSliderValue([value]);
+        setSliderValue([value])
       } else {
-        setSliderValue([...value]);
+        setSliderValue([...value])
       }
     },
     []
-  );
+  )
 
   return (
     <Card className="w-full">
@@ -199,5 +199,5 @@ export function UIElements() {
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }

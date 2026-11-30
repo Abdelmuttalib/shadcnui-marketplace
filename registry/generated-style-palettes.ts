@@ -842,8 +842,8 @@ export const stylePalettes = {
       "sidebar-ring": "oklch(0.59 0.2105 257.71)",
     },
   },
-} as const;
+} as const
 
-export type StylePalettes = typeof stylePalettes;
+export type StylePalettes = typeof stylePalettes
 
-export type StylePaletteName = keyof StylePalettes;
+export type StylePaletteName = keyof StylePalettes

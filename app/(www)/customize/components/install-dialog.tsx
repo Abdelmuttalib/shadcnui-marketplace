@@ -1,7 +1,8 @@
-"use client";
+"use client"
 
-import { Button } from "@/components/ui/button";
-import dynamic from "next/dynamic";
+import dynamic from "next/dynamic"
+
+import { Button } from "@/components/ui/button"
 
 // Only visible when user clicks "Create Project". Rendered client-only to
 // avoid a useId hydration mismatch on the Base UI dialog trigger. The loading
@@ -19,4 +20,4 @@ export const InstallDialog = dynamic(
       </Button>
     ),
   }
-);
+)

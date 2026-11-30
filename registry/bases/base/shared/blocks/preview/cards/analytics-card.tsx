@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { Area, AreaChart } from "recharts";
+import { Area, AreaChart } from "recharts"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 // Monthly visitor data for the area chart.
 const chartData = [
@@ -12,7 +12,7 @@ const chartData = [
   { month: "April", visitors: 73 },
   { month: "May", visitors: 209 },
   { month: "June", visitors: 214 },
-];
+]
 
 // Chart configuration for the visitors dataset.
 const chartConfig = {
@@ -20,7 +20,7 @@ const chartConfig = {
     label: "Visitors",
     color: "var(--chart-1)",
   },
-} satisfies any;
+} satisfies any
 
 export function AnalyticsCard() {
   const {
@@ -35,7 +35,7 @@ export function AnalyticsCard() {
     ChartContainer,
     ChartTooltip,
     ChartTooltipContent,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card className="mx-auto w-full max-w-sm data-[size=sm]:pb-0" size="sm">
@@ -73,5 +73,5 @@ export function AnalyticsCard() {
         </AreaChart>
       </ChartContainer>
     </Card>
-  );
+  )
 }

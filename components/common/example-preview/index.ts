@@ -1,5 +1,5 @@
-export { ExamplePreview } from "./example-preview";
+export { ExamplePreview } from "./example-preview"
 
-export { ExamplePreviewFrame } from "./example-preview-frame";
+export { ExamplePreviewFrame } from "./example-preview-frame"
 
-export type { ExamplePreviewProps } from "./example-preview.types";
+export type { ExamplePreviewProps } from "./example-preview.types"

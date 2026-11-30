@@ -1,29 +1,29 @@
-"use client";
+"use client"
 
-import { BrainIcon } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import * as React from "react";
+import * as React from "react"
+import { BrainIcon } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
 
-import type { MessageAnimationPreset } from "@/lib/message-animations";
-import { MESSAGE_ANIMATIONS } from "@/lib/message-animations";
-import { Bubble, BubbleContent } from "@/components/ui/bubble";
-import { Message, MessageContent } from "@/components/ui/message";
-import { MessageScrollerItem } from "@/components/ui/message-scroller";
+import type { MessageAnimationPreset } from "@/lib/message-animations"
+import { MESSAGE_ANIMATIONS } from "@/lib/message-animations"
+import { Bubble, BubbleContent } from "@/components/ui/bubble"
+import { Message, MessageContent } from "@/components/ui/message"
+import { MessageScrollerItem } from "@/components/ui/message-scroller"
 
 type MessageAnimatedPart = {
-  content?: unknown;
-  type: string;
-  text?: unknown;
-};
+  content?: unknown
+  type: string
+  text?: unknown
+}
 
 type MessageAnimatedMessage = {
-  id: string;
-  role: string;
-  text?: string;
-  parts?: ReadonlyArray<MessageAnimatedPart>;
-};
+  id: string
+  role: string
+  text?: string
+  parts?: ReadonlyArray<MessageAnimatedPart>
+}
 
-const MotionMessageScrollerItem = motion.create(MessageScrollerItem);
+const MotionMessageScrollerItem = motion.create(MessageScrollerItem)
 
 function MessageAnimated({
   message,
@@ -36,13 +36,13 @@ function MessageAnimated({
   React.ComponentProps<typeof MotionMessageScrollerItem>,
   "animate" | "children" | "exit" | "initial" | "messageId" | "variants"
 > & {
-  animationPreset?: MessageAnimationPreset;
-  assistantVariant?: React.ComponentProps<typeof Bubble>["variant"];
-  message: MessageAnimatedMessage;
-  userVariant?: React.ComponentProps<typeof Bubble>["variant"];
+  animationPreset?: MessageAnimationPreset
+  assistantVariant?: React.ComponentProps<typeof Bubble>["variant"]
+  message: MessageAnimatedMessage
+  userVariant?: React.ComponentProps<typeof Bubble>["variant"]
 }) {
-  const shouldReduceMotion = useReducedMotion();
-  const isUserMessage = message.role === "user";
+  const shouldReduceMotion = useReducedMotion()
+  const isUserMessage = message.role === "user"
 
   if (isUserMessage) {
     return (
@@ -61,7 +61,7 @@ function MessageAnimated({
           userVariant={userVariant}
         />
       </MotionMessageScrollerItem>
-    );
+    )
   }
 
   return (
@@ -77,7 +77,7 @@ function MessageAnimated({
         userVariant={userVariant}
       />
     </MotionMessageScrollerItem>
-  );
+  )
 }
 
 function MessageAnimatedRow({
@@ -85,12 +85,12 @@ function MessageAnimatedRow({
   assistantVariant,
   userVariant,
 }: {
-  assistantVariant: React.ComponentProps<typeof Bubble>["variant"];
-  message: MessageAnimatedMessage;
-  userVariant: React.ComponentProps<typeof Bubble>["variant"];
+  assistantVariant: React.ComponentProps<typeof Bubble>["variant"]
+  message: MessageAnimatedMessage
+  userVariant: React.ComponentProps<typeof Bubble>["variant"]
 }) {
-  const isUserMessage = message.role === "user";
-  const parts = getMessageAnimatedContentParts(message);
+  const isUserMessage = message.role === "user"
+  const parts = getMessageAnimatedContentParts(message)
 
   return (
     <Message align={isUserMessage ? "end" : "start"}>
@@ -99,13 +99,13 @@ function MessageAnimatedRow({
           const paragraphs = part.text
             .split(/\n\s*\n/)
             .map((paragraph) => paragraph.trim())
-            .filter(Boolean);
+            .filter(Boolean)
 
           if (part.type === "reasoning") {
             return (
               <div
                 key={part.key}
-                className="border-muted-foreground/30 text-muted-foreground w-full border-l-2 pl-3"
+                className="w-full border-l-2 border-muted-foreground/30 pl-3 text-muted-foreground"
               >
                 <div className="mb-1 flex items-center gap-1.5 text-xs font-medium">
                   <BrainIcon className="size-3.5" />
@@ -122,7 +122,7 @@ function MessageAnimatedRow({
                   ))}
                 </div>
               </div>
-            );
+            )
           }
 
           return (
@@ -141,11 +141,11 @@ function MessageAnimatedRow({
                 ))}
               </BubbleContent>
             </Bubble>
-          );
+          )
         })}
       </MessageContent>
     </Message>
-  );
+  )
 }
 
 function getMessageAnimatedContentParts(message: MessageAnimatedMessage) {
@@ -156,16 +156,16 @@ function getMessageAnimatedContentParts(message: MessageAnimatedMessage) {
           ? "reasoning"
           : part.type === "text"
             ? "text"
-            : null;
+            : null
       const text =
         typeof part.text === "string"
           ? part.text
           : typeof part.content === "string"
             ? part.content
-            : null;
+            : null
 
       if (!type || text === null) {
-        return [];
+        return []
       }
 
       return [
@@ -174,13 +174,13 @@ function getMessageAnimatedContentParts(message: MessageAnimatedMessage) {
           text,
           type,
         },
-      ];
-    });
+      ]
+    })
   }
 
   return typeof message.text === "string"
     ? [{ key: `${message.id}-text`, text: message.text, type: "text" }]
-    : [];
+    : []
 }
 
-export { MessageAnimated, type MessageAnimatedMessage };
+export { MessageAnimated, type MessageAnimatedMessage }

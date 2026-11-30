@@ -1,4 +1,4 @@
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function SignupForm({ ...props }: React.ComponentProps<any>) {
   const {
@@ -13,7 +13,7 @@ export function SignupForm({ ...props }: React.ComponentProps<any>) {
     FieldGroup,
     FieldLabel,
     Input,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card {...props}>
@@ -72,5 +72,5 @@ export function SignupForm({ ...props }: React.ComponentProps<any>) {
         </form>
       </CardContent>
     </Card>
-  );
+  )
 }

@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import * as React from "react";
+import * as React from "react"
+import Link from "next/link"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
 import {
   Example,
   ExampleWrapper,
-} from "@/registry/bases/base/shared/components/example";
+} from "@/registry/bases/base/shared/components/example"
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../components/design-system-provider";
+import { useDesignSystem } from "../components/design-system-provider"
 
 const components: { title: string; href: string; description: string }[] = [
   {
@@ -47,14 +47,14 @@ const components: { title: string; href: string; description: string }[] = [
     description:
       "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
   },
-];
+]
 
 export default function NavigationMenuExample() {
   return (
     <ExampleWrapper className="lg:grid-cols-1">
       <NavigationMenuBasic />
     </ExampleWrapper>
-  );
+  )
 }
 
 function NavigationMenuBasic() {
@@ -66,7 +66,7 @@ function NavigationMenuBasic() {
     NavigationMenuList,
     NavigationMenuTrigger,
     navigationMenuTriggerStyle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Example title="Basic">
@@ -166,7 +166,7 @@ function NavigationMenuBasic() {
         </NavigationMenuList>
       </NavigationMenu>
     </Example>
-  );
+  )
 }
 
 function ListItem({
@@ -175,15 +175,15 @@ function ListItem({
   href,
   ...props
 }: React.ComponentPropsWithoutRef<"li"> & { href: string }) {
-  const { NavigationMenuLink } = useDesignSystem();
+  const { NavigationMenuLink } = useDesignSystem()
   return (
     <li {...props}>
       <NavigationMenuLink render={<Link href={href} />}>
         <div className="style-vega:text-sm style-nova:text-sm style-lyra:text-xs style-maia:text-sm style-mira:text-xs style-luma:text-sm flex flex-col gap-1">
           <div className="leading-none font-medium">{title}</div>
-          <div className="text-muted-foreground line-clamp-2">{children}</div>
+          <div className="line-clamp-2 text-muted-foreground">{children}</div>
         </div>
       </NavigationMenuLink>
     </li>
-  );
+  )
 }

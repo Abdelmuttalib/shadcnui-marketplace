@@ -1,19 +1,20 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { SidebarGroup } from "@/registry/bases/base/styles/default/ui/sidebar";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { SidebarGroup } from "@/registry/bases/base/styles/default/ui/sidebar"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function NavSecondary({
   items,
   ...props
 }: {
   items: {
-    title: string;
-    url: string;
-    icon: React.ReactNode;
-  }[];
+    title: string
+    url: string
+    icon: React.ReactNode
+  }[]
 } & React.ComponentPropsWithoutRef<typeof SidebarGroup>) {
   const {
     SidebarGroup,
@@ -21,7 +22,7 @@ export function NavSecondary({
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <SidebarGroup {...props}>
@@ -38,5 +39,5 @@ export function NavSecondary({
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>
-  );
+  )
 }

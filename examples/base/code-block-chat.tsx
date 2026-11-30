@@ -1,10 +1,10 @@
-"use client";
+"use client"
 
-import { useHighlightedCode } from "@/registry/bases/base/styles/default/hooks/use-highlighted-code";
+import { useHighlightedCode } from "@/registry/bases/base/styles/default/hooks/use-highlighted-code"
 import {
   Bubble,
   BubbleContent,
-} from "@/registry/bases/base/styles/default/ui/bubble";
+} from "@/registry/bases/base/styles/default/ui/bubble"
 import {
   CodeBlock,
   CodeBlockActions,
@@ -13,11 +13,11 @@ import {
   CodeBlockHeader,
   CodeBlockLine,
   CodeBlockTitle,
-} from "@/registry/bases/base/styles/default/ui/code-block";
+} from "@/registry/bases/base/styles/default/ui/code-block"
 import {
   Message,
   MessageContent,
-} from "@/registry/bases/base/styles/default/ui/message";
+} from "@/registry/bases/base/styles/default/ui/message"
 
 const code = `import { streamText } from "ai"
 
@@ -30,10 +30,10 @@ export async function POST(request: Request) {
   })
 
   return result.toUIMessageStreamResponse()
-}`;
+}`
 
 export function CodeBlockChat() {
-  const lines = useHighlightedCode(code, "ts");
+  const lines = useHighlightedCode(code, "ts")
 
   return (
     <div className="flex w-full max-w-md flex-col gap-4 text-sm">
@@ -64,5 +64,5 @@ export function CodeBlockChat() {
         </MessageContent>
       </Message>
     </div>
-  );
+  )
 }

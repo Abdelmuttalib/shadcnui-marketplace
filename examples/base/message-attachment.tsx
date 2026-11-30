@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { DownloadIcon, FileTextIcon } from "lucide-react";
+import { DownloadIcon, FileTextIcon } from "lucide-react"
 
 import {
   Attachment,
@@ -10,15 +10,15 @@ import {
   AttachmentDescription,
   AttachmentMedia,
   AttachmentTitle,
-} from "@/registry/bases/base/styles/default/ui/attachment";
+} from "@/registry/bases/base/styles/default/ui/attachment"
 import {
   Bubble,
   BubbleContent,
-} from "@/registry/bases/base/styles/default/ui/bubble";
+} from "@/registry/bases/base/styles/default/ui/bubble"
 import {
   Message,
   MessageContent,
-} from "@/registry/bases/base/styles/default/ui/message";
+} from "@/registry/bases/base/styles/default/ui/message"
 
 export function MessageAttachmentDemo() {
   return (
@@ -78,5 +78,5 @@ export function MessageAttachmentDemo() {
         </MessageContent>
       </Message>
     </div>
-  );
+  )
 }

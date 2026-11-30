@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const HOLDINGS = [
   {
@@ -37,7 +37,7 @@ const HOLDINGS = [
     shares: "320",
     value: "$15,136.59",
   },
-];
+]
 
 export function ReleaseCatalog() {
   const {
@@ -56,7 +56,7 @@ export function ReleaseCatalog() {
     ItemMedia,
     ItemTitle,
     Badge,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -99,7 +99,7 @@ export function ReleaseCatalog() {
               <div className="flex shrink-0 items-center gap-6">
                 <Badge variant="outline">{holding.type}</Badge>
                 <div className="flex flex-col items-end gap-0.5">
-                  <span className="text-muted-foreground text-xs tracking-wider uppercase">
+                  <span className="text-xs tracking-wider text-muted-foreground uppercase">
                     Value
                   </span>
                   <span className="font-medium tabular-nums">
@@ -112,5 +112,5 @@ export function ReleaseCatalog() {
         </ItemGroup>
       </CardContent>
     </Card>
-  );
+  )
 }

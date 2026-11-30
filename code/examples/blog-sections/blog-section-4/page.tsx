@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
-import React from "react";
+import React from "react"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
-import { Typography } from "@/components/ui/typography";
+import { Badge } from "@/components/ui/badge"
+import { Card, CardContent } from "@/components/ui/card"
+import { Typography } from "@/components/ui/typography"
 
 const blogPosts = [
   {
@@ -51,15 +51,15 @@ const blogPosts = [
     imageUrl: "/placeholder.svg?height=600&width=800",
     slug: "essence-minimalist-design-modern-web-development",
   },
-];
+]
 
 function formatDate(dateString: string): string {
   const options: Intl.DateTimeFormatOptions = {
     year: "numeric",
     month: "long",
     day: "numeric",
-  };
-  return new Date(dateString).toLocaleDateString("en-US", options);
+  }
+  return new Date(dateString).toLocaleDateString("en-US", options)
 }
 
 export default function BlogSectionPage() {
@@ -85,15 +85,15 @@ export default function BlogSectionPage() {
         </div>
       </section>
     </main>
-  );
+  )
 }
 
 interface BlogCardProps {
-  title: string;
-  date: string;
-  category: string;
-  imageUrl: string;
-  slug: string;
+  title: string
+  date: string
+  category: string
+  imageUrl: string
+  slug: string
 }
 
 export function BlogCard({
@@ -135,5 +135,5 @@ export function BlogCard({
         </CardContent>
       </Link>
     </Card>
-  );
+  )
 }

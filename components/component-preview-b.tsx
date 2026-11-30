@@ -1,22 +1,22 @@
-"use client";
+"use client"
 
-import { Cuboid } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import React from "react";
+import React from "react"
+import Image from "next/image"
+import Link from "next/link"
+import { Cuboid } from "lucide-react"
 
-import { StyleSelect } from "@/components/common/style-select";
-import { Button } from "@/components/ui/button";
-import { BlockPlan } from "@/config/types";
-import { cn } from "@/lib/utils";
+import { BlockPlan } from "@/config/types"
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { StyleSelect } from "@/components/common/style-select"
 
-import { RichBadge } from "./ui/rich-badge";
-import { Typography } from "./ui/typography";
+import { RichBadge } from "./ui/rich-badge"
+import { Typography } from "./ui/typography"
 
 function GradientEffect() {
   return (
     <div className="absolute top-0 right-0 left-0 -z-10 flex h-10 w-full flex-col gap-y-4 opacity-60 blur-3xl dark:bg-gray-500"></div>
-  );
+  )
 }
 
 export function ComponentPreview({
@@ -29,17 +29,17 @@ export function ComponentPreview({
   fileName,
   children,
 }: {
-  id: string;
-  title: string;
-  description?: string;
-  plan?: BlockPlan;
-  category: string;
-  component: string;
-  fileName: string;
-  children?: React.ReactNode;
+  id: string
+  title: string
+  description?: string
+  plan?: BlockPlan
+  category: string
+  component: string
+  fileName: string
+  children?: React.ReactNode
 }) {
-  const [preview, setPreview] = React.useState(true);
-  const [breakpoint, setBreakpoint] = React.useState("lg");
+  const [preview, setPreview] = React.useState(true)
+  const [breakpoint, setBreakpoint] = React.useState("lg")
 
   const breakpoints = [
     {
@@ -104,31 +104,31 @@ export function ComponentPreview({
       ),
       onClick: (b: string) => setBreakpoint(b),
     },
-  ];
+  ]
 
   function getPlanBadge() {
     switch (plan) {
       case BlockPlan.Free:
-        return "green";
+        return "green"
       case BlockPlan.Basic:
-        return "default";
+        return "default"
       case BlockPlan.Pro:
-        return "blue";
+        return "blue"
       default:
-        return "neutral";
+        return "neutral"
     }
   }
 
-  const [isFullScreen, setIsFullScreen] = React.useState(false);
+  const [isFullScreen, setIsFullScreen] = React.useState(false)
 
   function onFullScreen() {
-    setIsFullScreen((current) => !current);
+    setIsFullScreen((current) => !current)
   }
 
   function formatString(input: string) {
     // Use a regular expression to find numbers and prepend '#' to them
     // instead make numbers as 01, 02, 03, ..., 11, 12, 13, ...
-    return input.replace(/\b(\d)\b/g, "0$1");
+    return input.replace(/\b(\d)\b/g, "0$1")
     // return input.replace(/\d+/g, "#$&");
   }
 
@@ -158,7 +158,7 @@ export function ComponentPreview({
           "relative mb-6",
           "overflow-hidden rounded-2xl",
           {
-            "bg-background fixed inset-0 z-50 h-screen w-screen": isFullScreen,
+            "fixed inset-0 z-50 h-screen w-screen bg-background": isFullScreen,
           }
           // "shadow-[0px_0px_0px_1px_rgba(9,9,11,0.07),0px_2px_2px_0px_rgba(9,9,11,0.05)]",
           // "relative overflow-hidden",
@@ -172,7 +172,7 @@ export function ComponentPreview({
               <div className="flex gap-0.5 rounded-lg outline-none">
                 <Button
                   className={cn("bg-transparent", {
-                    "text-muted-foreground border-none": !preview,
+                    "border-none text-muted-foreground": !preview,
                   })}
                   variant={preview ? "outline" : "ghost"}
                   onClick={() => setPreview(true)}
@@ -183,7 +183,7 @@ export function ComponentPreview({
                 </Button>
                 <Button
                   className={cn("bg-transparent", {
-                    "text-muted-foreground border-none": preview,
+                    "border-none text-muted-foreground": preview,
                   })}
                   variant={!preview ? "outline" : "ghost"}
                   onClick={() => setPreview(false)}
@@ -211,7 +211,7 @@ export function ComponentPreview({
                 <div className="hidden gap-0.5 rounded-md outline-none sm:flex">
                   <StyleSelect />
                 </div>
-                <div className="border-input hidden h-10 gap-0.5 rounded-md border px-0.5 md:flex md:items-center">
+                <div className="hidden h-10 gap-0.5 rounded-md border border-input px-0.5 md:flex md:items-center">
                   {breakpoints.map((bp) => (
                     <Button
                       key={bp.label}
@@ -264,18 +264,18 @@ export function ComponentPreview({
               <div className="w-full">
                 {/* {children} */}
                 {plan === BlockPlan.Pro ? (
-                  <div className="hide-scrollbar bg-card relative flex h-[45rem] max-h-[45rem] items-center justify-center overflow-hidden rounded-lg text-sm">
+                  <div className="relative hide-scrollbar flex h-[45rem] max-h-[45rem] items-center justify-center overflow-hidden rounded-lg bg-card text-sm">
                     <Image
                       src="/images/code-placeholder.png"
                       alt="Pro Badge"
                       layout="fill"
                       className="mx-auto h-full w-full"
                     />
-                    <div className="bg-background/40 absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 overflow-hidden rounded-lg p-4 backdrop-blur-sm">
+                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 overflow-hidden rounded-lg bg-background/40 p-4 backdrop-blur-sm">
                       <Typography
                         as="p"
                         variant="lg/medium"
-                        className="bg-card text-muted-foreground p-2 font-mono"
+                        className="bg-card p-2 font-mono text-muted-foreground"
                       >
                         This block is only available for Pro users.
                       </Typography>
@@ -293,5 +293,5 @@ export function ComponentPreview({
         </div>
       </div>
     </div>
-  );
+  )
 }

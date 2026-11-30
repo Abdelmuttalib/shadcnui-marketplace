@@ -1,4 +1,5 @@
-import { Button } from "@/registry/bases/base/styles/default/ui/button";
+import { IconPlaceholder } from "@/components/icon-placeholder"
+import { Button } from "@/registry/bases/base/styles/default/ui/button"
 import {
   Card,
   CardAction,
@@ -7,22 +8,19 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/default/ui/card";
+} from "@/registry/bases/base/styles/default/ui/card"
 import {
   Field,
   FieldGroup,
   FieldLabel,
-} from "@/registry/bases/base/styles/default/ui/field";
+} from "@/registry/bases/base/styles/default/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from "@/registry/bases/base/styles/default/ui/input-group";
-import {
-  Item,
-  ItemContent,
-} from "@/registry/bases/base/styles/default/ui/item";
+} from "@/registry/bases/base/styles/default/ui/input-group"
+import { Item, ItemContent } from "@/registry/bases/base/styles/default/ui/item"
 import {
   Select,
   SelectContent,
@@ -30,19 +28,18 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/bases/base/styles/default/ui/select";
-import { Separator } from "@/registry/bases/base/styles/default/ui/separator";
-import { IconPlaceholder } from "@/components/icon-placeholder";
+} from "@/registry/bases/base/styles/default/ui/select"
+import { Separator } from "@/registry/bases/base/styles/default/ui/separator"
 
 const FROM_ACCOUNTS = [
   { label: "Main Checking (··8402) — $12,450.00", value: "checking" },
   { label: "Business (··7731) — $8,920.00", value: "business" },
-];
+]
 
 const TO_ACCOUNTS = [
   { label: "High Yield Savings (··1192) — $42,100.00", value: "savings" },
   { label: "Investment (··3349) — $18,200.00", value: "investment" },
-];
+]
 
 export function TransferFunds() {
   return (
@@ -114,14 +111,14 @@ export function TransferFunds() {
           <Item variant="muted" className="flex-col items-stretch">
             <ItemContent className="gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground text-sm">
+                <span className="text-sm text-muted-foreground">
                   Estimated arrival
                 </span>
                 <span className="text-sm font-medium">Today, Apr 14</span>
               </div>
               <Separator />
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground text-sm">
+                <span className="text-sm text-muted-foreground">
                   Transaction fee
                 </span>
                 <span className="text-sm font-medium tabular-nums">$0.00</span>
@@ -141,5 +138,5 @@ export function TransferFunds() {
         <Button className="w-full">Confirm Transfer</Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

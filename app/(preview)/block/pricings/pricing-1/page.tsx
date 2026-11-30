@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import { CheckIcon, MessageSquare, Users } from "lucide-react";
+import { CheckIcon, MessageSquare, Users } from "lucide-react"
 
-import { cn } from "@/lib/utils";
-import { Button } from "@/registry/bases/base/linear/ui/button";
+import { cn } from "@/lib/utils"
+import { Button } from "@/registry/bases/base/linear/ui/button"
 import {
   Card,
   CardContent,
   CardHeader,
-} from "@/registry/bases/base/linear/ui/card";
-import { Typography } from "@/registry/bases/base/linear/ui/typography";
+} from "@/registry/bases/base/linear/ui/card"
+import { Typography } from "@/registry/bases/base/linear/ui/typography"
 
 const pricingTiers = [
   {
@@ -58,7 +58,7 @@ const pricingTiers = [
       { text: "1-month minimum commitment" },
     ],
   },
-];
+]
 
 export default function PricingPage() {
   return (
@@ -74,7 +74,7 @@ export default function PricingPage() {
         <Typography
           as="p"
           variant="base/normal"
-          className="text-wedges-muted-foreground mx-auto max-w-2xl"
+          className="mx-auto max-w-2xl text-wedges-muted-foreground"
         >
           Choose a plan that fits your needs. Get access to our team of
           designers and developers ready to help you grow.
@@ -86,20 +86,20 @@ export default function PricingPage() {
         ))}
       </div>
     </div>
-  );
+  )
 }
 
 interface PricingFeature {
-  text: string;
+  text: string
 }
 
 interface PricingTierProps {
-  name: string;
-  price: string;
-  description: string;
-  features: PricingFeature[];
-  teamMembers: string;
-  highlighted?: boolean;
+  name: string
+  price: string
+  description: string
+  features: PricingFeature[]
+  teamMembers: string
+  highlighted?: boolean
 }
 
 function PricingCard({
@@ -118,8 +118,8 @@ function PricingCard({
       })}
     >
       {highlighted && (
-        <div className="absolute right-4 top-4 z-20">
-          <span className="bg-wedges-primary rounded-full px-3 py-1 text-sm text-white">
+        <div className="absolute top-4 right-4 z-20">
+          <span className="rounded-full bg-wedges-primary px-3 py-1 text-sm text-white">
             Best value!
           </span>
         </div>
@@ -136,7 +136,7 @@ function PricingCard({
           <Typography
             as="span"
             variant="lg/normal"
-            className="text-wedges-muted-foreground/60 ml-1"
+            className="ml-1 text-wedges-muted-foreground/60"
           >
             /month
           </Typography>
@@ -172,7 +172,7 @@ function PricingCard({
             {features.map((feature, index) => (
               <li key={index} className="flex items-start gap-2">
                 <CheckIcon className="size-4 text-wedges-primary" />
-                <span className="text-wedges-muted-foreground text-sm">
+                <span className="text-sm text-wedges-muted-foreground">
                   {feature.text}
                 </span>
               </li>
@@ -181,5 +181,5 @@ function PricingCard({
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }

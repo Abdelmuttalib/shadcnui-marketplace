@@ -1,4 +1,4 @@
-import { Slider } from "@/registry/bases/base/styles/default/ui/slider";
+import { Slider } from "@/registry/bases/base/styles/default/ui/slider"
 
 export function SliderDemo() {
   return (
@@ -8,5 +8,5 @@ export function SliderDemo() {
       step={1}
       className="mx-auto w-full max-w-xs"
     />
-  );
+  )
 }

@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { Checkbox } from "@/registry/bases/base/styles/default/ui/checkbox";
+import { Checkbox } from "@/registry/bases/base/styles/default/ui/checkbox"
 import {
   Field,
   FieldContent,
@@ -8,8 +8,8 @@ import {
   FieldGroup,
   FieldLabel,
   FieldTitle,
-} from "@/registry/bases/base/styles/default/ui/field";
-import { Label } from "@/registry/bases/base/styles/default/ui/label";
+} from "@/registry/bases/base/styles/default/ui/field"
+import { Label } from "@/registry/bases/base/styles/default/ui/label"
 
 export default function CheckboxDemo() {
   return (
@@ -49,5 +49,5 @@ export default function CheckboxDemo() {
         </Field>
       </FieldLabel>
     </FieldGroup>
-  );
+  )
 }

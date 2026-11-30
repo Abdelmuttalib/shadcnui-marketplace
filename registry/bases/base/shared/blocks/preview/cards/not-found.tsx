@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder";
+import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function NotFound() {
   const {
@@ -20,7 +20,7 @@ export function NotFound() {
     InputGroup,
     InputGroupAddon,
     InputGroupInput,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -54,5 +54,5 @@ export function NotFound() {
         </Empty>
       </CardContent>
     </Card>
-  );
+  )
 }

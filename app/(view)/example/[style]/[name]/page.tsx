@@ -1,32 +1,32 @@
-import { type Metadata } from "next";
-import { notFound } from "next/navigation";
+import { type Metadata } from "next"
+import { notFound } from "next/navigation"
 
+import { siteConfig } from "@/config/site-config"
+import { isExampleName } from "@/lib/example"
+import { isThemeRadius } from "@/lib/radius"
+import { isStyleName } from "@/lib/styles"
+import { isThemeMode, isThemeName } from "@/lib/themes"
+import { absoluteUrl } from "@/lib/utils"
+import { PreviewStyle } from "@/components/preview-style"
+import { BaseName } from "@/registry/bases"
 import {
   ExampleRenderer,
   type ExampleName,
   type ExampleStyle,
-} from "@/registry/bases/base/shared/example-renderer";
-import { isThemeMode, isThemeName } from "@/lib/themes";
-import { siteConfig } from "@/config/site-config";
-import { absoluteUrl } from "@/lib/utils";
-import { BaseName } from "@/registry/bases";
+} from "@/registry/bases/base/shared/example-renderer"
 import {
   EXAMPLE_MAP,
   EXCLUDED_EXAMPLES,
-} from "@/registry/bases/base/shared/examples-registry";
-import { STYLES } from "@/registry/styles";
-import { isThemeRadius } from "@/lib/radius";
-import { isStyleName } from "@/lib/styles";
-import { isExampleName } from "@/lib/example";
-import { PreviewStyle } from "@/components/preview-style";
+} from "@/registry/bases/base/shared/examples-registry"
+import { STYLES } from "@/registry/styles"
 
-import "@/app/style-registry.css";
+import "@/app/style-registry.css"
 
-export const revalidate = false;
-export const dynamic = "force-static";
-export const dynamicParams = true;
+export const revalidate = false
+export const dynamic = "force-static"
+export const dynamicParams = true
 
-const STATIC_PREVIEW_ITEMS = ["preview", "preview-02"] as const;
+const STATIC_PREVIEW_ITEMS = ["preview", "preview-02"] as const
 
 function PreventScrollOnFocusScript() {
   return (
@@ -35,17 +35,17 @@ function PreventScrollOnFocusScript() {
         __html: `(function(){var f=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(o){f.call(this,Object.assign({},o,{preventScroll:true}))};})();`,
       }}
     />
-  );
+  )
 }
 
 export async function getExampleName(name: ExampleName, base: BaseName) {
-  const example = EXAMPLE_MAP[name];
+  const example = EXAMPLE_MAP[name]
 
   if (!example || EXCLUDED_EXAMPLES.includes(name)) {
-    return null;
+    return null
   }
 
-  return example;
+  return example
   // return registryItemSchema.parse(index[name]);
 }
 
@@ -53,25 +53,25 @@ export async function generateMetadata({
   params,
 }: {
   params: Promise<{
-    style: string;
-    name: string;
-  }>;
+    style: string
+    name: string
+  }>
 }): Promise<Metadata> {
-  const paramBag = await params;
-  const style = STYLES.find((s) => s.name === paramBag.style);
+  const paramBag = await params
+  const style = STYLES.find((s) => s.name === paramBag.style)
 
   if (!style) {
-    return {};
+    return {}
   }
 
-  const example = await getExampleName(paramBag.name as ExampleName, "base");
+  const example = await getExampleName(paramBag.name as ExampleName, "base")
 
   if (!example) {
-    return {};
+    return {}
   }
 
-  const title = example.title;
-  const description = `${example.name} - ${example.category}`;
+  const title = example.title
+  const description = `${example.name} - ${example.category}`
 
   return {
     title: example.name,
@@ -98,7 +98,7 @@ export async function generateMetadata({
       images: [siteConfig.ogImage],
       creator: "@Abdelmuttalib_",
     },
-  };
+  }
 }
 
 export async function generateStaticParams() {
@@ -107,30 +107,30 @@ export async function generateStaticParams() {
       style: style.name,
       name,
     }))
-  );
+  )
 }
 
 interface PageProps {
   params: Promise<{
-    style: string;
-    name: string;
-  }>;
+    style: string
+    name: string
+  }>
 
   searchParams: Promise<{
-    theme?: string;
-    radius?: string;
-    themeMode?: string;
-  }>;
+    theme?: string
+    radius?: string
+    themeMode?: string
+  }>
 }
 
 export default async function ExamplePage({ params, searchParams }: PageProps) {
   const [{ style, name }, { theme, radius, themeMode }] = await Promise.all([
     params,
     searchParams,
-  ]);
+  ])
 
   if (!isStyleName(style) || !isExampleName(name)) {
-    notFound();
+    notFound()
   }
   // if (
   //   !STYLES.includes(style as (typeof STYLES)[number]) ||
@@ -139,15 +139,15 @@ export default async function ExamplePage({ params, searchParams }: PageProps) {
   //   notFound();
   // }
 
-  const validTheme = theme && isThemeName(theme) ? theme : undefined;
+  const validTheme = theme && isThemeName(theme) ? theme : undefined
 
-  const validRadius = radius && isThemeRadius(radius) ? radius : undefined;
+  const validRadius = radius && isThemeRadius(radius) ? radius : undefined
 
   const validThemeMode =
-    themeMode && isThemeMode(themeMode) ? themeMode : undefined;
+    themeMode && isThemeMode(themeMode) ? themeMode : undefined
 
   return (
-    <div className="bg-background relative">
+    <div className="relative bg-background">
       <PreventScrollOnFocusScript />
       <PreviewStyle />
       <ExampleRenderer
@@ -158,5 +158,5 @@ export default async function ExamplePage({ params, searchParams }: PageProps) {
         themeMode={validThemeMode}
       />
     </div>
-  );
+  )
 }

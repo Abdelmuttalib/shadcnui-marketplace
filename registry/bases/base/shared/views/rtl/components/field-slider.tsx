@@ -1,9 +1,10 @@
-"use client";
+"use client"
 
-import { useState } from "react";
+import { useState } from "react"
 
-import { useLanguageContext } from "@/components/language-selector";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useLanguageContext } from "@/components/language-selector"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const translations = {
   ar: {
@@ -22,17 +23,17 @@ const translations = {
     ariaLabel: "טווח מחירים",
     currency: "₪",
   },
-};
+}
 
 function formatNumber(value: number, locale: string) {
-  return new Intl.NumberFormat(locale).format(value);
+  return new Intl.NumberFormat(locale).format(value)
 }
 
 export function FieldSlider() {
-  const context = useLanguageContext();
-  const lang = context?.language === "he" ? "he" : "ar";
-  const t = translations[lang];
-  const [value, setValue] = useState([200, 800]);
+  const context = useLanguageContext()
+  const lang = context?.language === "he" ? "he" : "ar"
+  const t = translations[lang]
+  const [value, setValue] = useState([200, 800])
 
   const {
     Slider,
@@ -40,7 +41,7 @@ export function FieldSlider() {
     Field,
     FieldDescription,
     FieldTitle,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Field dir={t.dir}>
@@ -66,5 +67,5 @@ export function FieldSlider() {
         aria-label={t.ariaLabel}
       />
     </Field>
-  );
+  )
 }

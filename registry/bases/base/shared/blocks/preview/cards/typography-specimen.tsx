@@ -1,10 +1,11 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { FONTS } from "@/app/(www)/customize/lib/fonts";
-import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { FONTS } from "@/app/(www)/customize/lib/fonts"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
+
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 export function TypographySpecimen() {
   const {
@@ -34,39 +35,39 @@ export function TypographySpecimen() {
     CardFooter,
 
     Button,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
-  const [params] = useDesignSystemSearchParams();
+  const [params] = useDesignSystemSearchParams()
 
   const currentFont = React.useMemo(
     () => FONTS.find((font) => font.value === params.font),
     [params.font]
-  );
+  )
 
   const currentFontHeading = React.useMemo(
     () => FONTS.find((font) => font.value === params.fontHeading),
     [params.fontHeading]
-  );
+  )
   const headingLabel =
     currentFontHeading?.name && currentFontHeading.name !== currentFont?.name
       ? currentFontHeading.name
-      : "Inherit";
-  const bodyLabel = currentFont?.name ?? "Default";
+      : "Inherit"
+  const bodyLabel = currentFont?.name ?? "Default"
 
   return (
     <Card>
       <CardContent className="flex flex-col gap-2">
-        <div className="text-muted-foreground text-xs font-medium uppercase">
+        <div className="text-xs font-medium text-muted-foreground uppercase">
           {headingLabel} - {bodyLabel}
         </div>
         <p className="cn-font-heading style-sera:text-lg style-sera:font-semibold style-sera:tracking-wider style-sera:uppercase text-2xl font-medium">
           Designing with rhythm and hierarchy.
         </p>
-        <p className="text-muted-foreground text-sm leading-relaxed">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           A strong body style keeps long-form content readable and balances the
           visual weight of headings.
         </p>
-        <p className="text-muted-foreground text-sm leading-relaxed">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           Thoughtful spacing and cadence help paragraphs scan quickly without
           feeling dense.
         </p>
@@ -143,5 +144,5 @@ export function TypographySpecimen() {
         </Dialog>
       </CardFooter>
     </Card>
-  );
+  )
 }

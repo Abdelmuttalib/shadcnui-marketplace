@@ -1,10 +1,10 @@
-"use client";
+"use client"
 
-import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
-import { Circle } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import * as RadioGroupPrimitive from "@radix-ui/react-radio-group"
+import { Circle } from "lucide-react"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
 const RadioGroup = React.forwardRef<
   React.ElementRef<typeof RadioGroupPrimitive.Root>,
@@ -16,9 +16,9 @@ const RadioGroup = React.forwardRef<
       {...props}
       ref={ref}
     />
-  );
-});
-RadioGroup.displayName = RadioGroupPrimitive.Root.displayName;
+  )
+})
+RadioGroup.displayName = RadioGroupPrimitive.Root.displayName
 
 const RadioGroupItem = React.forwardRef<
   React.ElementRef<typeof RadioGroupPrimitive.Item>,
@@ -28,7 +28,7 @@ const RadioGroupItem = React.forwardRef<
     <RadioGroupPrimitive.Item
       ref={ref}
       className={cn(
-        "aspect-square h-5 w-5 overflow-hidden rounded-full border border-gray-500 text-linear-primary hover:border-linear-primary focus:outline-none focus:outline-0 focus-visible:border-linear-primary focus-visible:ring-2 focus-visible:ring-linear-ring/60 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-linear-primary",
+        "aspect-square h-5 w-5 overflow-hidden rounded-full border border-gray-500 text-linear-primary hover:border-linear-primary focus:outline-0 focus:outline-none focus-visible:border-linear-primary focus-visible:ring-2 focus-visible:ring-linear-ring/60 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-linear-primary",
         className
       )}
       {...props}
@@ -37,8 +37,8 @@ const RadioGroupItem = React.forwardRef<
         <Circle className="h-2.5 w-2.5 fill-current text-white" />
       </RadioGroupPrimitive.Indicator>
     </RadioGroupPrimitive.Item>
-  );
-});
-RadioGroupItem.displayName = RadioGroupPrimitive.Item.displayName;
+  )
+})
+RadioGroupItem.displayName = RadioGroupPrimitive.Item.displayName
 
-export { RadioGroup, RadioGroupItem };
+export { RadioGroup, RadioGroupItem }

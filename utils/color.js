@@ -1,34 +1,34 @@
 function toHSL(hex) {
-  var result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  var result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex)
 
-  var r = parseInt(result[1], 16);
-  var g = parseInt(result[2], 16);
-  var b = parseInt(result[3], 16);
+  var r = parseInt(result[1], 16)
+  var g = parseInt(result[2], 16)
+  var b = parseInt(result[3], 16)
 
-  (r /= 255), (g /= 255), (b /= 255);
+  ;((r /= 255), (g /= 255), (b /= 255))
   var max = Math.max(r, g, b),
-    min = Math.min(r, g, b);
+    min = Math.min(r, g, b)
   var h,
     s,
-    l = (max + min) / 2;
+    l = (max + min) / 2
 
   if (max == min) {
-    h = s = 0; // achromatic
+    h = s = 0 // achromatic
   } else {
-    var d = max - min;
-    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    var d = max - min
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min)
     switch (max) {
       case r:
-        h = (g - b) / d + (g < b ? 6 : 0);
-        break;
+        h = (g - b) / d + (g < b ? 6 : 0)
+        break
       case g:
-        h = (b - r) / d + 2;
-        break;
+        h = (b - r) / d + 2
+        break
       case b:
-        h = (r - g) / d + 4;
-        break;
+        h = (r - g) / d + 4
+        break
     }
-    h /= 6;
+    h /= 6
   }
 
   // s = s * 100;
@@ -36,15 +36,15 @@ function toHSL(hex) {
   // l = l * 100;
   // l = Math.round(l);
 
-  s = s * 100;
-  s = Math.round(s);
-  l = l * 100;
-  l = Math.round(l);
-  h = Math.round(360 * h);
+  s = s * 100
+  s = Math.round(s)
+  l = l * 100
+  l = Math.round(l)
+  h = Math.round(360 * h)
 
-  var colorInHSL = "hsl(" + h + ", " + s + "%, " + l + "%)";
+  var colorInHSL = "hsl(" + h + ", " + s + "%, " + l + "%)"
 
-  return colorInHSL;
+  return colorInHSL
 }
 
 // console.log(toHSL('#040a15')); // hsl(210, 55%, 3%)
@@ -136,13 +136,13 @@ const colors = {
   // '--color-primary-800': 'hsl(244, 55%, 41%)',
   // '--color-primary-900': 'hsl(242, 47%, 34%)',
   // '--color-primary-950': 'hsl(244, 47%, 20%)'
-};
+}
 
 function convertColorToHSL(color, name) {
   return Object.keys(color).reduce((acc, key) => {
-    acc[`--color-${name}-${key}`] = toHSL(color[key]);
-    return acc;
-  }, {});
+    acc[`--color-${name}-${key}`] = toHSL(color[key])
+    return acc
+  }, {})
 }
 
 // #212121,#1C1C1C,#171717,#121212,#0E0E0E,#090909,#040404
@@ -156,7 +156,7 @@ const color = {
   blue: {
     500: "#0092e9",
   },
-};
+}
 
 // #0092E9#0075BA#005E95#004B77#003C5F#00304C#00263D#001E31#001827#00131F Black
 // Tints of Dodger Blue #0092E9
@@ -170,9 +170,9 @@ const dodgerBlue = {
   300: "#7DC7F4",
   400: "#33A8ED",
   500: "#0092E9",
-};
+}
 
-console.log(convertColorToHSL(colors.indigo, "primary"));
+console.log(convertColorToHSL(colors.indigo, "primary"))
 // console.log(toHSL("#faf9f6"));
 // console.log(toHSL("#111111"));
 // console.log(toHSL("#040404"));

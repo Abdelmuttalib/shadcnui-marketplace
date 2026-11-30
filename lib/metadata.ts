@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata } from "next"
 
 export function createMetadata(override: Metadata): Metadata {
   return {
@@ -35,7 +35,7 @@ export function createMetadata(override: Metadata): Metadata {
       ],
       apple: "/favicon/apple-touch-icon.png",
     },
-  };
+  }
 }
 
 export const baseUrl =
@@ -48,4 +48,4 @@ export const baseUrl =
         process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL
           ? `https://${process.env.VERCEL_URL}`
           : `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL}`
-      );
+      )

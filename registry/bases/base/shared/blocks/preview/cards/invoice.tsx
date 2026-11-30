@@ -1,26 +1,26 @@
-"use client";
+"use client"
 
-import { useDesignSystem } from "../../../components/design-system-provider";
+import { useDesignSystem } from "../../../components/design-system-provider"
 
 const INVOICE_ITEMS = [
   { item: "Design System License", qty: 1, unitPrice: 499 },
   { item: "Priority Support", qty: 12, unitPrice: 99 },
   { item: "Custom Components", qty: 3, unitPrice: 250 },
-] as const;
+] as const
 
 const subtotal = INVOICE_ITEMS.reduce(
   (sum, row) => sum + row.qty * row.unitPrice,
   0
-);
-const tax = 0;
-const totalDue = subtotal + tax;
+)
+const tax = 0
+const totalDue = subtotal + tax
 
 function formatCurrency(value: number) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
     maximumFractionDigits: 2,
-  }).format(value);
+  }).format(value)
 }
 
 export function Invoice() {
@@ -40,7 +40,7 @@ export function Invoice() {
     TableHead,
     TableHeader,
     TableRow,
-  } = useDesignSystem();
+  } = useDesignSystem()
 
   return (
     <Card>
@@ -110,5 +110,5 @@ export function Invoice() {
         </Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

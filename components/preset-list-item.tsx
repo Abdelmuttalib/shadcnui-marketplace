@@ -1,36 +1,36 @@
-"use client";
+"use client"
 
-import React, { memo, useCallback, useMemo, useState } from "react";
+import React, { memo, useCallback, useMemo, useState } from "react"
 
-import type { StyleWithColors } from "@/lib/services/presets";
-import { cn } from "@/lib/utils";
-import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params";
+import type { StyleWithColors } from "@/lib/services/presets"
+import { cn } from "@/lib/utils"
+import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
 type Props = {
-  style: StyleWithColors;
-  isActive: boolean;
-};
+  style: StyleWithColors
+  isActive: boolean
+}
 
-const fontLabelCache = new Map<string, string>();
+const fontLabelCache = new Map<string, string>()
 function formatFontLabel(slug: string): string {
-  const cached = fontLabelCache.get(slug);
-  if (cached) return cached;
+  const cached = fontLabelCache.get(slug)
+  if (cached) return cached
   const label = slug
     .split("-")
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ");
-  fontLabelCache.set(slug, label);
-  return label;
+    .join(" ")
+  fontLabelCache.set(slug, label)
+  return label
 }
 
 function PresetListItemImpl({ style, isActive }: Props) {
-  const [params, setParams] = useDesignSystemSearchParams();
+  const [params, setParams] = useDesignSystemSearchParams()
 
   // const isActive = params.style === style.name;
 
-  const displayName = style.title;
-  const colors = style.colors;
-  const fonts = style.fonts;
+  const displayName = style.title
+  const colors = style.colors
+  const fonts = style.fonts
 
   const dots = useMemo(
     () =>
@@ -45,27 +45,27 @@ function PresetListItemImpl({ style, isActive }: Props) {
           ]
         : [],
     [colors]
-  );
+  )
 
   const fontCaption = useMemo(() => {
-    if (!fonts) return null;
+    if (!fonts) return null
     return fonts.heading === fonts.sans
       ? formatFontLabel(fonts.heading)
-      : `${formatFontLabel(fonts.heading)} · ${formatFontLabel(fonts.sans)}`;
-  }, [fonts]);
+      : `${formatFontLabel(fonts.heading)} · ${formatFontLabel(fonts.sans)}`
+  }, [fonts])
 
-  const [intent, setIntent] = useState(false);
-  const onIntent = useCallback(() => setIntent(true), []);
+  const [intent, setIntent] = useState(false)
+  const onIntent = useCallback(() => setIntent(true), [])
 
   const handleSelect = useCallback(() => {
-    if (params.style === style.name) return;
+    if (params.style === style.name) return
 
     setParams({
       style: style.name,
-    });
-  }, [params.style, style.name, setParams]);
+    })
+  }, [params.style, style.name, setParams])
 
-  const s = `bg-linear-to-r from-${style.cssPrefix}-accent to-${style.cssPrefix}-primary/20`;
+  const s = `bg-linear-to-r from-${style.cssPrefix}-accent to-${style.cssPrefix}-primary/20`
   return (
     <button
       type="button"
@@ -85,9 +85,9 @@ function PresetListItemImpl({ style, isActive }: Props) {
       className={cn(
         "relative",
         "group",
-        "hover:bg-accent/80 flex items-start gap-3 border px-2.5 py-3.5 text-left transition-colors",
+        "flex items-start gap-3 border px-2.5 py-3.5 text-left transition-colors hover:bg-accent/80",
         isActive ? "border-border bg-card" + s : "border-border/40 bg-card/30",
-        "from-accent/60 to-background bg-linear-to-r",
+        "bg-linear-to-r from-accent/60 to-background",
         "hover:from-background hover:to-background/60",
         `font-${fonts?.sans}`
       )}
@@ -97,7 +97,7 @@ function PresetListItemImpl({ style, isActive }: Props) {
           {displayName}
         </div>
         {fontCaption ? (
-          <div className="text-muted-foreground lg:text-text-sm truncate text-[11px] leading-4">
+          <div className="lg:text-text-sm truncate text-[11px] leading-4 text-muted-foreground">
             {fontCaption}
           </div>
         ) : null}
@@ -107,13 +107,13 @@ function PresetListItemImpl({ style, isActive }: Props) {
 
         <div className="relative flex shrink-0 -space-x-1">
           {dots.length === 0 ? (
-            <div className="border-border/60 bg-muted size-4 rounded-full border" />
+            <div className="size-4 rounded-full border border-border/60 bg-muted" />
           ) : (
             dots.map((color, i) => (
               <div
                 // biome-ignore lint/suspicious/noArrayIndexKey: fixed-length swatch list
                 key={i}
-                className="border-border/60 ring-background size-6 rounded-sm ring-1 xl:w-6"
+                className="size-6 rounded-sm border-border/60 ring-1 ring-background xl:w-6"
                 style={{ backgroundColor: color }}
               />
             ))
@@ -128,7 +128,7 @@ function PresetListItemImpl({ style, isActive }: Props) {
         ></span> */}
       </div>
     </button>
-  );
+  )
 }
 
-export const PresetListItem = memo(PresetListItemImpl);
+export const PresetListItem = memo(PresetListItemImpl)
