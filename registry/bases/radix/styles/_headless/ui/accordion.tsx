@@ -1,10 +1,10 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cn } from "cn";
-import { Accordion as AccordionPrimitive } from "radix-ui";
+import * as React from "react"
+import { cn } from "cn"
+import { Accordion as AccordionPrimitive } from "radix-ui"
 
-import { IconPlaceholder } from "@/components/icon-placeholder";
+import { IconPlaceholder } from "@/components/icon-placeholder"
 
 function Accordion({
   className,
@@ -16,7 +16,7 @@ function Accordion({
       className={cn("cn-accordion flex w-full flex-col", className)}
       {...props}
     />
-  );
+  )
 }
 
 function AccordionItem({
@@ -29,7 +29,7 @@ function AccordionItem({
       className={cn("cn-accordion-item", className)}
       {...props}
     />
-  );
+  )
 }
 
 function AccordionTrigger({
@@ -68,7 +68,7 @@ function AccordionTrigger({
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
-  );
+  )
 }
 
 function AccordionContent({
@@ -84,14 +84,14 @@ function AccordionContent({
     >
       <div
         className={cn(
-          "cn-accordion-content-inner [&_a]:hover:text-foreground h-(--radix-accordion-content-height) [&_a]:underline [&_a]:underline-offset-3 [&_p:not(:last-child)]:mb-4",
+          "cn-accordion-content-inner h-(--radix-accordion-content-height) [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
           className
         )}
       >
         {children}
       </div>
     </AccordionPrimitive.Content>
-  );
+  )
 }
 
-export { Accordion, AccordionItem, AccordionTrigger, AccordionContent };
+export { Accordion, AccordionItem, AccordionTrigger, AccordionContent }

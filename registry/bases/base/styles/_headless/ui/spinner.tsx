@@ -1,6 +1,6 @@
-import { cn } from "cn";
+import { cn } from "cn"
 
-import { IconPlaceholder } from "@/registry/bases/base/shared/icon-placeholder";
+import { IconPlaceholder } from "@/registry/bases/base/shared/icon-placeholder"
 
 function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
   return (
@@ -16,7 +16,7 @@ function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
       className={cn("size-4 animate-spin", className)}
       {...props}
     />
-  );
+  )
 }
 
-export { Spinner };
+export { Spinner }

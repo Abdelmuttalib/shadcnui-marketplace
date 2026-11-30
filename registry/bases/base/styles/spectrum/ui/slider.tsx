@@ -1,5 +1,5 @@
-import { Slider as SliderPrimitive } from "@base-ui/react/slider";
-import { cn } from "cn";
+import { Slider as SliderPrimitive } from "@base-ui/react/slider"
+import { cn } from "cn"
 
 function Slider({
   className,
@@ -13,7 +13,7 @@ function Slider({
     ? value
     : Array.isArray(defaultValue)
       ? defaultValue
-      : [min, max];
+      : [min, max]
 
   return (
     <SliderPrimitive.Root
@@ -29,7 +29,7 @@ function Slider({
       <SliderPrimitive.Control className="relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:flex-col">
         <SliderPrimitive.Track
           data-slot="slider-track"
-          className="bg-spctm-muted relative grow overflow-hidden rounded-full select-none data-horizontal:h-1 data-horizontal:w-full data-vertical:h-full data-vertical:w-1"
+          className="relative grow overflow-hidden rounded-full bg-spctm-muted select-none data-horizontal:h-1 data-horizontal:w-full data-vertical:h-full data-vertical:w-1"
         >
           <SliderPrimitive.Indicator
             data-slot="slider-range"
@@ -40,12 +40,12 @@ function Slider({
           <SliderPrimitive.Thumb
             data-slot="slider-thumb"
             key={index}
-            className="border-spctm-primary outline-spctm-ring/70 bg-spctm-primary-foreground block size-5 shrink-0 rounded-full border-2 shadow-sm outline-offset-1 transition-[color,box-shadow] select-none hover:outline-4 focus-visible:outline-hidden focus-visible:outline-4 disabled:pointer-events-none disabled:opacity-50"
+            className="block size-5 shrink-0 rounded-full border-2 border-spctm-primary bg-spctm-primary-foreground shadow-sm outline-offset-1 outline-spctm-ring/70 transition-[color,box-shadow] select-none hover:outline-4 focus-visible:outline-hidden focus-visible:outline-4 disabled:pointer-events-none disabled:opacity-50"
           />
         ))}
       </SliderPrimitive.Control>
     </SliderPrimitive.Root>
-  );
+  )
 }
 
-export { Slider };
+export { Slider }

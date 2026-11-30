@@ -1,17 +1,17 @@
-"use client";
+"use client"
 
-import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
-import { cn } from "cn";
-import { CheckIcon } from "lucide-react";
+import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
+import { cn } from "cn"
+import { CheckIcon } from "lucide-react"
 
 function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        "peer border-material-input hover:border-material-primary group-has-[:focus-visible]/field-label:not-data-checked:border-material-input focus-visible:ring-material-ring/50 aria-invalid:border-material-destructive aria-invalid:ring-material-destructive/60 aria-invalid:aria-checked:border-material-primary bg-material-background data-checked:border-material-primary data-checked:bg-material-primary data-checked:text-material-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-material-primary rounded-material-sm relative flex size-5 shrink-0 items-center justify-center border shadow-xs transition-shadow outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-1",
+        "peer relative flex size-5 shrink-0 items-center justify-center rounded-material-sm border border-material-input bg-material-background shadow-xs transition-shadow outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-material-input after:absolute after:-inset-x-3 after:-inset-y-2 hover:border-material-primary focus-visible:ring-1 focus-visible:ring-material-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-material-destructive aria-invalid:ring-1 aria-invalid:ring-material-destructive/60 aria-invalid:aria-checked:border-material-primary data-checked:border-material-primary data-checked:bg-material-primary data-checked:text-material-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-material-primary",
 
-        "after:bg-material-primary/15 after:absolute after:-inset-2.5 after:rounded-full after:opacity-0 after:transition-opacity",
+        "after:absolute after:-inset-2.5 after:rounded-full after:bg-material-primary/15 after:opacity-0 after:transition-opacity",
         "hover:after:opacity-100 focus-visible:after:opacity-100",
         className
       )}
@@ -26,7 +26,7 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
         <CheckIcon />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
-  );
+  )
 }
 
-export { Checkbox };
+export { Checkbox }

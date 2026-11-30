@@ -1,8 +1,8 @@
-import * as React from "react";
-import { cn } from "cn";
+import * as React from "react"
+import { cn } from "cn"
 
-import { Button } from "@/registry/bases/radix/styles/_headless/ui/button";
-import { IconPlaceholder } from "@/components/icon-placeholder";
+import { IconPlaceholder } from "@/components/icon-placeholder"
+import { Button } from "@/registry/bases/radix/styles/_headless/ui/button"
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (
@@ -16,7 +16,7 @@ function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 function PaginationContent({
@@ -29,17 +29,17 @@ function PaginationContent({
       className={cn("cn-pagination-content flex items-center", className)}
       {...props}
     />
-  );
+  )
 }
 
 function PaginationItem({ ...props }: React.ComponentProps<"li">) {
-  return <li data-slot="pagination-item" {...props} />;
+  return <li data-slot="pagination-item" {...props} />
 }
 
 type PaginationLinkProps = {
-  isActive?: boolean;
+  isActive?: boolean
 } & Pick<React.ComponentProps<typeof Button>, "size"> &
-  React.ComponentProps<"a">;
+  React.ComponentProps<"a">
 
 function PaginationLink({
   className,
@@ -61,7 +61,7 @@ function PaginationLink({
         {...props}
       />
     </Button>
-  );
+  )
 }
 
 function PaginationPrevious({
@@ -89,7 +89,7 @@ function PaginationPrevious({
         {text}
       </span>
     </PaginationLink>
-  );
+  )
 }
 
 function PaginationNext({
@@ -115,7 +115,7 @@ function PaginationNext({
         className="cn-rtl-flip"
       />
     </PaginationLink>
-  );
+  )
 }
 
 function PaginationEllipsis({
@@ -141,7 +141,7 @@ function PaginationEllipsis({
       />
       <span className="sr-only">More pages</span>
     </span>
-  );
+  )
 }
 
 export {
@@ -152,4 +152,4 @@ export {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-};
+}

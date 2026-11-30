@@ -1,9 +1,9 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button";
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { Button as ButtonPrimitive } from "@base-ui/react/button"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-catalyst-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none outline-offset-transparent aria-invalid:outline-solid focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-catalyst-ring active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-catalyst-destructive aria-invalid:outline-2 aria-invalid:outline-catalyst-destructive dark:aria-invalid:border-catalyst-destructive/50 dark:aria-invalid:outline-catalyst-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button outline-offset-transparent inline-flex shrink-0 items-center justify-center rounded-catalyst-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:outline-2 focus-visible:outline-catalyst-ring focus-visible:outline-solid active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-catalyst-destructive aria-invalid:outline-2 aria-invalid:outline-catalyst-destructive aria-invalid:outline-solid dark:aria-invalid:border-catalyst-destructive/50 dark:aria-invalid:outline-catalyst-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -16,7 +16,7 @@ const buttonVariants = cva(
         ghost:
           "hover:bg-catalyst-muted hover:text-catalyst-foreground aria-expanded:bg-catalyst-muted aria-expanded:text-catalyst-foreground dark:hover:bg-catalyst-muted/50",
         destructive:
-          "bg-catalyst-destructive text-catalyst-destructive-foregroundd hover:bg-catalyst-destructive/80",
+          "text-catalyst-destructive-foregroundd bg-catalyst-destructive hover:bg-catalyst-destructive/80",
         link: "text-catalyst-primary underline-offset-4 hover:underline",
       },
       size: {
@@ -38,7 +38,7 @@ const buttonVariants = cva(
       size: "default",
     },
   }
-);
+)
 
 function Button({
   className,
@@ -52,7 +52,7 @@ function Button({
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />
-  );
+  )
 }
 
-export { Button, buttonVariants };
+export { Button, buttonVariants }

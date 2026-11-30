@@ -1,10 +1,10 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cn } from "cn";
-import { Checkbox as CheckboxPrimitive } from "radix-ui";
+import * as React from "react"
+import { cn } from "cn"
+import { Checkbox as CheckboxPrimitive } from "radix-ui"
 
-import { IconPlaceholder } from "@/components/icon-placeholder";
+import { IconPlaceholder } from "@/components/icon-placeholder"
 
 function Checkbox({
   className,
@@ -32,7 +32,7 @@ function Checkbox({
         />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
-  );
+  )
 }
 
-export { Checkbox };
+export { Checkbox }

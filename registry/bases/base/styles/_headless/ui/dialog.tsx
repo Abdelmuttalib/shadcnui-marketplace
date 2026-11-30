@@ -1,26 +1,26 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
-import { cn } from "cn";
+import * as React from "react"
+import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
+import { cn } from "cn"
 
-import { Button } from "@/registry/bases/base/styles/_headless/ui/button";
-import { IconPlaceholder } from "@/registry/bases/base/shared/icon-placeholder";
+import { IconPlaceholder } from "@/registry/bases/base/shared/icon-placeholder"
+import { Button } from "@/registry/bases/base/styles/_headless/ui/button"
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />;
+  return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
 
 function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
-  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
+  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
 }
 
 function DialogPortal({ ...props }: DialogPrimitive.Portal.Props) {
-  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />;
+  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
 }
 
 function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
-  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
+  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
 }
 
 function DialogOverlay({
@@ -33,7 +33,7 @@ function DialogOverlay({
       className={cn("cn-dialog-overlay fixed inset-0 isolate z-50", className)}
       {...props}
     />
-  );
+  )
 }
 
 function DialogContent({
@@ -42,7 +42,7 @@ function DialogContent({
   showCloseButton = true,
   ...props
 }: DialogPrimitive.Popup.Props & {
-  showCloseButton?: boolean;
+  showCloseButton?: boolean
 }) {
   return (
     <DialogPortal>
@@ -79,7 +79,7 @@ function DialogContent({
         )}
       </DialogPrimitive.Popup>
     </DialogPortal>
-  );
+  )
 }
 
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
@@ -89,7 +89,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
       className={cn("cn-dialog-header flex flex-col", className)}
       {...props}
     />
-  );
+  )
 }
 
 function DialogFooter({
@@ -98,7 +98,7 @@ function DialogFooter({
   children,
   ...props
 }: React.ComponentProps<"div"> & {
-  showCloseButton?: boolean;
+  showCloseButton?: boolean
 }) {
   return (
     <div
@@ -116,7 +116,7 @@ function DialogFooter({
         </DialogPrimitive.Close>
       )}
     </div>
-  );
+  )
 }
 
 function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
@@ -126,7 +126,7 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
       className={cn("cn-dialog-title cn-font-heading", className)}
       {...props}
     />
-  );
+  )
 }
 
 function DialogDescription({
@@ -139,7 +139,7 @@ function DialogDescription({
       className={cn("cn-dialog-description", className)}
       {...props}
     />
-  );
+  )
 }
 
 export {
@@ -153,4 +153,4 @@ export {
   DialogPortal,
   DialogTitle,
   DialogTrigger,
-};
+}

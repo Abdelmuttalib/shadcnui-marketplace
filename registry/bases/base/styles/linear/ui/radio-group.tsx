@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { Radio as RadioPrimitive } from "@base-ui/react/radio";
-import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
-import { cn } from "cn";
+import { Radio as RadioPrimitive } from "@base-ui/react/radio"
+import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
+import { cn } from "cn"
 
 function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
   return (
@@ -11,7 +11,7 @@ function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
       className={cn("grid w-full gap-3", className)}
       {...props}
     />
-  );
+  )
 }
 
 function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
@@ -19,7 +19,7 @@ function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
     <RadioPrimitive.Root
       data-slot="radio-group-item"
       className={cn(
-        "group/radio-group-item peer border-linear-foreground/40 text-linear-primary hover:border-linear-primary group-has-[:focus-visible]/field-label:not-data-checked:border-linear-input focus-visible:border-linear-primary focus-visible:ring-linear-ring/60 ring-offset-linear-background aria-invalid:ring-linear-destructive/60 aria-invalid:aria-checked:border-linear-primary data-checked:border-linear-primary data-checked:bg-linear-primary data-checked:text-linear-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-linear-primary dark:data-checked:border-linear-primary relative flex aspect-square size-5 shrink-0 rounded-full border outline-none group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus:outline-0 focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-2",
+        "group/radio-group-item peer relative flex aspect-square size-5 shrink-0 rounded-full border border-linear-foreground/40 text-linear-primary ring-offset-linear-background outline-none group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-linear-input after:absolute after:-inset-x-3 after:-inset-y-2 hover:border-linear-primary focus:outline-0 focus-visible:border-linear-primary focus-visible:ring-2 focus-visible:ring-linear-ring/60 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-2 aria-invalid:ring-linear-destructive/60 aria-invalid:aria-checked:border-linear-primary data-checked:border-linear-primary data-checked:bg-linear-primary data-checked:text-linear-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-linear-primary dark:data-checked:border-linear-primary",
         className
       )}
       {...props}
@@ -28,10 +28,10 @@ function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
         data-slot="radio-group-indicator"
         className="flex size-4 items-center justify-center"
       >
-        <span className="bg-linear-primary-foreground absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full" />
+        <span className="absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-linear-primary-foreground" />
       </RadioPrimitive.Indicator>
     </RadioPrimitive.Root>
-  );
+  )
 }
 
-export { RadioGroup, RadioGroupItem };
+export { RadioGroup, RadioGroupItem }

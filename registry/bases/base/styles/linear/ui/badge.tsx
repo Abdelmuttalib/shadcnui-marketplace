@@ -1,7 +1,7 @@
-import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { mergeProps } from "@base-ui/react/merge-props"
+import { useRender } from "@base-ui/react/use-render"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 
 const badgeVariants = cva(
   "group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-linear-border px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:border-linear-ring has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-linear-destructive [&>svg]:pointer-events-none [&>svg]:size-3!",
@@ -9,11 +9,11 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-linear-primary/20 border-linear-primary/10 text-linear-primary [a]:hover:bg-linear-primary/30",
+          "border-linear-primary/10 bg-linear-primary/20 text-linear-primary [a]:hover:bg-linear-primary/30",
         secondary:
-          "bg-linear-secondary/70 border-linear-secondary text-linear-foreground/80 [a]:hover:bg-linear-secondary/80",
+          "border-linear-secondary bg-linear-secondary/70 text-linear-foreground/80 [a]:hover:bg-linear-secondary/80",
         destructive:
-          "bg-linear-destructive/15 text-linear-destructive border-linear-destructive/10 [a]:hover:bg-linear-destructive/20",
+          "border-linear-destructive/10 bg-linear-destructive/15 text-linear-destructive [a]:hover:bg-linear-destructive/20",
         outline:
           "border-linear-border text-linear-foreground [a]:hover:bg-linear-muted [a]:hover:text-linear-muted-foreground",
         ghost:
@@ -25,7 +25,7 @@ const badgeVariants = cva(
       variant: "default",
     },
   }
-);
+)
 
 function Badge({
   className,
@@ -46,7 +46,7 @@ function Badge({
       slot: "badge",
       variant,
     },
-  });
+  })
 }
 
-export { Badge, badgeVariants };
+export { Badge, badgeVariants }

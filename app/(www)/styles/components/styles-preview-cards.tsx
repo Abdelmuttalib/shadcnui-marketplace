@@ -1,32 +1,33 @@
-"use client";
+"use client"
 
+import Link from "next/link"
+import { ArrowRightIcon } from "lucide-react"
+
+import { mainThemeColorsKeys } from "@/lib/themes"
+import { cn } from "@/lib/utils"
+import { stylesDataList, useStyleStore } from "@/hooks/use-style-store"
+import { RichBadge } from "@/components/ui/rich-badge"
+import { Typography } from "@/components/ui/typography"
 import {
   StyleCssWrapper,
   StyleFontWrapper,
-} from "@/components/style-font-wrapper";
-import { RichBadge } from "@/components/ui/rich-badge";
-import { Typography } from "@/components/ui/typography";
-import { StylePageExamplePreview } from "@/components/views/styles/style-page-example-preview";
-import { stylesDataList, useStyleStore } from "@/hooks/use-style-store";
-import { cn } from "@/lib/utils";
-import { mainThemeColorsKeys } from "@/lib/themes";
+} from "@/components/style-font-wrapper"
+import { StylePageExamplePreview } from "@/components/views/styles/style-page-example-preview"
+import { StyleName, STYLES } from "@/registry/styles"
 import {
   getStyleRadius,
   getStyleVariablesPrefix,
-} from "@/registry/styles-components";
-import Link from "next/link";
-import { ArrowRightIcon } from "lucide-react";
-import { StyleName, STYLES } from "@/registry/styles";
+} from "@/registry/styles-components"
 
 export function StylePreview({
   className,
   s,
   ...props
 }: {
-  className?: string;
-  s: StyleName;
+  className?: string
+  s: StyleName
 }) {
-  const { activeExample } = useStyleStore();
+  const { activeExample } = useStyleStore()
 
   return (
     <StylePageExamplePreview
@@ -38,11 +39,11 @@ export function StylePreview({
       screenWidth
       {...props}
     />
-  );
+  )
 }
 
 export function StylesPreviews({ className }: { className?: string }) {
-  const { activeExample } = useStyleStore();
+  const { activeExample } = useStyleStore()
 
   return (
     <div
@@ -53,8 +54,8 @@ export function StylesPreviews({ className }: { className?: string }) {
     >
       {STYLES.filter((s) => s.name !== "default" && s.name !== "material").map(
         (style, index) => {
-          const s = `--${getStyleVariablesPrefix(style.name)}-primary`;
-          const c = `--${getStyleVariablesPrefix(style.name)}`;
+          const s = `--${getStyleVariablesPrefix(style.name)}-primary`
+          const c = `--${getStyleVariablesPrefix(style.name)}`
           return (
             <StyleFontWrapper
               key={style + s + c + index}
@@ -89,7 +90,7 @@ export function StylesPreviews({ className }: { className?: string }) {
                       aria-label={`View ${style} style`}
                       className="group/link p-2 hover:bg-transparent/60 hover:backdrop-blur-xl"
                     >
-                      <ArrowRightIcon className="text-foreground/40 group-hover/link:text-foreground size-4 group-hover/link:-rotate-45" />
+                      <ArrowRightIcon className="size-4 text-foreground/40 group-hover/link:-rotate-45 group-hover/link:text-foreground" />
                       <span className="sr-only"></span>
                     </Link>
                   </div>
@@ -140,15 +141,15 @@ export function StylesPreviews({ className }: { className?: string }) {
                 </div>
               </div>
             </StyleFontWrapper>
-          );
+          )
         }
       )}
     </div>
-  );
+  )
 }
 
 export function StylesPreviewCards({ className }: { className?: string }) {
-  const { activeExample } = useStyleStore();
+  const { activeExample } = useStyleStore()
 
   return (
     <div
@@ -159,12 +160,12 @@ export function StylesPreviewCards({ className }: { className?: string }) {
     >
       {STYLES.filter((s) => s.name !== "default" && s.name !== "material").map(
         (style, index) => {
-          const s = `--${getStyleVariablesPrefix(style.name)}-primary`;
-          const c = `--${getStyleVariablesPrefix(style.name)}`;
+          const s = `--${getStyleVariablesPrefix(style.name)}-primary`
+          const c = `--${getStyleVariablesPrefix(style.name)}`
           return (
             <StyleCssWrapper key={style.name + index} className="reltative">
               <StyleFontWrapper sStyle={style.name}>
-                <div className="to-accent group relative flex max-h-120 min-h-120 w-full flex-col gap-2 overflow-hidden border bg-linear-to-r from-transparent p-6">
+                <div className="group relative flex max-h-120 min-h-120 w-full flex-col gap-2 overflow-hidden border bg-linear-to-r from-transparent to-accent p-6">
                   <div className="z-20 flex w-full items-center justify-between">
                     <div className="flex items-center gap-4">
                       <Typography
@@ -183,7 +184,7 @@ export function StylesPreviewCards({ className }: { className?: string }) {
                         aria-label={`View ${style} style`}
                         className="group/link p-2 hover:bg-transparent/60 hover:backdrop-blur-xl"
                       >
-                        <ArrowRightIcon className="text-foreground/40 group-hover/link:text-foreground size-4 group-hover/link:-rotate-45" />
+                        <ArrowRightIcon className="size-4 text-foreground/40 group-hover/link:-rotate-45 group-hover/link:text-foreground" />
                         <span className="sr-only"></span>
                       </Link>
                     </div>
@@ -240,23 +241,23 @@ export function StylesPreviewCards({ className }: { className?: string }) {
                 </div>
               </StyleFontWrapper>
             </StyleCssWrapper>
-          );
+          )
         }
       )}
     </div>
-  );
+  )
 }
 
 export function StylePreviewCard({ style }: { style: StyleName }) {
-  const { activeExample } = useStyleStore();
+  const { activeExample } = useStyleStore()
 
-  const s = `--${getStyleVariablesPrefix(style)}-primary`;
-  const c = `--${getStyleVariablesPrefix(style)}`;
+  const s = `--${getStyleVariablesPrefix(style)}-primary`
+  const c = `--${getStyleVariablesPrefix(style)}`
 
   return (
     <StyleCssWrapper key={style} className="reltative rounded-xl">
       <StyleFontWrapper sStyle={style as any}>
-        <div className="to-accent group relative flex max-h-120 min-h-120 w-full flex-col gap-2 overflow-hidden rounded-xl border bg-linear-to-r from-transparent p-6">
+        <div className="group relative flex max-h-120 min-h-120 w-full flex-col gap-2 overflow-hidden rounded-xl border bg-linear-to-r from-transparent to-accent p-6">
           <div className="z-20 flex w-full items-center justify-between">
             <div className="flex items-center gap-4">
               <Typography
@@ -269,7 +270,7 @@ export function StylePreviewCard({ style }: { style: StyleName }) {
                 href={`/styles/${style}`}
                 className="group/link rounded p-2 hover:bg-transparent/60 hover:backdrop-blur-xl"
               >
-                <ArrowRightIcon className="text-foreground/40 group-hover/link:text-foreground size-4 group-hover/link:-rotate-45" />
+                <ArrowRightIcon className="size-4 text-foreground/40 group-hover/link:-rotate-45 group-hover/link:text-foreground" />
                 <span className="sr-only">View {style} style</span>
               </Link>
             </div>
@@ -326,19 +327,19 @@ export function StylePreviewCard({ style }: { style: StyleName }) {
         </div>
       </StyleFontWrapper>
     </StyleCssWrapper>
-  );
+  )
 }
 
 export function StylesPagesExamplesPreviews() {
-  const { activeExample } = useStyleStore();
+  const { activeExample } = useStyleStore()
 
   return (
     <div className="grid gap-10">
       {stylesDataList
         .filter((styleData) => styleData.name !== "default")
         .map((styleData, index) => {
-          const s = `--${getStyleVariablesPrefix(styleData.name)}-primary`;
-          const c = `--${getStyleVariablesPrefix(styleData.name)}`;
+          const s = `--${getStyleVariablesPrefix(styleData.name)}-primary`
+          const c = `--${getStyleVariablesPrefix(styleData.name)}`
 
           return (
             <div key={styleData.name + index}>
@@ -363,7 +364,7 @@ export function StylesPagesExamplesPreviews() {
                       <div>
                         <div className="flex items-center gap-2">
                           <div className="flex flex-col gap-2">
-                            <p className="text-muted-foreground text-sm">
+                            <p className="text-sm text-muted-foreground">
                               Default {styleData.title} Palette
                             </p>
                             <div className="flex w-fit border">
@@ -402,14 +403,14 @@ export function StylesPagesExamplesPreviews() {
                 </div>
               </div>
             </div>
-          );
+          )
         })}
     </div>
-  );
+  )
 }
 
 export function StylesExamples() {
-  const { activeExample } = useStyleStore();
+  const { activeExample } = useStyleStore()
 
   return (
     <>
@@ -426,8 +427,8 @@ export function StylesExamples() {
               className={`sticky top-32 overflow-auto`}
               coloredEdge
             />
-          );
+          )
         })}
     </>
-  );
+  )
 }

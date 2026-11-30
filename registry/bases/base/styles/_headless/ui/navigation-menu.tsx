@@ -1,8 +1,8 @@
-import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu";
-import { cva } from "class-variance-authority";
-import { cn } from "cn";
+import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu"
+import { cva } from "class-variance-authority"
+import { cn } from "cn"
 
-import { IconPlaceholder } from "@/registry/bases/base/shared/icon-placeholder";
+import { IconPlaceholder } from "@/registry/bases/base/shared/icon-placeholder"
 
 function NavigationMenu({
   align = "start",
@@ -23,7 +23,7 @@ function NavigationMenu({
       {children}
       <NavigationMenuPositioner align={align} />
     </NavigationMenuPrimitive.Root>
-  );
+  )
 }
 
 function NavigationMenuList({
@@ -39,7 +39,7 @@ function NavigationMenuList({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function NavigationMenuItem({
@@ -52,12 +52,12 @@ function NavigationMenuItem({
       className={cn("cn-navigation-menu-item relative", className)}
       {...props}
     />
-  );
+  )
 }
 
 const navigationMenuTriggerStyle = cva(
   "cn-navigation-menu-trigger group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center outline-none disabled:pointer-events-none"
-);
+)
 
 function NavigationMenuTrigger({
   className,
@@ -81,7 +81,7 @@ function NavigationMenuTrigger({
         aria-hidden="true"
       />
     </NavigationMenuPrimitive.Trigger>
-  );
+  )
 }
 
 function NavigationMenuContent({
@@ -97,7 +97,7 @@ function NavigationMenuContent({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function NavigationMenuPositioner({
@@ -126,7 +126,7 @@ function NavigationMenuPositioner({
         </NavigationMenuPrimitive.Popup>
       </NavigationMenuPrimitive.Positioner>
     </NavigationMenuPrimitive.Portal>
-  );
+  )
 }
 
 function NavigationMenuLink({
@@ -139,7 +139,7 @@ function NavigationMenuLink({
       className={cn("cn-navigation-menu-link", className)}
       {...props}
     />
-  );
+  )
 }
 
 function NavigationMenuIndicator({
@@ -157,7 +157,7 @@ function NavigationMenuIndicator({
     >
       <div className="cn-navigation-menu-indicator-arrow relative top-[60%] h-2 w-2 rotate-45" />
     </NavigationMenuPrimitive.Icon>
-  );
+  )
 }
 
 export {
@@ -170,4 +170,4 @@ export {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
   NavigationMenuPositioner,
-};
+}

@@ -1,12 +1,12 @@
-import { Badge } from "@/registry/bases/base/styles/neon/ui/badge";
-import { Button } from "@/registry/bases/base/styles/neon/ui/button";
+import { Badge } from "@/registry/bases/base/styles/neon/ui/badge"
+import { Button } from "@/registry/bases/base/styles/neon/ui/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/neon/ui/card";
+} from "@/registry/bases/base/styles/neon/ui/card"
 import {
   Table,
   TableBody,
@@ -15,7 +15,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/registry/bases/base/styles/neon/ui/table";
+} from "@/registry/bases/base/styles/neon/ui/table"
 
 /**
  * Shared example page for the neon collection, rendered from the
@@ -28,7 +28,7 @@ export function DefaultV4ExamplePage({ title }: { title: string }) {
       <div className="flex items-center justify-between">
         <div className="space-y-1">
           <h2 className="text-xl font-semibold capitalize">{title}</h2>
-          <p className="text-neon-muted-foreground text-sm">
+          <p className="text-sm text-neon-muted-foreground">
             neon preview rendered from isolated components.
           </p>
         </div>
@@ -89,37 +89,37 @@ export function DefaultV4ExamplePage({ title }: { title: string }) {
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }
 
 export function DefaultV4MailPage() {
-  return <DefaultV4ExamplePage title="mail" />;
+  return <DefaultV4ExamplePage title="mail" />
 }
 
 export function DefaultV4CardsPage() {
-  return <DefaultV4ExamplePage title="cards" />;
+  return <DefaultV4ExamplePage title="cards" />
 }
 
 export function DefaultV4AuthenticationPage() {
-  return <DefaultV4ExamplePage title="authentication" />;
+  return <DefaultV4ExamplePage title="authentication" />
 }
 
 export function DefaultV4SettingsProfilePage() {
-  return <DefaultV4ExamplePage title="forms" />;
+  return <DefaultV4ExamplePage title="forms" />
 }
 
 export function DefaultV4DashboardPage() {
-  return <DefaultV4ExamplePage title="dashboard" />;
+  return <DefaultV4ExamplePage title="dashboard" />
 }
 
 export function DefaultV4MusicPage() {
-  return <DefaultV4ExamplePage title="music" />;
+  return <DefaultV4ExamplePage title="music" />
 }
 
 export function DefaultV4PlaygroundPage() {
-  return <DefaultV4ExamplePage title="playground" />;
+  return <DefaultV4ExamplePage title="playground" />
 }
 
 export function DefaultV4TaskPage() {
-  return <DefaultV4ExamplePage title="tasks" />;
+  return <DefaultV4ExamplePage title="tasks" />
 }

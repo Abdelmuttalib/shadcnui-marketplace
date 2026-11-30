@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cn } from "cn";
-import { Select as SelectPrimitive } from "radix-ui";
+import * as React from "react"
+import { cn } from "cn"
+import { Select as SelectPrimitive } from "radix-ui"
 
-import { IconPlaceholder } from "@/components/icon-placeholder";
+import { IconPlaceholder } from "@/components/icon-placeholder"
 
 function Select({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Root>) {
-  return <SelectPrimitive.Root data-slot="select" {...props} />;
+  return <SelectPrimitive.Root data-slot="select" {...props} />
 }
 
 function SelectGroup({
@@ -22,13 +22,13 @@ function SelectGroup({
       className={cn("cn-select-group", className)}
       {...props}
     />
-  );
+  )
 }
 
 function SelectValue({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Value>) {
-  return <SelectPrimitive.Value data-slot="select-value" {...props} />;
+  return <SelectPrimitive.Value data-slot="select-value" {...props} />
 }
 
 function SelectTrigger({
@@ -37,7 +37,7 @@ function SelectTrigger({
   children,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Trigger> & {
-  size?: "sm" | "default";
+  size?: "sm" | "default"
 }) {
   return (
     <SelectPrimitive.Trigger
@@ -61,7 +61,7 @@ function SelectTrigger({
         />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
-  );
+  )
 }
 
 function SelectContent({
@@ -99,7 +99,7 @@ function SelectContent({
         <SelectScrollDownButton />
       </SelectPrimitive.Content>
     </SelectPrimitive.Portal>
-  );
+  )
 }
 
 function SelectLabel({
@@ -112,7 +112,7 @@ function SelectLabel({
       className={cn("cn-select-label", className)}
       {...props}
     />
-  );
+  )
 }
 
 function SelectItem({
@@ -143,7 +143,7 @@ function SelectItem({
       </span>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
     </SelectPrimitive.Item>
-  );
+  )
 }
 
 function SelectSeparator({
@@ -156,7 +156,7 @@ function SelectSeparator({
       className={cn("cn-select-separator pointer-events-none", className)}
       {...props}
     />
-  );
+  )
 }
 
 function SelectScrollUpButton({
@@ -177,7 +177,7 @@ function SelectScrollUpButton({
         remixicon="RiArrowUpSLine"
       />
     </SelectPrimitive.ScrollUpButton>
-  );
+  )
 }
 
 function SelectScrollDownButton({
@@ -198,7 +198,7 @@ function SelectScrollDownButton({
         remixicon="RiArrowDownSLine"
       />
     </SelectPrimitive.ScrollDownButton>
-  );
+  )
 }
 
 export {
@@ -212,4 +212,4 @@ export {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-};
+}

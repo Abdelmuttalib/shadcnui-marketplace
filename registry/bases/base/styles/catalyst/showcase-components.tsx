@@ -1,34 +1,34 @@
-import { Bookmark } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { Bookmark } from "lucide-react"
 
-import { ComponentShowcaseWrapper } from "@/components/component-wrapper";
+import { ComponentShowcaseWrapper } from "@/components/component-wrapper"
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/bases/base/styles/catalyst/ui/avatar";
-import { Badge } from "@/registry/bases/base/styles/catalyst/ui/badge";
-import { Button } from "@/registry/bases/base/styles/catalyst/ui/button";
+} from "@/registry/bases/base/styles/catalyst/ui/avatar"
+import { Badge } from "@/registry/bases/base/styles/catalyst/ui/badge"
+import { Button } from "@/registry/bases/base/styles/catalyst/ui/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/catalyst/ui/card";
-import { Checkbox } from "@/registry/bases/base/styles/catalyst/ui/checkbox";
-import { Input } from "@/registry/bases/base/styles/catalyst/ui/input";
-import { Label } from "@/registry/bases/base/styles/catalyst/ui/label";
+} from "@/registry/bases/base/styles/catalyst/ui/card"
+import { Checkbox } from "@/registry/bases/base/styles/catalyst/ui/checkbox"
+import { Input } from "@/registry/bases/base/styles/catalyst/ui/input"
+import { Label } from "@/registry/bases/base/styles/catalyst/ui/label"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/bases/base/styles/catalyst/ui/select";
-import { Separator } from "@/registry/bases/base/styles/catalyst/ui/separator";
-import { Skeleton } from "@/registry/bases/base/styles/catalyst/ui/skeleton";
-import { Switch } from "@/registry/bases/base/styles/catalyst/ui/switch";
+} from "@/registry/bases/base/styles/catalyst/ui/select"
+import { Separator } from "@/registry/bases/base/styles/catalyst/ui/separator"
+import { Skeleton } from "@/registry/bases/base/styles/catalyst/ui/skeleton"
+import { Switch } from "@/registry/bases/base/styles/catalyst/ui/switch"
 import {
   Table,
   TableBody,
@@ -36,13 +36,13 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/registry/bases/base/styles/catalyst/ui/table";
+} from "@/registry/bases/base/styles/catalyst/ui/table"
 import {
   Tabs,
   TabsList,
   TabsTrigger,
-} from "@/registry/bases/base/styles/catalyst/ui/tabs";
-import { Textarea } from "@/registry/bases/base/styles/catalyst/ui/textarea";
+} from "@/registry/bases/base/styles/catalyst/ui/tabs"
+import { Textarea } from "@/registry/bases/base/styles/catalyst/ui/textarea"
 
 const BUTTON_VARIANTS: React.ComponentProps<typeof Button>["variant"][] = [
   "default",
@@ -51,17 +51,17 @@ const BUTTON_VARIANTS: React.ComponentProps<typeof Button>["variant"][] = [
   "ghost",
   "destructive",
   "link",
-];
+]
 
 const BADGE_VARIANTS: React.ComponentProps<typeof Badge>["variant"][] = [
   "default",
   "secondary",
   "outline",
   "destructive",
-];
+]
 
 export function ShowcaseComponents() {
-  const style = "catalyst";
+  const style = "catalyst"
 
   return (
     <div className="grid gap-4 lg:grid-cols-4 lg:gap-6">
@@ -198,11 +198,11 @@ export function ShowcaseComponents() {
         <div className="w-full max-w-xs">
           <p className="text-sm">Above the separator</p>
           <Separator className="my-2" />
-          <p className="text-catalyst-muted-foreground text-sm">
+          <p className="text-sm text-catalyst-muted-foreground">
             Below the separator
           </p>
         </div>
       </ComponentShowcaseWrapper>
     </div>
-  );
+  )
 }

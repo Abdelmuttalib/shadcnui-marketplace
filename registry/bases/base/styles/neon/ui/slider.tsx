@@ -1,5 +1,5 @@
-import { Slider as SliderPrimitive } from "@base-ui/react/slider";
-import { cn } from "cn";
+import { Slider as SliderPrimitive } from "@base-ui/react/slider"
+import { cn } from "cn"
 
 function Slider({
   className,
@@ -13,7 +13,7 @@ function Slider({
     ? value
     : Array.isArray(defaultValue)
       ? defaultValue
-      : [min, max];
+      : [min, max]
 
   return (
     <SliderPrimitive.Root
@@ -29,7 +29,7 @@ function Slider({
       <SliderPrimitive.Control className="relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:flex-col">
         <SliderPrimitive.Track
           data-slot="slider-track"
-          className="bg-neon-secondary rounded-neon-md relative grow overflow-hidden select-none data-horizontal:h-1.5 data-horizontal:w-full data-vertical:h-full data-vertical:w-1.5"
+          className="relative grow overflow-hidden rounded-neon-md bg-neon-secondary select-none data-horizontal:h-1.5 data-horizontal:w-full data-vertical:h-full data-vertical:w-1.5"
         >
           <SliderPrimitive.Indicator
             data-slot="slider-range"
@@ -40,12 +40,12 @@ function Slider({
           <SliderPrimitive.Thumb
             data-slot="slider-thumb"
             key={index}
-            className="border-neon-primary outline-neon-ring/50 rounded-neon-md bg-neon-background block h-4 w-5 shrink-0 border-2 shadow-sm transition-[color,box-shadow] select-none hover:outline-4 focus-visible:outline-hidden focus-visible:outline-4 disabled:pointer-events-none disabled:opacity-50 data-vertical:h-5 data-vertical:w-4"
+            className="block h-4 w-5 shrink-0 rounded-neon-md border-2 border-neon-primary bg-neon-background shadow-sm outline-neon-ring/50 transition-[color,box-shadow] select-none hover:outline-4 focus-visible:outline-hidden focus-visible:outline-4 disabled:pointer-events-none disabled:opacity-50 data-vertical:h-5 data-vertical:w-4"
           />
         ))}
       </SliderPrimitive.Control>
     </SliderPrimitive.Root>
-  );
+  )
 }
 
-export { Slider };
+export { Slider }

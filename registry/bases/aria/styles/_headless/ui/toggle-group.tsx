@@ -1,28 +1,28 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import * as React from "react"
+import { type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 import {
   ToggleButtonGroup as ToggleGroupPrimitive,
   ToggleButton as TogglePrimitive,
   type ToggleButtonGroupProps,
   type ToggleButtonProps,
-} from "react-aria-components";
+} from "react-aria-components"
 
-import { toggleVariants } from "@/registry/bases/aria/styles/_headless/ui/toggle";
+import { toggleVariants } from "@/registry/bases/aria/styles/_headless/ui/toggle"
 
 const ToggleGroupContext = React.createContext<
   VariantProps<typeof toggleVariants> & {
-    spacing?: number;
-    orientation?: "horizontal" | "vertical";
+    spacing?: number
+    orientation?: "horizontal" | "vertical"
   }
 >({
   size: "default",
   variant: "default",
   spacing: 2,
   orientation: "horizontal",
-});
+})
 
 function ToggleGroup({
   className,
@@ -34,9 +34,9 @@ function ToggleGroup({
   ...props
 }: Omit<ToggleButtonGroupProps, "children"> &
   VariantProps<typeof toggleVariants> & {
-    spacing?: number;
-    orientation?: "horizontal" | "vertical";
-    children?: React.ReactNode;
+    spacing?: number
+    orientation?: "horizontal" | "vertical"
+    children?: React.ReactNode
   }) {
   return (
     <ToggleGroupPrimitive
@@ -60,7 +60,7 @@ function ToggleGroup({
         {children}
       </ToggleGroupContext.Provider>
     </ToggleGroupPrimitive>
-  );
+  )
 }
 
 function ToggleGroupItem({
@@ -70,7 +70,7 @@ function ToggleGroupItem({
   size = "default",
   ...props
 }: ToggleButtonProps & VariantProps<typeof toggleVariants>) {
-  const context = React.useContext(ToggleGroupContext);
+  const context = React.useContext(ToggleGroupContext)
 
   return (
     <TogglePrimitive
@@ -90,7 +90,7 @@ function ToggleGroupItem({
     >
       {children}
     </TogglePrimitive>
-  );
+  )
 }
 
-export { ToggleGroup, ToggleGroupItem };
+export { ToggleGroup, ToggleGroupItem }

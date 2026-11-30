@@ -1,22 +1,22 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { Combobox as ComboboxPrimitive } from "@base-ui/react";
-import { cn } from "cn";
+import * as React from "react"
+import { Combobox as ComboboxPrimitive } from "@base-ui/react"
+import { cn } from "cn"
 
-import { Button } from "@/registry/bases/radix/styles/_headless/ui/button";
+import { IconPlaceholder } from "@/components/icon-placeholder"
+import { Button } from "@/registry/bases/radix/styles/_headless/ui/button"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@/registry/bases/radix/styles/_headless/ui/input-group";
-import { IconPlaceholder } from "@/components/icon-placeholder";
+} from "@/registry/bases/radix/styles/_headless/ui/input-group"
 
-const Combobox = ComboboxPrimitive.Root;
+const Combobox = ComboboxPrimitive.Root
 
 function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {
-  return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />;
+  return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />
 }
 
 function ComboboxTrigger({
@@ -40,7 +40,7 @@ function ComboboxTrigger({
         className="cn-combobox-trigger-icon pointer-events-none"
       />
     </ComboboxPrimitive.Trigger>
-  );
+  )
 }
 
 function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
@@ -60,7 +60,7 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
         className="cn-combobox-clear-icon pointer-events-none"
       />
     </ComboboxPrimitive.Clear>
-  );
+  )
 }
 
 function ComboboxInput({
@@ -71,8 +71,8 @@ function ComboboxInput({
   showClear = false,
   ...props
 }: ComboboxPrimitive.Input.Props & {
-  showTrigger?: boolean;
-  showClear?: boolean;
+  showTrigger?: boolean
+  showClear?: boolean
 }) {
   return (
     <InputGroup className={cn("cn-combobox-input w-auto", className)}>
@@ -97,7 +97,7 @@ function ComboboxInput({
       </InputGroupAddon>
       {children}
     </InputGroup>
-  );
+  )
 }
 
 function ComboboxContent({
@@ -134,7 +134,7 @@ function ComboboxContent({
         />
       </ComboboxPrimitive.Positioner>
     </ComboboxPrimitive.Portal>
-  );
+  )
 }
 
 function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
@@ -147,7 +147,7 @@ function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 function ComboboxItem({
@@ -178,7 +178,7 @@ function ComboboxItem({
         />
       </ComboboxPrimitive.ItemIndicator>
     </ComboboxPrimitive.Item>
-  );
+  )
 }
 
 function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
@@ -188,7 +188,7 @@ function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
       className={cn("cn-combobox-group", className)}
       {...props}
     />
-  );
+  )
 }
 
 function ComboboxLabel({
@@ -201,13 +201,13 @@ function ComboboxLabel({
       className={cn("cn-combobox-label", className)}
       {...props}
     />
-  );
+  )
 }
 
 function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props) {
   return (
     <ComboboxPrimitive.Collection data-slot="combobox-collection" {...props} />
-  );
+  )
 }
 
 function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
@@ -217,7 +217,7 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
       className={cn("cn-combobox-empty", className)}
       {...props}
     />
-  );
+  )
 }
 
 function ComboboxSeparator({
@@ -230,7 +230,7 @@ function ComboboxSeparator({
       className={cn("cn-combobox-separator", className)}
       {...props}
     />
-  );
+  )
 }
 
 function ComboboxChips({
@@ -244,7 +244,7 @@ function ComboboxChips({
       className={cn("cn-combobox-chips", className)}
       {...props}
     />
-  );
+  )
 }
 
 function ComboboxChip({
@@ -253,7 +253,7 @@ function ComboboxChip({
   showRemove = true,
   ...props
 }: ComboboxPrimitive.Chip.Props & {
-  showRemove?: boolean;
+  showRemove?: boolean
 }) {
   return (
     <ComboboxPrimitive.Chip
@@ -282,7 +282,7 @@ function ComboboxChip({
         </ComboboxPrimitive.ChipRemove>
       )}
     </ComboboxPrimitive.Chip>
-  );
+  )
 }
 
 function ComboboxChipsInput({
@@ -298,11 +298,11 @@ function ComboboxChipsInput({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function useComboboxAnchor() {
-  return React.useRef<HTMLDivElement | null>(null);
+  return React.useRef<HTMLDivElement | null>(null)
 }
 
 export {
@@ -322,4 +322,4 @@ export {
   ComboboxTrigger,
   ComboboxValue,
   useComboboxAnchor,
-};
+}

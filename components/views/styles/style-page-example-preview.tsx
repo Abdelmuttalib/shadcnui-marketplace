@@ -1,19 +1,19 @@
-"use client";
+"use client"
 
-import React from "react";
+import React from "react"
 
-import { RichBadge } from "@/components/ui/rich-badge";
-import { useStyleStore } from "@/hooks/use-style-store";
+import { getStyleByName } from "@/lib/services/presets"
+import { cn } from "@/lib/utils"
+import { useStyleStore } from "@/hooks/use-style-store"
+import { RichBadge } from "@/components/ui/rich-badge"
+import { ExampleName } from "@/registry/bases/base/shared/example-renderer"
+import { StyleName } from "@/registry/styles"
 import {
   getStyleBackgroundClassname,
   getStyleFontClassname,
   getStyleRadius,
   renderStylePageExample,
-} from "@/registry/styles-components";
-import { cn } from "@/lib/utils";
-import { StyleName } from "@/registry/styles";
-import { ExampleName } from "@/registry/bases/base/shared/example-renderer";
-import { getStyleByName } from "@/lib/services/presets";
+} from "@/registry/styles-components"
 
 export function StylePageExamplePreview({
   id,
@@ -24,18 +24,18 @@ export function StylePageExamplePreview({
   hideBadge = false,
   screenWidth,
 }: {
-  id: string;
-  styleProp?: StyleName;
-  className?: string;
-  coloredEdge?: boolean;
-  activeExample?: ExampleName;
-  style?: React.CSSProperties;
-  hideBadge?: boolean;
-  screenWidth?: boolean;
+  id: string
+  styleProp?: StyleName
+  className?: string
+  coloredEdge?: boolean
+  activeExample?: ExampleName
+  style?: React.CSSProperties
+  hideBadge?: boolean
+  screenWidth?: boolean
 }) {
-  const { activeExample: activeExampleStore } = useStyleStore();
+  const { activeExample: activeExampleStore } = useStyleStore()
 
-  const s = getStyleByName(styleProp);
+  const s = getStyleByName(styleProp)
 
   return (
     <div
@@ -61,7 +61,7 @@ export function StylePageExamplePreview({
           </div>
         ) : null}
         <div
-          className="bg-background flex flex-col justify-between gap-2 overflow-x-auto"
+          className="flex flex-col justify-between gap-2 overflow-x-auto bg-background"
           style={{
             borderRadius: getStyleRadius(styleProp),
           }}
@@ -87,5 +87,5 @@ export function StylePageExamplePreview({
         </div>
       </div>
     </div>
-  );
+  )
 }

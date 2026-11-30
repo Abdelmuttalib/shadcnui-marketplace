@@ -1,12 +1,12 @@
-import { Badge } from "@/registry/bases/base/styles/moon/ui/badge";
-import { Button } from "@/registry/bases/base/styles/moon/ui/button";
+import { Badge } from "@/registry/bases/base/styles/moon/ui/badge"
+import { Button } from "@/registry/bases/base/styles/moon/ui/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/moon/ui/card";
+} from "@/registry/bases/base/styles/moon/ui/card"
 import {
   Table,
   TableBody,
@@ -15,7 +15,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/registry/bases/base/styles/moon/ui/table";
+} from "@/registry/bases/base/styles/moon/ui/table"
 
 /**
  * Shared example page for the moon collection, rendered from the
@@ -28,7 +28,7 @@ export function ExamplePage({ title }: { title: string }) {
       <div className="flex items-center justify-between">
         <div className="space-y-1">
           <h2 className="text-xl font-semibold capitalize">{title}</h2>
-          <p className="text-moon-muted-foreground text-sm">
+          <p className="text-sm text-moon-muted-foreground">
             moon preview rendered from isolated components.
           </p>
         </div>
@@ -89,37 +89,37 @@ export function ExamplePage({ title }: { title: string }) {
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }
 
 export function DefaultV4MailPage() {
-  return <ExamplePage title="mail" />;
+  return <ExamplePage title="mail" />
 }
 
 export function DefaultV4CardsPage() {
-  return <ExamplePage title="cards" />;
+  return <ExamplePage title="cards" />
 }
 
 export function DefaultV4AuthenticationPage() {
-  return <ExamplePage title="authentication" />;
+  return <ExamplePage title="authentication" />
 }
 
 export function DefaultV4SettingsProfilePage() {
-  return <ExamplePage title="forms" />;
+  return <ExamplePage title="forms" />
 }
 
 export function DefaultV4DashboardPage() {
-  return <ExamplePage title="dashboard" />;
+  return <ExamplePage title="dashboard" />
 }
 
 export function DefaultV4MusicPage() {
-  return <ExamplePage title="music" />;
+  return <ExamplePage title="music" />
 }
 
 export function DefaultV4PlaygroundPage() {
-  return <ExamplePage title="playground" />;
+  return <ExamplePage title="playground" />
 }
 
 export function DefaultV4TaskPage() {
-  return <ExamplePage title="tasks" />;
+  return <ExamplePage title="tasks" />
 }

@@ -1,34 +1,34 @@
-import { Bookmark } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { Bookmark } from "lucide-react"
 
-import { ComponentShowcaseWrapper } from "@/components/component-wrapper";
+import { ComponentShowcaseWrapper } from "@/components/component-wrapper"
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/bases/base/styles/lucid/ui/avatar";
-import { Badge } from "@/registry/bases/base/styles/lucid/ui/badge";
-import { Button } from "@/registry/bases/base/styles/lucid/ui/button";
+} from "@/registry/bases/base/styles/lucid/ui/avatar"
+import { Badge } from "@/registry/bases/base/styles/lucid/ui/badge"
+import { Button } from "@/registry/bases/base/styles/lucid/ui/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/lucid/ui/card";
-import { Checkbox } from "@/registry/bases/base/styles/lucid/ui/checkbox";
-import { Input } from "@/registry/bases/base/styles/lucid/ui/input";
-import { Label } from "@/registry/bases/base/styles/lucid/ui/label";
+} from "@/registry/bases/base/styles/lucid/ui/card"
+import { Checkbox } from "@/registry/bases/base/styles/lucid/ui/checkbox"
+import { Input } from "@/registry/bases/base/styles/lucid/ui/input"
+import { Label } from "@/registry/bases/base/styles/lucid/ui/label"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/bases/base/styles/lucid/ui/select";
-import { Separator } from "@/registry/bases/base/styles/lucid/ui/separator";
-import { Skeleton } from "@/registry/bases/base/styles/lucid/ui/skeleton";
-import { Switch } from "@/registry/bases/base/styles/lucid/ui/switch";
+} from "@/registry/bases/base/styles/lucid/ui/select"
+import { Separator } from "@/registry/bases/base/styles/lucid/ui/separator"
+import { Skeleton } from "@/registry/bases/base/styles/lucid/ui/skeleton"
+import { Switch } from "@/registry/bases/base/styles/lucid/ui/switch"
 import {
   Table,
   TableBody,
@@ -36,13 +36,13 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/registry/bases/base/styles/lucid/ui/table";
+} from "@/registry/bases/base/styles/lucid/ui/table"
 import {
   Tabs,
   TabsList,
   TabsTrigger,
-} from "@/registry/bases/base/styles/lucid/ui/tabs";
-import { Textarea } from "@/registry/bases/base/styles/lucid/ui/textarea";
+} from "@/registry/bases/base/styles/lucid/ui/tabs"
+import { Textarea } from "@/registry/bases/base/styles/lucid/ui/textarea"
 
 const BUTTON_VARIANTS: React.ComponentProps<typeof Button>["variant"][] = [
   "default",
@@ -51,17 +51,17 @@ const BUTTON_VARIANTS: React.ComponentProps<typeof Button>["variant"][] = [
   "ghost",
   "destructive",
   "link",
-];
+]
 
 const BADGE_VARIANTS: React.ComponentProps<typeof Badge>["variant"][] = [
   "default",
   "secondary",
   "outline",
   "destructive",
-];
+]
 
 export function ShowcaseComponents() {
-  const style = "lucid";
+  const style = "lucid"
 
   return (
     <div className="grid gap-4 lg:grid-cols-4 lg:gap-6">
@@ -198,11 +198,11 @@ export function ShowcaseComponents() {
         <div className="w-full max-w-xs">
           <p className="text-sm">Above the separator</p>
           <Separator className="my-2" />
-          <p className="text-lucid-muted-foreground text-sm">
+          <p className="text-sm text-lucid-muted-foreground">
             Below the separator
           </p>
         </div>
       </ComponentShowcaseWrapper>
     </div>
-  );
+  )
 }

@@ -1,9 +1,9 @@
-"use client";
+"use client"
 
-import { StylePageExamplePreview } from "@/components/views/styles/style-page-example-preview";
-import { pageExampleTypes } from "@/hooks/use-style-store";
-import { EXAMPLES } from "@/registry/bases/base/shared/examples-registry";
-import { StyleName } from "@/registry/styles";
+import { pageExampleTypes } from "@/hooks/use-style-store"
+import { StylePageExamplePreview } from "@/components/views/styles/style-page-example-preview"
+import { EXAMPLES } from "@/registry/bases/base/shared/examples-registry"
+import { StyleName } from "@/registry/styles"
 
 export function StylePageExamples({ style = "carbon" }: { style?: StyleName }) {
   return (
@@ -19,5 +19,5 @@ export function StylePageExamples({ style = "carbon" }: { style?: StyleName }) {
         />
       ))}
     </>
-  );
+  )
 }

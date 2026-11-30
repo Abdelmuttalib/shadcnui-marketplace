@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import * as React from "react"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 
-import { Button } from "@/registry/bases/radix/styles/_headless/ui/button";
-import { Input } from "@/registry/bases/radix/styles/_headless/ui/input";
-import { Textarea } from "@/registry/bases/radix/styles/_headless/ui/textarea";
+import { Button } from "@/registry/bases/radix/styles/_headless/ui/button"
+import { Input } from "@/registry/bases/radix/styles/_headless/ui/input"
+import { Textarea } from "@/registry/bases/radix/styles/_headless/ui/textarea"
 
 function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -19,7 +19,7 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 const inputGroupAddonVariants = cva(
@@ -39,7 +39,7 @@ const inputGroupAddonVariants = cva(
       align: "inline-start",
     },
   }
-);
+)
 
 function InputGroupAddon({
   className,
@@ -54,13 +54,13 @@ function InputGroupAddon({
       className={cn(inputGroupAddonVariants({ align }), className)}
       onClick={(e) => {
         if ((e.target as HTMLElement).closest("button")) {
-          return;
+          return
         }
-        e.currentTarget.parentElement?.querySelector("input")?.focus();
+        e.currentTarget.parentElement?.querySelector("input")?.focus()
       }}
       {...props}
     />
-  );
+  )
 }
 
 const inputGroupButtonVariants = cva(
@@ -78,7 +78,7 @@ const inputGroupButtonVariants = cva(
       size: "xs",
     },
   }
-);
+)
 
 function InputGroupButton({
   className,
@@ -96,7 +96,7 @@ function InputGroupButton({
       className={cn(inputGroupButtonVariants({ size }), className)}
       {...props}
     />
-  );
+  )
 }
 
 function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
@@ -108,7 +108,7 @@ function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 function InputGroupInput({
@@ -121,7 +121,7 @@ function InputGroupInput({
       className={cn("cn-input-group-input flex-1", className)}
       {...props}
     />
-  );
+  )
 }
 
 function InputGroupTextarea({
@@ -134,7 +134,7 @@ function InputGroupTextarea({
       className={cn("cn-input-group-textarea flex-1 resize-none", className)}
       {...props}
     />
-  );
+  )
 }
 
 export {
@@ -144,4 +144,4 @@ export {
   InputGroupText,
   InputGroupInput,
   InputGroupTextarea,
-};
+}

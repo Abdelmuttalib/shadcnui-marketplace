@@ -1,16 +1,16 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cn } from "cn";
-import { OTPInput, OTPInputContext } from "input-otp";
-import { MinusIcon } from "lucide-react";
+import * as React from "react"
+import { cn } from "cn"
+import { OTPInput, OTPInputContext } from "input-otp"
+import { MinusIcon } from "lucide-react"
 
 function InputOTP({
   className,
   containerClassName,
   ...props
 }: React.ComponentProps<typeof OTPInput> & {
-  containerClassName?: string;
+  containerClassName?: string
 }) {
   return (
     <OTPInput
@@ -23,7 +23,7 @@ function InputOTP({
       className={cn("disabled:cursor-not-allowed", className)}
       {...props}
     />
-  );
+  )
 }
 
 function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
@@ -31,12 +31,12 @@ function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="input-otp-group"
       className={cn(
-        "rounded-cb-md has-aria-invalid:border-cb-destructive has-aria-invalid:ring-cb-destructive/20 dark:has-aria-invalid:ring-cb-destructive/40 flex items-center has-aria-invalid:ring-2",
+        "flex items-center rounded-cb-md has-aria-invalid:border-cb-destructive has-aria-invalid:ring-2 has-aria-invalid:ring-cb-destructive/20 dark:has-aria-invalid:ring-cb-destructive/40",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 function InputOTPSlot({
@@ -44,17 +44,17 @@ function InputOTPSlot({
   className,
   ...props
 }: React.ComponentProps<"div"> & {
-  index: number;
+  index: number
 }) {
-  const inputOTPContext = React.useContext(OTPInputContext);
-  const { char, hasFakeCaret, isActive } = inputOTPContext?.slots[index] ?? {};
+  const inputOTPContext = React.useContext(OTPInputContext)
+  const { char, hasFakeCaret, isActive } = inputOTPContext?.slots[index] ?? {}
 
   return (
     <div
       data-slot="input-otp-slot"
       data-active={isActive}
       className={cn(
-        "last:rounded-r-cb-md aria-invalid:border-cb-destructive data-[active=true]:border-cb-ring data-[active=true]:ring-cb-ring data-[active=true]:aria-invalid:border-cb-destructive bg-cb-input/40 data-[active=true]:aria-invalid:ring-cb-destructive first:rounded-l-cb-md relative flex size-10 items-center justify-center border border-y border-r border-transparent text-sm shadow-xs transition-all outline-none first:border-l data-[active=true]:z-10 data-[active=true]:ring-1",
+        "relative flex size-10 items-center justify-center border border-y border-r border-transparent bg-cb-input/40 text-sm shadow-xs transition-all outline-none first:rounded-l-cb-md first:border-l last:rounded-r-cb-md aria-invalid:border-cb-destructive data-[active=true]:z-10 data-[active=true]:border-cb-ring data-[active=true]:ring-1 data-[active=true]:ring-cb-ring data-[active=true]:aria-invalid:border-cb-destructive data-[active=true]:aria-invalid:ring-cb-destructive",
         className
       )}
       {...props}
@@ -62,11 +62,11 @@ function InputOTPSlot({
       {char}
       {hasFakeCaret && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="animate-caret-blink bg-cb-foreground h-4 w-px duration-1000" />
+          <div className="h-4 w-px animate-caret-blink bg-cb-foreground duration-1000" />
         </div>
       )}
     </div>
-  );
+  )
 }
 
 function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
@@ -79,7 +79,7 @@ function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
     >
       <MinusIcon />
     </div>
-  );
+  )
 }
 
-export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator };
+export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator }

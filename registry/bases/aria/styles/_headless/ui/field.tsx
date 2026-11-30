@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import { useMemo } from "react";
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { useMemo } from "react"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 
-import { Label } from "@/registry/bases/aria/styles/_headless/ui/label";
-import { Separator } from "@/registry/bases/aria/styles/_headless/ui/separator";
+import { Label } from "@/registry/bases/aria/styles/_headless/ui/label"
+import { Separator } from "@/registry/bases/aria/styles/_headless/ui/separator"
 
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   return (
@@ -14,7 +14,7 @@ function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
       className={cn("cn-field-set flex flex-col", className)}
       {...props}
     />
-  );
+  )
 }
 
 function FieldLegend({
@@ -29,7 +29,7 @@ function FieldLegend({
       className={cn("cn-field-legend", className)}
       {...props}
     />
-  );
+  )
 }
 
 function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
@@ -42,7 +42,7 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 const fieldVariants = cva("cn-field group/field flex w-full", {
@@ -59,7 +59,7 @@ const fieldVariants = cva("cn-field group/field flex w-full", {
   defaultVariants: {
     orientation: "vertical",
   },
-});
+})
 
 function Field({
   className,
@@ -74,7 +74,7 @@ function Field({
       className={cn(fieldVariants({ orientation }), className)}
       {...props}
     />
-  );
+  )
 }
 
 function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
@@ -87,7 +87,7 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 function FieldLabel({
@@ -104,7 +104,7 @@ function FieldLabel({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
@@ -114,7 +114,7 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
       className={cn("cn-field-title flex w-fit items-center", className)}
       {...props}
     />
-  );
+  )
 }
 
 function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
@@ -124,12 +124,12 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
       className={cn(
         "cn-field-description leading-normal font-normal group-has-data-horizontal/field:text-balance",
         "last:mt-0 nth-last-2:-mt-1",
-        "[&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4",
+        "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 function FieldSeparator({
@@ -137,7 +137,7 @@ function FieldSeparator({
   className,
   ...props
 }: React.ComponentProps<"div"> & {
-  children?: React.ReactNode;
+  children?: React.ReactNode
 }) {
   return (
     <div
@@ -149,14 +149,14 @@ function FieldSeparator({
       <Separator className="absolute inset-0 top-1/2" />
       {children && (
         <span
-          className="cn-field-separator-content bg-background relative mx-auto block w-fit"
+          className="cn-field-separator-content relative mx-auto block w-fit bg-background"
           data-slot="field-separator-content"
         >
           {children}
         </span>
       )}
     </div>
-  );
+  )
 }
 
 function FieldError({
@@ -165,23 +165,23 @@ function FieldError({
   errors,
   ...props
 }: React.ComponentProps<"div"> & {
-  errors?: Array<{ message?: string } | undefined>;
+  errors?: Array<{ message?: string } | undefined>
 }) {
   const content = useMemo(() => {
     if (children) {
-      return children;
+      return children
     }
 
     if (!errors?.length) {
-      return null;
+      return null
     }
 
     const uniqueErrors = [
       ...new Map(errors.map((error) => [error?.message, error])).values(),
-    ];
+    ]
 
     if (uniqueErrors?.length == 1) {
-      return uniqueErrors[0]?.message;
+      return uniqueErrors[0]?.message
     }
 
     return (
@@ -191,11 +191,11 @@ function FieldError({
             error?.message && <li key={index}>{error.message}</li>
         )}
       </ul>
-    );
-  }, [children, errors]);
+    )
+  }, [children, errors])
 
   if (!content) {
-    return null;
+    return null
   }
 
   return (
@@ -207,7 +207,7 @@ function FieldError({
     >
       {content}
     </div>
-  );
+  )
 }
 
 export {
@@ -221,4 +221,4 @@ export {
   FieldSet,
   FieldContent,
   FieldTitle,
-};
+}

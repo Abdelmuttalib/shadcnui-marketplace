@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cn } from "cn";
+import * as React from "react"
+import { cn } from "cn"
 import {
   Heading,
   ModalOverlay as ModalOverlayPrimitive,
@@ -11,13 +11,13 @@ import {
   type ModalOverlayProps as ModalOverlayPrimitiveProps,
   type DialogProps as SheetPrimitiveProps,
   type DialogTriggerProps as SheetTriggerPrimitiveProps,
-} from "react-aria-components";
+} from "react-aria-components"
 
-import { Button } from "@/registry/bases/aria/styles/_headless/ui/button";
-import { IconPlaceholder } from "@/components/icon-placeholder";
+import { IconPlaceholder } from "@/components/icon-placeholder"
+import { Button } from "@/registry/bases/aria/styles/_headless/ui/button"
 
 function SheetTrigger({ ...props }: SheetTriggerPrimitiveProps) {
-  return <SheetTriggerPrimitive data-slot="sheet-trigger" {...props} />;
+  return <SheetTriggerPrimitive data-slot="sheet-trigger" {...props} />
 }
 
 function SheetClose({
@@ -35,7 +35,7 @@ function SheetClose({
       className={cn(className)}
       {...props}
     />
-  );
+  )
 }
 
 function SheetOverlay({
@@ -43,8 +43,8 @@ function SheetOverlay({
   children,
   ...props
 }: Omit<ModalOverlayPrimitiveProps, "className" | "children"> & {
-  className?: string;
-  children: React.ReactNode;
+  className?: string
+  children: React.ReactNode
 }) {
   return (
     <ModalOverlayPrimitive
@@ -58,7 +58,7 @@ function SheetOverlay({
     >
       {children}
     </ModalOverlayPrimitive>
-  );
+  )
 }
 
 function Sheet({
@@ -69,10 +69,10 @@ function Sheet({
   ...props
 }: Omit<ModalOverlayPrimitiveProps, "className" | "children"> &
   Pick<React.ComponentProps<typeof ModalPrimitive>, "isDismissable"> & {
-    className?: string;
-    children: React.ReactNode;
-    side?: "top" | "right" | "bottom" | "left";
-    showCloseButton?: boolean;
+    className?: string
+    children: React.ReactNode
+    side?: "top" | "right" | "bottom" | "left"
+    showCloseButton?: boolean
   }) {
   return (
     <SheetOverlay {...props}>
@@ -108,7 +108,7 @@ function Sheet({
         </SheetPrimitive>
       </ModalPrimitive>
     </SheetOverlay>
-  );
+  )
 }
 
 function SheetContent({
@@ -118,8 +118,8 @@ function SheetContent({
   showCloseButton = true,
   ...props
 }: React.ComponentProps<typeof Sheet> & {
-  side?: "top" | "right" | "bottom" | "left";
-  showCloseButton?: boolean;
+  side?: "top" | "right" | "bottom" | "left"
+  showCloseButton?: boolean
 }) {
   return (
     <Sheet
@@ -130,7 +130,7 @@ function SheetContent({
     >
       {children}
     </Sheet>
-  );
+  )
 }
 
 function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
@@ -140,7 +140,7 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
       className={cn("cn-sheet-header flex flex-col", className)}
       {...props}
     />
-  );
+  )
 }
 
 function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
@@ -150,7 +150,7 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
       className={cn("cn-sheet-footer mt-auto flex flex-col", className)}
       {...props}
     />
-  );
+  )
 }
 
 function SheetTitle({
@@ -164,7 +164,7 @@ function SheetTitle({
       className={cn("cn-sheet-title cn-font-heading", className)}
       {...props}
     />
-  );
+  )
 }
 
 function SheetDescription({
@@ -177,7 +177,7 @@ function SheetDescription({
       className={cn("cn-sheet-description", className)}
       {...props}
     />
-  );
+  )
 }
 
 export {
@@ -191,4 +191,4 @@ export {
   SheetFooter,
   SheetTitle,
   SheetDescription,
-};
+}

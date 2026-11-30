@@ -1,34 +1,34 @@
-import { Bookmark } from "lucide-react";
-import * as React from "react";
+import * as React from "react"
+import { Bookmark } from "lucide-react"
 
-import { ComponentShowcaseWrapper } from "@/components/component-wrapper";
+import { ComponentShowcaseWrapper } from "@/components/component-wrapper"
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/bases/base/styles/libelle/ui/avatar";
-import { Badge } from "@/registry/bases/base/styles/libelle/ui/badge";
-import { Button } from "@/registry/bases/base/styles/libelle/ui/button";
+} from "@/registry/bases/base/styles/libelle/ui/avatar"
+import { Badge } from "@/registry/bases/base/styles/libelle/ui/badge"
+import { Button } from "@/registry/bases/base/styles/libelle/ui/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/libelle/ui/card";
-import { Checkbox } from "@/registry/bases/base/styles/libelle/ui/checkbox";
-import { Input } from "@/registry/bases/base/styles/libelle/ui/input";
-import { Label } from "@/registry/bases/base/styles/libelle/ui/label";
+} from "@/registry/bases/base/styles/libelle/ui/card"
+import { Checkbox } from "@/registry/bases/base/styles/libelle/ui/checkbox"
+import { Input } from "@/registry/bases/base/styles/libelle/ui/input"
+import { Label } from "@/registry/bases/base/styles/libelle/ui/label"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/bases/base/styles/libelle/ui/select";
-import { Separator } from "@/registry/bases/base/styles/libelle/ui/separator";
-import { Skeleton } from "@/registry/bases/base/styles/libelle/ui/skeleton";
-import { Switch } from "@/registry/bases/base/styles/libelle/ui/switch";
+} from "@/registry/bases/base/styles/libelle/ui/select"
+import { Separator } from "@/registry/bases/base/styles/libelle/ui/separator"
+import { Skeleton } from "@/registry/bases/base/styles/libelle/ui/skeleton"
+import { Switch } from "@/registry/bases/base/styles/libelle/ui/switch"
 import {
   Table,
   TableBody,
@@ -36,13 +36,13 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/registry/bases/base/styles/libelle/ui/table";
+} from "@/registry/bases/base/styles/libelle/ui/table"
 import {
   Tabs,
   TabsList,
   TabsTrigger,
-} from "@/registry/bases/base/styles/libelle/ui/tabs";
-import { Textarea } from "@/registry/bases/base/styles/libelle/ui/textarea";
+} from "@/registry/bases/base/styles/libelle/ui/tabs"
+import { Textarea } from "@/registry/bases/base/styles/libelle/ui/textarea"
 
 const BUTTON_VARIANTS: React.ComponentProps<typeof Button>["variant"][] = [
   "default",
@@ -51,17 +51,17 @@ const BUTTON_VARIANTS: React.ComponentProps<typeof Button>["variant"][] = [
   "ghost",
   "destructive",
   "link",
-];
+]
 
 const BADGE_VARIANTS: React.ComponentProps<typeof Badge>["variant"][] = [
   "default",
   "secondary",
   "outline",
   "destructive",
-];
+]
 
 export function ShowcaseComponents() {
-  const style = "libelle";
+  const style = "libelle"
 
   return (
     <div className="grid gap-4 lg:grid-cols-4 lg:gap-6">
@@ -198,11 +198,11 @@ export function ShowcaseComponents() {
         <div className="w-full max-w-xs">
           <p className="text-sm">Above the separator</p>
           <Separator className="my-2" />
-          <p className="text-libelle-muted-foreground text-sm">
+          <p className="text-sm text-libelle-muted-foreground">
             Below the separator
           </p>
         </div>
       </ComponentShowcaseWrapper>
     </div>
-  );
+  )
 }

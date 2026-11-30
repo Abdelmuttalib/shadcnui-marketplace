@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cn } from "cn";
+import * as React from "react"
+import { cn } from "cn"
 import {
   Dialog as DialogPrimitive,
   DialogTrigger as DialogTriggerPrimitive,
@@ -11,13 +11,13 @@ import {
   type DialogProps as DialogPrimitiveProps,
   type DialogTriggerProps as DialogTriggerPrimitiveProps,
   type ModalOverlayProps as ModalOverlayPrimitiveProps,
-} from "react-aria-components";
+} from "react-aria-components"
 
-import { Button } from "@/registry/bases/aria/styles/_headless/ui/button";
-import { IconPlaceholder } from "@/components/icon-placeholder";
+import { IconPlaceholder } from "@/components/icon-placeholder"
+import { Button } from "@/registry/bases/aria/styles/_headless/ui/button"
 
 function DialogTrigger({ ...props }: DialogTriggerPrimitiveProps) {
-  return <DialogTriggerPrimitive data-slot="dialog-trigger" {...props} />;
+  return <DialogTriggerPrimitive data-slot="dialog-trigger" {...props} />
 }
 
 function DialogClose({
@@ -35,7 +35,7 @@ function DialogClose({
       className={cn(className)}
       {...props}
     />
-  );
+  )
 }
 
 function DialogOverlay({
@@ -43,8 +43,8 @@ function DialogOverlay({
   children,
   ...props
 }: Omit<ModalOverlayPrimitiveProps, "className" | "children"> & {
-  className?: string;
-  children: React.ReactNode;
+  className?: string
+  children: React.ReactNode
 }) {
   return (
     <ModalOverlayPrimitive
@@ -57,7 +57,7 @@ function DialogOverlay({
     >
       {children}
     </ModalOverlayPrimitive>
-  );
+  )
 }
 
 function Dialog({
@@ -68,9 +68,9 @@ function Dialog({
   ...props
 }: Omit<ModalOverlayPrimitiveProps, "className" | "children"> &
   Pick<React.ComponentProps<typeof ModalPrimitive>, "isDismissable"> & {
-    className?: string;
-    children: React.ReactNode;
-    showCloseButton?: boolean;
+    className?: string
+    children: React.ReactNode
+    showCloseButton?: boolean
   }) {
   return (
     <DialogOverlay isDismissable={isDismissable} {...props}>
@@ -105,7 +105,7 @@ function Dialog({
         </DialogPrimitive>
       </ModalPrimitive>
     </DialogOverlay>
-  );
+  )
 }
 
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
@@ -115,7 +115,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
       className={cn("cn-dialog-header flex flex-col", className)}
       {...props}
     />
-  );
+  )
 }
 
 function DialogFooter({
@@ -124,7 +124,7 @@ function DialogFooter({
   children,
   ...props
 }: React.ComponentProps<"div"> & {
-  showCloseButton?: boolean;
+  showCloseButton?: boolean
 }) {
   return (
     <div
@@ -138,7 +138,7 @@ function DialogFooter({
       {children}
       {showCloseButton && <DialogClose variant="outline">Close</DialogClose>}
     </div>
-  );
+  )
 }
 
 function DialogTitle({
@@ -152,7 +152,7 @@ function DialogTitle({
       className={cn("cn-dialog-title cn-font-heading", className)}
       {...props}
     />
-  );
+  )
 }
 
 function DialogDescription({
@@ -165,7 +165,7 @@ function DialogDescription({
       className={cn("cn-dialog-description", className)}
       {...props}
     />
-  );
+  )
 }
 
 export {
@@ -179,4 +179,4 @@ export {
   DialogOverlay,
   DialogTitle,
   DialogTrigger,
-};
+}

@@ -1,43 +1,43 @@
-"use client";
+"use client"
 
-import { ArrowRightIcon } from "lucide-react";
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"
+import Link from "next/link"
+import { ArrowRightIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button";
-import { RichBadge } from "@/components/ui/rich-badge";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Typography } from "@/components/ui/typography";
-import { StyleName } from "@/registry/styles";
-import { loadComponentDemo } from "@/lib/component-loader";
-import { cn } from "@/lib/utils";
-import { getStyleBackgroundClassname } from "@/registry/styles-components";
+import { loadComponentDemo } from "@/lib/component-loader"
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { RichBadge } from "@/components/ui/rich-badge"
+import { Skeleton } from "@/components/ui/skeleton"
+import { Typography } from "@/components/ui/typography"
+import { StyleName } from "@/registry/styles"
+import { getStyleBackgroundClassname } from "@/registry/styles-components"
 
 type Components = {
-  Badge: React.ComponentType;
-  Button: React.ComponentType;
-  Switch: React.ComponentType;
-  Checkbox: React.ComponentType;
-};
+  Badge: React.ComponentType
+  Button: React.ComponentType
+  Switch: React.ComponentType
+  Checkbox: React.ComponentType
+}
 
 export function StyleShowcaseCardLink({ style }: { style: StyleName }) {
-  const [components, setComponents] = useState<Components | {} | any>({});
+  const [components, setComponents] = useState<Components | {} | any>({})
 
-  const [isLoading, setIsLoading] = useState(true);
-  const [isError, setIsError] = useState(false);
+  const [isLoading, setIsLoading] = useState(true)
+  const [isError, setIsError] = useState(false)
 
   useEffect(() => {
     const loadComponents = async () => {
       try {
-        const Badge = await loadComponentDemo(style, "Badge");
-        const Button = await loadComponentDemo(style, "Button");
-        const Switch = await loadComponentDemo(style, "Switch");
-        const Checkbox = await loadComponentDemo(style, "Checkbox");
-        const Slider = await loadComponentDemo(style, "Slider");
-        const Tabs = await loadComponentDemo(style, "Tabs");
-        const Input = await loadComponentDemo(style, "Input");
-        const Textarea = await loadComponentDemo(style, "Textarea");
-        const Select = await loadComponentDemo(style, "Select");
+        const Badge = await loadComponentDemo(style, "Badge")
+        const Button = await loadComponentDemo(style, "Button")
+        const Switch = await loadComponentDemo(style, "Switch")
+        const Checkbox = await loadComponentDemo(style, "Checkbox")
+        const Slider = await loadComponentDemo(style, "Slider")
+        const Tabs = await loadComponentDemo(style, "Tabs")
+        const Input = await loadComponentDemo(style, "Input")
+        const Textarea = await loadComponentDemo(style, "Textarea")
+        const Select = await loadComponentDemo(style, "Select")
 
         const loadedComponents = {
           Badge,
@@ -49,25 +49,25 @@ export function StyleShowcaseCardLink({ style }: { style: StyleName }) {
           Input,
           Textarea,
           Select,
-        };
+        }
 
-        setComponents(loadedComponents);
+        setComponents(loadedComponents)
 
-        setIsLoading(false);
+        setIsLoading(false)
         if (isError) {
-          setIsError(false);
+          setIsError(false)
         }
       } catch (e) {
-        setIsLoading(false);
-        setIsError(true);
+        setIsLoading(false)
+        setIsError(true)
       }
-    };
+    }
 
-    loadComponents();
-  }, [style]);
+    loadComponents()
+  }, [style])
 
   if (isLoading) {
-    return <StyleShowcaseCardLoaderUI />;
+    return <StyleShowcaseCardLoaderUI />
   }
 
   if (isError) {
@@ -75,7 +75,7 @@ export function StyleShowcaseCardLink({ style }: { style: StyleName }) {
       <RichBadge variant={"red"}>
         an error occured, kindly try refreshing the page
       </RichBadge>
-    );
+    )
   }
 
   return (
@@ -108,7 +108,7 @@ export function StyleShowcaseCardLink({ style }: { style: StyleName }) {
           ></Button>
         </div>
       </div>
-      <div className="bg-accent flex flex-col gap-2 rounded-xl border p-2 dark:bg-inherit">
+      <div className="flex flex-col gap-2 rounded-xl border bg-accent p-2 dark:bg-inherit">
         <div
           className={cn(
             "flex flex-col gap-4 rounded-lg border px-5 py-7",
@@ -141,27 +141,27 @@ export function StyleShowcaseCardLink({ style }: { style: StyleName }) {
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 export function StyleShowcaseCardPlain({ style }: { style: StyleName }) {
-  const [components, setComponents] = useState<Components | {} | any>({});
+  const [components, setComponents] = useState<Components | {} | any>({})
 
-  const [isLoading, setIsLoading] = useState(true);
-  const [isError, setIsError] = useState(false);
+  const [isLoading, setIsLoading] = useState(true)
+  const [isError, setIsError] = useState(false)
 
   useEffect(() => {
     const loadComponents = async () => {
       try {
-        const Badge = await loadComponentDemo(style, "Badge");
-        const Button = await loadComponentDemo(style, "Button");
-        const Switch = await loadComponentDemo(style, "Switch");
-        const Checkbox = await loadComponentDemo(style, "Checkbox");
-        const Slider = await loadComponentDemo(style, "Slider");
-        const Tabs = await loadComponentDemo(style, "Tabs");
-        const Input = await loadComponentDemo(style, "Input");
-        const Textarea = await loadComponentDemo(style, "Textarea");
-        const Select = await loadComponentDemo(style, "Select");
+        const Badge = await loadComponentDemo(style, "Badge")
+        const Button = await loadComponentDemo(style, "Button")
+        const Switch = await loadComponentDemo(style, "Switch")
+        const Checkbox = await loadComponentDemo(style, "Checkbox")
+        const Slider = await loadComponentDemo(style, "Slider")
+        const Tabs = await loadComponentDemo(style, "Tabs")
+        const Input = await loadComponentDemo(style, "Input")
+        const Textarea = await loadComponentDemo(style, "Textarea")
+        const Select = await loadComponentDemo(style, "Select")
 
         const loadedComponents = {
           Badge,
@@ -173,25 +173,25 @@ export function StyleShowcaseCardPlain({ style }: { style: StyleName }) {
           Input,
           Textarea,
           Select,
-        };
+        }
 
-        setComponents(loadedComponents);
+        setComponents(loadedComponents)
 
-        setIsLoading(false);
+        setIsLoading(false)
         if (isError) {
-          setIsError(false);
+          setIsError(false)
         }
       } catch (e) {
-        setIsLoading(false);
-        setIsError(true);
+        setIsLoading(false)
+        setIsError(true)
       }
-    };
+    }
 
-    loadComponents();
-  }, [style]);
+    loadComponents()
+  }, [style])
 
   if (isLoading) {
-    return <StyleShowcaseCardLoaderUI />;
+    return <StyleShowcaseCardLoaderUI />
   }
 
   if (isError) {
@@ -199,12 +199,12 @@ export function StyleShowcaseCardPlain({ style }: { style: StyleName }) {
       <RichBadge variant={"red"}>
         an error occured, kindly try refreshing the page
       </RichBadge>
-    );
+    )
   }
 
   return (
     <div className="group relative overflow-hidden">
-      <div className="bg-accent flex flex-col gap-2 rounded-xl border p-2 dark:bg-inherit">
+      <div className="flex flex-col gap-2 rounded-xl border bg-accent p-2 dark:bg-inherit">
         <div
           className={cn(
             "flex flex-col gap-4 rounded-lg border px-5 py-7",
@@ -237,20 +237,20 @@ export function StyleShowcaseCardPlain({ style }: { style: StyleName }) {
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 export function StyleShowcaseCardLoaderUI({
   className,
 }: {
-  className?: string;
+  className?: string
 }) {
   return (
     <div
       className={cn("group relative overflow-hidden rounded-2xl", className)}
     >
       <span className="sr-only">loading Style</span>
-      <div className="bg-background rounded-2xl border p-2">
+      <div className="rounded-2xl border bg-background p-2">
         <div className="relative flex flex-col gap-4 overflow-hidden rounded-xl border px-5 py-7">
           <div className="flex flex-wrap gap-2">
             {[1, 2, 3, 4, 5, 6].map((m) => (
@@ -274,7 +274,7 @@ export function StyleShowcaseCardLoaderUI({
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 {

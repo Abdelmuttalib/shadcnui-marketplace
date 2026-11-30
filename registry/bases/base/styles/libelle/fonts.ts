@@ -1,13 +1,13 @@
-import { createStyleFontRegistryItem } from "@/registry/font-registry";
-import { stylesData } from "@/registry/styles";
+import { createStyleFontRegistryItem } from "@/registry/font-registry"
+import { stylesData } from "@/registry/styles"
 
-const style = stylesData.libelle;
+const style = stylesData.libelle
 
-export const bodyFont = createStyleFontRegistryItem(style.font, "body");
+export const bodyFont = createStyleFontRegistryItem(style.font, "body")
 
 export const headingFont = createStyleFontRegistryItem(
   style.fontHeading === "inherit" ? style.font : style.fontHeading,
   "heading"
-);
+)
 
-export const fonts = [bodyFont, ...(headingFont ? [headingFont] : [])];
+export const fonts = [bodyFont, ...(headingFont ? [headingFont] : [])]

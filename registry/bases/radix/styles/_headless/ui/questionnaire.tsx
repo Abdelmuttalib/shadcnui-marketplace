@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionnaire";
-import { cn } from "cn";
+import * as React from "react"
+import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionnaire"
+import { cn } from "cn"
 
+import { IconPlaceholder } from "@/components/icon-placeholder"
 import {
   buttonVariants,
   type Button,
-} from "@/registry/bases/radix/styles/_headless/ui/button";
-import { IconPlaceholder } from "@/components/icon-placeholder";
+} from "@/registry/bases/radix/styles/_headless/ui/button"
 
 function Questionnaire({
   className,
@@ -20,7 +20,7 @@ function Questionnaire({
       className={cn("cn-questionnaire flex w-full min-w-0 flex-col", className)}
       {...props}
     />
-  );
+  )
 }
 
 function QuestionnaireProgress({
@@ -31,12 +31,12 @@ function QuestionnaireProgress({
     <QuestionnairePrimitive.Progress
       data-slot="questionnaire-progress"
       className={cn(
-        "cn-questionnaire-progress text-muted-foreground min-h-[1lh] w-fit min-w-[14ch] font-medium tabular-nums",
+        "cn-questionnaire-progress min-h-[1lh] w-fit min-w-[14ch] font-medium text-muted-foreground tabular-nums",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 function QuestionnaireItem({
@@ -52,7 +52,7 @@ function QuestionnaireItem({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function QuestionnaireTitle({
@@ -68,7 +68,7 @@ function QuestionnaireTitle({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function QuestionnaireDescription({
@@ -79,12 +79,12 @@ function QuestionnaireDescription({
     <QuestionnairePrimitive.Description
       data-slot="questionnaire-description"
       className={cn(
-        "cn-questionnaire-description text-muted-foreground text-pretty",
+        "cn-questionnaire-description text-pretty text-muted-foreground",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 function QuestionnaireChoices({
@@ -100,7 +100,7 @@ function QuestionnaireChoices({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function QuestionnaireChoice({
@@ -129,11 +129,11 @@ function QuestionnaireChoice({
       >
         <span
           data-slot="questionnaire-choice-indicator-dot"
-          className="cn-questionnaire-choice-indicator-dot hidden rounded-full group-data-checked/questionnaire-choice:block group-data-[type=checkbox]/questionnaire-choice:hidden"
+          className="cn-questionnaire-choice-indicator-dot hidden rounded-full group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
         />
         <IconPlaceholder
           data-slot="questionnaire-choice-indicator-check"
-          className="cn-questionnaire-choice-indicator-check hidden group-data-checked/questionnaire-choice:block group-data-[type=radio]/questionnaire-choice:hidden"
+          className="cn-questionnaire-choice-indicator-check hidden group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
           lucide="CheckIcon"
           tabler="IconCheck"
           hugeicons="Tick02Icon"
@@ -152,7 +152,7 @@ function QuestionnaireChoice({
         className="cn-questionnaire-choice-shortcut cn-questionnaire-shortcut pointer-events-none ms-auto hidden shrink-0 group-data-[shortcut]/questionnaire-choice:inline-flex"
       />
     </QuestionnairePrimitive.Choice>
-  );
+  )
 }
 
 function QuestionnaireChoiceDescription({
@@ -165,7 +165,7 @@ function QuestionnaireChoiceDescription({
       className={cn("cn-questionnaire-choice-description", className)}
       {...props}
     />
-  );
+  )
 }
 
 function QuestionnaireInput({
@@ -187,7 +187,7 @@ function QuestionnaireInput({
         {...props}
       />
     </div>
-  );
+  )
 }
 
 function QuestionnaireError({
@@ -200,7 +200,7 @@ function QuestionnaireError({
       className={cn("cn-questionnaire-error text-destructive", className)}
       {...props}
     />
-  );
+  )
 }
 
 function QuestionnaireActions({
@@ -216,7 +216,7 @@ function QuestionnaireActions({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function QuestionnairePrevious({
@@ -241,7 +241,7 @@ function QuestionnairePrevious({
     >
       {children ?? "Previous"}
     </QuestionnairePrimitive.Previous>
-  );
+  )
 }
 
 function QuestionnaireSkip({
@@ -266,7 +266,7 @@ function QuestionnaireSkip({
     >
       {children ?? "Skip"}
     </QuestionnairePrimitive.Skip>
-  );
+  )
 }
 
 function QuestionnaireNext({
@@ -291,7 +291,7 @@ function QuestionnaireNext({
     >
       {children ?? "Next"}
     </QuestionnairePrimitive.Next>
-  );
+  )
 }
 
 function QuestionnaireSubmit({
@@ -316,7 +316,7 @@ function QuestionnaireSubmit({
     >
       {children ?? "Submit"}
     </QuestionnairePrimitive.Submit>
-  );
+  )
 }
 
 export {
@@ -335,4 +335,4 @@ export {
   QuestionnaireSkip,
   QuestionnaireSubmit,
   QuestionnaireTitle,
-};
+}

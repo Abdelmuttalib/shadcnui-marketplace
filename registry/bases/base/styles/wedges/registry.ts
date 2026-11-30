@@ -1,11 +1,11 @@
-import { type Registry, registryItemSchema } from "shadcn/schema";
+import { registryItemSchema, type Registry } from "shadcn/schema"
 
-import { components } from "./components/_registry";
-import { hooks } from "./hooks/_registry";
-import { internal } from "./internal/_registry";
-import { lib } from "./lib/_registry";
-import { ui } from "./ui/_registry";
-import { fonts } from "./fonts";
+import { components } from "./components/_registry"
+import { fonts } from "./fonts"
+import { hooks } from "./hooks/_registry"
+import { internal } from "./internal/_registry"
+import { lib } from "./lib/_registry"
+import { ui } from "./ui/_registry"
 
 // Shared between index and style.
 const BASE_STYLE = {
@@ -32,7 +32,7 @@ const BASE_STYLE = {
   },
   cssVars: {},
   files: [],
-};
+}
 
 export const registry = {
   name: "shadcn/ui",
@@ -53,4 +53,4 @@ export const registry = {
     ...internal,
     ...fonts,
   ]),
-} satisfies Registry;
+} satisfies Registry

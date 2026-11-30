@@ -1,7 +1,7 @@
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 
-import { Separator } from "@/registry/bases/aria/styles/_headless/ui/separator";
+import { Separator } from "@/registry/bases/aria/styles/_headless/ui/separator"
 
 const buttonGroupVariants = cva(
   "cn-button-group flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
@@ -18,7 +18,7 @@ const buttonGroupVariants = cva(
       orientation: "horizontal",
     },
   }
-);
+)
 
 function ButtonGroup({
   className,
@@ -33,7 +33,7 @@ function ButtonGroup({
       className={cn(buttonGroupVariants({ orientation }), className)}
       {...props}
     />
-  );
+  )
 }
 
 function ButtonGroupText({
@@ -41,7 +41,7 @@ function ButtonGroupText({
   render,
   ...props
 }: React.ComponentProps<"div"> & {
-  render?: (props: React.HTMLAttributes<HTMLElement>) => React.ReactNode;
+  render?: (props: React.HTMLAttributes<HTMLElement>) => React.ReactNode
 }) {
   if (render) {
     const renderProps = {
@@ -51,9 +51,9 @@ function ButtonGroupText({
         className
       ),
       ...props,
-    };
+    }
 
-    return render(renderProps);
+    return render(renderProps)
   }
 
   return (
@@ -65,7 +65,7 @@ function ButtonGroupText({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function ButtonGroupSeparator({
@@ -83,7 +83,7 @@ function ButtonGroupSeparator({
       )}
       {...props}
     />
-  );
+  )
 }
 
 export {
@@ -91,4 +91,4 @@ export {
   ButtonGroupSeparator,
   ButtonGroupText,
   buttonGroupVariants,
-};
+}

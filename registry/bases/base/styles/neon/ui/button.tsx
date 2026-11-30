@@ -1,16 +1,16 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button";
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { Button as ButtonPrimitive } from "@base-ui/react/button"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 outline-offset-2 outline-offset-transparent items-center justify-center rounded-neon-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:outline-2 focus-visible:outline-neon-ring active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-neon-destructive aria-invalid:outline-2 aria-invalid:outline-neon-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button outline-offset-transparent inline-flex shrink-0 items-center justify-center rounded-neon-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap outline-offset-2 transition-all outline-none select-none focus-visible:outline-2 focus-visible:outline-neon-ring active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-neon-destructive aria-invalid:outline-2 aria-invalid:outline-neon-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
           "bg-neon-primary text-neon-primary-foreground hover:bg-neon-primary/80",
         outline:
-          "border-neon-border bg-neon-background shadow-xs hover:bg-neon-muted hover:text-neon-foreground aria-expanded:bg-neon-muted aria-expanded:text-neon-foreground dark:border-neon-input bg-neon-input/40 dark:hover:bg-neon-input/50",
+          "border-neon-border bg-neon-background bg-neon-input/40 shadow-xs hover:bg-neon-muted hover:text-neon-foreground aria-expanded:bg-neon-muted aria-expanded:text-neon-foreground dark:border-neon-input dark:hover:bg-neon-input/50",
         secondary:
           "bg-neon-secondary text-neon-secondary-foreground hover:bg-[color-mix(in_oklch,var(--neon-secondary),var(--neon-foreground)_5%)] aria-expanded:bg-neon-secondary aria-expanded:text-neon-secondary-foreground",
         ghost:
@@ -38,7 +38,7 @@ const buttonVariants = cva(
       size: "default",
     },
   }
-);
+)
 
 function Button({
   className,
@@ -52,7 +52,7 @@ function Button({
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />
-  );
+  )
 }
 
-export { Button, buttonVariants };
+export { Button, buttonVariants }

@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cn } from "cn";
+import * as React from "react"
+import { cn } from "cn"
 import {
   Breadcrumb as BreadcrumbPrimitive,
   Breadcrumbs as BreadcrumbsPrimitive,
@@ -10,9 +10,9 @@ import {
   type BreadcrumbProps,
   type BreadcrumbsProps,
   type LinkProps,
-} from "react-aria-components";
+} from "react-aria-components"
 
-import { IconPlaceholder } from "@/components/icon-placeholder";
+import { IconPlaceholder } from "@/components/icon-placeholder"
 
 function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
   return (
@@ -22,7 +22,7 @@ function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
       className={cn("cn-breadcrumb", className)}
       {...props}
     />
-  );
+  )
 }
 
 function BreadcrumbList<T extends object>({
@@ -38,7 +38,7 @@ function BreadcrumbList<T extends object>({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function BreadcrumbItem({
@@ -76,7 +76,7 @@ function BreadcrumbItem({
         </>
       ))}
     </BreadcrumbPrimitive>
-  );
+  )
 }
 
 function BreadcrumbLink({ className, render, ...props }: LinkProps) {
@@ -87,7 +87,7 @@ function BreadcrumbLink({ className, render, ...props }: LinkProps) {
       render={render}
       {...props}
     />
-  );
+  )
 }
 
 function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
@@ -100,7 +100,7 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
       className={cn("cn-breadcrumb-page", className)}
       {...props}
     />
-  );
+  )
 }
 
 function BreadcrumbEllipsis({
@@ -127,7 +127,7 @@ function BreadcrumbEllipsis({
       />
       <span className="sr-only">More</span>
     </span>
-  );
+  )
 }
 
 export {
@@ -137,4 +137,4 @@ export {
   BreadcrumbLink,
   BreadcrumbPage,
   BreadcrumbEllipsis,
-};
+}

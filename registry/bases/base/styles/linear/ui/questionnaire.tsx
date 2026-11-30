@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionnaire";
-import { cn } from "cn";
+import * as React from "react"
+import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionnaire"
+import { cn } from "cn"
+import { CheckIcon } from "lucide-react"
 
 import {
   buttonVariants,
   type Button,
-} from "@/registry/bases/base/styles/linear/ui/button";
-import { CheckIcon } from "lucide-react";
+} from "@/registry/bases/base/styles/linear/ui/button"
 
 function Questionnaire({
   className,
@@ -20,7 +20,7 @@ function Questionnaire({
       className={cn("flex w-full min-w-0 flex-col gap-6", className)}
       {...props}
     />
-  );
+  )
 }
 
 function QuestionnaireProgress({
@@ -31,12 +31,12 @@ function QuestionnaireProgress({
     <QuestionnairePrimitive.Progress
       data-slot="questionnaire-progress"
       className={cn(
-        "text-linear-muted-foreground min-h-[1lh] w-fit min-w-[14ch] text-xs font-medium tabular-nums",
+        "min-h-[1lh] w-fit min-w-[14ch] text-xs font-medium text-linear-muted-foreground tabular-nums",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 function QuestionnaireItem({
@@ -52,7 +52,7 @@ function QuestionnaireItem({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function QuestionnaireTitle({
@@ -68,7 +68,7 @@ function QuestionnaireTitle({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function QuestionnaireDescription({
@@ -79,12 +79,12 @@ function QuestionnaireDescription({
     <QuestionnairePrimitive.Description
       data-slot="questionnaire-description"
       className={cn(
-        "text-linear-muted-foreground text-sm text-pretty",
+        "text-sm text-pretty text-linear-muted-foreground",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 function QuestionnaireChoices({
@@ -100,7 +100,7 @@ function QuestionnaireChoices({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function QuestionnaireChoice({
@@ -112,7 +112,7 @@ function QuestionnaireChoice({
     <QuestionnairePrimitive.Choice
       data-slot="questionnaire-choice"
       className={cn(
-        "group/questionnaire-choice border-linear-input hover:bg-linear-muted/50 has-[>input:focus-visible]:border-linear-ring has-[>input:focus-visible]:ring-linear-ring/50 data-invalid:border-linear-destructive dark:bg-linear-input/20 data-checked:border-linear-primary/40 data-checked:bg-linear-muted dark:data-checked:bg-linear-muted rounded-linear-md relative flex min-h-11 cursor-pointer items-start gap-3 border bg-transparent px-4 py-3.5 text-start text-sm shadow-xs transition-colors outline-none select-none has-[>input:focus-visible]:ring-3",
+        "group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-3 rounded-linear-md border border-linear-input bg-transparent px-4 py-3.5 text-start text-sm shadow-xs transition-colors outline-none select-none hover:bg-linear-muted/50 has-[>input:focus-visible]:border-linear-ring has-[>input:focus-visible]:ring-3 has-[>input:focus-visible]:ring-linear-ring/50 data-invalid:border-linear-destructive dark:bg-linear-input/20 data-checked:border-linear-primary/40 data-checked:bg-linear-muted dark:data-checked:bg-linear-muted",
         "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className
       )}
@@ -125,15 +125,15 @@ function QuestionnaireChoice({
       <span
         aria-hidden="true"
         data-slot="questionnaire-choice-indicator"
-        className="border-linear-input group-data-checked/questionnaire-choice:border-linear-primary group-data-checked/questionnaire-choice:bg-linear-primary group-data-checked/questionnaire-choice:text-linear-primary-foreground dark:bg-linear-input/30 dark:group-data-checked/questionnaire-choice:bg-linear-primary pointer-events-none relative flex size-4 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-[4px] border group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[type=radio]/questionnaire-choice:rounded-full"
+        className="pointer-events-none relative flex size-4 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-[4px] border border-linear-input group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:border-linear-primary group-data-checked/questionnaire-choice:bg-linear-primary group-data-checked/questionnaire-choice:text-linear-primary-foreground dark:bg-linear-input/30 dark:group-data-checked/questionnaire-choice:bg-linear-primary"
       >
         <span
           data-slot="questionnaire-choice-indicator-dot"
-          className="bg-linear-primary-foreground hidden size-2 rounded-full group-data-checked/questionnaire-choice:block group-data-[type=checkbox]/questionnaire-choice:hidden"
+          className="hidden size-2 rounded-full bg-linear-primary-foreground group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
         />
         <CheckIcon
           data-slot="questionnaire-choice-indicator-check"
-          className="hidden size-3.5 group-data-checked/questionnaire-choice:block group-data-[type=radio]/questionnaire-choice:hidden"
+          className="hidden size-3.5 group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
         />
       </span>
       <QuestionnairePrimitive.ChoiceLabel
@@ -144,10 +144,10 @@ function QuestionnaireChoice({
       </QuestionnairePrimitive.ChoiceLabel>
       <QuestionnairePrimitive.ChoiceShortcut
         data-slot="questionnaire-choice-shortcut"
-        className="border-linear-input bg-linear-background text-linear-muted-foreground rounded-linear-md pointer-events-none ms-auto hidden size-5 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center border font-mono text-[0.625rem] leading-none font-medium shadow-xs group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[shortcut]/questionnaire-choice:inline-flex"
+        className="pointer-events-none ms-auto hidden size-5 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-linear-md border border-linear-input bg-linear-background font-mono text-[0.625rem] leading-none font-medium text-linear-muted-foreground shadow-xs group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[shortcut]/questionnaire-choice:inline-flex"
       />
     </QuestionnairePrimitive.Choice>
-  );
+  )
 }
 
 function QuestionnaireChoiceDescription({
@@ -160,7 +160,7 @@ function QuestionnaireChoiceDescription({
       className={cn("text-linear-muted-foreground", className)}
       {...props}
     />
-  );
+  )
 }
 
 function QuestionnaireInput({
@@ -175,14 +175,14 @@ function QuestionnaireInput({
       <QuestionnairePrimitive.Input
         data-slot="questionnaire-input"
         className={cn(
-          "border-linear-input focus-visible:border-linear-ring focus-visible:ring-linear-ring/50 aria-invalid:border-linear-destructive aria-invalid:ring-linear-destructive/60 dark:bg-linear-input/30 dark:aria-invalid:border-linear-destructive/50 dark:aria-invalid:ring-linear-destructive/40 rounded-linear-md h-9 min-h-11 w-full min-w-0 border bg-transparent px-2.5 py-1 text-base shadow-xs transition-[color,box-shadow,background-color] outline-none focus-visible:ring-3 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-3 sm:min-h-0 md:text-sm",
+          "h-9 min-h-11 w-full min-w-0 rounded-linear-md border border-linear-input bg-transparent px-2.5 py-1 text-base shadow-xs transition-[color,box-shadow,background-color] outline-none focus-visible:border-linear-ring focus-visible:ring-3 focus-visible:ring-linear-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-linear-destructive aria-invalid:ring-3 aria-invalid:ring-linear-destructive/60 sm:min-h-0 md:text-sm dark:bg-linear-input/30 dark:aria-invalid:border-linear-destructive/50 dark:aria-invalid:ring-linear-destructive/40",
           "selection:bg-linear-primary selection:text-linear-primary-foreground placeholder:text-linear-muted-foreground",
           className
         )}
         {...props}
       />
     </div>
-  );
+  )
 }
 
 function QuestionnaireError({
@@ -192,10 +192,10 @@ function QuestionnaireError({
   return (
     <QuestionnairePrimitive.Error
       data-slot="questionnaire-error"
-      className={cn("text-linear-destructive text-sm", className)}
+      className={cn("text-sm text-linear-destructive", className)}
       {...props}
     />
-  );
+  )
 }
 
 function QuestionnaireActions({
@@ -211,7 +211,7 @@ function QuestionnaireActions({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function QuestionnairePrevious({
@@ -236,7 +236,7 @@ function QuestionnairePrevious({
     >
       {children ?? "Previous"}
     </QuestionnairePrimitive.Previous>
-  );
+  )
 }
 
 function QuestionnaireSkip({
@@ -261,7 +261,7 @@ function QuestionnaireSkip({
     >
       {children ?? "Skip"}
     </QuestionnairePrimitive.Skip>
-  );
+  )
 }
 
 function QuestionnaireNext({
@@ -286,7 +286,7 @@ function QuestionnaireNext({
     >
       {children ?? "Next"}
     </QuestionnairePrimitive.Next>
-  );
+  )
 }
 
 function QuestionnaireSubmit({
@@ -311,7 +311,7 @@ function QuestionnaireSubmit({
     >
       {children ?? "Submit"}
     </QuestionnairePrimitive.Submit>
-  );
+  )
 }
 
 export {
@@ -330,4 +330,4 @@ export {
   QuestionnaireSkip,
   QuestionnaireSubmit,
   QuestionnaireTitle,
-};
+}

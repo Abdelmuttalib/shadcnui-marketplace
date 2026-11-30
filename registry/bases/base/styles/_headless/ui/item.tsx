@@ -1,10 +1,10 @@
-import * as React from "react";
-import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import * as React from "react"
+import { mergeProps } from "@base-ui/react/merge-props"
+import { useRender } from "@base-ui/react/use-render"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 
-import { Separator } from "@/registry/bases/base/styles/_headless/ui/separator";
+import { Separator } from "@/registry/bases/base/styles/_headless/ui/separator"
 
 function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -17,7 +17,7 @@ function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 function ItemSeparator({
@@ -31,7 +31,7 @@ function ItemSeparator({
       className={cn("cn-item-separator", className)}
       {...props}
     />
-  );
+  )
 }
 
 const itemVariants = cva(
@@ -54,7 +54,7 @@ const itemVariants = cva(
       size: "default",
     },
   }
-);
+)
 
 function Item({
   className,
@@ -77,7 +77,7 @@ function Item({
       variant,
       size,
     },
-  });
+  })
 }
 
 const itemMediaVariants = cva(
@@ -94,7 +94,7 @@ const itemMediaVariants = cva(
       variant: "default",
     },
   }
-);
+)
 
 function ItemMedia({
   className,
@@ -108,7 +108,7 @@ function ItemMedia({
       className={cn(itemMediaVariants({ variant, className }))}
       {...props}
     />
-  );
+  )
 }
 
 function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
@@ -121,7 +121,7 @@ function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
@@ -134,7 +134,7 @@ function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
@@ -142,12 +142,12 @@ function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="item-description"
       className={cn(
-        "cn-item-description [&>a:hover]:text-primary line-clamp-2 font-normal [&>a]:underline [&>a]:underline-offset-4",
+        "cn-item-description line-clamp-2 font-normal [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 function ItemActions({ className, ...props }: React.ComponentProps<"div">) {
@@ -157,7 +157,7 @@ function ItemActions({ className, ...props }: React.ComponentProps<"div">) {
       className={cn("cn-item-actions flex items-center", className)}
       {...props}
     />
-  );
+  )
 }
 
 function ItemHeader({ className, ...props }: React.ComponentProps<"div">) {
@@ -170,7 +170,7 @@ function ItemHeader({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 function ItemFooter({ className, ...props }: React.ComponentProps<"div">) {
@@ -183,7 +183,7 @@ function ItemFooter({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 export {
@@ -197,4 +197,4 @@ export {
   ItemDescription,
   ItemHeader,
   ItemFooter,
-};
+}

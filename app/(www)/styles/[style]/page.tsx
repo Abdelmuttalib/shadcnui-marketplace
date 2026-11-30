@@ -1,20 +1,18 @@
 // app/(www)/styles/[style]/page.tsx
-import { PageContainer } from "@/components/common/page-container";
-import { PageHeader } from "@/components/common/page-header";
+import { mainThemeColorsKeys } from "@/lib/themes"
+import { PageContainer } from "@/components/common/page-container"
+import { PageHeader } from "@/components/common/page-header"
+import Footer from "@/components/landing/footer"
+import { LineFieldBackground } from "@/components/landing/line-field-bg"
+import { SignatureMark } from "@/components/landing/signature-mark"
+import { StyleName, STYLES } from "@/registry/styles"
+import { getStyleVariablesPrefix } from "@/registry/styles-components"
 
-import { StyleName, STYLES } from "@/registry/styles";
-import { getStyleVariablesPrefix } from "@/registry/styles-components";
-import { StylePreview } from "../components/styles-preview-cards";
-
-import Footer from "@/components/landing/footer";
-import { SignatureMark } from "@/components/landing/signature-mark";
-
-import { LineFieldBackground } from "@/components/landing/line-field-bg";
-import { mainThemeColorsKeys } from "@/lib/themes";
+import { StylePreview } from "../components/styles-preview-cards"
 
 function StyleHero({ style }: { style: StyleName }) {
-  const s = `--${getStyleVariablesPrefix(style)}-primary`;
-  const c = `--${getStyleVariablesPrefix(style)}`;
+  const s = `--${getStyleVariablesPrefix(style)}-primary`
+  const c = `--${getStyleVariablesPrefix(style)}`
 
   return (
     <div className="relative flex w-full flex-col justify-center pt-6 pb-6 md:pt-10 lg:h-full lg:pb-0">
@@ -48,15 +46,15 @@ function StyleHero({ style }: { style: StyleName }) {
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 export default async function StylePage({
   params,
 }: {
-  params: Promise<{ style: StyleName }>;
+  params: Promise<{ style: StyleName }>
 }) {
-  const { style } = await params;
+  const { style } = await params
 
   if (!style) {
     return (
@@ -67,10 +65,10 @@ export default async function StylePage({
           </PageContainer>
         </div>
       </div>
-    );
+    )
   }
 
-  const styleData = STYLES.find((s) => s.name === style);
+  const styleData = STYLES.find((s) => s.name === style)
 
   if (!styleData) {
     return (
@@ -81,19 +79,19 @@ export default async function StylePage({
           </PageContainer>
         </div>
       </div>
-    );
+    )
   }
 
-  const stylePrefix = getStyleVariablesPrefix(styleData.name as any);
+  const stylePrefix = getStyleVariablesPrefix(styleData.name as any)
 
-  const styleGradientClass = `from-${stylePrefix}-primary/15 to-background absolute inset-0 -z-20 h-full w-72 bg-linear-to-r`;
+  const styleGradientClass = `from-${stylePrefix}-primary/15 to-background absolute inset-0 -z-20 h-full w-72 bg-linear-to-r`
 
   return (
     <div className="relative min-h-dvh pt-14 lg:pt-0">
-      <div className="text-foreground relative">
+      <div className="relative text-foreground">
         <div className="flex flex-col lg:flex-row">
           {/* Left side — Community hero */}
-          <div className="border-foreground/6 relative hidden w-full shrink-0 overflow-clip border-b px-5 sm:px-6 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-[30%] lg:border-r lg:border-b-0 lg:px-10">
+          <div className="relative hidden w-full shrink-0 overflow-clip border-b border-foreground/6 px-5 sm:px-6 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-[30%] lg:border-r lg:border-b-0 lg:px-10">
             <div className="hidden lg:block">
               <LineFieldBackground />
             </div>
@@ -104,10 +102,10 @@ export default async function StylePage({
           </div>
 
           {/* Right side — Stats & platforms */}
-          <div className="no-scrollbar relative w-full overflow-x-hidden lg:w-[70%]">
+          <div className="relative no-scrollbar w-full overflow-x-hidden lg:w-[70%]">
             <div className="space-y-8 px-5 lg:p-8 lg:pt-20">
               {/* Mobile header */}
-              <div className="border-foreground/6 relative -mx-5 mb-5 overflow-hidden border-b px-5 sm:-mx-6 sm:px-6 lg:hidden">
+              <div className="relative -mx-5 mb-5 overflow-hidden border-b border-foreground/6 px-5 sm:-mx-6 sm:px-6 lg:hidden">
                 <div className="relative space-y-2 py-16">
                   <div className="flex items-center gap-1.5">
                     {/* <UsersIcon className="text-foreground/60 h-4 w-4" /> */}
@@ -129,7 +127,7 @@ export default async function StylePage({
 
               <h2 className="mb-4 flex items-center gap-3 font-mono text-sm text-neutral-900 sm:mb-5 sm:text-[15px] dark:text-neutral-100">
                 Style
-                <span className="bg-foreground/15 h-px flex-1" />
+                <span className="h-px flex-1 bg-foreground/15" />
               </h2>
 
               <div className="relative w-full py-2">
@@ -143,5 +141,5 @@ export default async function StylePage({
         </div>
       </div>
     </div>
-  );
+  )
 }

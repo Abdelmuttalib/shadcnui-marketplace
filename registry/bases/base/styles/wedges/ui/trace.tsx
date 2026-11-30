@@ -1,24 +1,24 @@
-import * as React from "react";
-import { cn } from "cn";
+import * as React from "react"
+import { cn } from "cn"
+import { ChevronRightIcon } from "lucide-react"
 
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/registry/bases/base/styles/wedges/ui/collapsible";
-import { ChevronRightIcon } from "lucide-react";
+} from "@/registry/bases/base/styles/wedges/ui/collapsible"
 
 function Trace({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="trace"
       className={cn(
-        "*:has-[>[data-slot=trace-line]]:focus-visible:ring-wedges-ring/30 *:has-[>[data-slot=trace-line]]:rounded-wedges-md flex w-full min-w-0 flex-col gap-2 *:has-[>[data-slot=trace-line]]:flex *:has-[>[data-slot=trace-line]]:w-fit *:has-[>[data-slot=trace-line]]:max-w-full *:has-[>[data-slot=trace-line]]:min-w-0 *:has-[>[data-slot=trace-line]]:text-left *:has-[>[data-slot=trace-line]]:outline-none *:has-[>[data-slot=trace-line]]:focus-visible:ring-3",
+        "flex w-full min-w-0 flex-col gap-2 *:has-[>[data-slot=trace-line]]:flex *:has-[>[data-slot=trace-line]]:w-fit *:has-[>[data-slot=trace-line]]:max-w-full *:has-[>[data-slot=trace-line]]:min-w-0 *:has-[>[data-slot=trace-line]]:rounded-wedges-md *:has-[>[data-slot=trace-line]]:text-left *:has-[>[data-slot=trace-line]]:outline-none *:has-[>[data-slot=trace-line]]:focus-visible:ring-3 *:has-[>[data-slot=trace-line]]:focus-visible:ring-wedges-ring/30",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 function TraceLine({
@@ -26,19 +26,19 @@ function TraceLine({
   status,
   ...props
 }: React.ComponentProps<"span"> & {
-  status?: "running" | "error" | "pending";
+  status?: "running" | "error" | "pending"
 }) {
   return (
     <span
       data-slot="trace-line"
       data-status={status}
       className={cn(
-        "text-wedges-muted-foreground in-[a:hover,button:hover]:text-wedges-foreground data-[status=error]:text-wedges-destructive data-[status=error]:in-[a:hover,button:hover]:text-wedges-destructive data-[status=running]:*:data-[slot=trace-title]:shimmer flex w-fit max-w-full min-w-0 items-center gap-2 text-sm transition-colors in-[a,button]:cursor-pointer data-[status=pending]:opacity-60",
+        "flex w-fit max-w-full min-w-0 items-center gap-2 text-sm text-wedges-muted-foreground transition-colors in-[a,button]:cursor-pointer in-[a:hover,button:hover]:text-wedges-foreground data-[status=error]:text-wedges-destructive data-[status=error]:in-[a:hover,button:hover]:text-wedges-destructive data-[status=pending]:opacity-60 data-[status=running]:*:data-[slot=trace-title]:shimmer",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 function TraceIcon({ className, ...props }: React.ComponentProps<"span">) {
@@ -52,17 +52,17 @@ function TraceIcon({ className, ...props }: React.ComponentProps<"span">) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 function TraceTitle({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="trace-title"
-      className={cn("motion-reduce:shimmer-none min-w-0 truncate", className)}
+      className={cn("min-w-0 truncate motion-reduce:shimmer-none", className)}
       {...props}
     />
-  );
+  )
 }
 
 function TraceDescription({
@@ -73,12 +73,12 @@ function TraceDescription({
     <span
       data-slot="trace-description"
       className={cn(
-        "text-wedges-muted-foreground/70 shrink-0 tabular-nums",
+        "shrink-0 text-wedges-muted-foreground/70 tabular-nums",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 function TraceCollapsible({
@@ -88,10 +88,10 @@ function TraceCollapsible({
   (
     | { open?: undefined }
     | {
-        open: boolean;
+        open: boolean
         onOpenChange: NonNullable<
           React.ComponentProps<typeof Collapsible>["onOpenChange"]
-        >;
+        >
       }
   )) {
   return (
@@ -100,7 +100,7 @@ function TraceCollapsible({
       className={cn("flex w-full min-w-0 flex-col", className)}
       {...props}
     />
-  );
+  )
 }
 
 function TraceCollapsibleTrigger({
@@ -112,7 +112,7 @@ function TraceCollapsibleTrigger({
     <CollapsibleTrigger
       data-slot="trace-collapsible-trigger"
       className={cn(
-        "group/trace-collapsible-trigger text-wedges-muted-foreground hover:text-wedges-foreground focus-visible:ring-wedges-ring/30 has-[[data-status=error]]:text-wedges-destructive rounded-wedges-md flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-1 text-left transition-colors outline-none focus-visible:ring-3",
+        "group/trace-collapsible-trigger flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-1 rounded-wedges-md text-left text-wedges-muted-foreground transition-colors outline-none hover:text-wedges-foreground focus-visible:ring-3 focus-visible:ring-wedges-ring/30 has-[[data-status=error]]:text-wedges-destructive",
         className
       )}
       {...props}
@@ -122,7 +122,7 @@ function TraceCollapsibleTrigger({
         <ChevronRightIcon />
       </TraceIcon>
     </CollapsibleTrigger>
-  );
+  )
 }
 
 function TraceCollapsibleContent({
@@ -139,14 +139,14 @@ function TraceCollapsibleContent({
       <div
         data-slot="trace-collapsible-content-inner"
         className={cn(
-          "text-wedges-muted-foreground mt-2 mb-1 ml-[calc(--spacing(2)-1px)] min-w-0 border-l pr-1 pl-4 leading-relaxed wrap-break-word",
+          "mt-2 mb-1 ml-[calc(--spacing(2)-1px)] min-w-0 border-l pr-1 pl-4 leading-relaxed wrap-break-word text-wedges-muted-foreground",
           className
         )}
       >
         {children}
       </div>
     </CollapsibleContent>
-  );
+  )
 }
 
 export {
@@ -158,4 +158,4 @@ export {
   TraceCollapsible,
   TraceCollapsibleTrigger,
   TraceCollapsibleContent,
-};
+}

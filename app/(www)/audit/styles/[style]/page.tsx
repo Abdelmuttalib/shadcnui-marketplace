@@ -1,41 +1,41 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ArrowLeft, FileText, Palette } from "lucide-react";
+import Link from "next/link"
+import { notFound } from "next/navigation"
+import { ArrowLeft, FileText, Palette } from "lucide-react"
 
-import { AuditDocument } from "@/components/audit/audit-document";
-import { getAuditStyleComparisons, getAuditStyles } from "@/lib/audit-docs";
+import { getAuditStyleComparisons, getAuditStyles } from "@/lib/audit-docs"
+import { AuditDocument } from "@/components/audit/audit-document"
 
 type PageProps = {
   params: Promise<{
-    style: string;
-  }>;
-};
+    style: string
+  }>
+}
 
 export default async function AuditStylePage({ params }: PageProps) {
-  const { style } = await params;
+  const { style } = await params
 
-  const styles = await getAuditStyles();
+  const styles = await getAuditStyles()
 
   if (!styles.some((item) => item.slug === style)) {
-    notFound();
+    notFound()
   }
 
-  const comparisons = await getAuditStyleComparisons(style);
+  const comparisons = await getAuditStyleComparisons(style)
 
-  const title = style.charAt(0).toUpperCase() + style.slice(1);
+  const title = style.charAt(0).toUpperCase() + style.slice(1)
 
   return (
     <main className="mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 sm:py-12">
       <Link
         href="/audit/styles"
-        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-2 text-sm transition-colors"
+        className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowLeft className="size-4" />
         All styles
       </Link>
 
-      <header className="border-border mt-8 border-b pb-8">
-        <div className="text-muted-foreground flex items-center gap-2 text-sm">
+      <header className="mt-8 border-b border-border pb-8">
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Palette className="size-4" />
           Style comparison
         </div>
@@ -44,26 +44,26 @@ export default async function AuditStylePage({ params }: PageProps) {
           {title} vs Default
         </h1>
 
-        <p className="text-muted-foreground mt-3 max-w-2xl text-sm leading-6">
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
           Browse every component comparison for the {title} design style. All
           comparisons are rendered directly from your Markdown files.
         </p>
 
-        <div className="text-muted-foreground mt-5 flex items-center gap-2 text-sm">
+        <div className="mt-5 flex items-center gap-2 text-sm text-muted-foreground">
           <FileText className="size-4" />
           {comparisons.length} component comparisons
         </div>
       </header>
 
       {comparisons.length === 0 ? (
-        <div className="border-border mt-8 rounded-xl border border-dashed p-10 text-center">
+        <div className="mt-8 rounded-xl border border-dashed border-border p-10 text-center">
           <p className="font-medium">No comparisons found</p>
-          <p className="text-muted-foreground mt-2 text-sm">
+          <p className="mt-2 text-sm text-muted-foreground">
             No vs-default Markdown files were found for this style.
           </p>
         </div>
       ) : (
-        <div className="divide-border divide-y">
+        <div className="divide-y divide-border">
           {comparisons.map((comparison, index) => (
             <article
               key={comparison.relativePath}
@@ -72,7 +72,7 @@ export default async function AuditStylePage({ params }: PageProps) {
             >
               <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+                  <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
                     Component {index + 1} of {comparisons.length}
                   </p>
 
@@ -83,13 +83,13 @@ export default async function AuditStylePage({ params }: PageProps) {
 
                 <Link
                   href={`/audit/components/${comparison.slug}`}
-                  className="text-muted-foreground hover:text-foreground text-sm transition-colors"
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                 >
                   Open document
                 </Link>
               </div>
 
-              <div className="border-border bg-card rounded-xl border p-5 sm:p-8">
+              <div className="rounded-xl border border-border bg-card p-5 sm:p-8">
                 <AuditDocument content={comparison.content} />
               </div>
             </article>
@@ -97,15 +97,15 @@ export default async function AuditStylePage({ params }: PageProps) {
         </div>
       )}
 
-      <footer className="border-border mt-10 border-t py-8">
+      <footer className="mt-10 border-t border-border py-8">
         <Link
           href="/audit/styles"
-          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-2 text-sm transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="size-4" />
           Browse other styles
         </Link>
       </footer>
     </main>
-  );
+  )
 }

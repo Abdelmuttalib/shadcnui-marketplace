@@ -1,12 +1,12 @@
-import { PageContainer } from "@/components/common/page-container";
-import { Typography } from "@/components/ui/typography";
-import { StyleShowcaseCardLink } from "@/components/views/styles/style-showcase-card-link";
-import { StyleName, STYLES } from "@/registry/styles";
+import { Typography } from "@/components/ui/typography"
+import { PageContainer } from "@/components/common/page-container"
+import { StyleShowcaseCardLink } from "@/components/views/styles/style-showcase-card-link"
+import { StyleName, STYLES } from "@/registry/styles"
 
 export function SuggestedStyles({
   excludedStyle,
 }: {
-  excludedStyle: StyleName;
+  excludedStyle: StyleName
 }) {
   return (
     <PageContainer className="mt-56 grid gap-6">
@@ -23,5 +23,5 @@ export function SuggestedStyles({
         ))}
       </div>
     </PageContainer>
-  );
+  )
 }

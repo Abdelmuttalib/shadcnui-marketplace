@@ -1,8 +1,8 @@
-import * as React from "react";
-import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import * as React from "react"
+import { mergeProps } from "@base-ui/react/merge-props"
+import { useRender } from "@base-ui/react/use-render"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 
 function BubbleGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -11,7 +11,7 @@ function BubbleGroup({ className, ...props }: React.ComponentProps<"div">) {
       className={cn("flex min-w-0 flex-col gap-2", className)}
       {...props}
     />
-  );
+  )
 }
 
 const bubbleVariants = cva(
@@ -39,7 +39,7 @@ const bubbleVariants = cva(
       variant: "default",
     },
   }
-);
+)
 
 function Bubble({
   variant = "default",
@@ -48,7 +48,7 @@ function Bubble({
   ...props
 }: React.ComponentProps<"div"> &
   VariantProps<typeof bubbleVariants> & {
-    align?: "start" | "end";
+    align?: "start" | "end"
   }) {
   return (
     <div
@@ -58,7 +58,7 @@ function Bubble({
       className={cn(bubbleVariants({ variant }), className)}
       {...props}
     />
-  );
+  )
 }
 
 function BubbleContent({
@@ -71,7 +71,7 @@ function BubbleContent({
     props: mergeProps<"div">(
       {
         className: cn(
-          "w-fit max-w-full min-w-0 overflow-hidden rounded-xl border border-transparent px-3 py-2 text-sm leading-relaxed wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-left [button,a]:transition-colors [button,a]:outline-none [button,a]: [button,a]:focus-visible:outline-2 [button,a]:focus-visible:outline-catalyst-ring",
+          "[button,a]: w-fit max-w-full min-w-0 overflow-hidden rounded-xl border border-transparent px-3 py-2 text-sm leading-relaxed wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-left [button,a]:transition-colors [button,a]:outline-none [button,a]:focus-visible:outline-2 [button,a]:focus-visible:outline-catalyst-ring",
           className
         ),
       },
@@ -81,11 +81,11 @@ function BubbleContent({
     state: {
       slot: "bubble-content",
     },
-  });
+  })
 }
 
 const bubbleReactionsVariants = cva(
-  "absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-full bg-catalyst-muted px-1.5 py-0.5 text-sm outline-2 ring-catalyst-card has-[button]:p-0",
+  "absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-full bg-catalyst-muted px-1.5 py-0.5 text-sm ring-catalyst-card outline-2 has-[button]:p-0",
   {
     variants: {
       side: {
@@ -102,7 +102,7 @@ const bubbleReactionsVariants = cva(
       align: "end",
     },
   }
-);
+)
 
 function BubbleReactions({
   side = "bottom",
@@ -110,8 +110,8 @@ function BubbleReactions({
   className,
   ...props
 }: React.ComponentProps<"div"> & {
-  align?: "start" | "end";
-  side?: "top" | "bottom";
+  align?: "start" | "end"
+  side?: "top" | "bottom"
 }) {
   return (
     <div
@@ -121,7 +121,7 @@ function BubbleReactions({
       className={cn(bubbleReactionsVariants({ side, align }), className)}
       {...props}
     />
-  );
+  )
 }
 
-export { BubbleGroup, Bubble, BubbleContent, BubbleReactions };
+export { BubbleGroup, Bubble, BubbleContent, BubbleReactions }

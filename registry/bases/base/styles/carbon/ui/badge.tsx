@@ -1,19 +1,19 @@
-import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { mergeProps } from "@base-ui/react/merge-props"
+import { useRender } from "@base-ui/react/use-render"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 
 const badgeVariants = cva(
-  "group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:border-cb-ring  has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-cb-destructive [&>svg]:pointer-events-none [&>svg]:size-3!",
+  "group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:border-cb-ring has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-cb-destructive [&>svg]:pointer-events-none [&>svg]:size-3!",
   {
     variants: {
       variant: {
         default:
-          "bg-cb-primary/10 text-cb-primary [a]:hover:bg-cb-primary/80 dark:bg-cb-primary/10 border-cb-primary/10",
+          "border-cb-primary/10 bg-cb-primary/10 text-cb-primary dark:bg-cb-primary/10 [a]:hover:bg-cb-primary/80",
         secondary:
-          "bg-cb-secondary/50 text-cb-foreground/80 border-cb-secondary [a]:hover:bg-cb-secondary/80 dark:text-cb-foreground/80",
+          "border-cb-secondary bg-cb-secondary/50 text-cb-foreground/80 dark:text-cb-foreground/80 [a]:hover:bg-cb-secondary/80",
         destructive:
-          "bg-cb-destructive/10 text-cb-destructive border-cb-destructive/10 dark:bg-cb-destructive/20 [a]:hover:bg-cb-destructive/20",
+          "border-cb-destructive/10 bg-cb-destructive/10 text-cb-destructive dark:bg-cb-destructive/20 [a]:hover:bg-cb-destructive/20",
         outline:
           "text-cb-foreground [a]:hover:bg-cb-muted [a]:hover:text-cb-muted-foreground",
         ghost:
@@ -25,7 +25,7 @@ const badgeVariants = cva(
       variant: "default",
     },
   }
-);
+)
 
 function Badge({
   className,
@@ -46,7 +46,7 @@ function Badge({
       slot: "badge",
       variant,
     },
-  });
+  })
 }
 
-export { Badge, badgeVariants };
+export { Badge, badgeVariants }

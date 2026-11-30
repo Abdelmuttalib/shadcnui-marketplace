@@ -1,9 +1,10 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { Menu as MenuPrimitive } from "@base-ui/react/menu";
-import { Menubar as MenubarPrimitive } from "@base-ui/react/menubar";
-import { cn } from "cn";
+import * as React from "react"
+import { Menu as MenuPrimitive } from "@base-ui/react/menu"
+import { Menubar as MenubarPrimitive } from "@base-ui/react/menubar"
+import { cn } from "cn"
+import { CheckIcon } from "lucide-react"
 
 import {
   DropdownMenu,
@@ -19,36 +20,35 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@/registry/bases/base/styles/carbon/ui/dropdown-menu";
-import { CheckIcon } from "lucide-react";
+} from "@/registry/bases/base/styles/carbon/ui/dropdown-menu"
 
 function Menubar({ className, ...props }: MenubarPrimitive.Props) {
   return (
     <MenubarPrimitive
       data-slot="menubar"
       className={cn(
-        "rounded-cb-md border-cb-border bg-cb-background flex h-10 items-center gap-1 border shadow-xs",
+        "flex h-10 items-center gap-1 rounded-cb-md border border-cb-border bg-cb-background shadow-xs",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 function MenubarMenu({ ...props }: React.ComponentProps<typeof DropdownMenu>) {
-  return <DropdownMenu data-slot="menubar-menu" {...props} />;
+  return <DropdownMenu data-slot="menubar-menu" {...props} />
 }
 
 function MenubarGroup({
   ...props
 }: React.ComponentProps<typeof DropdownMenuGroup>) {
-  return <DropdownMenuGroup data-slot="menubar-group" {...props} />;
+  return <DropdownMenuGroup data-slot="menubar-group" {...props} />
 }
 
 function MenubarPortal({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPortal>) {
-  return <DropdownMenuPortal data-slot="menubar-portal" {...props} />;
+  return <DropdownMenuPortal data-slot="menubar-portal" {...props} />
 }
 
 function MenubarTrigger({
@@ -59,12 +59,12 @@ function MenubarTrigger({
     <DropdownMenuTrigger
       data-slot="menubar-trigger"
       className={cn(
-        "hover:bg-cb-muted aria-expanded:bg-cb-muted rounded-cb-sm flex items-center px-3 py-2.5 text-sm font-medium outline-hidden select-none",
+        "flex items-center rounded-cb-sm px-3 py-2.5 text-sm font-medium outline-hidden select-none hover:bg-cb-muted aria-expanded:bg-cb-muted",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 function MenubarContent({
@@ -81,12 +81,12 @@ function MenubarContent({
       alignOffset={alignOffset}
       sideOffset={sideOffset}
       className={cn(
-        "cn-menu-target cn-menu-translucent bg-cb-popover text-cb-popover-foreground ring-cb-foreground data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 rounded-cb-md min-w-36 shadow-md ring-1 duration-100",
+        "cn-menu-target cn-menu-translucent min-w-36 rounded-cb-md bg-cb-popover text-cb-popover-foreground shadow-md ring-1 ring-cb-foreground duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 function MenubarItem({
@@ -101,12 +101,12 @@ function MenubarItem({
       data-inset={inset}
       data-variant={variant}
       className={cn(
-        "group/menubar-item focus:bg-cb-accent focus:text-cb-accent-foreground not-data-[variant=destructive]:focus:**:text-cb-accent-foreground data-[variant=destructive]:text-cb-destructive data-[variant=destructive]:focus:bg-cb-destructive/10 data-[variant=destructive]:focus:text-cb-destructive dark:data-[variant=destructive]:focus:bg-cb-destructive/20 data-[variant=destructive]:*:[svg]:text-cb-destructive! rounded-cb-sm gap-2 px-2.5 py-1.5 text-sm data-disabled:opacity-50 data-inset:pl-8 [&_svg:not([class*='size-'])]:size-4",
+        "group/menubar-item gap-2 rounded-cb-sm px-2.5 py-1.5 text-sm focus:bg-cb-accent focus:text-cb-accent-foreground not-data-[variant=destructive]:focus:**:text-cb-accent-foreground data-inset:pl-8 data-[variant=destructive]:text-cb-destructive data-[variant=destructive]:focus:bg-cb-destructive/10 data-[variant=destructive]:focus:text-cb-destructive dark:data-[variant=destructive]:focus:bg-cb-destructive/20 data-disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-cb-destructive!",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 function MenubarCheckboxItem({
@@ -116,14 +116,14 @@ function MenubarCheckboxItem({
   inset,
   ...props
 }: MenuPrimitive.CheckboxItem.Props & {
-  inset?: boolean;
+  inset?: boolean
 }) {
   return (
     <MenuPrimitive.CheckboxItem
       data-slot="menubar-checkbox-item"
       data-inset={inset}
       className={cn(
-        "focus:bg-cb-accent focus:text-cb-accent-foreground focus:**:text-cb-accent-foreground rounded-cb-md relative flex cursor-default items-center gap-2 py-1.5 pr-2 pl-8 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:pl-8 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "relative flex cursor-default items-center gap-2 rounded-cb-md py-1.5 pr-2 pl-8 text-sm outline-hidden select-none focus:bg-cb-accent focus:text-cb-accent-foreground focus:**:text-cb-accent-foreground data-inset:pl-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       checked={checked}
@@ -136,13 +136,13 @@ function MenubarCheckboxItem({
       </span>
       {children}
     </MenuPrimitive.CheckboxItem>
-  );
+  )
 }
 
 function MenubarRadioGroup({
   ...props
 }: React.ComponentProps<typeof DropdownMenuRadioGroup>) {
-  return <DropdownMenuRadioGroup data-slot="menubar-radio-group" {...props} />;
+  return <DropdownMenuRadioGroup data-slot="menubar-radio-group" {...props} />
 }
 
 function MenubarRadioItem({
@@ -151,14 +151,14 @@ function MenubarRadioItem({
   inset,
   ...props
 }: MenuPrimitive.RadioItem.Props & {
-  inset?: boolean;
+  inset?: boolean
 }) {
   return (
     <MenuPrimitive.RadioItem
       data-slot="menubar-radio-item"
       data-inset={inset}
       className={cn(
-        "focus:bg-cb-accent focus:text-cb-accent-foreground focus:**:text-cb-accent-foreground rounded-cb-md relative flex cursor-default items-center gap-2 py-1.5 pr-2 pl-8 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:pl-8 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default items-center gap-2 rounded-cb-md py-1.5 pr-2 pl-8 text-sm outline-hidden select-none focus:bg-cb-accent focus:text-cb-accent-foreground focus:**:text-cb-accent-foreground data-inset:pl-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -170,7 +170,7 @@ function MenubarRadioItem({
       </span>
       {children}
     </MenuPrimitive.RadioItem>
-  );
+  )
 }
 
 function MenubarLabel({
@@ -178,7 +178,7 @@ function MenubarLabel({
   inset,
   ...props
 }: React.ComponentProps<typeof DropdownMenuLabel> & {
-  inset?: boolean;
+  inset?: boolean
 }) {
   return (
     <DropdownMenuLabel
@@ -190,7 +190,7 @@ function MenubarLabel({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function MenubarSeparator({
@@ -200,10 +200,10 @@ function MenubarSeparator({
   return (
     <DropdownMenuSeparator
       data-slot="menubar-separator"
-      className={cn("bg-cb-border -mx-1 my-1 h-px", className)}
+      className={cn("-mx-1 my-1 h-px bg-cb-border", className)}
       {...props}
     />
-  );
+  )
 }
 
 function MenubarShortcut({
@@ -214,18 +214,18 @@ function MenubarShortcut({
     <DropdownMenuShortcut
       data-slot="menubar-shortcut"
       className={cn(
-        "text-cb-muted-foreground/80 group-focus/menubar-item:text-cb-accent-foreground rounded-cb-md border-cb-border bg-cb-input/30 ml-auto border px-px text-xs tracking-widest",
+        "ml-auto rounded-cb-md border border-cb-border bg-cb-input/30 px-px text-xs tracking-widest text-cb-muted-foreground/80 group-focus/menubar-item:text-cb-accent-foreground",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 function MenubarSub({
   ...props
 }: React.ComponentProps<typeof DropdownMenuSub>) {
-  return <DropdownMenuSub data-slot="menubar-sub" {...props} />;
+  return <DropdownMenuSub data-slot="menubar-sub" {...props} />
 }
 
 function MenubarSubTrigger({
@@ -233,19 +233,19 @@ function MenubarSubTrigger({
   inset,
   ...props
 }: React.ComponentProps<typeof DropdownMenuSubTrigger> & {
-  inset?: boolean;
+  inset?: boolean
 }) {
   return (
     <DropdownMenuSubTrigger
       data-slot="menubar-sub-trigger"
       data-inset={inset}
       className={cn(
-        "focus:bg-cb-accent focus:text-cb-accent-foreground data-open:bg-cb-accent data-open:text-cb-accent-foreground rounded-cb-sm gap-2 px-2.5 py-1.5 text-sm data-inset:pl-8 [&_svg:not([class*='size-'])]:size-4",
+        "gap-2 rounded-cb-sm px-2.5 py-1.5 text-sm focus:bg-cb-accent focus:text-cb-accent-foreground data-inset:pl-8 data-open:bg-cb-accent data-open:text-cb-accent-foreground [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 function MenubarSubContent({
@@ -256,12 +256,12 @@ function MenubarSubContent({
     <DropdownMenuSubContent
       data-slot="menubar-sub-content"
       className={cn(
-        "cn-menu-target cn-menu-translucent bg-cb-popover text-cb-popover-foreground ring-cb-foreground/10 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 rounded-cb-md min-w-32 shadow-lg ring-1 duration-100",
+        "cn-menu-target cn-menu-translucent min-w-32 rounded-cb-md bg-cb-popover text-cb-popover-foreground shadow-lg ring-1 ring-cb-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 export {
@@ -281,4 +281,4 @@ export {
   MenubarSub,
   MenubarSubTrigger,
   MenubarSubContent,
-};
+}

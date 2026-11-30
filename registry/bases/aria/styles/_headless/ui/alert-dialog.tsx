@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cn } from "cn";
+import * as React from "react"
+import { cn } from "cn"
 import {
   Dialog as AlertDialogPrimitive,
   DialogTrigger as AlertDialogTriggerPrimitive,
@@ -11,14 +11,14 @@ import {
   type DialogProps as AlertDialogPrimitiveProps,
   type DialogTriggerProps as AlertDialogTriggerPrimitiveProps,
   type ModalOverlayProps as ModalOverlayPrimitiveProps,
-} from "react-aria-components";
+} from "react-aria-components"
 
-import { Button } from "@/registry/bases/aria/styles/_headless/ui/button";
+import { Button } from "@/registry/bases/aria/styles/_headless/ui/button"
 
 function AlertDialogTrigger({ ...props }: AlertDialogTriggerPrimitiveProps) {
   return (
     <AlertDialogTriggerPrimitive data-slot="alert-dialog-trigger" {...props} />
-  );
+  )
 }
 
 function AlertDialogOverlay({
@@ -26,8 +26,8 @@ function AlertDialogOverlay({
   children,
   ...props
 }: Omit<ModalOverlayPrimitiveProps, "className" | "children"> & {
-  className?: string;
-  children: React.ReactNode;
+  className?: string
+  children: React.ReactNode
 }) {
   return (
     <ModalOverlayPrimitive
@@ -40,7 +40,7 @@ function AlertDialogOverlay({
     >
       {children}
     </ModalOverlayPrimitive>
-  );
+  )
 }
 
 function AlertDialog({
@@ -50,9 +50,9 @@ function AlertDialog({
   ...props
 }: Omit<ModalOverlayPrimitiveProps, "className" | "children"> &
   Pick<React.ComponentProps<typeof ModalPrimitive>, "isDismissable"> & {
-    className?: string;
-    size?: "default" | "sm";
-    children: React.ReactNode;
+    className?: string
+    size?: "default" | "sm"
+    children: React.ReactNode
   }) {
   return (
     <AlertDialogOverlay {...props}>
@@ -73,7 +73,7 @@ function AlertDialog({
         </AlertDialogPrimitive>
       </ModalPrimitive>
     </AlertDialogOverlay>
-  );
+  )
 }
 
 function AlertDialogContent({
@@ -86,7 +86,7 @@ function AlertDialogContent({
     <AlertDialog className={className} size={size} {...props}>
       {children}
     </AlertDialog>
-  );
+  )
 }
 
 function AlertDialogHeader({
@@ -99,7 +99,7 @@ function AlertDialogHeader({
       className={cn("cn-alert-dialog-header", className)}
       {...props}
     />
-  );
+  )
 }
 
 function AlertDialogFooter({
@@ -115,7 +115,7 @@ function AlertDialogFooter({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function AlertDialogMedia({
@@ -128,7 +128,7 @@ function AlertDialogMedia({
       className={cn("cn-alert-dialog-media", className)}
       {...props}
     />
-  );
+  )
 }
 
 function AlertDialogTitle({
@@ -142,7 +142,7 @@ function AlertDialogTitle({
       className={cn("cn-alert-dialog-title cn-font-heading", className)}
       {...props}
     />
-  );
+  )
 }
 
 function AlertDialogDescription({
@@ -155,7 +155,7 @@ function AlertDialogDescription({
       className={cn("cn-alert-dialog-description", className)}
       {...props}
     />
-  );
+  )
 }
 
 function AlertDialogAction({
@@ -169,7 +169,7 @@ function AlertDialogAction({
       className={cn("cn-alert-dialog-action", className)}
       {...props}
     />
-  );
+  )
 }
 
 function AlertDialogCancel({
@@ -187,7 +187,7 @@ function AlertDialogCancel({
       size={size}
       {...props}
     />
-  );
+  )
 }
 
 export {
@@ -202,4 +202,4 @@ export {
   AlertDialogOverlay,
   AlertDialogTitle,
   AlertDialogTrigger,
-};
+}

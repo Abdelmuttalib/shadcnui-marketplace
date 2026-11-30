@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import { useMemo } from "react";
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { useMemo } from "react"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 
-import { Label } from "@/registry/bases/base/styles/lucid/ui/label";
-import { Separator } from "@/registry/bases/base/styles/lucid/ui/separator";
+import { Label } from "@/registry/bases/base/styles/lucid/ui/label"
+import { Separator } from "@/registry/bases/base/styles/lucid/ui/separator"
 
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   return (
@@ -17,7 +17,7 @@ function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 function FieldLegend({
@@ -35,7 +35,7 @@ function FieldLegend({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
@@ -48,7 +48,7 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 const fieldVariants = cva(
@@ -67,7 +67,7 @@ const fieldVariants = cva(
       orientation: "vertical",
     },
   }
-);
+)
 
 function Field({
   className,
@@ -82,7 +82,7 @@ function Field({
       className={cn(fieldVariants({ orientation }), className)}
       {...props}
     />
-  );
+  )
 }
 
 function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
@@ -95,7 +95,7 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 function FieldLabel({
@@ -106,13 +106,13 @@ function FieldLabel({
     <Label
       data-slot="field-label"
       className={cn(
-        "group/field-label peer/field-label has-data-checked:border-lucid-primary/30 has-data-checked:bg-lucid-primary/5 has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-lucid-muted/50 has-[>[data-slot=field]]:has-[:focus-visible]:border-lucid-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-lucid-ring/50 dark:has-data-checked:border-lucid-primary/20 dark:has-data-checked:bg-lucid-primary/10 has-[>[data-slot=field]]:rounded-lucid-md flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:border has-[>[data-slot=field]]:has-[:focus-visible]:ring-2 *:data-[slot=field]:p-3",
+        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-data-checked:border-lucid-primary/30 has-data-checked:bg-lucid-primary/5 has-[>[data-slot=field]]:rounded-lucid-md has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-lucid-muted/50 has-[>[data-slot=field]]:has-[:focus-visible]:border-lucid-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-2 has-[>[data-slot=field]]:has-[:focus-visible]:ring-lucid-ring/50 *:data-[slot=field]:p-3 dark:has-data-checked:border-lucid-primary/20 dark:has-data-checked:bg-lucid-primary/10",
         "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
@@ -125,7 +125,7 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
@@ -133,14 +133,14 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="field-description"
       className={cn(
-        "text-lucid-muted-foreground text-left text-sm leading-normal font-normal group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5",
+        "text-left text-sm leading-normal font-normal text-lucid-muted-foreground group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5",
         "last:mt-0 nth-last-2:-mt-1",
-        "[&>a:hover]:text-lucid-primary [&>a]:underline [&>a]:underline-offset-4",
+        "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-lucid-primary",
         className
       )}
       {...props}
     />
-  );
+  )
 }
 
 function FieldSeparator({
@@ -148,7 +148,7 @@ function FieldSeparator({
   className,
   ...props
 }: React.ComponentProps<"div"> & {
-  children?: React.ReactNode;
+  children?: React.ReactNode
 }) {
   return (
     <div
@@ -163,14 +163,14 @@ function FieldSeparator({
       <Separator className="absolute inset-0 top-1/2" />
       {children && (
         <span
-          className="bg-lucid-background text-lucid-muted-foreground relative mx-auto block w-fit px-2"
+          className="relative mx-auto block w-fit bg-lucid-background px-2 text-lucid-muted-foreground"
           data-slot="field-separator-content"
         >
           {children}
         </span>
       )}
     </div>
-  );
+  )
 }
 
 function FieldError({
@@ -179,23 +179,23 @@ function FieldError({
   errors,
   ...props
 }: React.ComponentProps<"div"> & {
-  errors?: Array<{ message?: string } | undefined>;
+  errors?: Array<{ message?: string } | undefined>
 }) {
   const content = useMemo(() => {
     if (children) {
-      return children;
+      return children
     }
 
     if (!errors?.length) {
-      return null;
+      return null
     }
 
     const uniqueErrors = [
       ...new Map(errors.map((error) => [error?.message, error])).values(),
-    ];
+    ]
 
     if (uniqueErrors?.length == 1) {
-      return uniqueErrors[0]?.message;
+      return uniqueErrors[0]?.message
     }
 
     return (
@@ -205,23 +205,23 @@ function FieldError({
             error?.message && <li key={index}>{error.message}</li>
         )}
       </ul>
-    );
-  }, [children, errors]);
+    )
+  }, [children, errors])
 
   if (!content) {
-    return null;
+    return null
   }
 
   return (
     <div
       role="alert"
       data-slot="field-error"
-      className={cn("text-lucid-destructive text-sm font-normal", className)}
+      className={cn("text-sm font-normal text-lucid-destructive", className)}
       {...props}
     >
       {content}
     </div>
-  );
+  )
 }
 
 export {
@@ -235,4 +235,4 @@ export {
   FieldSet,
   FieldContent,
   FieldTitle,
-};
+}

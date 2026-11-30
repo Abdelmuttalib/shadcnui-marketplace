@@ -1,10 +1,10 @@
-import * as React from "react";
-import { cn } from "cn";
-import { ChevronDownIcon } from "lucide-react";
+import * as React from "react"
+import { cn } from "cn"
+import { ChevronDownIcon } from "lucide-react"
 
 type NativeSelectProps = Omit<React.ComponentProps<"select">, "size"> & {
-  size?: "sm" | "default";
-};
+  size?: "sm" | "default"
+}
 
 function NativeSelect({
   className,
@@ -23,16 +23,16 @@ function NativeSelect({
       <select
         data-slot="native-select"
         data-size={size}
-        className="border-libelle-primary bg-libelle-input/50 selection:bg-libelle-primary selection:text-libelle-primary-foreground placeholder:text-libelle-muted-foreground focus-visible:border-libelle-ring focus-visible:ring-libelle-ring/50 aria-invalid:border-libelle-destructive aria-invalid:ring-libelle-destructive/20 dark:hover:bg-libelle-input/50 dark:aria-invalid:border-libelle-destructive/50 dark:aria-invalid:ring-libelle-destructive/40 rounded-libelle-md h-10 w-full min-w-0 appearance-none border-b py-1 pr-8 pl-2.5 text-sm shadow-xs transition-[color,box-shadow] outline-none select-none focus-visible:ring-3 disabled:pointer-events-none disabled:cursor-not-allowed aria-invalid:ring-3 data-[size=sm]:h-9"
+        className="h-10 w-full min-w-0 appearance-none rounded-libelle-md border-b border-libelle-primary bg-libelle-input/50 py-1 pr-8 pl-2.5 text-sm shadow-xs transition-[color,box-shadow] outline-none select-none selection:bg-libelle-primary selection:text-libelle-primary-foreground placeholder:text-libelle-muted-foreground focus-visible:border-libelle-ring focus-visible:ring-3 focus-visible:ring-libelle-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed aria-invalid:border-libelle-destructive aria-invalid:ring-3 aria-invalid:ring-libelle-destructive/20 data-[size=sm]:h-9 dark:hover:bg-libelle-input/50 dark:aria-invalid:border-libelle-destructive/50 dark:aria-invalid:ring-libelle-destructive/40"
         {...props}
       />
       <ChevronDownIcon
-        className="text-libelle-muted-foreground pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 select-none"
+        className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-libelle-muted-foreground select-none"
         aria-hidden="true"
         data-slot="native-select-icon"
       />
     </div>
-  );
+  )
 }
 
 function NativeSelectOption({
@@ -45,7 +45,7 @@ function NativeSelectOption({
       className={cn("bg-[Canvas] text-[CanvasText]", className)}
       {...props}
     />
-  );
+  )
 }
 
 function NativeSelectOptGroup({
@@ -58,7 +58,7 @@ function NativeSelectOptGroup({
       className={cn("bg-[Canvas] text-[CanvasText]", className)}
       {...props}
     />
-  );
+  )
 }
 
-export { NativeSelect, NativeSelectOptGroup, NativeSelectOption };
+export { NativeSelect, NativeSelectOptGroup, NativeSelectOption }

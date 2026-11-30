@@ -1,12 +1,12 @@
-import { Star } from "lucide-react";
+import { Star } from "lucide-react"
 
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/bases/base/styles/material/ui/avatar";
-import { Badge } from "@/registry/bases/base/styles/material/ui/badge";
-import { Button } from "@/registry/bases/base/styles/material/ui/button";
+} from "@/registry/bases/base/styles/material/ui/avatar"
+import { Badge } from "@/registry/bases/base/styles/material/ui/badge"
+import { Button } from "@/registry/bases/base/styles/material/ui/button"
 import {
   Card,
   CardContent,
@@ -14,8 +14,8 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/bases/base/styles/material/ui/card";
-import { Separator } from "@/registry/bases/base/styles/material/ui/separator";
+} from "@/registry/bases/base/styles/material/ui/card"
+import { Separator } from "@/registry/bases/base/styles/material/ui/separator"
 
 export function CardShowcase() {
   return (
@@ -57,7 +57,7 @@ export function CardShowcase() {
               />
               <AvatarFallback>CN2</AvatarFallback>
             </Avatar>
-            <span className="text-material-muted-foreground text-sm">
+            <span className="text-sm text-material-muted-foreground">
               2 contributors
             </span>
           </div>
@@ -68,5 +68,5 @@ export function CardShowcase() {
         </CardFooter>
       </Card>
     </div>
-  );
+  )
 }

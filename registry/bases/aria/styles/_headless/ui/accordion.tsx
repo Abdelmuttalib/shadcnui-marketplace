@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cn } from "cn";
+import * as React from "react"
+import { cn } from "cn"
 import {
   DisclosurePanel as AccordionContentPrimitive,
   Heading as AccordionHeaderPrimitive,
@@ -12,9 +12,9 @@ import {
   type DisclosureGroupProps,
   type DisclosurePanelProps,
   type DisclosureProps,
-} from "react-aria-components";
+} from "react-aria-components"
 
-import { IconPlaceholder } from "@/components/icon-placeholder";
+import { IconPlaceholder } from "@/components/icon-placeholder"
 
 function Accordion({ className, ...props }: DisclosureGroupProps) {
   return (
@@ -23,7 +23,7 @@ function Accordion({ className, ...props }: DisclosureGroupProps) {
       className={cn("cn-accordion flex w-full flex-col", className)}
       {...props}
     />
-  );
+  )
 }
 
 function AccordionItem({ className, ...props }: DisclosureProps) {
@@ -33,7 +33,7 @@ function AccordionItem({ className, ...props }: DisclosureProps) {
       className={cn("cn-accordion-item", className)}
       {...props}
     />
-  );
+  )
 }
 
 function AccordionTrigger({
@@ -73,7 +73,7 @@ function AccordionTrigger({
         />
       </AccordionTriggerPrimitive>
     </AccordionHeaderPrimitive>
-  );
+  )
 }
 
 function AccordionContent({
@@ -89,14 +89,14 @@ function AccordionContent({
     >
       <div
         className={cn(
-          "cn-accordion-content-inner [&_a]:hover:text-foreground [&_a]:underline [&_a]:underline-offset-3 [&_p:not(:last-child)]:mb-4",
+          "cn-accordion-content-inner [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
           className
         )}
       >
         {children}
       </div>
     </AccordionContentPrimitive>
-  );
+  )
 }
 
-export { Accordion, AccordionItem, AccordionTrigger, AccordionContent };
+export { Accordion, AccordionItem, AccordionTrigger, AccordionContent }

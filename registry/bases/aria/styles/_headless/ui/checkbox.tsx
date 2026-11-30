@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import { cn } from "cn";
+import { cn } from "cn"
 import {
   Checkbox as CheckboxPrimitive,
   composeRenderProps,
   type CheckboxProps,
-} from "react-aria-components";
+} from "react-aria-components"
 
-import { IconPlaceholder } from "@/components/icon-placeholder";
+import { IconPlaceholder } from "@/components/icon-placeholder"
 
 function Checkbox({ className, children, ...props }: CheckboxProps) {
   return (
@@ -42,7 +42,7 @@ function Checkbox({ className, children, ...props }: CheckboxProps) {
         )
       )}
     </CheckboxPrimitive>
-  );
+  )
 }
 
-export { Checkbox };
+export { Checkbox }

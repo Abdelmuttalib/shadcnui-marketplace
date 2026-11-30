@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cva } from "class-variance-authority";
-import { cn } from "cn";
+import * as React from "react"
+import { cva } from "class-variance-authority"
+import { cn } from "cn"
 import {
   composeRenderProps,
   Header as HeaderPrimitive,
@@ -15,9 +15,9 @@ import {
   SubmenuTrigger as SubmenuTriggerPrimitive,
   type MenuItemProps as MenuItemPrimitiveProps,
   type MenuSectionProps as MenuSectionPrimitiveProps,
-} from "react-aria-components";
+} from "react-aria-components"
 
-import { IconPlaceholder } from "@/components/icon-placeholder";
+import { IconPlaceholder } from "@/components/icon-placeholder"
 
 function ContextMenu({
   "data-slot": dataSlot = "context-menu-content",
@@ -35,9 +35,9 @@ function ContextMenu({
     React.ComponentProps<typeof PopoverPrimitive>,
     "placement" | "offset" | "crossOffset"
   > & {
-    "data-slot"?: string;
-    className?: string;
-    children?: React.ReactNode;
+    "data-slot"?: string
+    className?: string
+    children?: React.ReactNode
   }) {
   return (
     <PopoverPrimitive
@@ -57,7 +57,7 @@ function ContextMenu({
         {children}
       </MenuPrimitive>
     </PopoverPrimitive>
-  );
+  )
 }
 
 function ContextMenuTrigger({
@@ -69,15 +69,15 @@ function ContextMenuTrigger({
       trigger="contextMenu"
       {...props}
     />
-  );
+  )
 }
 
 function ContextMenuGroup({
   ...props
 }: Omit<MenuSectionPrimitiveProps<object>, "children"> & {
-  children?: React.ReactNode;
+  children?: React.ReactNode
 }) {
-  return <MenuSectionPrimitive data-slot="context-menu-group" {...props} />;
+  return <MenuSectionPrimitive data-slot="context-menu-group" {...props} />
 }
 
 function ContextMenuLabel({
@@ -85,7 +85,7 @@ function ContextMenuLabel({
   inset,
   ...props
 }: React.ComponentProps<typeof HeaderPrimitive> & {
-  inset?: boolean;
+  inset?: boolean
 }) {
   return (
     <HeaderPrimitive
@@ -94,7 +94,7 @@ function ContextMenuLabel({
       className={cn("cn-context-menu-label", className)}
       {...props}
     />
-  );
+  )
 }
 
 const contextMenuItemVariants = cva(
@@ -108,7 +108,7 @@ const contextMenuItemVariants = cva(
       },
     },
   }
-);
+)
 
 function ContextMenuItem({
   className,
@@ -117,8 +117,8 @@ function ContextMenuItem({
   children,
   ...props
 }: MenuItemPrimitiveProps<object> & {
-  inset?: boolean;
-  variant?: "default" | "destructive";
+  inset?: boolean
+  variant?: "default" | "destructive"
 }) {
   return (
     <MenuItemPrimitive
@@ -160,13 +160,13 @@ function ContextMenuItem({
         )
       )}
     </MenuItemPrimitive>
-  );
+  )
 }
 
 function ContextMenuSub({
   ...props
 }: React.ComponentProps<typeof SubmenuTriggerPrimitive>) {
-  return <SubmenuTriggerPrimitive data-slot="context-menu-sub" {...props} />;
+  return <SubmenuTriggerPrimitive data-slot="context-menu-sub" {...props} />
 }
 
 function ContextMenuSubTrigger({
@@ -175,7 +175,7 @@ function ContextMenuSubTrigger({
   children,
   ...props
 }: MenuItemPrimitiveProps<object> & {
-  inset?: boolean;
+  inset?: boolean
 }) {
   return (
     <MenuItemPrimitive
@@ -202,7 +202,7 @@ function ContextMenuSubTrigger({
         </>
       ))}
     </MenuItemPrimitive>
-  );
+  )
 }
 
 function ContextMenuSubContent({
@@ -224,7 +224,7 @@ function ContextMenuSubContent({
       offset={offset}
       {...props}
     />
-  );
+  )
 }
 
 function ContextMenuSeparator({
@@ -237,7 +237,7 @@ function ContextMenuSeparator({
       className={cn("cn-context-menu-separator", className)}
       {...props}
     />
-  );
+  )
 }
 
 function ContextMenuShortcut({
@@ -250,7 +250,7 @@ function ContextMenuShortcut({
       className={cn("cn-context-menu-shortcut", className)}
       {...props}
     />
-  );
+  )
 }
 
 export {
@@ -264,4 +264,4 @@ export {
   ContextMenuSub,
   ContextMenuSubContent,
   ContextMenuSubTrigger,
-};
+}

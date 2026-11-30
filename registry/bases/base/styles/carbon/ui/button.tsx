@@ -1,9 +1,9 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button";
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { Button as ButtonPrimitive } from "@base-ui/react/button"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-cb-md bg-clip-padding text-sm font-medium whitespace-nowrap transition-all duration-100 ease-in-out outline-none select-none focus-visible:outline-none focus:ring-1 focus:ring-cb-background focus:ring-offset-2 focus:ring-offset-cb-ring ring-inset ring-offset-cb-background focus-visible:ring-1 focus-visible:ring-cb-background focus-visible:ring-offset-cb-ring focus-visible:ring-transparent disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-cb-destructive aria-invalid:ring-3 aria-invalid:ring-cb-destructive/20 dark:aria-invalid:border-cb-destructive/50 dark:aria-invalid:ring-cb-destructive/40 dark:focus-visible:ring-offset-1 dark:focus:ring-offset-1 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-cb-md bg-clip-padding text-sm font-medium whitespace-nowrap ring-offset-cb-background transition-all duration-100 ease-in-out outline-none select-none ring-inset focus:ring-1 focus:ring-cb-background focus:ring-offset-2 focus:ring-offset-cb-ring focus-visible:ring-1 focus-visible:ring-cb-background focus-visible:ring-transparent focus-visible:ring-offset-cb-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-cb-destructive aria-invalid:ring-3 aria-invalid:ring-cb-destructive/20 dark:focus:ring-offset-1 dark:focus-visible:ring-offset-1 dark:aria-invalid:border-cb-destructive/50 dark:aria-invalid:ring-cb-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -39,7 +39,7 @@ const buttonVariants = cva(
       size: "default",
     },
   }
-);
+)
 
 function Button({
   className,
@@ -53,7 +53,7 @@ function Button({
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />
-  );
+  )
 }
 
-export { Button, buttonVariants };
+export { Button, buttonVariants }

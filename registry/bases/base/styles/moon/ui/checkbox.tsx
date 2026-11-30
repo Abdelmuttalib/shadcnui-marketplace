@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
-import { cn } from "cn";
-import { CheckIcon } from "lucide-react";
+import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
+import { cn } from "cn"
+import { CheckIcon } from "lucide-react"
 
 function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        "peer border-moon-input group-has-[:focus-visible]/field-label:not-data-checked:border-moon-input focus-visible:border-moon-ring focus-visible:ring-moon-ring/50 aria-invalid:border-moon-destructive aria-invalid:ring-moon-destructive/20 aria-invalid:aria-checked:border-moon-primary dark:bg-moon-input/30 dark:aria-invalid:border-moon-destructive/50 dark:aria-invalid:ring-moon-destructive/40 data-checked:border-moon-primary data-checked:bg-moon-primary data-checked:text-moon-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-moon-primary dark:data-checked:bg-moon-primary relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border shadow-xs transition-shadow outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-3",
+        "peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-moon-input shadow-xs transition-shadow outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-moon-input after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-moon-ring focus-visible:ring-3 focus-visible:ring-moon-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-moon-destructive aria-invalid:ring-3 aria-invalid:ring-moon-destructive/20 aria-invalid:aria-checked:border-moon-primary dark:bg-moon-input/30 dark:aria-invalid:border-moon-destructive/50 dark:aria-invalid:ring-moon-destructive/40 data-checked:border-moon-primary data-checked:bg-moon-primary data-checked:text-moon-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-moon-primary dark:data-checked:bg-moon-primary",
         className
       )}
       {...props}
@@ -21,7 +21,7 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
         <CheckIcon />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
-  );
+  )
 }
 
-export { Checkbox };
+export { Checkbox }

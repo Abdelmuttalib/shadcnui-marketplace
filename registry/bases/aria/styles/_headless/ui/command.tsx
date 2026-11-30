@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cn } from "cn";
+import * as React from "react"
+import { cn } from "cn"
 import {
   Autocomplete,
   Collection,
@@ -20,19 +20,19 @@ import {
   type MenuProps,
   type MenuSectionProps,
   type SeparatorProps,
-} from "react-aria-components";
+} from "react-aria-components"
 
+import { IconPlaceholder } from "@/components/icon-placeholder"
 import {
   Dialog,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/registry/bases/aria/styles/_headless/ui/dialog";
+} from "@/registry/bases/aria/styles/_headless/ui/dialog"
 import {
   InputGroup,
   InputGroupAddon,
-} from "@/registry/bases/aria/styles/_headless/ui/input-group";
-import { IconPlaceholder } from "@/components/icon-placeholder";
+} from "@/registry/bases/aria/styles/_headless/ui/input-group"
 
 function Command({
   className,
@@ -40,11 +40,11 @@ function Command({
   style,
   ...props
 }: Omit<AutocompleteProps, "className" | "style"> & {
-  className?: string;
-  dir?: React.HTMLAttributes<HTMLDivElement>["dir"];
-  style?: React.CSSProperties;
+  className?: string
+  dir?: React.HTMLAttributes<HTMLDivElement>["dir"]
+  style?: React.CSSProperties
 }) {
-  const { contains } = useFilter({ sensitivity: "base" });
+  const { contains } = useFilter({ sensitivity: "base" })
   return (
     <div
       data-slot="command"
@@ -59,7 +59,7 @@ function Command({
         {props.children}
       </Autocomplete>
     </div>
-  );
+  )
 }
 
 function CommandDialog({
@@ -75,13 +75,13 @@ function CommandDialog({
   React.ComponentProps<typeof Dialog>,
   "children" | "className" | "isOpen" | "onOpenChange"
 > & {
-  title?: string;
-  description?: string;
-  open?: boolean;
-  onOpenChange?: (isOpen: boolean) => void;
-  className?: string;
-  showCloseButton?: boolean;
-  children: React.ReactNode;
+  title?: string
+  description?: string
+  open?: boolean
+  onOpenChange?: (isOpen: boolean) => void
+  className?: string
+  showCloseButton?: boolean
+  children: React.ReactNode
 }) {
   return (
     <Dialog
@@ -101,7 +101,7 @@ function CommandDialog({
       </DialogHeader>
       {children}
     </Dialog>
-  );
+  )
 }
 
 function CommandInput({ className, ...props }: InputProps) {
@@ -133,7 +133,7 @@ function CommandInput({ className, ...props }: InputProps) {
         </InputGroupAddon>
       </InputGroup>
     </SearchField>
-  );
+  )
 }
 
 function CommandList<T extends object>({ className, ...props }: MenuProps<T>) {
@@ -146,7 +146,7 @@ function CommandList<T extends object>({ className, ...props }: MenuProps<T>) {
         className
       )}
     />
-  );
+  )
 }
 
 function CommandEmpty({ className, ...props }: React.ComponentProps<"div">) {
@@ -156,7 +156,7 @@ function CommandEmpty({ className, ...props }: React.ComponentProps<"div">) {
       className={cn("cn-command-empty", className)}
       {...props}
     />
-  );
+  )
 }
 
 function CommandGroup<T extends object>({
@@ -175,7 +175,7 @@ function CommandGroup<T extends object>({
       {heading && <Header cmdk-group-heading="">{heading}</Header>}
       <Collection items={items}>{children}</Collection>
     </MenuSection>
-  );
+  )
 }
 
 function CommandSeparator({ className, ...props }: SeparatorProps) {
@@ -185,7 +185,7 @@ function CommandSeparator({ className, ...props }: SeparatorProps) {
       className={cn("cn-command-separator", className)}
       {...props}
     />
-  );
+  )
 }
 
 function CommandItem<T extends object>({
@@ -220,7 +220,7 @@ function CommandItem<T extends object>({
         </>
       ))}
     </MenuItem>
-  );
+  )
 }
 
 function CommandShortcut({
@@ -233,7 +233,7 @@ function CommandShortcut({
       className={cn("cn-command-shortcut cn-command-shortcut-aria", className)}
       {...props}
     />
-  );
+  )
 }
 
 export {
@@ -246,4 +246,4 @@ export {
   CommandItem,
   CommandShortcut,
   CommandSeparator,
-};
+}

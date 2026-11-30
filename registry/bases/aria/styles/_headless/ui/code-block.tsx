@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import * as React from "react"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 
-import { Button } from "@/registry/bases/aria/styles/_headless/ui/button";
-import { IconPlaceholder } from "@/components/icon-placeholder";
+import { IconPlaceholder } from "@/components/icon-placeholder"
+import { Button } from "@/registry/bases/aria/styles/_headless/ui/button"
 
 const codeBlockVariants = cva(
   "cn-code-block group/code-block relative flex w-full min-w-0 flex-col overflow-hidden",
@@ -20,7 +20,7 @@ const codeBlockVariants = cva(
       variant: "default",
     },
   }
-);
+)
 
 function CodeBlock({
   className,
@@ -37,7 +37,7 @@ function CodeBlock({
       className={cn(codeBlockVariants({ variant }), className)}
       {...props}
     />
-  );
+  )
 }
 
 function CodeBlockHeader({ className, ...props }: React.ComponentProps<"div">) {
@@ -50,7 +50,7 @@ function CodeBlockHeader({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 function CodeBlockTitle({ className, ...props }: React.ComponentProps<"div">) {
@@ -63,7 +63,7 @@ function CodeBlockTitle({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 function CodeBlockActions({
@@ -79,7 +79,7 @@ function CodeBlockActions({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function CodeBlockCopyButton({
@@ -90,16 +90,16 @@ function CodeBlockCopyButton({
   onPress,
   ...props
 }: React.ComponentProps<typeof Button> & { value: string }) {
-  const [copied, setCopied] = React.useState(false);
+  const [copied, setCopied] = React.useState(false)
 
   React.useEffect(() => {
     if (!copied) {
-      return;
+      return
     }
 
-    const timeout = setTimeout(() => setCopied(false), 2000);
-    return () => clearTimeout(timeout);
-  }, [copied]);
+    const timeout = setTimeout(() => setCopied(false), 2000)
+    return () => clearTimeout(timeout)
+  }, [copied])
 
   return (
     <>
@@ -111,11 +111,11 @@ function CodeBlockCopyButton({
         aria-label={copied ? "Copied" : "Copy"}
         className={cn("cn-code-block-copy-button", className)}
         onPress={(event) => {
-          onPress?.(event);
+          onPress?.(event)
           navigator.clipboard
             .writeText(value)
             .then(() => setCopied(true))
-            .catch(() => {});
+            .catch(() => {})
         }}
         {...props}
       >
@@ -141,7 +141,7 @@ function CodeBlockCopyButton({
         {copied ? "Copied" : ""}
       </span>
     </>
-  );
+  )
 }
 
 function CodeBlockContent({
@@ -153,9 +153,9 @@ function CodeBlockContent({
   startLine = 1,
   ...props
 }: React.ComponentProps<"pre"> & {
-  wrap?: boolean;
-  lineNumbers?: boolean;
-  startLine?: number;
+  wrap?: boolean
+  lineNumbers?: boolean
+  startLine?: number
 }) {
   return (
     <pre
@@ -166,7 +166,7 @@ function CodeBlockContent({
       tabIndex={0}
       style={{ counterReset: `line ${startLine - 1}`, ...style }}
       className={cn(
-        "cn-code-block-content scroll-fade-x data-wrap:scroll-fade-y min-h-0 min-w-0 scrollbar-thin overflow-auto text-start font-mono outline-none data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap",
+        "cn-code-block-content min-h-0 min-w-0 scroll-fade-x scrollbar-thin overflow-auto text-start font-mono outline-none data-wrap:scroll-fade-y data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap",
         className
       )}
       {...props}
@@ -185,7 +185,7 @@ function CodeBlockContent({
           : children}
       </code>
     </pre>
-  );
+  )
 }
 
 const codeBlockLineVariants = cva(
@@ -203,7 +203,7 @@ const codeBlockLineVariants = cva(
       variant: "default",
     },
   }
-);
+)
 
 function CodeBlockLine({
   className,
@@ -216,7 +216,7 @@ function CodeBlockLine({
     children === undefined ||
     children === null ||
     children === "" ||
-    (Array.isArray(children) && children.length === 0);
+    (Array.isArray(children) && children.length === 0)
 
   return (
     <span
@@ -229,7 +229,7 @@ function CodeBlockLine({
         {empty ? "\n" : children}
       </span>
     </span>
-  );
+  )
 }
 
 function CodeBlockFooter({ className, ...props }: React.ComponentProps<"div">) {
@@ -242,7 +242,7 @@ function CodeBlockFooter({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
-  );
+  )
 }
 
 export {
@@ -254,4 +254,4 @@ export {
   CodeBlockContent,
   CodeBlockLine,
   CodeBlockFooter,
-};
+}

@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cn } from "cn";
+import * as React from "react"
+import { cn } from "cn"
 import {
   Button as ButtonPrimitive,
   composeRenderProps,
@@ -19,14 +19,14 @@ import {
   type ListBoxSectionProps as SelectGroupProps,
   type SelectProps,
   type SelectValueProps,
-} from "react-aria-components";
+} from "react-aria-components"
 
+import { IconPlaceholder } from "@/components/icon-placeholder"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/registry/bases/aria/styles/_headless/ui/input-group";
-import { IconPlaceholder } from "@/components/icon-placeholder";
+} from "@/registry/bases/aria/styles/_headless/ui/input-group"
 
 function Select<T extends object, M extends "single" | "multiple" = "single">({
   className,
@@ -38,7 +38,7 @@ function Select<T extends object, M extends "single" | "multiple" = "single">({
       className={cn("w-fit", className)}
       {...props}
     />
-  );
+  )
 }
 
 function SelectGroup<T extends object>({
@@ -51,7 +51,7 @@ function SelectGroup<T extends object>({
       className={cn("cn-select-group", className)}
       {...props}
     />
-  );
+  )
 }
 
 function SelectValue<T extends object>({
@@ -70,7 +70,7 @@ function SelectValue<T extends object>({
         : ({ selectedItems, selectedText, defaultChildren }) =>
             selectedItems.length > 1 ? selectedText : defaultChildren}
     </SelectValuePrimitive>
-  );
+  )
 }
 
 function SelectTrigger({
@@ -79,8 +79,8 @@ function SelectTrigger({
   children,
   ...props
 }: Omit<React.ComponentProps<typeof ButtonPrimitive>, "children"> & {
-  children?: React.ReactNode;
-  size?: "sm" | "default";
+  children?: React.ReactNode
+  size?: "sm" | "default"
 }) {
   return (
     <ButtonPrimitive
@@ -102,7 +102,7 @@ function SelectTrigger({
         className="cn-select-trigger-icon pointer-events-none"
       />
     </ButtonPrimitive>
-  );
+  )
 }
 
 function SelectContent({
@@ -116,8 +116,8 @@ function SelectContent({
   React.ComponentProps<typeof PopoverPrimitive>,
   "className" | "children"
 > & {
-  className?: string;
-  children?: React.ReactNode;
+  className?: string
+  children?: React.ReactNode
 }) {
   return (
     <SelectPopover
@@ -129,7 +129,7 @@ function SelectContent({
     >
       <SelectList>{children}</SelectList>
     </SelectPopover>
-  );
+  )
 }
 
 function SelectPopover({
@@ -143,8 +143,8 @@ function SelectPopover({
   React.ComponentProps<typeof PopoverPrimitive>,
   "className" | "children"
 > & {
-  className?: string;
-  children?: React.ReactNode;
+  className?: string
+  children?: React.ReactNode
 }) {
   return (
     <PopoverPrimitive
@@ -160,7 +160,7 @@ function SelectPopover({
     >
       {children}
     </PopoverPrimitive>
-  );
+  )
 }
 
 function SelectList<T extends object>({
@@ -176,7 +176,7 @@ function SelectList<T extends object>({
       )}
       {...props}
     />
-  );
+  )
 }
 
 function SelectInput({ className, ...props }: SearchFieldProps) {
@@ -204,7 +204,7 @@ function SelectInput({ className, ...props }: SearchFieldProps) {
         </InputGroupAddon>
       </InputGroup>
     </SearchField>
-  );
+  )
 }
 
 function SelectLabel({
@@ -217,7 +217,7 @@ function SelectLabel({
       className={cn("cn-select-label", className)}
       {...props}
     />
-  );
+  )
 }
 
 function SelectItem({
@@ -255,7 +255,7 @@ function SelectItem({
         </>
       ))}
     </ListBoxItemPrimitive>
-  );
+  )
 }
 
 function SelectSeparator({
@@ -268,7 +268,7 @@ function SelectSeparator({
       className={cn("cn-select-separator pointer-events-none", className)}
       {...props}
     />
-  );
+  )
 }
 
 function SelectEmpty({ className, ...props }: React.ComponentProps<"div">) {
@@ -278,7 +278,7 @@ function SelectEmpty({ className, ...props }: React.ComponentProps<"div">) {
       className={cn("cn-select-empty-aria", className)}
       {...props}
     />
-  );
+  )
 }
 
 export {
@@ -294,4 +294,4 @@ export {
   SelectTrigger,
   SelectValue,
   SelectEmpty,
-};
+}
