@@ -158,9 +158,9 @@ export function ProjectForm({
                     icon={ColorPickerIcon}
                     className="size-4 -rotate-90"
                   />
-                  include palette
+                  include theme
                 </FieldLabel>
-                <Switch id="palette" />
+                <Switch id="theme" />
               </Field> */}
             </FieldGroup>
             <DialogFooter className="m-0 min-w-0 p-6 pt-2">
