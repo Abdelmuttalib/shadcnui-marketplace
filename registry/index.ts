@@ -6,7 +6,7 @@ import { type Registry } from "shadcn/schema";
 // import { examples } from "@/registry/registry-examples"
 import { hooks } from "@/registry/registry-hooks";
 // import { internal } from "@/registry/registry-internal";
-import { themes } from "@/registry/registry-themes";
+import { THEMES as themes } from "@/registry/themes";
 import { ui } from "@/registry/registry-ui";
 
 export const registry = {

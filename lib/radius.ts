@@ -28,3 +28,11 @@ export const RADIIS: ThemeRadius[] = [
 ];
 
 export const DEFAULT_RADIUS = null;
+
+export function isThemeRadius(value: string): value is ThemeRadius {
+  return RADIIS.includes(value as ThemeRadius);
+}
+
+export function isRadius(value: string): value is ThemeRadius {
+  return RADIIS.includes(value as ThemeRadius);
+}

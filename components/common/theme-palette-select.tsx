@@ -21,7 +21,7 @@ export function ThemePaletteSelect() {
 
   const activePalette = params.theme ?? getDefaultStyleTheme(params.style);
 
-  function handlePaletteChange(value: ThemeName | null) {
+  function handlePaletteChange(value: ThemeName) {
     const styleDefaultPalette = getDefaultStyleTheme(params.style);
 
     void setParams({
@@ -32,7 +32,10 @@ export function ThemePaletteSelect() {
   const resTheme = getResolvedTheme(resolvedTheme);
 
   return (
-    <Select value={activePalette} onValueChange={handlePaletteChange}>
+    <Select
+      value={activePalette}
+      onValueChange={(v) => handlePaletteChange(v as ThemeName)}
+    >
       <SelectTrigger
         aria-label="Select color theme"
         className="flex w-full gap-2 rounded-none"
@@ -96,7 +99,10 @@ export function PaletteSelectorInline() {
   }
 
   return (
-    <Select value={activePalette} onValueChange={handlePaletteChange}>
+    <Select
+      value={activePalette}
+      onValueChange={(v) => handlePaletteChange(v as ThemeName)}
+    >
       <SelectTrigger
         aria-label="Select theme"
         className={cn(

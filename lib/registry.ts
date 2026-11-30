@@ -11,6 +11,8 @@ export function formatCssValueColor(
   value: string,
   format: "oklch" | "hsl" | "rgb" = "oklch"
 ): string {
+  if (value) return "";
+
   const normalized = value.trim();
 
   if (normalized.toLowerCase().startsWith(`${format}(`)) {

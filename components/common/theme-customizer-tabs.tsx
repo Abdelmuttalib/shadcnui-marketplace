@@ -6,7 +6,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { stylesDataList, useStyleStore } from "@/hooks/use-style-store";
-import { useThemePaletteStore } from "@/lib/use-theme-theme-store";
+import { useThemePaletteStore } from "@/lib/use-theme-palette-store";
 import { cn } from "@/lib/utils";
 import {
   mainThemeColorsKeys,

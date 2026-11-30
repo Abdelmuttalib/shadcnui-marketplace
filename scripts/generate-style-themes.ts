@@ -88,6 +88,27 @@ function isThemeSelector(selector: string, mode: ColorMode): boolean {
   });
 }
 
+// function isThemeSelector(selector: string, mode: ColorMode): boolean {
+//   const selectors = selector.split(",").map((item) => item.trim());
+
+//   if (mode === "light") {
+//     return selectors.some((item) => {
+//       return item === ":root" || item === "html" || item === ":root:root";
+//     });
+//   }
+
+//   return selectors.some((item) => {
+//     return (
+//       item === ".dark" ||
+//       item.startsWith(".dark ") ||
+//       item.startsWith(".dark:") ||
+//       item.includes(" .dark") ||
+//       item === "html.dark" ||
+//       item === ":root.dark"
+//     );
+//   });
+// }
+
 /**
  * Extract ALL CSS custom properties belonging to a style.
  *

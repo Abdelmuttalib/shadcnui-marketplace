@@ -1,12 +1,5 @@
-export const styles = [
-  {
-    name: "default",
-    label: "Default",
-  },
-  {
-    name: "new-york",
-    label: "New York",
-  },
-] as const;
+import { StyleName, STYLES } from "@/registry/styles";
 
-export type Style = (typeof styles)[number];
+export function isStyleName(value: string): value is StyleName {
+  return STYLES.some((style) => style.name === value);
+}

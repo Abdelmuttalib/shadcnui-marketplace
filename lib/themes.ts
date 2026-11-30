@@ -5,7 +5,7 @@ import {
   registryThemes,
 } from "@/registry/registry-themes";
 
-export const MAIN_PALETTE_COLORS_KEYS: ThemeVariableKey[] = [
+export const MAIN_THEME_COLORS_KEYS: RegistryThemeColorKey[] = [
   "primary",
   "secondary",
   "background",
@@ -16,7 +16,7 @@ export const MAIN_PALETTE_COLORS_KEYS: ThemeVariableKey[] = [
   "accent",
 ];
 
-export const mainThemeColorsKeys = MAIN_PALETTE_COLORS_KEYS;
+export const mainThemeColorsKeys = MAIN_THEME_COLORS_KEYS;
 
 export type ThemeName = keyof typeof registryThemes;
 
@@ -35,3 +35,11 @@ export const THEME_KEYS = Object.keys(themes) as ThemeName[];
 export const THEMES = Object.entries(themes);
 
 export const DEFAULT_THEME: ThemeName | null = null;
+
+export function isThemeName(value: string): value is ThemeName {
+  return THEME_KEYS.includes(value as ThemeName);
+}
+
+export function isThemeMode(value: string): value is ThemeMode {
+  return value === "light" || value === "dark";
+}

@@ -38,6 +38,9 @@ const adapters = {
   default: dynamic(() =>
     import("./adapters/default").then((mod) => mod.DefaultAdapter)
   ),
+  _headless: dynamic(() =>
+    import("./adapters/_headless").then((mod) => mod._HeadlessAdapter)
+  ),
 };
 
 const examples = {

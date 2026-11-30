@@ -35,16 +35,21 @@ export const siteConfig = {
   url: BASE_SITE_URL,
   logo: "/images/logo.png",
   favicon: "/favicon.ico",
+  ogImage: `${BASE_SITE_URL}/og.png`,
+
   twitterUrl: "https://x.com/shadcnui_styles",
   twitterHandle: "@shadcnui_styles",
 
-  siteUrl: "https://shadcnmarketplace.com",
+  siteUrl: BASE_SITE_URL,
 
   githubLink: "https://github.com/Abdelmuttalib/shadcnui-marketplace",
 
   links: {
+    twitter: "https://x.com/shadcnui_styles",
+    github: "https://github.com/Abdelmuttalib/shadcnui-marketplace",
     creator: {
       twitter: "https://x.com/Abdelmuttalib_",
+      github: "https://github.com/Abdelmuttalib",
     },
   },
 

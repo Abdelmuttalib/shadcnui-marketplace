@@ -11,14 +11,16 @@ import { createTwoFilesPatch, diffLines } from "diff";
 
 const ROOT = process.cwd();
 
-const BASE_DIR = path.join(ROOT, "registry/bases/base");
+// const BASE_DIR = path.join(ROOT, "registry/bases/base");
+const BASE_DIR = path.join(ROOT, "registry/bases/base/styles");
 const BASELINE_STYLE = "default";
 const BASELINE_UI = path.join(BASE_DIR, BASELINE_STYLE, "ui");
 
-const REPORT_DIR = path.join(ROOT, "reports/registry-ui-diffs");
+// const REPORT_DIR = path.join(ROOT, "reports/registry-ui-diffs");
+const REPORT_DIR = path.join(ROOT, "reports/v4");
 const INDEX_PATH = path.join(REPORT_DIR, "index.html");
 
-const IGNORED_STYLES = new Set(["default-v4", "carbon"]);
+const IGNORED_STYLES = new Set([]);
 const IGNORE = new Set([".DS_Store"]);
 
 const CHANGE_CONTEXT_LINES = 2;

@@ -135,7 +135,7 @@ export type BaseStyle = {
   description: string;
 } & Omit<DesignSystemConfig, "pointer">;
 
-const BASES_STYLES: BaseStyle[] = BASES.flatMap((base) =>
+export const BASES_STYLES: BaseStyle[] = BASES.flatMap((base) =>
   STYLES.map((style) => ({
     name: `${base}-${style.name}`,
     title: `${style.title} (${base})`,

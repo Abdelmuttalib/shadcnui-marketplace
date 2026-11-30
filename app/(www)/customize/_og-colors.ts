@@ -82,21 +82,21 @@ function convertGroup(
 }
 
 /**
- * Retrieves the palette associated with a style.
+ * Retrieves the theme associated with a style.
  *
  * Example:
- * "carbon" -> stylePalettes["palette-carbon"]
+ * "carbon" -> stylePalettes["theme-carbon"]
  *
- * Falls back to the default palette if one doesn't exist.
+ * Falls back to the default theme if one doesn't exist.
  */
 export function getStylePalette(styleName: string): OgPalette {
-  const paletteKey = `palette-${styleName}` as StylePaletteName;
+  const paletteKey = `theme-${styleName}` as StylePaletteName;
 
-  const palette = stylePalettes[paletteKey] ?? stylePalettes["palette-default"];
+  const theme = stylePalettes[paletteKey] ?? stylePalettes["theme-default"];
 
   return {
-    light: convertGroup(palette.light),
-    dark: convertGroup(palette.dark),
+    light: convertGroup(theme.light),
+    dark: convertGroup(theme.dark),
   };
 }
 
@@ -104,9 +104,9 @@ export function getStylePalette(styleName: string): OgPalette {
  * Returns the light-mode CSS variables.
  * Dark mode is intentionally excluded from the OG preview.
  */
-export function flattenHexVars(palette: OgPalette): Record<string, string> {
+export function flattenHexVars(theme: OgPalette): Record<string, string> {
   return {
-    ...palette.light,
+    ...theme.light,
   };
 }
 

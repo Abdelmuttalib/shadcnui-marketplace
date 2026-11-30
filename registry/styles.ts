@@ -183,7 +183,24 @@ export const styles = [
     defaultPalette: "theme-libelle",
     styleSitePath: stylesPath + `/libelle`,
   },
+  {
+    name: "_headless",
+    label: "_Headless",
+    title: "_Headless",
+    description: "headless unstyled for temp development",
+    iconLibrary: "lucide",
+    defaultRadius: "0.6rem",
+    cssPrefix: "_headless",
+    font: "inter",
+    fontHeading: "inherit",
+    defaultPalette: "theme-_headless",
+    styleSitePath: stylesPath + `/_headless`,
+  },
 ] as const;
+
+export type StyleRegistry = (typeof styles)[number];
+export type Style = StyleRegistry;
+export type StyleName = StyleRegistry["name"];
 
 export const DEFAULT_STYLE = styles[2];
 export const DEFAULT_STYLE_NAME = DEFAULT_STYLE.name;
@@ -191,9 +208,5 @@ export const DEFAULT_STYLE_NAME = DEFAULT_STYLE.name;
 export const STYLES = styles;
 
 export const stylesData = Object.fromEntries(
-  styles.map((style) => [style.name, style])
+  styles.map((style) => [style.name as StyleName, style])
 );
-
-export type StyleRegistry = (typeof styles)[number];
-export type Style = StyleRegistry;
-export type StyleName = StyleRegistry["name"];

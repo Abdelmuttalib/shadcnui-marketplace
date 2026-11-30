@@ -12,11 +12,10 @@ import { Project, ScriptKind } from "ts-morph";
 import { z } from "zod";
 
 import { registry } from "../registry/registry-core";
-import { styles } from "../registry/registry-styles";
 import { themes } from "../registry/registry-palettes";
 import { registryCategories } from "@/registry/registry-categories";
 import { BASE_SITE_URL } from "@/config/site-config";
-import { STYLES } from "@/registry/styles";
+import { styles, STYLES } from "@/registry/styles";
 import { BASES, type Base } from "@/registry/bases";
 
 const REGISTRY_PATH = path.join(process.cwd(), "public/r");
@@ -683,7 +682,7 @@ async function buildStyles(registry: Registry) {
             // collection already uses base tokens, so stripping is skipped to
             // avoid corrupting core utilities such as ease-linear.
             let styleContent = sourceFile.getText();
-            if (style.name !== "default-v4") {
+            if (style.name !== "default") {
               styleContent = styleContent.replaceAll(
                 /-(dft|cb|catalyst|linear|material|spctm|wedges|moon|lucid|snow|neon|libelle)\b/g,
                 ""

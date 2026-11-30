@@ -11,8 +11,8 @@ import { Project, ScriptKind } from "ts-morph";
 import { z } from "zod";
 
 import { registry } from "../registry";
-import { styles } from "../registry/registry-styles";
 import { themes } from "../registry/registry-palettes";
+import { styles } from "@/registry/styles";
 
 const REGISTRY_PATH = path.join(process.cwd(), "public/r");
 

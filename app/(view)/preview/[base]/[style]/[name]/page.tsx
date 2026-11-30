@@ -16,7 +16,7 @@ import {
 } from "@/registry/styles-components";
 import { ItemRenderer } from "@/registry/bases/base/shared/example-renderer";
 
-// import "@/app/style-registry.css";
+import "@/app/style-registry.css";
 // import "streamdown/styles.css";
 
 export const revalidate = false;

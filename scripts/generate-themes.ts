@@ -190,11 +190,25 @@ function generateRegistryThemesFile(registry: ThemeRegistry): string {
   return `// This file is auto-generated.
 // Do not edit manually.
 
+import { ThemeMode } from "@/lib/themes";
+
 export const registryThemes = ${JSON.stringify(registry, null, 2)} as const;
+
+export const REGISTRY_THEMES = registryThemes;
+
+export const THEMES = registryThemes;
 
 export type RegistryThemes = typeof registryThemes;
 
+export type RegistryTheme = RegistryThemes[RegistryThemeName];
+
 export type RegistryThemeName = keyof RegistryThemes;
+
+export type RegistryThemeModes = RegistryTheme[ThemeMode];
+
+export type RegistryThemeColors = RegistryThemeModes;
+
+export type RegistryThemeColorKey = keyof RegistryThemeColors;
 `;
 }
 

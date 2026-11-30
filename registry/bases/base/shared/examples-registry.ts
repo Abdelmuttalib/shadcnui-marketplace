@@ -82,3 +82,25 @@ export const EXAMPLES_BY_CATEGORY = examples.reduce(
   },
   {} as Record<ExampleCategory, ExampleDefinition[]>
 );
+
+export const EXCLUDED_EXAMPLES = [
+  "forms",
+  "tasks",
+  "playground",
+  "sidebar-01",
+  "sidebar-02",
+  "sidebar-03",
+  "sidebar-04",
+  "sidebar-05",
+  "sidebar-06",
+  "sidebar-07",
+  "sidebar-08",
+  "sidebar-09",
+  "sidebar-10",
+  "sidebar-11",
+  "sidebar-12",
+  "sidebar-13",
+  "sidebar-14",
+  "sidebar-15",
+  "sidebar-16",
+];

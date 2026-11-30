@@ -1,7 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
-import { styles } from "@/registry/registry-styles";
+import { styles } from "@/registry/styles";
 import { ui } from "@/registry/registry-ui";
 
 export type WorkshopStyle = {
@@ -63,7 +63,7 @@ const GROUP_BY_COMPONENT: Record<string, string> = {
   drawer: "Overlays",
   "hover-card": "Overlays",
   tooltip: "Overlays",
-  "command": "Overlays",
+  command: "Overlays",
   "dropdown-menu": "Menus",
   "context-menu": "Menus",
   accordion: "Layout",

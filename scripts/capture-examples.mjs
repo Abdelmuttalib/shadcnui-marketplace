@@ -108,10 +108,10 @@ const THEMES = ["light", "dark"];
 // --------------------------------------------------
 
 /**
- * Use null for the default palette.
+ * Use null for the default theme.
  *
- * Replace the example palette IDs below with the actual
- * palette identifiers supported by your design systems.
+ * Replace the example theme IDs below with the actual
+ * theme identifiers supported by your design systems.
  *
  * You can also configure different palettes per style.
  */
@@ -177,26 +177,26 @@ function safeName(value) {
 function getPalettes(style) {
   // Explicit CLI palettes override per-style configuration.
   if (selectedPalettes.length > 0) {
-    return selectedPalettes.map((palette) =>
-      palette === "default" ? null : palette
+    return selectedPalettes.map((theme) =>
+      theme === "default" ? null : theme
     );
   }
 
   return PALETTES_BY_STYLE[style] ?? [null];
 }
 
-function getExampleUrl(style, example, palette) {
+function getExampleUrl(style, example, theme) {
   const url = new URL(`/example/${style}/${example}`, BASE_URL);
 
-  if (palette) {
-    url.searchParams.set("palette", palette);
+  if (theme) {
+    url.searchParams.set("theme", theme);
   }
 
   return url.toString();
 }
 
-function getOutputPath(style, example, palette, theme) {
-  const paletteName = palette ?? "default";
+function getOutputPath(style, example, theme, theme) {
+  const paletteName = theme ?? "default";
 
   return path.join(
     OUTPUT_DIR,
@@ -207,8 +207,8 @@ function getOutputPath(style, example, palette, theme) {
   );
 }
 
-// function getOutputPath(style, example, palette) {
-//   const paletteName = palette ?? "default";
+// function getOutputPath(style, example, theme) {
+//   const paletteName = theme ?? "default";
 
 //   return path.join(
 //     OUTPUT_DIR,
@@ -414,18 +414,16 @@ async function main() {
   let failed = 0;
 
   for (const style of selectedStyles) {
-    for (const palette of getPalettes(style)) {
+    for (const theme of getPalettes(style)) {
       for (const theme of THEMES) {
         for (const example of selectedExamples) {
           total++;
 
-          const url = getExampleUrl(style, example, palette);
+          const url = getExampleUrl(style, example, theme);
 
-          const outputPath = getOutputPath(style, example, palette, theme);
+          const outputPath = getOutputPath(style, example, theme, theme);
 
-          const label = [style, palette ?? "default", theme, example].join(
-            " / "
-          );
+          const label = [style, theme ?? "default", theme, example].join(" / ");
 
           console.log(`\n[${total}] Capturing: ${label}`);
 
@@ -477,7 +475,7 @@ async function main() {
 
             results.push({
               style,
-              palette: palette ?? "default",
+              theme: theme ?? "default",
               theme,
               example,
               url,
@@ -493,7 +491,7 @@ async function main() {
 
             results.push({
               style,
-              palette: palette ?? "default",
+              theme: theme ?? "default",
               example,
               url,
               outputPath,

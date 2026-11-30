@@ -1,0 +1,29 @@
+@reference "./globals.css";
+
+@import "../styles/style-default.css" layer(base);
+@import "../styles/style-carbon.css" layer(base);
+@import "../styles/style-linear.css" layer(base);
+@import "../styles/style-catalyst.css" layer(base);
+@import "../styles/style-material.css" layer(base);
+@import "../styles/style-spectrum.css" layer(base);
+@import "../styles/style-wedges.css" layer(base);
+@import "../styles/style-moon.css" layer(base);
+@import "../styles/style-lucid.css" layer(base);
+@import "../styles/style-snow.css" layer(base);
+@import "../styles/style-neon.css" layer(base);
+@import "../styles/style-libelle.css" layer(base);
+@import "../styles/style-_headless.css" layer(base);
+
+/* @import "../registry/styles/style-default.css" layer(base);
+@import "../registry/styles/style-carbon.css" layer(base);
+@import "../registry/styles/style-linear.css" layer(base);
+@import "../registry/styles/style-catalyst.css" layer(base);
+@import "../registry/styles/style-material.css" layer(base);
+@import "../registry/styles/style-spectrum.css" layer(base);
+@import "../registry/styles/style-wedges.css" layer(base);
+@import "../registry/styles/style-moon.css" layer(base);
+@import "../registry/styles/style-lucid.css" layer(base);
+@import "../registry/styles/style-snow.css" layer(base);
+@import "../registry/styles/style-neon.css" layer(base);
+@import "../registry/styles/style-libelle.css" layer(base);
+@import "../registry/styles/style-_headless.css" layer(base); */
