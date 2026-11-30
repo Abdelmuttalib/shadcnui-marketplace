@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import * as Components from "@/registry/bases/base/styles/wedges/components";
+import * as Components from "@/registry/bases/base/styles/_headless/components";
 
 import { DesignSystemProvider } from "../components/design-system-provider";
 

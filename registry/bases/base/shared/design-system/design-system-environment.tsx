@@ -359,16 +359,20 @@ export function DesignSystemEnvironment({
   //   colorScheme: theme,
   // } as CSSProperties;
 
+  const c = `style-${style}`;
+
   return (
     <>
       <div
         data-design-system={style}
         data-theme={theme}
         data-theme-mode={themeMode}
+        data-style-class={c}
         className={cn(
           "design-system-environment",
           "design-system-portal-root",
           getDesignSystemClasses(style),
+          c,
           themeMode,
           className
         )}
