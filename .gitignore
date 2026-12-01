@@ -40,5 +40,7 @@ next-env.d.ts
 
 # reports/ui
 reports/v4/changes.json
+/reports/v4/*.json
+/reports/v4/*.txt
 
 notes.txt
