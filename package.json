@@ -19,6 +19,7 @@
     "capture:examples": "node scripts/capture-examples.mjs",
     "capture:carbon": "node scripts/capture-examples.mjs --styles carbon",
     "capture:all": "node scripts/capture-examples.mjs",
+    "compare:style-css": "tsx --tsconfig ./tsconfig.scripts.json ./scripts/compare-style-css.ts",
     "generate:adapters": "tsx scripts/generate-example-adapters.mjs",
     "generate:style-themes": "tsx scripts/generate-style-themes.ts",
     "pregenerate:themes": "pnpm generate:style-themes",
@@ -37,6 +38,8 @@
   },
   "dependencies": {
     "@ai-sdk/react": "4.0.0-canary.162",
+    "@babel/parser": "^8.1.3",
+    "@babel/traverse": "^8.1.4",
     "@base-ui/react": "^1.6.0",
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/modifiers": "^9.0.0",

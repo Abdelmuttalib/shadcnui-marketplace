@@ -61,6 +61,22 @@ const color = {
   error: (v) => paint(v, "red", "bold"),
 }
 
+export const STYLES_PREFIX = {
+  default: "dft",
+  carbon: "cb",
+  linear: "linear",
+  catalyst: "catalyst",
+  material: "material",
+  spectrum: "spctm",
+  wedges: "wedges",
+  moon: "moon",
+  lucid: "lucid",
+  snow: "snow",
+  neon: "neon",
+  libelle: "libelle",
+  _headless: "_headless",
+}
+
 // ============================================================
 // FILE SYSTEM HELPERS
 // ============================================================
@@ -469,7 +485,8 @@ function buildHighlightedContext(baseline, styled, changes) {
 
 function diffFile(relativePath, baselineFile, styleFile, styleName) {
   const baseline = baselineFile ? read(baselineFile) : ""
-  const styled = styleFile ? read(styleFile) : ""
+  const _styled = styleFile ? read(styleFile) : ""
+  const styled = _styled.replaceAll(`-${STYLES_PREFIX[styleName]}`, "")
 
   let status = "IDENTICAL"
   let patch = ""
@@ -787,11 +804,19 @@ function renderChangeSummary(tokenSummary) {
             (item) => `
           <span class="change-token ${
             item.type === "ADDED"
-              ? "change-token-added"
-              : "change-token-removed"
+              ? "change-token-added context-addition"
+              : "change-token-removed context-deletion"
           }">
             <span class="change-token-type">${item.type}</span>
-            <code>${escapeHtml(item.token)}</code>
+            <span class="change-token-content">
+  <code>${escapeHtml(item.token)}</code>
+  <button
+    type="button"
+    class="copy-token-btn"
+    onclick="copyToken(this)"
+    title="Copy token"
+  >Copy</button>
+</span>
           </span>
         `
           )
@@ -1210,11 +1235,9 @@ function getReportStyles() {
     .highlighted-context-list {
       display: grid;
       gap: 16px;
-      padding: 0 16px 16px;
     }
 
     .highlighted-change {
-      border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
       background: var(--background);
@@ -1240,7 +1263,7 @@ function getReportStyles() {
 
     .context-columns {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(1, minmax(0, 1fr));
       gap: 12px;
       padding: 0 12px 12px;
     }
@@ -1510,6 +1533,25 @@ function getReportStyles() {
       color: var(--muted);
     }
 
+    .change-token-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.copy-token-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+  color: #888;
+  padding: 2px 4px;
+}
+
+.copy-token-btn:hover {
+  color: #333;
+}
+
     @media (max-width: 800px) {
       body {
         padding: 20px 12px;
@@ -1529,6 +1571,1041 @@ function getReportStyles() {
         padding: 12px;
       }
     }
+  `
+}
+
+// ============================================================
+// ENHANCED REPORT THEME
+// ============================================================
+
+function getEnhancedReportStyles() {
+  return `
+    :root {
+      --background: #f6f8fa;
+      --foreground: #1f2328;
+      --muted: #656d76;
+      --border: #d8dee4;
+      --surface: #ffffff;
+
+      --green-bg: #dafbe1;
+      --green-text: #116329;
+      --red-bg: #ffebe9;
+      --red-text: #cf222e;
+      --yellow-bg: #fff8c5;
+      --yellow-text: #9a6700;
+      --blue-bg: #ddf4ff;
+      --blue-text: #0550ae;
+
+      --inline-added-bg: #aceebb;
+      --inline-added-text: #116329;
+      --inline-removed-bg: #ffcecb;
+      --inline-removed-text: #cf222e;
+
+      --shadow-sm: 0 1px 2px rgba(31, 35, 40, .05);
+      --shadow-md: 0 4px 12px rgba(31, 35, 40, .07);
+      --shadow-lg: 0 8px 24px rgba(31, 35, 40, .09);
+
+      --radius: 10px;
+      --radius-sm: 7px;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+
+      --background: #0d1117;
+      --foreground: #e6edf3;
+      --muted: #9198a1;
+      --border: #30363d;
+      --surface: #161b22;
+
+      --green-bg: #12261e;
+      --green-text: #3fb950;
+      --red-bg: #2d1619;
+      --red-text: #ff7b72;
+      --yellow-bg: #2b2511;
+      --yellow-text: #d29922;
+      --blue-bg: #111f2c;
+      --blue-text: #79c0ff;
+
+      --inline-added-bg: #174c2b;
+      --inline-added-text: #aff5b4;
+      --inline-removed-bg: #5b1c24;
+      --inline-removed-text: #ffdcd7;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .2);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, .25);
+      --shadow-lg: 0 8px 24px rgba(0, 0, 0, .3);
+
+      --accent: #58a6ff;
+      --accent-soft: #111f2c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      line-height: 1.6;
+      transition:
+        background .2s ease,
+        color .2s ease;
+    }
+
+    main {
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 750;
+      letter-spacing: -.7px;
+    }
+
+    h2 {
+      margin-top: 38px;
+      margin-bottom: 14px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -.3px;
+    }
+
+    h3 {
+      font-weight: 650;
+    }
+
+    h4 {
+      font-weight: 650;
+    }
+
+    a {
+      color: var(--accent);
+      transition: opacity .15s ease;
+    }
+
+    a:hover {
+      opacity: .8;
+      text-decoration: none;
+    }
+
+    /* Navigation */
+
+    .top-navigation,
+    .global-navigation {
+      gap: 8px;
+    }
+
+    .top-navigation a,
+    .global-navigation a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--foreground);
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      transition: all .15s ease;
+    }
+
+    .top-navigation a:hover,
+    .global-navigation a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      opacity: 1;
+    }
+
+    /* Summary dashboard */
+
+    .summary {
+      gap: 14px;
+      margin: 20px 0 30px;
+    }
+
+    .card {
+      position: relative;
+      padding: 18px;
+      min-height: 100px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      transition:
+        transform .18s ease,
+        box-shadow .18s ease,
+        border-color .18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .number {
+      font-size: 28px;
+      font-weight: 750;
+      letter-spacing: -.8px;
+    }
+
+    .label {
+      display: block;
+      margin-top: 3px;
+      font-size: 12px;
+      font-weight: 550;
+    }
+
+    /* Status badges */
+
+    .status {
+      padding: 4px 9px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .3px;
+    }
+
+    /* File sections */
+
+    .file-section,
+    .index-style {
+      margin: 22px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      overflow: visible;
+    }
+
+    .file-section > h3,
+    .index-style > h3 {
+      min-height: 54px;
+      padding: 14px 18px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      overflow-wrap: anywhere;
+    }
+
+    .file-section > h3 {
+      top: 0;
+      z-index: 20;
+    }
+
+    .file-meta {
+      padding: 6px 18px 10px;
+    }
+
+    .file-meta p {
+      margin: 5px 0;
+    }
+
+    /* Details */
+
+    details {
+      margin: 14px 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    details > summary {
+      position: relative;
+      padding: 13px 15px;
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 650;
+      user-select: none;
+      transition: background .15s ease;
+    }
+
+    details > summary:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    details[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Code and diff panels */
+
+    .diff,
+    .source-block,
+    .context-code {
+      background: var(--background);
+      border-color: var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .diff {
+      padding: 12px 0;
+      font-size: 12px;
+    }
+
+    .diff-line {
+      padding: 2px 16px;
+      min-height: 22px;
+    }
+
+    .diff-line:hover,
+    .source-line:hover,
+    .context-line:hover {
+      filter: brightness(.97);
+    }
+
+    :root[data-theme="dark"] .diff-line:hover,
+    :root[data-theme="dark"] .source-line:hover,
+    :root[data-theme="dark"] .context-line:hover {
+      filter: brightness(1.2);
+    }
+
+    .source-line,
+    .context-line {
+      min-height: 27px;
+    }
+
+    .line-number {
+      flex-basis: 55px;
+      min-width: 55px;
+      background: var(--surface);
+    }
+
+    /* Highlighted changes */
+
+    .highlighted-change {
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .highlighted-change-heading {
+      padding: 14px 16px;
+      background: var(--surface);
+    }
+
+    .context-columns {
+      gap: 16px;
+      padding: 12px 16px 16px;
+    }
+
+    .context-side h5 {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .context-code {
+      overflow-x: auto;
+    }
+
+    .change-summary {
+      background: var(--surface);
+    }
+
+    .change-token {
+      border-radius: 7px;
+      font-size: 12px;
+    }
+
+    /* Exact changes */
+
+    .change-card {
+      margin: 16px;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .source-columns {
+      gap: 18px;
+    }
+
+    .token-item {
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+
+    /* Filter and search controls */
+
+    .filter-bar {
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-bar input,
+    .filter-bar select,
+    .report-toolbar input,
+    .report-toolbar select {
+      min-height: 39px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--background);
+      color: var(--foreground);
+      font: inherit;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .filter-bar input:focus,
+    .filter-bar select:focus,
+    .report-toolbar input:focus,
+    .report-toolbar select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(9, 105, 218, .12);
+    }
+
+    /* Buttons */
+
+    .ui-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--foreground);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+
+    .ui-button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .ui-button.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .ui-button.primary:hover {
+      opacity: .85;
+    }
+
+    /* Per-report toolbar */
+
+    .report-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin: 18px 0;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+    }
+
+    .report-toolbar input {
+      flex: 1 1 220px;
+      min-width: 150px;
+    }
+
+    /* Global index */
+
+    .global-header {
+      background: var(--surface);
+      border-color: var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .global-header h1 {
+      letter-spacing: -.5px;
+    }
+
+    .index-style-content {
+      padding: 18px;
+    }
+
+    .index-file-list li {
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--border);
+      border-radius: 5px;
+      transition: background .15s ease;
+    }
+
+    .index-file-list li:hover {
+      background: var(--accent-soft);
+    }
+
+    .index-file-list li:last-child {
+      border-bottom: 0;
+    }
+
+    /* Copy buttons */
+
+    .copy-token-btn,
+    .copy-code-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+
+    .copy-token-btn:hover,
+    .copy-code-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .code-copy-wrapper {
+      position: relative;
+    }
+
+    .code-copy-button {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      z-index: 5;
+    }
+
+    /* Empty states */
+
+    .no-results,
+    .empty-state {
+      padding: 30px 16px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    /* Toast notifications */
+
+    .report-toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 9999;
+      padding: 11px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--foreground);
+      box-shadow: var(--shadow-lg);
+      font-size: 12px;
+      font-weight: 650;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all .2s ease;
+    }
+
+    .report-toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Back to top */
+
+    .floating-top {
+      position: fixed;
+      right: 22px;
+      bottom: 75px;
+      z-index: 100;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--foreground);
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all .2s ease;
+    }
+
+    .floating-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .floating-top:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Filtered elements */
+
+    [data-hidden="true"] {
+      display: none !important;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 800px) {
+      body {
+        padding: 16px 10px;
+      }
+
+      .summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .card {
+        min-height: 85px;
+        padding: 12px;
+      }
+
+      .number {
+        font-size: 23px;
+      }
+
+      .report-toolbar {
+        top: 0;
+        gap: 7px;
+      }
+
+      .report-toolbar input {
+        flex-basis: 100%;
+      }
+
+      .context-columns,
+      .source-columns {
+        grid-template-columns: 1fr;
+      }
+
+      details {
+        margin: 10px;
+      }
+
+      .change-card {
+        margin: 10px;
+        padding: 12px;
+      }
+
+      .file-meta {
+        padding: 6px 12px;
+      }
+
+      .floating-top {
+        right: 14px;
+        bottom: 18px;
+      }
+
+      .report-toast {
+        right: 12px;
+        bottom: 65px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  `
+}
+
+// ============================================================
+// REPORT INTERACTIVITY
+// ============================================================
+
+function getReportClientScript() {
+  return `
+  <script>
+  (() => {
+    const root = document.documentElement;
+
+    // --------------------------------------------------------
+    // THEME
+    // --------------------------------------------------------
+
+    const savedTheme = localStorage.getItem("registry-report-theme");
+
+    const preferredTheme =
+      window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+
+    root.dataset.theme = savedTheme || preferredTheme;
+
+    function createThemeButton() {
+      const navigation =
+        document.querySelector(".top-navigation") ||
+        document.querySelector(".global-navigation");
+
+      if (!navigation) return;
+
+      const button = document.createElement("button");
+
+      button.className = "ui-button";
+      button.id = "theme-toggle";
+
+      function updateButton() {
+        button.textContent =
+          root.dataset.theme === "dark"
+            ? "☀ Light mode"
+            : "☾ Dark mode";
+      }
+
+      button.addEventListener("click", () => {
+        const next =
+          root.dataset.theme === "dark" ? "light" : "dark";
+
+        root.dataset.theme = next;
+
+        localStorage.setItem("registry-report-theme", next);
+
+        updateButton();
+      });
+
+      updateButton();
+      navigation.appendChild(button);
+    }
+
+    // --------------------------------------------------------
+    // TOAST NOTIFICATIONS
+    // --------------------------------------------------------
+
+    const toast = document.createElement("div");
+
+    toast.className = "report-toast";
+    toast.setAttribute("role", "status");
+
+    document.body.appendChild(toast);
+
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("visible");
+
+      clearTimeout(toastTimer);
+
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("visible");
+      }, 1800);
+    }
+
+    // --------------------------------------------------------
+    // COPY FUNCTIONALITY
+    // --------------------------------------------------------
+
+    async function copyText(value) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+        } else {
+          const textarea = document.createElement("textarea");
+
+          textarea.value = value;
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+
+          document.body.appendChild(textarea);
+
+          textarea.select();
+
+          const successful = document.execCommand("copy");
+
+          textarea.remove();
+
+          if (!successful) {
+            throw new Error("Copy failed");
+          }
+        }
+
+        showToast("Copied to clipboard!");
+        return true;
+      } catch (error) {
+        console.error("Clipboard error:", error);
+        showToast("Unable to copy. Try selecting the text.");
+        return false;
+      }
+    }
+
+
+    window.copyToken = async function(button) {
+  const token = button.parentElement.querySelector("code");
+
+  if (!token) return;
+
+  const success = await copyText(token.textContent);
+
+  if (success) {
+    button.textContent = "Copied!";
+
+    setTimeout(() => {
+      button.textContent = "Copy";
+    }, 1200);
+  }
+};
+
+
+    // --------------------------------------------------------
+    // COPY BUTTONS FOR CODE BLOCKS
+    // --------------------------------------------------------
+
+    document.querySelectorAll(
+      ".source-block, .context-code, .diff"
+    ).forEach((block) => {
+      const wrapper = document.createElement("div");
+
+      wrapper.className = "code-copy-wrapper";
+
+      block.parentNode.insertBefore(wrapper, block);
+      wrapper.appendChild(block);
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "copy-code-btn code-copy-button";
+      button.textContent = "Copy code";
+
+      button.addEventListener("click", () => {
+        const content = block.innerText || block.textContent;
+
+        copyText(content);
+      });
+
+      wrapper.appendChild(button);
+    });
+
+    // --------------------------------------------------------
+    // COPY FILE PATH
+    // --------------------------------------------------------
+
+    document.querySelectorAll(".file-section > h3").forEach((heading) => {
+      const pathElement = heading.querySelector("span:last-child");
+
+      if (!pathElement) return;
+
+      const button = document.createElement("button");
+
+      button.className = "copy-code-btn";
+      button.type = "button";
+      button.textContent = "Copy path";
+      button.style.marginLeft = "auto";
+
+      button.addEventListener("click", () => {
+        copyText(pathElement.textContent.trim());
+      });
+
+      heading.appendChild(button);
+    });
+
+    // --------------------------------------------------------
+    // EXPAND / COLLAPSE ALL
+    // --------------------------------------------------------
+
+    function createToolbar() {
+      const fileSections = document.querySelectorAll(".file-section");
+
+      if (!fileSections.length) return;
+
+      const toolbar = document.createElement("div");
+
+      toolbar.className = "report-toolbar";
+
+      toolbar.innerHTML = \`
+        <input
+          type="search"
+          id="component-search"
+          placeholder="Search components or filenames..."
+          aria-label="Search components"
+        />
+
+        <select id="component-status">
+          <option value="ALL">All statuses</option>
+          <option value="MODIFIED">Modified</option>
+          <option value="ADDED">Added</option>
+          <option value="MISSING">Missing</option>
+          <option value="IDENTICAL">Identical</option>
+        </select>
+
+        <button class="ui-button" id="expand-all">
+          Expand all
+        </button>
+
+        <button class="ui-button" id="collapse-all">
+          Collapse all
+        </button>
+
+        <span
+          id="component-count"
+          class="muted"
+          aria-live="polite"
+        ></span>
+      \`;
+
+      const navigation = document.querySelector(".top-navigation");
+
+      if (navigation) {
+        navigation.insertAdjacentElement("afterend", toolbar);
+      } else {
+        document.querySelector("main").prepend(toolbar);
+      }
+
+      const search = toolbar.querySelector("#component-search");
+      const status = toolbar.querySelector("#component-status");
+      const count = toolbar.querySelector("#component-count");
+
+      function applyFilters() {
+        const query = search.value.trim().toLowerCase();
+        const selectedStatus = status.value;
+
+        let visible = 0;
+
+        fileSections.forEach((section) => {
+          const matchesSearch =
+            !query || section.textContent.toLowerCase().includes(query);
+
+          const matchesStatus =
+            selectedStatus === "ALL" ||
+            section.dataset.status === selectedStatus;
+
+          const show = matchesSearch && matchesStatus;
+
+          section.dataset.hidden = String(!show);
+
+          if (show) visible++;
+        });
+
+        count.textContent =
+          visible + " of " + fileSections.length + " components";
+      }
+
+      search.addEventListener("input", applyFilters);
+      status.addEventListener("change", applyFilters);
+
+      toolbar.querySelector("#expand-all").addEventListener("click", () => {
+        document.querySelectorAll(".file-section details").forEach((item) => {
+          item.open = true;
+        });
+      });
+
+      toolbar.querySelector("#collapse-all").addEventListener("click", () => {
+        document.querySelectorAll(".file-section details").forEach((item) => {
+          item.open = false;
+        });
+      });
+
+      applyFilters();
+    }
+
+    // --------------------------------------------------------
+    // GLOBAL INDEX EXPAND / COLLAPSE
+    // --------------------------------------------------------
+
+    document.querySelectorAll(".index-style").forEach((section) => {
+      const content = section.querySelector(".index-style-content");
+
+      if (!content) return;
+
+      const heading = section.querySelector("h3");
+
+      if (!heading) return;
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "ui-button";
+      button.textContent = "Collapse";
+
+      button.style.marginLeft = "auto";
+
+      button.addEventListener("click", () => {
+        const hidden = content.style.display === "none";
+
+        content.style.display = hidden ? "" : "none";
+
+        button.textContent = hidden ? "Collapse" : "Expand";
+      });
+
+      heading.appendChild(button);
+    });
+
+    // --------------------------------------------------------
+    // BACK TO TOP
+    // --------------------------------------------------------
+
+    const topButton = document.createElement("button");
+
+    topButton.type = "button";
+    topButton.className = "floating-top";
+    topButton.textContent = "↑";
+    topButton.title = "Back to top";
+    topButton.setAttribute("aria-label", "Back to top");
+
+    document.body.appendChild(topButton);
+
+    topButton.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+
+    window.addEventListener("scroll", () => {
+      topButton.classList.toggle(
+        "visible",
+        window.scrollY > 450
+      );
+    });
+
+    // --------------------------------------------------------
+    // INITIALIZE
+    // --------------------------------------------------------
+
+    createThemeButton();
+    createToolbar();
+
+  })();
+  </script>
   `
 }
 
@@ -1732,6 +2809,7 @@ function generateHtmlReport(style, styleUI, results, counts) {
 
   <style>
     ${getReportStyles()}
+    ${getEnhancedReportStyles()}
   </style>
 </head>
 
@@ -1809,6 +2887,8 @@ function generateHtmlReport(style, styleUI, results, counts) {
 
     ${fileDetails || "<p>No files found for comparison.</p>"}
   </main>
+
+  ${getReportClientScript()}
 </body>
 </html>
 `
@@ -2249,6 +3329,7 @@ function generateGlobalIndex(summary, generatedStyles) {
 
   <style>
     ${getReportStyles()}
+    ${getEnhancedReportStyles()}
 
     .global-header {
       position: sticky;
@@ -2533,6 +3614,7 @@ function generateGlobalIndex(summary, generatedStyles) {
 
     applyFilters();
   </script>
+    ${getReportClientScript()}
 </body>
 </html>
 `

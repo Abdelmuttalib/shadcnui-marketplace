@@ -2,15 +2,11 @@ import "./globals.css"
 
 import { Suspense } from "react"
 import type { Metadata } from "next"
-// import "./style.css";
-
 import { Analytics } from "@vercel/analytics/react"
 import { NuqsAdapter } from "nuqs/adapters/next/app"
 
 import { fontVariables } from "@/lib/fonts"
 import { cn } from "@/lib/utils"
-import { DevTools } from "@/components/dev-tools"
-import { StaggeredNavFiles } from "@/components/landing/staggered-nav-files"
 
 import { AppProviders } from "./app-providers"
 

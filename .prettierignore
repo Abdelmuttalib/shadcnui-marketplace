@@ -4,7 +4,6 @@ node_modules
 build
 registry/__index__.tsx
 registry/styles/**/*.css
-/styles/
 out
 public
 assets
