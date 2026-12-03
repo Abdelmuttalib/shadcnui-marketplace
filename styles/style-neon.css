@@ -5,7 +5,7 @@
   }
 
   .cn-accordion-trigger {
-    @apply rounded-md py-4 text-left text-sm font-medium hover:underline focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:after:border-ring **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground;
+    @apply rounded-md py-4 text-left text-sm font-medium hover:underline focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring focus-visible:after:border-ring **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground;
   }
 
   .cn-accordion-content {
@@ -22,7 +22,7 @@
   }
 
   .cn-alert-dialog-content {
-    @apply gap-6 rounded-xl bg-popover p-6 text-popover-foreground ring-1 ring-foreground/10 duration-100 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-lg data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
+    @apply gap-6 rounded-xl bg-popover p-6 text-popover-foreground outline-1 outline-foreground/10 duration-100 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-lg data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
   }
 
   .cn-alert-dialog-header {
@@ -80,7 +80,7 @@
   }
 
   .cn-avatar-badge {
-    @apply bg-primary text-primary-foreground ring-background;
+    @apply bg-primary text-primary-foreground outline-background;
   }
 
   .cn-avatar-group-count {
@@ -105,7 +105,7 @@
   }
 
   .cn-badge-variant-destructive {
-    @apply bg-destructive/10 text-destructive focus-visible:ring-destructive dark:bg-destructive/20 dark:focus-visible:ring-destructive [a]:hover:bg-destructive/20;
+    @apply bg-destructive/10 text-destructive focus-visible:outline-destructive dark:bg-destructive/20 dark:focus-visible:outline-destructive [a]:hover:bg-destructive/20;
   }
 
   .cn-badge-variant-ghost {
@@ -143,7 +143,7 @@
 
   /* MARK: Button */
   .cn-button {
-    @apply rounded-md border border-transparent bg-clip-padding text-sm font-medium ring-offset-2 ring-offset-background focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring active:not-aria-[haspopup]:translate-y-px aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive [&_svg:not([class*='size-'])]:size-4;
+    @apply outline-offset-background rounded-md border border-transparent bg-clip-padding text-sm font-medium outline-offset-2 focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring active:not-aria-[haspopup]:translate-y-px aria-invalid:border-destructive aria-invalid:outline-2 aria-invalid:outline-destructive dark:aria-invalid:border-destructive dark:aria-invalid:outline-destructive [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-button-variant-default {
@@ -163,7 +163,7 @@
   }
 
   .cn-button-variant-destructive {
-    @apply bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40;
+    @apply bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:outline-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:outline-destructive/40;
   }
 
   .cn-button-variant-link {
@@ -229,7 +229,7 @@
   }
 
   .cn-calendar-dropdown-root {
-    @apply border border-input shadow-xs has-focus:border-ring has-focus:ring-2 has-focus:ring-ring;
+    @apply border border-input shadow-xs has-focus:border-ring has-focus:outline-2 has-focus:outline-ring;
   }
 
   .cn-calendar-caption-label {
@@ -238,7 +238,7 @@
 
   /* MARK: Card */
   .cn-card {
-    @apply gap-(--card-spacing) overflow-hidden rounded-xl bg-card py-(--card-spacing) text-sm text-card-foreground shadow-xs ring-1 ring-foreground/10 [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl;
+    @apply gap-(--card-spacing) overflow-hidden rounded-xl bg-card py-(--card-spacing) text-sm text-card-foreground shadow-xs outline-1 outline-foreground/10 [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl;
   }
 
   .cn-card-header {
@@ -281,11 +281,11 @@
 
   /* MARK: Checkbox */
   .cn-checkbox {
-    @apply flex size-4 items-center justify-center rounded-sm border border-input bg-input/40 shadow-xs ring-offset-2 ring-offset-transparent transition-shadow group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary data-checked:border-primary data-checked:bg-primary group-has-[:focus-visible]/field-label:data-checked:border-primary;
+    @apply outline-offset-transparent flex size-4 items-center justify-center rounded-sm border border-input bg-input/40 shadow-xs outline-offset-2 transition-shadow group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:outline-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring aria-invalid:border-destructive aria-invalid:outline-2 aria-invalid:outline-destructive/20 aria-invalid:aria-checked:border-primary data-checked:border-primary data-checked:bg-primary group-has-[:focus-visible]/field-label:data-checked:border-primary;
   }
 
   .cn-checkbox-aria {
-    @apply data-focus-visible:border-ring data-focus-visible:ring-2 data-focus-visible:ring-ring data-invalid:border-destructive data-invalid:ring-2 data-invalid:ring-destructive/20 dark:data-invalid:border-destructive/50 dark:data-invalid:ring-destructive/40 data-selected:border-primary data-selected:bg-primary data-selected:text-primary-foreground data-invalid:data-selected:border-primary dark:data-selected:bg-primary;
+    @apply data-focus-visible:border-ring data-focus-visible:outline-2 data-focus-visible:outline-ring data-invalid:border-destructive data-invalid:outline-2 data-invalid:outline-destructive/20 dark:data-invalid:border-destructive/50 dark:data-invalid:outline-destructive/40 data-selected:border-primary data-selected:bg-primary data-selected:text-primary-foreground data-invalid:data-selected:border-primary dark:data-selected:bg-primary;
   }
 
   .cn-checkbox-indicator {
@@ -294,7 +294,7 @@
 
   /* MARK: Combobox */
   .cn-combobox-content {
-    @apply max-h-72 min-w-36 overflow-hidden rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
+    @apply max-h-72 min-w-36 overflow-hidden rounded-md bg-popover text-popover-foreground shadow-md outline-1 outline-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
   }
 
   .cn-combobox-content-logical {
@@ -342,7 +342,7 @@
   }
 
   .cn-combobox-chips {
-    @apply flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border border-input bg-input/40 bg-clip-padding px-2.5 py-1.5 text-sm shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-2 focus-within:ring-ring has-aria-invalid:border-destructive has-aria-invalid:ring-2 has-aria-invalid:ring-destructive/20 has-data-[slot=combobox-chip]:px-1.5 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40;
+    @apply flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border border-input bg-input/40 bg-clip-padding px-2.5 py-1.5 text-sm shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:outline-2 focus-within:outline-ring has-aria-invalid:border-destructive has-aria-invalid:outline-2 has-aria-invalid:outline-destructive/20 has-data-[slot=combobox-chip]:px-1.5 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:outline-destructive/40;
   }
 
   .cn-combobox-chip {
@@ -412,7 +412,7 @@
 
   /* MARK: Context Menu */
   .cn-context-menu-content {
-    @apply min-w-36 rounded-md bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
+    @apply min-w-36 rounded-md bg-popover p-1 text-popover-foreground shadow-md outline-1 outline-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
   }
 
   .cn-context-menu-content-logical {
@@ -465,7 +465,7 @@
   }
 
   .cn-dialog-content {
-    @apply grid max-w-[calc(100%-2rem)] gap-6 rounded-xl bg-popover p-6 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 sm:max-w-md data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
+    @apply grid max-w-[calc(100%-2rem)] gap-6 rounded-xl bg-popover p-6 text-sm text-popover-foreground outline-1 outline-foreground/10 duration-100 sm:max-w-md data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
   }
 
   .cn-dialog-close {
@@ -535,7 +535,7 @@
 
   /* MARK: Dropdown Menu */
   .cn-dropdown-menu-content {
-    @apply min-w-32 rounded-md bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
+    @apply min-w-32 rounded-md bg-popover p-1 text-popover-foreground shadow-md outline-1 outline-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
   }
 
   .cn-dropdown-menu-content-logical {
@@ -575,7 +575,7 @@
   }
 
   .cn-dropdown-menu-sub-content {
-    @apply min-w-[96px] rounded-md bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
+    @apply min-w-[96px] rounded-md bg-popover p-1 text-popover-foreground shadow-lg outline-1 outline-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
   }
 
   .cn-dropdown-menu-subcontent {
@@ -637,7 +637,7 @@
   }
 
   .cn-field-label {
-    @apply gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-data-checked:border-primary/30 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50 has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-2 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring *:data-[slot=field]:p-3 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10;
+    @apply gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-data-checked:border-primary/30 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50 has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:outline-2 has-[>[data-slot=field]]:has-[:focus-visible]:outline-ring *:data-[slot=field]:p-3 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10;
   }
 
   .cn-field-label-aria {
@@ -666,7 +666,7 @@
 
   /* MARK: Hover Card */
   .cn-hover-card-content {
-    @apply w-64 rounded-lg bg-popover p-4 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
+    @apply w-64 rounded-lg bg-popover p-4 text-sm text-popover-foreground shadow-md outline-1 outline-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
   }
 
   .cn-hover-card-content-logical {
@@ -675,7 +675,7 @@
 
   /* MARK: Input */
   .cn-input {
-    @apply h-9 rounded-md border border-input bg-input/40 px-3 py-2 text-base shadow-xs ring-offset-2 ring-offset-transparent transition-[color,box-shadow] file:h-7 file:text-sm file:font-medium focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40;
+    @apply outline-offset-transparent h-9 rounded-md border border-input bg-input/40 px-3 py-2 text-base shadow-xs outline-offset-2 transition-[color,box-shadow] file:h-7 file:text-sm file:font-medium focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring aria-invalid:border-destructive aria-invalid:outline-2 aria-invalid:outline-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:outline-destructive/40;
   }
 
   /* MARK: Input OTP */
@@ -684,11 +684,11 @@
   }
 
   .cn-input-otp-group {
-    @apply rounded-md has-aria-invalid:border-destructive has-aria-invalid:ring-2 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40;
+    @apply rounded-md has-aria-invalid:border-destructive has-aria-invalid:outline-2 has-aria-invalid:outline-destructive/20 dark:has-aria-invalid:outline-destructive/40;
   }
 
   .cn-input-otp-slot {
-    @apply size-9 border-y border-r border-input bg-input/40 text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md aria-invalid:border-destructive data-[active=true]:border-ring data-[active=true]:ring-2 data-[active=true]:ring-ring data-[active=true]:aria-invalid:border-destructive data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40;
+    @apply size-9 border-y border-r border-input bg-input/40 text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md aria-invalid:border-destructive data-[active=true]:border-ring data-[active=true]:outline-2 data-[active=true]:outline-ring data-[active=true]:aria-invalid:border-destructive data-[active=true]:aria-invalid:outline-destructive/20 dark:data-[active=true]:aria-invalid:outline-destructive/40;
   }
 
   .cn-input-otp-caret-line {
@@ -804,7 +804,7 @@
   }
 
   .cn-menubar-content {
-    @apply min-w-36 rounded-md bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95;
+    @apply min-w-36 rounded-md bg-popover p-1 text-popover-foreground shadow-md outline-1 outline-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95;
   }
 
   .cn-menubar-content-logical {
@@ -848,7 +848,7 @@
   }
 
   .cn-menubar-sub-content {
-    @apply min-w-32 rounded-md bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
+    @apply min-w-32 rounded-md bg-popover p-1 text-popover-foreground shadow-lg outline-1 outline-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
   }
 
   /* MARK: Navigation Menu */
@@ -861,11 +861,11 @@
   }
 
   .cn-navigation-menu-trigger {
-    @apply rounded-md px-4 py-2 text-sm font-medium transition-all hover:bg-muted focus:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-1 disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted;
+    @apply rounded-md px-4 py-2 text-sm font-medium transition-all hover:bg-muted focus:bg-muted focus-visible:outline-1 focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted;
   }
 
   .cn-navigation-menu-link {
-    @apply flex items-center gap-1.5 rounded-md p-2 text-sm transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-sm data-[active=true]:bg-muted/50 data-[active=true]:hover:bg-muted data-[active=true]:focus:bg-muted [&_svg:not([class*='size-'])]:size-4;
+    @apply flex items-center gap-1.5 rounded-md p-2 text-sm transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:outline-1 focus-visible:outline-2 focus-visible:outline-ring in-data-[slot=navigation-menu-content]:rounded-sm data-[active=true]:bg-muted/50 data-[active=true]:hover:bg-muted data-[active=true]:focus:bg-muted [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-navigation-menu-trigger-icon {
@@ -873,11 +873,11 @@
   }
 
   .cn-navigation-menu-content {
-    @apply p-2 pr-2.5 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[viewport=false]/navigation-menu:rounded-md group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:shadow group-data-[viewport=false]/navigation-menu:ring-1 group-data-[viewport=false]/navigation-menu:ring-foreground/10 group-data-[viewport=false]/navigation-menu:duration-300 data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 data-[motion^=from-]:animate-in data-[motion^=from-]:fade-in data-[motion^=to-]:animate-out data-[motion^=to-]:fade-out group-data-[viewport=false]/navigation-menu:data-open:animate-in group-data-[viewport=false]/navigation-menu:data-open:fade-in-0 group-data-[viewport=false]/navigation-menu:data-open:zoom-in-95 group-data-[viewport=false]/navigation-menu:data-closed:animate-out group-data-[viewport=false]/navigation-menu:data-closed:fade-out-0 group-data-[viewport=false]/navigation-menu:data-closed:zoom-out-95;
+    @apply p-2 pr-2.5 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[viewport=false]/navigation-menu:rounded-md group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:shadow group-data-[viewport=false]/navigation-menu:outline-1 group-data-[viewport=false]/navigation-menu:outline-foreground/10 group-data-[viewport=false]/navigation-menu:duration-300 data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 data-[motion^=from-]:animate-in data-[motion^=from-]:fade-in data-[motion^=to-]:animate-out data-[motion^=to-]:fade-out group-data-[viewport=false]/navigation-menu:data-open:animate-in group-data-[viewport=false]/navigation-menu:data-open:fade-in-0 group-data-[viewport=false]/navigation-menu:data-open:zoom-in-95 group-data-[viewport=false]/navigation-menu:data-closed:animate-out group-data-[viewport=false]/navigation-menu:data-closed:fade-out-0 group-data-[viewport=false]/navigation-menu:data-closed:zoom-out-95;
   }
 
   .cn-navigation-menu-viewport {
-    @apply rounded-lg bg-popover text-popover-foreground shadow ring-1 ring-foreground/10 duration-100 data-open:animate-in data-open:zoom-in-90 data-closed:animate-out data-closed:zoom-out-90;
+    @apply rounded-lg bg-popover text-popover-foreground shadow outline-1 outline-foreground/10 duration-100 data-open:animate-in data-open:zoom-in-90 data-closed:animate-out data-closed:zoom-out-90;
   }
 
   .cn-navigation-menu-indicator {
@@ -893,12 +893,12 @@
   }
 
   .cn-navigation-menu-popup {
-    @apply rounded-lg bg-popover text-popover-foreground shadow ring-1 ring-foreground/10 transition-all ease-[cubic-bezier(0.22,1,0.36,1)] outline-none data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-90 data-starting-style:opacity-0;
+    @apply rounded-lg bg-popover text-popover-foreground shadow outline-1 outline-foreground/10 transition-all ease-[cubic-bezier(0.22,1,0.36,1)] outline-none data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-90 data-starting-style:opacity-0;
   }
 
   /* MARK: Native Select */
   .cn-native-select {
-    @apply h-9 w-full min-w-0 appearance-none rounded-md border border-input bg-input/40 py-1 pr-8 pl-2.5 text-sm shadow-xs transition-[color,box-shadow] select-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 data-[size=sm]:h-8 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40;
+    @apply h-9 w-full min-w-0 appearance-none rounded-md border border-input bg-input/40 py-1 pr-8 pl-2.5 text-sm shadow-xs transition-[color,box-shadow] select-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring aria-invalid:border-destructive aria-invalid:outline-2 aria-invalid:outline-destructive/20 data-[size=sm]:h-8 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:outline-destructive/40;
   }
 
   .cn-native-select-icon {
@@ -924,7 +924,7 @@
 
   /* MARK: Popover */
   .cn-popover-content {
-    @apply flex flex-col gap-4 rounded-md bg-popover p-4 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
+    @apply flex flex-col gap-4 rounded-md bg-popover p-4 text-sm text-popover-foreground shadow-md outline-1 outline-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
   }
 
   .cn-popover-content-logical {
@@ -970,11 +970,11 @@
   }
 
   .cn-radio-group-item {
-    @apply flex size-4 rounded-sm border-input bg-input/40 ring-offset-2 ring-offset-background group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary;
+    @apply outline-offset-background flex size-4 rounded-sm border-input bg-input/40 outline-offset-2 group-has-[:focus-visible]/field-label:outline-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring aria-invalid:border-destructive aria-invalid:outline-2 aria-invalid:outline-destructive/20 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:outline-destructive/40 data-checked:border-primary data-checked:text-primary group-has-[:focus-visible]/field-label:data-checked:border-primary;
   }
 
   .cn-radio-group-item-aria {
-    @apply data-focus-visible:border-ring data-focus-visible:ring-2 data-focus-visible:ring-ring data-invalid:border-destructive data-invalid:ring-2 data-invalid:ring-destructive/20 dark:data-invalid:border-destructive/50 dark:data-invalid:ring-destructive/40 data-selected:border-primary data-selected:bg-primary data-selected:text-primary-foreground data-invalid:data-selected:border-primary dark:data-selected:bg-primary;
+    @apply data-focus-visible:border-ring data-focus-visible:outline-2 data-focus-visible:outline-ring data-invalid:border-destructive data-invalid:outline-2 data-invalid:outline-destructive/20 dark:data-invalid:border-destructive/50 dark:data-invalid:outline-destructive/40 data-selected:border-primary data-selected:bg-primary data-selected:text-primary-foreground data-invalid:data-selected:border-primary dark:data-selected:bg-primary;
   }
 
   .cn-radio-group-indicator {
@@ -1001,7 +1001,7 @@
 
   /* MARK: Select */
   .cn-select-trigger {
-    @apply gap-1.5 rounded-md border border-input bg-input/40 py-2 pr-2 pl-2.5 text-sm shadow-xs transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:flex *:data-[slot=select-value]:gap-1.5 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg:not([class*='size-'])]:size-4;
+    @apply gap-1.5 rounded-md border border-input bg-input/40 py-2 pr-2 pl-2.5 text-sm shadow-xs transition-[color,box-shadow] focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring aria-invalid:border-destructive aria-invalid:outline-2 aria-invalid:outline-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:flex *:data-[slot=select-value]:gap-1.5 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:outline-destructive/40 [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-select-value {
@@ -1017,7 +1017,7 @@
   }
 
   .cn-select-content {
-    @apply min-w-36 rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
+    @apply min-w-36 rounded-md bg-popover text-popover-foreground shadow-md outline-1 outline-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
   }
 
   .cn-select-content-logical {
@@ -1112,7 +1112,7 @@
   }
 
   .cn-sidebar-inner {
-    @apply bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 group-data-[variant=floating]:ring-sidebar-border;
+    @apply bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:outline-1 group-data-[variant=floating]:outline-sidebar-border;
   }
 
   .cn-sidebar-rail {
@@ -1156,15 +1156,15 @@
   }
 
   .cn-sidebar-group-label {
-    @apply h-8 rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 ring-sidebar-ring transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4;
+    @apply h-8 rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 outline-sidebar-ring transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:outline-2 [&>svg]:size-4;
   }
 
   .cn-sidebar-group-action {
-    @apply absolute top-3.5 right-3 w-5 rounded-md p-0 text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 [&>svg]:size-4;
+    @apply absolute top-3.5 right-3 w-5 rounded-md p-0 text-sidebar-foreground outline-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-2 [&>svg]:size-4;
   }
 
   .cn-sidebar-menu-button {
-    @apply gap-2 rounded-md p-2 text-left text-sm ring-sidebar-ring transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground;
+    @apply gap-2 rounded-md p-2 text-left text-sm outline-sidebar-ring transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground;
   }
 
   .cn-sidebar-menu-button-aria {
@@ -1192,7 +1192,7 @@
   }
 
   .cn-sidebar-menu-action {
-    @apply absolute top-1.5 right-1 aspect-square w-5 rounded-md p-0 text-sidebar-foreground ring-sidebar-ring peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 [&>svg]:size-4;
+    @apply absolute top-1.5 right-1 aspect-square w-5 rounded-md p-0 text-sidebar-foreground outline-sidebar-ring peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-2 [&>svg]:size-4;
   }
 
   .cn-sidebar-menu-badge {
@@ -1216,7 +1216,7 @@
   }
 
   .cn-sidebar-menu-sub-button {
-    @apply h-7 gap-2 rounded-md px-2 text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground [&>svg]:size-4 [&>svg]:text-sidebar-accent-foreground;
+    @apply h-7 gap-2 rounded-md px-2 text-sidebar-foreground outline-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground [&>svg]:size-4 [&>svg]:text-sidebar-accent-foreground;
   }
 
   /* MARK: Skeleton */
@@ -1238,7 +1238,7 @@
   }
 
   .cn-slider-thumb {
-    @apply h-4 w-5 rounded-md border-2 border-primary bg-background shadow-sm ring-ring transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden data-vertical:h-5 data-vertical:w-4;
+    @apply h-4 w-5 rounded-md border-2 border-primary bg-background shadow-sm outline-ring transition-[color,box-shadow] hover:outline-4 focus-visible:outline-hidden focus-visible:outline-4 data-vertical:h-5 data-vertical:w-4;
   }
 
   /* MARK: Toast */
@@ -1248,11 +1248,11 @@
 
   /* MARK: Switch */
   .cn-switch {
-    @apply shrink-0 rounded-sm border-2 border-transparent shadow-xs group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 data-[size=default]:h-5 data-[size=default]:w-10 data-[size=sm]:h-4 data-[size=sm]:w-8 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input/80;
+    @apply shrink-0 rounded-sm border-2 border-transparent shadow-xs group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:outline-0 focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring aria-invalid:border-destructive aria-invalid:outline-2 aria-invalid:outline-destructive/20 data-[size=default]:h-5 data-[size=default]:w-10 data-[size=sm]:h-4 data-[size=sm]:w-8 dark:aria-invalid:border-destructive/50 dark:aria-invalid:outline-destructive/40 data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input/80;
   }
 
   .cn-switch-aria {
-    @apply not-data-selected:bg-input data-focus-visible:border-ring data-focus-visible:ring-2 data-focus-visible:ring-ring data-invalid:border-destructive data-invalid:ring-2 data-invalid:ring-destructive/20 dark:not-data-selected:bg-input/80 dark:data-invalid:border-destructive/50 dark:data-invalid:ring-destructive/40 data-selected:bg-primary;
+    @apply not-data-selected:bg-input data-focus-visible:border-ring data-focus-visible:outline-2 data-focus-visible:outline-ring data-invalid:border-destructive data-invalid:outline-2 data-invalid:outline-destructive/20 dark:not-data-selected:bg-input/80 dark:data-invalid:border-destructive/50 dark:data-invalid:outline-destructive/40 data-selected:bg-primary;
   }
 
   .cn-switch-thumb {
@@ -1318,7 +1318,7 @@
   }
 
   .cn-tabs-list {
-    @apply rounded-lg border border-border group-data-horizontal/tabs:h-9 data-[variant=line]:rounded-none;
+    @apply rounded-lg border border-border group-data-horizontal/tabs:h-9 data-[variant=line]:rounded-none data-[variant=line]:border-0;
   }
 
   .cn-tabs-trigger {
@@ -1335,12 +1335,12 @@
 
   /* MARK: Textarea */
   .cn-textarea {
-    @apply rounded-md border border-input bg-input/40 px-3 py-2 text-base shadow-xs ring-offset-2 ring-offset-transparent transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 md:text-sm dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40;
+    @apply outline-offset-transparent rounded-md border border-input bg-input/40 px-3 py-2 text-base shadow-xs outline-offset-2 transition-[color,box-shadow] focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring aria-invalid:border-destructive aria-invalid:outline-2 aria-invalid:outline-destructive/20 md:text-sm dark:aria-invalid:border-destructive/50 dark:aria-invalid:outline-destructive/40;
   }
 
   /* MARK: Toggle */
   .cn-toggle {
-    @apply gap-1 rounded-md text-sm font-medium transition-[color,box-shadow] hover:text-foreground focus-visible:border-ring focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-destructive/20 aria-pressed:bg-muted dark:aria-invalid:ring-destructive/40 [&_svg:not([class*='size-'])]:size-4;
+    @apply gap-1 rounded-md text-sm font-medium transition-[color,box-shadow] hover:text-foreground focus-visible:border-ring focus-visible:outline-ring aria-invalid:border-destructive aria-invalid:outline-destructive/20 aria-pressed:bg-muted dark:aria-invalid:outline-destructive/40 [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-toggle-aria {
@@ -1395,7 +1395,7 @@
 
   /* MARK: Input Group */
   .cn-input-group {
-    @apply h-9 rounded-md border border-input shadow-xs transition-[color,box-shadow] in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot][aria-invalid=true]]:border-destructive has-[[data-slot][aria-invalid=true]]:ring-2 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col dark:bg-input/30 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5;
+    @apply h-9 rounded-md border border-input shadow-xs transition-[color,box-shadow] in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:outline-0 has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:outline-2 has-[[data-slot=input-group-control]:focus-visible]:outline-ring has-[[data-slot][aria-invalid=true]]:border-destructive has-[[data-slot][aria-invalid=true]]:outline-2 has-[[data-slot][aria-invalid=true]]:outline-destructive/20 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col dark:bg-input/30 dark:has-[[data-slot][aria-invalid=true]]:outline-destructive/40 has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5;
   }
 
   .cn-input-group-addon {
@@ -1439,11 +1439,11 @@
   }
 
   .cn-input-group-input {
-    @apply rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent;
+    @apply rounded-none border-0 bg-transparent shadow-none outline-0 focus-visible:outline-0 aria-invalid:outline-0 dark:bg-transparent;
   }
 
   .cn-input-group-textarea {
-    @apply rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent;
+    @apply rounded-none border-0 bg-transparent py-2 shadow-none outline-0 focus-visible:outline-0 aria-invalid:outline-0 dark:bg-transparent;
   }
 
   /* MARK: Menu Translucent */
@@ -1461,7 +1461,7 @@
   }
 
   .cn-bubble-content {
-    @apply rounded-xl border border-transparent px-3 py-2 text-sm leading-relaxed group-data-[align=end]/bubble:self-end [button,a]:outline-none [button,a]:focus-visible:border-ring [button,a]:focus-visible:ring-2 [button,a]:focus-visible:ring-ring;
+    @apply rounded-xl border border-transparent px-3 py-2 text-sm leading-relaxed group-data-[align=end]/bubble:self-end [button,a]:outline-none [button,a]:focus-visible:border-ring [button,a]:focus-visible:outline-2 [button,a]:focus-visible:outline-ring;
   }
 
   .cn-bubble-variant-default {
@@ -1493,7 +1493,7 @@
   }
 
   .cn-bubble-reactions {
-    @apply shrink-0 gap-1 rounded-full bg-muted px-1.5 py-0.5 text-sm ring-2 ring-card has-[button]:p-0;
+    @apply shrink-0 gap-1 rounded-full bg-muted px-1.5 py-0.5 text-sm outline-2 outline-card has-[button]:p-0;
   }
 
   .cn-bubble-reactions-side-top {
@@ -1518,7 +1518,7 @@
 
   /* MARK: Attachment */
   .cn-attachment {
-    @apply w-fit rounded-xl focus-within:ring-1 focus-within:ring-ring;
+    @apply w-fit rounded-xl focus-within:outline-1 focus-within:outline-ring;
   }
 
   .cn-attachment-orientation-horizontal {
@@ -1620,7 +1620,7 @@
   }
 
   .cn-questionnaire-choice {
-    @apply gap-3 rounded-md border border-input bg-transparent px-4 py-3.5 text-sm shadow-xs hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-2 has-[>input:focus-visible]:ring-ring data-invalid:border-destructive dark:bg-input/20 data-checked:border-primary/40 data-checked:bg-muted dark:data-checked:bg-muted;
+    @apply gap-3 rounded-md border border-input bg-transparent px-4 py-3.5 text-sm shadow-xs hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:outline-2 has-[>input:focus-visible]:outline-ring data-invalid:border-destructive dark:bg-input/20 data-checked:border-primary/40 data-checked:bg-muted dark:data-checked:bg-muted;
   }
 
   .cn-questionnaire-choice-indicator {
@@ -1652,7 +1652,7 @@
   }
 
   .cn-questionnaire-input {
-    @apply h-9 rounded-md border border-input bg-transparent px-2.5 py-1 text-base shadow-xs focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40;
+    @apply h-9 rounded-md border border-input bg-transparent px-2.5 py-1 text-base shadow-xs focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring aria-invalid:border-destructive aria-invalid:outline-2 aria-invalid:outline-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:outline-destructive/40;
   }
 
   .cn-questionnaire-error {
@@ -1665,11 +1665,11 @@
 
   /* MARK: Trace */
   .cn-trace {
-    @apply gap-2 *:has-[>[data-slot=trace-line]]:rounded-md *:has-[>[data-slot=trace-line]]:focus-visible:ring-2 *:has-[>[data-slot=trace-line]]:focus-visible:ring-ring;
+    @apply gap-2 *:has-[>[data-slot=trace-line]]:rounded-md *:has-[>[data-slot=trace-line]]:focus-visible:outline-2 *:has-[>[data-slot=trace-line]]:focus-visible:outline-ring;
   }
 
   .cn-trace-collapsible-trigger {
-    @apply gap-1 rounded-md focus-visible:ring-2 focus-visible:ring-ring;
+    @apply gap-1 rounded-md focus-visible:outline-2 focus-visible:outline-ring;
   }
 
   .cn-trace-line {
@@ -1690,7 +1690,7 @@
 
   /* MARK: Code Block */
   .cn-code-block {
-    @apply rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:ring-2 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring data-[size=sm]:text-xs;
+    @apply rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:outline-2 has-[>[data-slot=code-block-content]:focus-visible]:outline-ring data-[size=sm]:text-xs;
   }
 
   .cn-code-block-variant-default {
@@ -1714,7 +1714,7 @@
   }
 
   .cn-code-block-actions {
-    @apply -my-1 -me-1.5 gap-1 [[data-slot=code-block]>&]:end-3 [[data-slot=code-block]>&]:top-3 [[data-slot=code-block]>&]:m-0 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-2 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:*:[button]:bg-background [[data-slot=code-block]>&]:*:[button]:ring-1 [[data-slot=code-block]>&]:*:[button]:ring-foreground/10;
+    @apply -my-1 -me-1.5 gap-1 [[data-slot=code-block]>&]:end-3 [[data-slot=code-block]>&]:top-3 [[data-slot=code-block]>&]:m-0 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-2 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:*:[button]:bg-background [[data-slot=code-block]>&]:*:[button]:outline-1 [[data-slot=code-block]>&]:*:[button]:outline-foreground/10;
   }
 
   .cn-code-block-copy-button {
@@ -1776,15 +1776,15 @@
   }
 
   .cn-alert-dialog-content-aria {
-    @apply gap-6 rounded-xl bg-popover p-6 text-popover-foreground ring-1 ring-foreground/10 duration-100 data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-lg;
+    @apply gap-6 rounded-xl bg-popover p-6 text-popover-foreground outline-1 outline-foreground/10 duration-100 data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-lg;
   }
 
   .cn-combobox-content-aria {
-    @apply max-h-72 min-w-36 overflow-hidden rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2 *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none;
+    @apply max-h-72 min-w-36 overflow-hidden rounded-md bg-popover text-popover-foreground shadow-md outline-1 outline-foreground/10 duration-100 data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2 *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none;
   }
 
   .cn-context-menu-content-aria {
-    @apply min-w-36 rounded-md bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2;
+    @apply min-w-36 rounded-md bg-popover p-1 text-popover-foreground shadow-md outline-1 outline-foreground/10 duration-100 data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2;
   }
 
   .cn-dialog-overlay-aria {
@@ -1792,23 +1792,23 @@
   }
 
   .cn-dialog-content-aria {
-    @apply grid max-w-[calc(100%-2rem)] gap-6 rounded-xl bg-popover p-6 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 sm:max-w-md;
+    @apply grid max-w-[calc(100%-2rem)] gap-6 rounded-xl bg-popover p-6 text-sm text-popover-foreground outline-1 outline-foreground/10 duration-100 data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 sm:max-w-md;
   }
 
   .cn-dropdown-menu-content-aria {
-    @apply min-w-32 rounded-md bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2;
+    @apply min-w-32 rounded-md bg-popover p-1 text-popover-foreground shadow-md outline-1 outline-foreground/10 duration-100 data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2;
   }
 
   .cn-popover-content-aria {
-    @apply flex flex-col gap-4 rounded-md bg-popover p-4 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2;
+    @apply flex flex-col gap-4 rounded-md bg-popover p-4 text-sm text-popover-foreground shadow-md outline-1 outline-foreground/10 duration-100 data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2;
   }
 
   .cn-hover-card-content-aria {
-    @apply w-64 rounded-lg bg-popover p-4 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2;
+    @apply w-64 rounded-lg bg-popover p-4 text-sm text-popover-foreground shadow-md outline-1 outline-foreground/10 duration-100 data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2;
   }
 
   .cn-select-content-aria {
-    @apply min-w-36 rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2;
+    @apply min-w-36 rounded-md bg-popover text-popover-foreground shadow-md outline-1 outline-foreground/10 duration-100 data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2;
   }
 
   .cn-tooltip-content-aria {
@@ -1820,6 +1820,6 @@
   }
 
   .cn-dropdown-menu-sub-content-aria {
-    @apply min-w-[96px] rounded-md bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-foreground/10 duration-100;
+    @apply min-w-[96px] rounded-md bg-popover p-1 text-popover-foreground shadow-lg outline-1 outline-foreground/10 duration-100;
   }
 }

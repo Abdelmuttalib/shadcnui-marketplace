@@ -2,9 +2,9 @@ export const themes = {
   "theme-1": {
     light: {
       // #f6f1de
-      background: "oklch(0.957 0.0256 94.74)",
+      background: "oklch(0.99 0.0256 94.74)",
       foreground: "oklch(0.137 0.0256 94.74)",
-      card: "oklch(0.957 0.0256 94.74)",
+      card: "oklch(0.987 0.0256 94.74)",
       "card-foreground": "oklch(0.137 0.0256 94.74)",
       popover: "oklch(0.957 0.0256 94.74)",
       "popover-foreground": "oklch(0.137 0.0256 94.74)",
@@ -14,9 +14,9 @@ export const themes = {
       "secondary-foreground": "oklch(0.957 0.0256 94.74)",
       destructive: "oklch(0.69 0.21 20)",
       "destructive-foreground": "oklch(0.977 0.0256 94.74)",
-      muted: "oklch(0.737 0.0256 94.74)",
+      muted: "oklch(0.877 0.0256 94.74)",
       "muted-foreground": "oklch(0.137 0.0256 94.74)",
-      accent: "oklch(0.777 0.0256 94.74)",
+      accent: "oklch(0.897 0.0256 94.74)",
       "accent-foreground": "oklch(0.137 0.0256 94.74)",
       border: "oklch(0.837 0.0256 94.74)",
       input: "oklch(0.837 0.0256 94.74)",
