@@ -3,7 +3,6 @@
 import { useTheme } from "next-themes"
 
 import { formatCssValueColor, getResolvedTheme } from "@/lib/registry"
-import { getDefaultStyleTheme } from "@/lib/styles-palette"
 import {
   mainThemeColorsKeys,
   themeEntries,
@@ -19,6 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { getDefaultStyleTheme } from "@/registry/bases/base/shared/design-system/design-system-utils"
 import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
 export function ThemePaletteSelect() {

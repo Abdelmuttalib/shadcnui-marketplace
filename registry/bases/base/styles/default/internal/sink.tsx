@@ -1,3 +1,5 @@
+"use client"
+
 import AccordionExample from "@/registry/bases/base/shared/examples/accordion-example"
 import AlertDialogExample from "@/registry/bases/base/shared/examples/alert-dialog-example"
 import AlertExample from "@/registry/bases/base/shared/examples/alert-example"

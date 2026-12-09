@@ -27,6 +27,7 @@ export function CatalystAdapter({
       theme={theme as any}
       radius={radius}
       themeMode={themeMode}
+      global
     >
       <DesignSystemProvider components={Components} style={style}>
         <div className="catalyst-style" data-design-system="catalyst">

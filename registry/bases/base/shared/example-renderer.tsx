@@ -8,41 +8,7 @@ import { ThemeMode, ThemeName } from "@/lib/themes"
 import { Skeleton } from "@/components/ui/skeleton"
 import { StyleName } from "@/registry/styles"
 
-const adapters = {
-  carbon: dynamic(() =>
-    import("./adapters/carbon").then((mod) => mod.CarbonAdapter)
-  ),
-  neon: dynamic(() => import("./adapters/neon").then((mod) => mod.NeonAdapter)),
-  linear: dynamic(() =>
-    import("./adapters/linear").then((mod) => mod.LinearAdapter)
-  ),
-  catalyst: dynamic(() =>
-    import("./adapters/catalyst").then((mod) => mod.CatalystAdapter)
-  ),
-  material: dynamic(() =>
-    import("./adapters/material").then((mod) => mod.MaterialAdapter)
-  ),
-  spectrum: dynamic(() =>
-    import("./adapters/spectrum").then((mod) => mod.SpectrumAdapter)
-  ),
-  wedges: dynamic(() =>
-    import("./adapters/wedges").then((mod) => mod.WedgesAdapter)
-  ),
-  moon: dynamic(() => import("./adapters/moon").then((mod) => mod.MoonAdapter)),
-  lucid: dynamic(() =>
-    import("./adapters/lucid").then((mod) => mod.LucidAdapter)
-  ),
-  snow: dynamic(() => import("./adapters/snow").then((mod) => mod.SnowAdapter)),
-  libelle: dynamic(() =>
-    import("./adapters/libelle").then((mod) => mod.LibelleAdapter)
-  ),
-  default: dynamic(() =>
-    import("./adapters/default").then((mod) => mod.DefaultAdapter)
-  ),
-  _headless: dynamic(() =>
-    import("./adapters/_headless").then((mod) => mod._HeadlessAdapter)
-  ),
-}
+import { adapters } from "./adapters"
 
 const examples = {
   authentication: dynamic(() => import("./views/authentication/page")),

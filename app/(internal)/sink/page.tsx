@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-import { styles } from "./lib/styles"
+import { styles } from "@/registry/styles"
 
 export default function SinkIndexPage() {
   return (
@@ -47,7 +47,10 @@ export default function SinkIndexPage() {
             >
               <div className="flex items-start gap-4">
                 <div className="flex size-12 shrink-0 items-center justify-center rounded-lg border bg-muted/50 p-2">
-                  {style.icon}
+                  <span
+                    className="size-full border-2 border-foreground bg-muted"
+                    style={{ borderRadius: style.defaultRadius }}
+                  ></span>
                 </div>
 
                 <div className="min-w-0 flex-1">
@@ -67,22 +70,15 @@ export default function SinkIndexPage() {
                 {style.description}
               </p>
 
-              <div className="mt-5 grid grid-cols-2 gap-2">
+              <div className="mt-5 grid">
                 <Link
                   href={`/sink/${style.name}`}
-                  className="inline-flex items-center justify-center rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                  className="inline-flex items-center justify-center rounded-md border px-3 py-2 text-sm font-medium transition-opacity hover:bg-accent hover:opacity-90"
                 >
-                  View new
+                  View
                   <span className="ml-2" aria-hidden="true">
                     →
                   </span>
-                </Link>
-
-                <Link
-                  href={`/sink/${style.name}/legacy`}
-                  className="inline-flex items-center justify-center rounded-md border px-3 py-2 text-sm font-medium transition-colors hover:bg-accent"
-                >
-                  View legacy
                 </Link>
               </div>
             </article>

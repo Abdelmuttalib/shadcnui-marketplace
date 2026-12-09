@@ -13,15 +13,21 @@ import { cn } from "cn"
 import { useTheme } from "next-themes"
 
 import { getResolvedTheme } from "@/lib/registry"
-import { getStyleThemeCss } from "@/lib/styles-palette"
 import { StyleName } from "@/registry/styles"
 import { useDesignSystemSearchParams } from "@/app/(www)/customize/lib/search-params"
 
 import { DesignSystemPortalContext } from "./design-system-context"
+import { getStyleFonts } from "./design-system-fonts"
+import {
+  applyGlobalDesignSystem,
+  captureGlobalEnvironment,
+  restoreGlobalEnvironment,
+} from "./design-system-global"
 import {
   DesignSystemTheme,
   getDesignSystemClasses,
   getDesignSystemVariables,
+  getStyleThemeCss,
   DesignSystemThemeMode as ThemeMode,
 } from "./design-system-utils"
 
@@ -37,6 +43,9 @@ interface DesignSystemEnvironmentProps {
   themeMode?: ThemeMode
 
   className?: string
+
+  // New
+  global?: boolean
 }
 
 function applyEnvironmentAttributes(
@@ -74,16 +83,10 @@ export function DesignSystemEnvironment({
   radius,
   themeMode: themeProp,
   className,
+
+  global = false,
 }: DesignSystemEnvironmentProps) {
   const { resolvedTheme } = useTheme()
-
-  // Explicit theme prop takes priority.
-  // Otherwise, use next-themes resolvedTheme.
-  // const theme: ThemeMode = themeProp ?? (resolvedTheme as ThemeMode) ?? "light";
-  // const theme: ThemeMode =
-  //   themeProp ?? previewTheme ?? (resolvedTheme as ThemeMode) ?? "light";
-  // const theme: ThemeMode =
-  //   themeProp ?? previewTheme ?? (resolvedTheme as ThemeMode) ?? "light";
 
   const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(
     null
@@ -103,17 +106,8 @@ export function DesignSystemEnvironment({
 
   const themeMode: ThemeMode = themeProp ?? getResolvedTheme(resolvedTheme)
 
-  // Regular design system variables.
-  // const variables = useMemo(
-  //   () =>
-  //     getDesignSystemVariables({
-  //       style,
-  //       theme: selectedTheme,
-  //       radius: selectedRadius,
-  //       theme: theme,
-  //     }),
-  //   [style, selectedRadius, theme, resolvedTheme, selectedTheme]
-  // );
+  const styleFonts = useMemo(() => getStyleFonts(style), [style])
+
   const variables = useMemo(
     () =>
       getDesignSystemVariables({
@@ -124,6 +118,18 @@ export function DesignSystemEnvironment({
       }),
     [style, selectedTheme, selectedRadius, themeMode]
   )
+
+  const themeCss = useMemo(() => {
+    if (!selectedTheme) return ""
+
+    const themeCss = getStyleThemeCss({
+      style,
+      theme: selectedTheme,
+      selector: global ? ":root" : ".design-system-environment",
+    })
+
+    return themeCss
+  }, [style, selectedTheme, global])
 
   // Create a dedicated portal root for this environment.
   useEffect(() => {
@@ -149,6 +155,57 @@ export function DesignSystemEnvironment({
     }
   }, [])
 
+  const originalEnvironmentRef = useRef<ReturnType<
+    typeof captureGlobalEnvironment
+  > | null>(null)
+
+  useLayoutEffect(() => {
+    if (!global) return
+
+    if (!originalEnvironmentRef.current) {
+      originalEnvironmentRef.current = captureGlobalEnvironment(variables)
+    }
+
+    applyGlobalDesignSystem({
+      style,
+      theme: selectedTheme ?? "",
+      themeMode,
+      variables,
+      themeCss,
+    })
+  }, [global, style, selectedTheme, themeMode, variables, themeCss])
+
+  useEffect(() => {
+    if (global) return
+
+    if (originalEnvironmentRef.current) {
+      restoreGlobalEnvironment(originalEnvironmentRef.current)
+      originalEnvironmentRef.current = null
+    }
+  }, [global])
+
+  useLayoutEffect(() => {
+    if (!global) return
+
+    const original = captureGlobalEnvironment(variables)
+
+    applyGlobalDesignSystem({
+      style,
+      theme: selectedTheme ?? "",
+      themeMode,
+      variables,
+      themeCss,
+
+      // Actual font-family values.
+      font: styleFonts.font,
+      fontHeading: styleFonts.fontHeading,
+    })
+
+    return () => {
+      restoreGlobalEnvironment(original)
+    }
+  }, [global, style, selectedTheme, themeMode, variables, themeCss, styleFonts])
+
   // Keep portal root classes synchronized with the design system.
   useEffect(() => {
     const element = portalContainerRef.current
@@ -161,185 +218,7 @@ export function DesignSystemEnvironment({
     )
   }, [style])
 
-  // const environmentVariables = useMemo(
-  //   () => ({
-  //     ...variables,
-  //     ...paletteVariables,
-  //     ...(activeRadius
-  //       ? {
-  //           [`--${getStyleVariablesPrefix(style)}-radius`]: activeRadius,
-  //         }
-  //       : {}),
-  //   }),
-  //   [variables, paletteVariables, activeRadius, style]
-  // );
-
-  // const environmentVariables = useMemo(() => {
-  //   return {
-  //     ...variables,
-  //     ...getStylePaletteVariables({
-  //       style,
-  //       theme: theme ?? activeTheme,
-  //       theme,
-  //       radius: radius ?? activeRadius ?? undefined,
-  //     }),
-  //   };
-  // }, [variables, style, theme, activeTheme, theme, radius, activeRadius]);
-
-  // const paletteVariables = useMemo(() => {
-  //   if (!selectedTheme) return {};
-
-  //   return getStylePaletteVariables({
-  //     style,
-  //     theme: selectedTheme,
-  //     theme,
-  //     radius: selectedRadius,
-  //   });
-  // }, [style, selectedTheme, theme, selectedRadius]);
-
-  // const themeCss = useMemo(() => {
-  //   if (!selectedTheme) return "";
-
-  //   console.log("selectedTheme", selectedTheme);
-
-  //   return getStyleThemeCss({
-  //     style,
-  //     theme: selectedTheme,
-  //     selector: ".design-system-environment",
-  //   });
-  // }, [style, selectedTheme]);
-
-  const themeCss = useMemo(() => {
-    if (!selectedTheme) return ""
-
-    const themeCss = getStyleThemeCss({
-      style,
-      theme: selectedTheme,
-      selector: ".design-system-environment",
-    })
-    console.log("paletteVariables", themeCss, "selectedTheme", selectedTheme)
-
-    return themeCss
-  }, [style, selectedTheme])
-
   const environmentVariables = variables
-
-  // const environmentVariables = useMemo(
-  //   () => ({
-  //     ...variables,
-  //   }),
-  //   [variables]
-  // );
-
-  // useEffect(() => {
-  //   function handleMessage(event: MessageEvent) {
-  //     if (event.origin !== window.location.origin) return;
-
-  //     if (event.data?.type !== "THEME_UPDATE") return;
-
-  //     const { theme, radius } = event.data;
-
-  //     // Update your theme store here.
-  //     // Or directly update the environment CSS variables.
-  //   }
-
-  //   window.addEventListener("message", handleMessage);
-
-  //   return () => {
-  //     window.removeEventListener("message", handleMessage);
-  //   };
-  // }, []);
-
-  // useEffect(() => {
-  //   function handleMessage(event: MessageEvent) {
-  //     if (event.origin !== window.location.origin) return;
-
-  //     if (event.data?.type !== "THEME_UPDATE") return;
-
-  //     const { theme, radius, theme } = event.data;
-
-  //     if (theme !== undefined) {
-  //       setPreviewPalette(theme);
-  //     }
-
-  //     if (radius !== undefined) {
-  //       setPreviewRadius(radius);
-  //     }
-
-  //     // Inside handleMessage:
-  //     if (theme) {
-  //       setPreviewTheme(theme);
-  //     }
-  //   }
-
-  //   window.addEventListener("message", handleMessage);
-
-  //   return () => {
-  //     window.removeEventListener("message", handleMessage);
-  //   };
-  // }, []);
-
-  // useEffect(() => {
-  //   function handleMessage(event: MessageEvent) {
-  //     if (event.origin !== window.location.origin) return;
-
-  //     if (event.data?.type !== "THEME_UPDATE") return;
-
-  //     const { theme, radius, theme } = event.data;
-
-  //     if (theme !== undefined) {
-  //       setPreviewPalette(theme);
-  //     }
-
-  //     if (radius !== undefined) {
-  //       setPreviewRadius(radius);
-  //     }
-
-  //     if (theme !== undefined) {
-  //       setPreviewTheme(theme);
-  //     }
-  //   }
-
-  //   window.addEventListener("message", handleMessage);
-
-  //   return () => {
-  //     window.removeEventListener("message", handleMessage);
-  //   };
-  // }, []);
-
-  // useEffect(() => {
-  //   function handleMessage(event: MessageEvent) {
-  //     if (event.origin !== window.location.origin) return;
-
-  //     if (event.source !== window.parent) return;
-
-  //     if (event.data?.type !== "PREVIEW_UPDATE") return;
-
-  //     const config = event.data.config;
-
-  //     if (!config || typeof config !== "object") return;
-
-  //     const { theme, radius, theme } = config;
-
-  //     if (theme !== undefined) {
-  //       setPreviewPalette(theme);
-  //     }
-
-  //     if (radius !== undefined) {
-  //       setPreviewRadius(radius);
-  //     }
-
-  //     if (theme === "light" || theme === "dark") {
-  //       setPreviewTheme(theme);
-  //     }
-  //   }
-
-  //   window.addEventListener("message", handleMessage);
-
-  //   return () => {
-  //     window.removeEventListener("message", handleMessage);
-  //   };
-  // }, []);
 
   // Keep the portal root synchronized with the environment.
   useLayoutEffect(() => {
@@ -352,37 +231,36 @@ export function DesignSystemEnvironment({
     element.style.colorScheme = themeMode
   }, [style, themeMode, environmentVariables])
 
-  // const environmentStyle = {
-  //   ...environmentVariables,
-  //   colorScheme: theme,
-  // } as CSSProperties;
-
-  const c = `style-${style}`
-
   return (
     <>
       <div
         data-design-system={style}
-        data-theme={theme}
+        data-theme={selectedTheme}
         data-theme-mode={themeMode}
-        data-style-class={c}
+        data-radius={selectedRadius}
+        data-style-class={`style-${style}`}
         className={cn(
           "design-system-environment",
           "design-system-portal-root",
           getDesignSystemClasses(style),
-          c,
+          `style-${style}`,
           themeMode,
           className
         )}
         style={
           {
             ...environmentVariables,
+
+            "--font-sans": styleFonts.font,
+            "--font-heading": styleFonts.fontHeading,
+
             colorScheme: themeMode,
           } as CSSProperties
         }
-        // style={environmentStyle}
       >
-        {themeCss && <style dangerouslySetInnerHTML={{ __html: themeCss }} />}
+        {!global && themeCss && (
+          <style dangerouslySetInnerHTML={{ __html: themeCss }} />
+        )}
 
         <DesignSystemPortalContext.Provider value={portalContainer}>
           {children}

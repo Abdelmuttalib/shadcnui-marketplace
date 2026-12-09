@@ -59,7 +59,7 @@ export function HeroReadMe() {
 
             <div className="relative overflow-hidden">
               <div className="overflow-hidden" suppressHydrationWarning>
-                <div className="z-20 rounded-xl glass-4 p-2">
+                <div className="z-20 rounded-xl glass-4 p-1 sm:p-2">
                   <Suspense fallback={null}>
                     <ExamplePreview
                       aspectRatio="2528 / 1440"

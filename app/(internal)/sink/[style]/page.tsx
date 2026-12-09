@@ -1,9 +1,14 @@
 import { notFound } from "next/navigation"
 
-import { ScrollRestoration } from "@/components/scroll-restoration"
-import { getStyleFontClassname } from "@/registry/styles-components"
+import { isSinkStyle } from "../lib/style-registry"
 
-import { isSinkStyle, sinkPageRegistry } from "../lib/style-registry"
+import "@/app/style-registry.css"
+
+import { SinkPage } from "../components/sink-page"
+
+export const revalidate = false
+export const dynamic = "force-static"
+export const dynamicParams = true
 
 type SinkStylePageProps = {
   params: Promise<{
@@ -18,15 +23,9 @@ export default async function SinkStylePage({ params }: SinkStylePageProps) {
     notFound()
   }
 
-  const SinkPage = sinkPageRegistry[style].current
-
-  const styleFont = getStyleFontClassname(style)
-
   return (
-    <div className={styleFont}>
-      <ScrollRestoration />
-
-      <SinkPage />
-    </div>
+    <>
+      <SinkPage style={style} />
+    </>
   )
 }

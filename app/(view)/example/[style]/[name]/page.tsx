@@ -132,12 +132,6 @@ export default async function ExamplePage({ params, searchParams }: PageProps) {
   if (!isStyleName(style) || !isExampleName(name)) {
     notFound()
   }
-  // if (
-  //   !STYLES.includes(style as (typeof STYLES)[number]) ||
-  //   !EXAMPLES.includes(name as (typeof EXAMPLES)[number])
-  // ) {
-  //   notFound();
-  // }
 
   const validTheme = theme && isThemeName(theme) ? theme : undefined
 

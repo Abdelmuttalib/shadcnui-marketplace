@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-import { styles } from "../lib/styles"
+import { styles } from "@/registry/styles"
 
 export function SinkStyleNav() {
   const pathname = usePathname()
@@ -53,40 +53,6 @@ export function SinkStyleNav() {
           )
         })}
       </div>
-
-      {currentStyle && (
-        <div className="flex items-center gap-2 px-4 pb-3">
-          <span className="mr-2 text-xs text-muted-foreground">
-            Implementation
-          </span>
-
-          <Link
-            href={`/sink/${currentStyle}`}
-            aria-current={!isLegacy ? "page" : undefined}
-            className={[
-              "rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
-              !isLegacy
-                ? "bg-secondary text-secondary-foreground"
-                : "text-muted-foreground hover:bg-accent",
-            ].join(" ")}
-          >
-            New
-          </Link>
-
-          <Link
-            href={`/sink/${currentStyle}/legacy`}
-            aria-current={isLegacy ? "page" : undefined}
-            className={[
-              "rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
-              isLegacy
-                ? "bg-secondary text-secondary-foreground"
-                : "text-muted-foreground hover:bg-accent",
-            ].join(" ")}
-          >
-            Legacy
-          </Link>
-        </div>
-      )}
     </nav>
   )
 }

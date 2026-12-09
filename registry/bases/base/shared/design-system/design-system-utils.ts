@@ -1,6 +1,10 @@
 import { getDefaultStyle, getStyleByName } from "@/lib/services/presets"
 import { ThemeMode } from "@/lib/themes"
-import { registryThemes as themes } from "@/registry/registry-themes"
+import {
+  RegistryThemeColors,
+  RegistryThemeName,
+  registryThemes as themes,
+} from "@/registry/registry-themes"
 import { StyleName } from "@/registry/styles"
 import { getStyleVariablesPrefix } from "@/registry/styles-components"
 
@@ -35,8 +39,6 @@ export function getDesignSystemVariables({
 
   // Apply theme overrides.
   if (theme) {
-    console.log("THEME", theme, themeMode)
-    // return;
     const paletteVariables = themes[theme][themeMode]
 
     Object.entries(paletteVariables).forEach(([key, value]) => {
@@ -61,4 +63,100 @@ export function getDesignSystemClasses(styleName: StyleName) {
   if (!style) return fontClass + getDefaultStyle().font
 
   return fontClass + style.font
+}
+
+/**
+ * Converts a theme into CSS custom properties for a specific style.
+ *
+ * Example:
+ *
+ * style = "moon"
+ * theme = "blue"
+ * theme = "light"
+ *
+ * Returns:
+ *
+ * {
+ *   "--moon-background": "oklch(...)",
+ *   "--moon-foreground": "oklch(...)",
+ *   "--moon-primary": "oklch(...)",
+ *   ...
+ * }
+ */
+export function getStyleThemeVariables({
+  style,
+  theme,
+  themeMode,
+  radius,
+}: {
+  style: StyleName
+  theme: RegistryThemeName
+  themeMode: ThemeMode
+  radius: string
+}): Partial<RegistryThemeColors> {
+  const paletteDefinition = themes[theme]
+
+  if (!paletteDefinition) {
+    return {}
+  }
+
+  const themePalette = paletteDefinition[themeMode]
+
+  if (!themePalette) {
+    return {}
+  }
+
+  const prefix = getStyleVariablesPrefix(style)
+
+  return Object.fromEntries(
+    Object.entries(themePalette).map(([key, value]) => [
+      `--${prefix}-${key}`,
+      `oklch(${value})`,
+    ])
+  )
+}
+
+export function getStyleThemeCss({
+  style,
+  theme,
+  selector,
+}: {
+  style: StyleName
+  theme: RegistryThemeName
+  selector: string
+}) {
+  const themeDefinition = themes[theme]
+
+  if (!themeDefinition) return ""
+
+  const prefix = getStyleVariablesPrefix(style)
+
+  function buildDeclarations(variables: Record<string, string>) {
+    return Object.entries(variables)
+      .map(([key, value]) => `--${prefix}-${key}: oklch(${value});`)
+      .join("\n")
+  }
+
+  const lightVariables = buildDeclarations(themeDefinition.light)
+
+  const darkVariables = buildDeclarations(themeDefinition.dark)
+
+  return `
+    ${selector} {
+      ${lightVariables}
+    }
+
+    .dark ${selector},
+    ${selector}.dark {
+      ${darkVariables}
+    }
+  `
+}
+
+export function getDefaultStyleTheme(styleName: StyleName) {
+  const style = getStyleByName(styleName)
+
+  if (!style) return null
+
+  return style?.defaultPalette
 }

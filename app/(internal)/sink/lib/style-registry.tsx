@@ -75,6 +75,12 @@ export const sinkPageRegistry = {
       () => import("@/registry/bases/base/styles/libelle/internal/sink")
     ),
   },
+
+  _headless: {
+    current: dynamic(
+      () => import("@/registry/bases/base/styles/_headless/internal/sink")
+    ),
+  },
 } satisfies Record<
   string,
   {
