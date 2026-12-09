@@ -1333,6 +1333,14 @@
     @apply text-sm;
   }
 
+  .cn-tabs-list-variant-default {
+    @apply bg-muted;
+  }
+
+  .cn-tabs-list-variant-line {
+    @apply bg-transparent;
+  }
+
   /* MARK: Textarea */
   .cn-textarea {
     @apply rounded-md border border-input bg-input/40 px-3 py-2 text-base shadow-xs outline-offset-2 transition-[color,box-shadow] focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring aria-invalid:border-destructive aria-invalid:outline-2 aria-invalid:outline-destructive/20 md:text-sm dark:aria-invalid:border-destructive/50 dark:aria-invalid:outline-destructive/40;
