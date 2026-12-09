@@ -36,7 +36,7 @@ export default function PlaygroundPage() {
   return (
     <>
       <div className="flex flex-1 flex-col">
-        <div className="container flex flex-col items-start justify-between gap-2 py-4 sm:flex-row sm:items-center sm:gap-0 md:h-16">
+        <div className="flex flex-col items-start justify-between gap-2 px-2 py-4 sm:flex-row sm:items-center sm:gap-0 md:h-16 md:px-4 lg:px-6">
           <h2 className="pl-0.5 text-lg font-semibold">Playground</h2>
           <div className="ml-auto flex w-full gap-2 sm:justify-end">
             <PresetSelector presets={presets} />
@@ -50,7 +50,7 @@ export default function PlaygroundPage() {
         </div>
         <Separator />
         <Tabs defaultValue="complete" className="flex flex-1 flex-col">
-          <div className="container flex flex-1 flex-col py-6">
+          <div className="flex flex-1 flex-col px-2 py-6 md:px-4 lg:px-6">
             <div className="grid flex-1 items-stretch gap-6 md:grid-cols-[1fr_200px]">
               <div className="hidden flex-col gap-6 sm:flex md:order-2">
                 <div className="grid gap-3">
