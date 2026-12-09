@@ -1,5 +1,3 @@
-"use client"
-
 import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"
 
 import { useDesignSystem } from "../components/design-system-provider"

@@ -1,5 +1,3 @@
-"use client"
-
 import * as React from "react"
 import {
   Area,
@@ -159,19 +157,19 @@ const barChartConfig = {
   },
 } satisfies ChartConfig
 
-const {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} = useDesignSystem()
-
 function ChartBarExample() {
+  const {
+    Card,
+    CardContent,
+    CardDescription,
+    CardFooter,
+    CardHeader,
+    CardTitle,
+    ChartContainer,
+    ChartTooltip,
+    ChartTooltipContent,
+  } = useDesignSystem()
+
   return (
     <Example title="Bar Chart">
       <Card className="w-full">

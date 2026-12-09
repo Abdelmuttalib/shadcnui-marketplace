@@ -1,5 +1,3 @@
-"use client"
-
 import * as React from "react"
 
 import { IconPlaceholder } from "@/app/(www)/customize/components/icon-placeholder"

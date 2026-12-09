@@ -1,5 +1,3 @@
-"use client"
-
 import * as React from "react"
 import type { Layout } from "react-resizable-panels"
 

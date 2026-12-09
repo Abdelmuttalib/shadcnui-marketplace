@@ -1,5 +1,3 @@
-"use client"
-
 import * as React from "react"
 import {
   Streamdown,
@@ -55,7 +53,7 @@ export async function POST(request: Request) {
   return result.toUIMessageStreamResponse()
 }`
 
-const chat = `"use client"
+const chat = `
 
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
