@@ -5,7 +5,7 @@
   }
 
   .cn-accordion-trigger {
-    @apply rounded-md py-4 text-left text-sm font-medium hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:after:border-ring **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground;
+    @apply rounded-md py-4 text-left text-sm font-medium hover:underline focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:after:border-ring **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground;
   }
 
   .cn-accordion-content {
@@ -80,7 +80,7 @@
   }
 
   .cn-avatar-badge {
-    @apply bg-primary text-primary-foreground ring-background;
+    @apply bg-primary text-primary-foreground outline-background;
   }
 
   .cn-avatar-group-count {
@@ -105,7 +105,7 @@
   }
 
   .cn-badge-variant-destructive {
-    @apply bg-destructive/10 text-destructive focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 [a]:hover:bg-destructive/20;
+    @apply bg-destructive/10 text-destructive focus-visible:outline-destructive/20 dark:bg-destructive/20 dark:focus-visible:outline-destructive/40 [a]:hover:bg-destructive/20;
   }
 
   .cn-badge-variant-ghost {
@@ -143,7 +143,7 @@
 
   /* MARK: Button */
   .cn-button {
-    @apply rounded-md border border-transparent bg-clip-padding text-sm font-medium focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg:not([class*='size-'])]:size-4;
+    @apply rounded-full border border-transparent bg-clip-padding text-sm font-medium hover:rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:not-aria-[haspopup]:rounded-md aria-invalid:border-destructive aria-invalid:outline-2 aria-invalid:outline-offset-2 aria-invalid:outline-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:outline-destructive/40 [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-button-variant-default {
@@ -163,7 +163,7 @@
   }
 
   .cn-button-variant-destructive {
-    @apply bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40;
+    @apply bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:outline-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:outline-destructive/40;
   }
 
   .cn-button-variant-link {
@@ -171,19 +171,19 @@
   }
 
   .cn-button-size-xs {
-    @apply h-6 gap-1 rounded-[min(var(--radius-md),8px)] px-2 text-xs in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3;
+    @apply h-7 gap-1 rounded-[min(var(--radius-md),8px)] px-2 text-xs in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3;
   }
 
   .cn-button-size-sm {
-    @apply h-8 gap-1 rounded-[min(var(--radius-md),10px)] px-2.5 in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5;
+    @apply h-9 gap-1 px-4 in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3;
   }
 
   .cn-button-size-default {
-    @apply h-9 gap-1.5 px-2.5 in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2;
+    @apply h-10 gap-1.5 px-5 in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-4.5 has-data-[icon=inline-start]:pl-4.5;
   }
 
   .cn-button-size-lg {
-    @apply h-10 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2;
+    @apply h-12 gap-1.5 px-6 has-data-[icon=inline-end]:pr-5 has-data-[icon=inline-start]:pl-5;
   }
 
   .cn-button-size-icon-xs {
@@ -229,7 +229,7 @@
   }
 
   .cn-calendar-dropdown-root {
-    @apply border border-input shadow-xs has-focus:border-ring has-focus:ring-3 has-focus:ring-ring/50;
+    @apply border border-input shadow-xs has-focus:border-ring has-focus:outline-2 has-focus:outline-ring;
   }
 
   .cn-calendar-caption-label {
@@ -281,11 +281,11 @@
 
   /* MARK: Checkbox */
   .cn-checkbox {
-    @apply flex size-4 items-center justify-center rounded-[4px] border border-input shadow-xs transition-shadow group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary;
+    @apply flex size-4.5 items-center justify-center rounded-[3px] border-2 border-foreground/60 shadow-xs transition-shadow outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:outline-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input after:rounded-full after:bg-primary/15 after:opacity-0 after:transition-opacity hover:after:opacity-100 focus-visible:border-ring focus-visible:after:opacity-100 aria-invalid:border-destructive aria-invalid:after:bg-destructive/15 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary data-disabled:border-muted data-disabled:after:opacity-0 data-disabled:hover:after:opacity-0;
   }
 
   .cn-checkbox-aria {
-    @apply data-focus-visible:border-ring data-focus-visible:ring-3 data-focus-visible:ring-ring/50 data-invalid:border-destructive data-invalid:ring-3 data-invalid:ring-destructive/20 dark:data-invalid:border-destructive/50 dark:data-invalid:ring-destructive/40 data-selected:border-primary data-selected:bg-primary data-selected:text-primary-foreground data-invalid:data-selected:border-primary dark:data-selected:bg-primary;
+    @apply data-focus-visible:border-ring data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-ring data-invalid:border-destructive data-invalid:outline-2 data-invalid:outline-offset-2 data-invalid:outline-destructive/20 dark:data-invalid:border-destructive/50 dark:data-invalid:outline-destructive/40 data-selected:border-primary data-selected:bg-primary data-selected:text-primary-foreground data-invalid:data-selected:border-primary dark:data-selected:bg-primary;
   }
 
   .cn-checkbox-indicator {
@@ -342,7 +342,7 @@
   }
 
   .cn-combobox-chips {
-    @apply flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border border-input bg-transparent bg-clip-padding px-2.5 py-1.5 text-sm shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 has-data-[slot=combobox-chip]:px-1.5 dark:bg-input/30 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40;
+    @apply flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border border-input bg-transparent bg-clip-padding px-2.5 py-1.5 text-sm shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:outline-2 focus-within:outline-ring has-aria-invalid:border-destructive has-aria-invalid:outline-2 has-aria-invalid:outline-destructive/20 has-data-[slot=combobox-chip]:px-1.5 dark:bg-input/30 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:outline-destructive/40;
   }
 
   .cn-combobox-chip {
@@ -637,7 +637,7 @@
   }
 
   .cn-field-label {
-    @apply gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-data-checked:border-primary/30 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50 has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-3 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/50 *:data-[slot=field]:p-3 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10;
+    @apply gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-data-checked:border-primary/30 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50 has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:outline-2 has-[>[data-slot=field]]:has-[:focus-visible]:outline-ring *:data-[slot=field]:p-3 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10;
   }
 
   .cn-field-label-aria {
@@ -675,7 +675,7 @@
 
   /* MARK: Input */
   .cn-input {
-    @apply h-9 rounded-md border border-input bg-transparent px-2.5 py-1 text-base shadow-xs transition-[color,box-shadow] file:h-7 file:text-sm file:font-medium focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40;
+    @apply h-10 rounded-t-[4px] border-b border-b-foreground/60 bg-input/50 px-4 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none file:h-8 file:text-sm file:font-medium hover:bg-input/40 focus-visible:border-b-primary aria-invalid:border-b-destructive aria-invalid:text-destructive md:text-sm;
   }
 
   /* MARK: Input OTP */
@@ -684,11 +684,11 @@
   }
 
   .cn-input-otp-group {
-    @apply rounded-md has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40;
+    @apply rounded-md has-aria-invalid:border-destructive has-aria-invalid:outline-2 has-aria-invalid:outline-destructive/20 dark:has-aria-invalid:outline-destructive/40;
   }
 
   .cn-input-otp-slot {
-    @apply size-9 border-y border-r border-input text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md aria-invalid:border-destructive data-[active=true]:border-ring data-[active=true]:ring-3 data-[active=true]:ring-ring/50 data-[active=true]:aria-invalid:border-destructive data-[active=true]:aria-invalid:ring-destructive/20 dark:bg-input/30 dark:data-[active=true]:aria-invalid:ring-destructive/40;
+    @apply size-9 border-y border-r border-input text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md aria-invalid:border-destructive data-[active=true]:border-ring data-[active=true]:outline-2 data-[active=true]:outline-ring data-[active=true]:aria-invalid:border-destructive data-[active=true]:aria-invalid:outline-destructive/20 dark:bg-input/30 dark:data-[active=true]:aria-invalid:outline-destructive/40;
   }
 
   .cn-input-otp-caret-line {
@@ -861,11 +861,11 @@
   }
 
   .cn-navigation-menu-trigger {
-    @apply rounded-md px-4 py-2 text-sm font-medium transition-all hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted;
+    @apply rounded-md px-4 py-2 text-sm font-medium transition-all hover:bg-muted focus:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted;
   }
 
   .cn-navigation-menu-link {
-    @apply flex items-center gap-1.5 rounded-md p-2 text-sm transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-sm data-[active=true]:bg-muted/50 data-[active=true]:hover:bg-muted data-[active=true]:focus:bg-muted [&_svg:not([class*='size-'])]:size-4;
+    @apply flex items-center gap-1.5 rounded-md p-2 text-sm transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring in-data-[slot=navigation-menu-content]:rounded-sm data-[active=true]:bg-muted/50 data-[active=true]:hover:bg-muted data-[active=true]:focus:bg-muted [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-navigation-menu-trigger-icon {
@@ -898,7 +898,7 @@
 
   /* MARK: Native Select */
   .cn-native-select {
-    @apply h-9 w-full min-w-0 appearance-none rounded-md border border-input bg-transparent py-1 pr-8 pl-2.5 text-sm shadow-xs transition-[color,box-shadow] select-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[size=sm]:h-8 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40;
+    @apply h-10 w-full min-w-0 appearance-none rounded-t-[4px] border-b border-b-foreground/60 bg-input/50 py-2 pr-8 pl-3.5 text-sm shadow-xs transition-[color,box-shadow] select-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground hover:bg-input/40 focus-visible:border-b-primary aria-invalid:border-b-destructive aria-invalid:text-destructive data-[size=sm]:h-9;
   }
 
   .cn-native-select-icon {
@@ -969,12 +969,14 @@
     @apply grid gap-3;
   }
 
+  /* @apply flex size-4.5 items-center justify-center rounded-[3px] border-2 border-foreground/60 shadow-xs transition-shadow outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:outline-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input after:rounded-full after:bg-destructive/15 after:opacity-0 after:transition-opacity hover:after:opacity-100 focus-visible:after:opacity-100 aria-invalid:after:bg-destructive/15 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary; */
+
   .cn-radio-group-item {
-    @apply flex size-4 rounded-full border-input group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary;
+    @apply flex size-4.5 rounded-full border-2 border-foreground/60 outline-none group-has-[:focus-visible]/field-label:outline-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input after:rounded-full after:bg-primary/15 after:opacity-0 after:transition-opacity hover:after:opacity-100 focus-visible:border-ring focus-visible:after:opacity-100 aria-invalid:border-destructive aria-invalid:after:bg-destructive/15 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:outline-destructive/40 data-checked:border-primary data-checked:text-primary group-has-[:focus-visible]/field-label:data-checked:border-primary data-disabled:border-muted data-disabled:after:opacity-0 data-disabled:hover:after:opacity-0;
   }
 
   .cn-radio-group-item-aria {
-    @apply data-focus-visible:border-ring data-focus-visible:ring-3 data-focus-visible:ring-ring/50 data-invalid:border-destructive data-invalid:ring-3 data-invalid:ring-destructive/20 dark:data-invalid:border-destructive/50 dark:data-invalid:ring-destructive/40 data-selected:border-primary data-selected:bg-primary data-selected:text-primary-foreground data-invalid:data-selected:border-primary dark:data-selected:bg-primary;
+    @apply after:rounded-full after:bg-primary/15 after:opacity-0 after:transition-opacity hover:after:opacity-100 focus-visible:after:opacity-100 aria-invalid:after:bg-destructive/15 data-focus-visible:border-ring data-invalid:border-destructive dark:data-invalid:border-destructive/50 data-selected:border-primary data-selected:text-primary data-invalid:data-selected:border-primary dark:data-selected:bg-primary data-disabled:border-muted data-disabled:after:opacity-0 data-disabled:hover:after:opacity-0;
   }
 
   .cn-radio-group-indicator {
@@ -982,7 +984,7 @@
   }
 
   .cn-radio-group-indicator-icon {
-    @apply absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-foreground;
+    @apply absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary group-data-[disabled]/radio-group-item:bg-muted;
   }
 
   /* MARK: Resizable */
@@ -1001,7 +1003,7 @@
 
   /* MARK: Select */
   .cn-select-trigger {
-    @apply gap-1.5 rounded-md border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm shadow-xs transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:flex *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg:not([class*='size-'])]:size-4;
+    @apply gap-1.5 rounded-t-[4px] border-b border-b-foreground/60 bg-input/50 py-2 pr-3 pl-3.5 text-sm shadow-xs transition-[color,box-shadow] outline-none hover:bg-input/40 focus-visible:border-b-primary aria-invalid:border-b-destructive aria-invalid:text-destructive data-placeholder:text-muted-foreground data-[size=default]:h-10 data-[size=sm]:h-9 *:data-[slot=select-value]:flex *:data-[slot=select-value]:gap-1.5 [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-select-value {
@@ -1156,15 +1158,15 @@
   }
 
   .cn-sidebar-group-label {
-    @apply h-8 rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 ring-sidebar-ring transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4;
+    @apply h-8 rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 outline-sidebar-ring transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&>svg]:size-4;
   }
 
   .cn-sidebar-group-action {
-    @apply absolute top-3.5 right-3 w-5 rounded-md p-0 text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 [&>svg]:size-4;
+    @apply absolute top-3.5 right-3 w-5 rounded-md p-0 text-sidebar-foreground outline-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&>svg]:size-4;
   }
 
   .cn-sidebar-menu-button {
-    @apply gap-2 rounded-md p-2 text-left text-sm ring-sidebar-ring transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground;
+    @apply gap-2 rounded-md p-2 text-left text-sm outline-sidebar-ring transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:bg-sidebar-accent active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground;
   }
 
   .cn-sidebar-menu-button-aria {
@@ -1192,7 +1194,7 @@
   }
 
   .cn-sidebar-menu-action {
-    @apply absolute top-1.5 right-1 aspect-square w-5 rounded-md p-0 text-sidebar-foreground ring-sidebar-ring peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 [&>svg]:size-4;
+    @apply absolute top-1.5 right-1 aspect-square w-5 rounded-md p-0 text-sidebar-foreground outline-sidebar-ring peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&>svg]:size-4;
   }
 
   .cn-sidebar-menu-badge {
@@ -1216,7 +1218,7 @@
   }
 
   .cn-sidebar-menu-sub-button {
-    @apply h-7 gap-2 rounded-md px-2 text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground [&>svg]:size-4 [&>svg]:text-sidebar-accent-foreground;
+    @apply h-7 gap-2 rounded-md px-2 text-sidebar-foreground outline-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:bg-sidebar-accent active:text-sidebar-accent-foreground data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground [&>svg]:size-4 [&>svg]:text-sidebar-accent-foreground;
   }
 
   /* MARK: Skeleton */
@@ -1230,15 +1232,15 @@
   }
 
   .cn-slider-track {
-    @apply rounded-full bg-muted data-horizontal:h-1.5 data-horizontal:w-full data-vertical:h-full data-vertical:w-1.5;
+    @apply rounded-xs bg-muted data-horizontal:h-2 data-horizontal:w-full data-vertical:h-full data-vertical:w-2;
   }
 
   .cn-slider-range {
-    @apply bg-primary;
+    @apply bg-primary data-disabled:bg-muted-foreground;
   }
 
   .cn-slider-thumb {
-    @apply size-4 rounded-full border border-primary bg-white shadow-sm ring-ring/50 transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden;
+    @apply h-7 w-1 rounded-xs bg-primary shadow-sm ring ring-transparent ring-offset-4 ring-offset-background transition-[color,box-shadow] after:absolute after:-inset-x-2 after:-inset-y-2 after:rounded-full after:bg-primary/15 after:opacity-0 after:transition-opacity hover:ring-offset-2 hover:after:opacity-100 focus-visible:after:opacity-100 disabled:hover:after:opacity-0 data-disabled:pointer-events-none data-disabled:bg-muted-foreground data-disabled:ring-offset-2 data-disabled:after:opacity-0;
   }
 
   /* MARK: Toast */
@@ -1246,17 +1248,21 @@
     @apply rounded-2xl;
   }
 
+  /* .cn-radio-group-item {
+    @apply flex size-4.5 rounded-full border-2 border-foreground/60 outline-none group-has-[:focus-visible]/field-label:outline-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input after:rounded-full after:bg-primary/15 after:opacity-0 after:transition-opacity hover:after:opacity-100 focus-visible:border-ring focus-visible:after:opacity-100 aria-invalid:border-destructive aria-invalid:after:bg-destructive/15 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:outline-destructive/40 data-checked:border-primary data-checked:text-primary group-has-[:focus-visible]/field-label:data-checked:border-primary data-disabled:border-muted data-disabled:after:opacity-0 data-disabled:hover:after:opacity-0;
+  } */
+
   /* MARK: Switch */
   .cn-switch {
-    @apply shrink-0 rounded-full border border-transparent shadow-xs group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[size=default]:h-[18.4px] data-[size=default]:w-[32px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px] dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input/80;
+    @apply shrink-0 rounded-full border-2 border-foreground/60 bg-input shadow-xs group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:outline-0 after:rounded-full after:bg-primary/15 after:opacity-0 after:transition-opacity hover:after:opacity-100 focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:after:opacity-100 aria-invalid:border-destructive aria-invalid:outline-2 aria-invalid:outline-offset-2 aria-invalid:outline-destructive/20 aria-invalid:after:bg-destructive/15 data-[size=default]:h-5 data-[size=default]:w-8 data-[size=sm]:h-3.5 data-[size=sm]:w-[24px] dark:aria-invalid:border-destructive/50 dark:aria-invalid:outline-destructive/40 data-checked:border-primary data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input/80 data-disabled:opacity-50 data-disabled:after:opacity-0 data-disabled:hover:after:opacity-0;
   }
 
   .cn-switch-aria {
-    @apply not-data-selected:bg-input data-focus-visible:border-ring data-focus-visible:ring-3 data-focus-visible:ring-ring/50 data-invalid:border-destructive data-invalid:ring-3 data-invalid:ring-destructive/20 dark:not-data-selected:bg-input/80 dark:data-invalid:border-destructive/50 dark:data-invalid:ring-destructive/40 data-selected:bg-primary;
+    @apply not-data-selected:bg-input data-focus-visible:border-ring data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-ring data-invalid:border-destructive data-invalid:outline-2 data-invalid:outline-offset-2 data-invalid:outline-destructive/20 dark:not-data-selected:bg-input/80 dark:data-invalid:border-destructive/50 dark:data-invalid:outline-destructive/40 data-selected:bg-primary;
   }
 
   .cn-switch-thumb {
-    @apply rounded-full bg-background group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3 group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] dark:data-checked:bg-primary-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground;
+    @apply rounded-full border-2 border-input bg-foreground/60 group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3 data-checked:border-primary-foreground data-checked:bg-primary-foreground group-data-[size=default]/switch:data-checked:translate-x-3 group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] dark:data-checked:bg-primary-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground;
   }
 
   .cn-switch-thumb-aria {
@@ -1318,11 +1324,11 @@
   }
 
   .cn-tabs-list {
-    @apply rounded-lg p-[3px] group-data-horizontal/tabs:h-9 data-[variant=line]:rounded-none;
+    @apply rounded-md bg-muted/80 text-muted-foreground group-data-horizontal/tabs:h-10 data-[variant=line]:rounded-none;
   }
 
   .cn-tabs-trigger {
-    @apply gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg:not([class*='size-'])]:size-4;
+    @apply gap-1.5 rounded-md border border-transparent px-3 py-1 text-sm font-medium text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 hover:text-foreground focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground data-active:text-primary group-data-[variant=default]/tabs-list:data-active:bg-background group-data-[variant=default]/tabs-list:data-active:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none group-data-[variant=line]/tabs-list:data-active:after:bg-primary group-data-[variant=line]/tabs-list:data-active:after:opacity-100 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-tabs-trigger-aria {
@@ -1343,12 +1349,12 @@
 
   /* MARK: Textarea */
   .cn-textarea {
-    @apply rounded-md border border-input bg-transparent px-2.5 py-2 text-base shadow-xs transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40;
+    @apply rounded-t-[4px] border-b border-b-foreground/60 bg-input/50 px-4 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none hover:bg-input/40 focus-visible:border-b-primary aria-invalid:border-b-destructive aria-invalid:text-destructive md:text-sm;
   }
 
   /* MARK: Toggle */
   .cn-toggle {
-    @apply gap-1 rounded-md text-sm font-medium transition-[color,box-shadow] hover:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 aria-pressed:bg-muted dark:aria-invalid:ring-destructive/40 [&_svg:not([class*='size-'])]:size-4;
+    @apply gap-1 rounded-md text-sm font-medium transition-[color,box-shadow] hover:text-foreground focus-visible:border-ring focus-visible:outline-ring aria-invalid:border-destructive aria-invalid:outline-destructive/20 aria-pressed:bg-muted dark:aria-invalid:outline-destructive/40 [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-toggle-aria {
@@ -1403,7 +1409,7 @@
 
   /* MARK: Input Group */
   .cn-input-group {
-    @apply h-9 rounded-md border border-input shadow-xs transition-[color,box-shadow] in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-3 has-[[data-slot=input-group-control]:focus-visible]:ring-ring/50 has-[[data-slot][aria-invalid=true]]:border-destructive has-[[data-slot][aria-invalid=true]]:ring-3 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col dark:bg-input/30 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5;
+    @apply h-10 rounded-t-[4px] border-b border-b-foreground/60 bg-input/50 shadow-xs transition-[color,box-shadow] in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:outline-0 has-[[data-slot=input-group-control]:focus-visible]:border-b-primary has-[[data-slot][aria-invalid=true]]:border-b-destructive has-[[data-slot][aria-invalid=true]]:text-destructive has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col dark:hover:bg-input/40 has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5;
   }
 
   .cn-input-group-addon {
@@ -1447,11 +1453,11 @@
   }
 
   .cn-input-group-input {
-    @apply rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent;
+    @apply rounded-none border-0 bg-transparent shadow-none outline-0 focus-visible:outline-0 aria-invalid:outline-0 dark:bg-transparent;
   }
 
   .cn-input-group-textarea {
-    @apply rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent;
+    @apply rounded-none border-0 bg-transparent py-2 shadow-none outline-0 focus-visible:outline-0 aria-invalid:outline-0 dark:bg-transparent;
   }
 
   /* MARK: Menu Translucent */
@@ -1469,7 +1475,7 @@
   }
 
   .cn-bubble-content {
-    @apply rounded-xl border border-transparent px-3 py-2 text-sm leading-relaxed group-data-[align=end]/bubble:self-end [button,a]:outline-none [button,a]:focus-visible:border-ring [button,a]:focus-visible:ring-3 [button,a]:focus-visible:ring-ring/50;
+    @apply rounded-xl border border-transparent px-3 py-2 text-sm leading-relaxed group-data-[align=end]/bubble:self-end [button,a]:outline-offset-2 [button,a]:outline-none [button,a]:focus-visible:border-ring [button,a]:focus-visible:outline-2 [button,a]:focus-visible:outline-ring;
   }
 
   .cn-bubble-variant-default {
@@ -1501,7 +1507,7 @@
   }
 
   .cn-bubble-reactions {
-    @apply shrink-0 gap-1 rounded-full bg-muted px-1.5 py-0.5 text-sm ring-3 ring-card has-[button]:p-0;
+    @apply shrink-0 gap-1 rounded-full bg-muted px-1.5 py-0.5 text-sm outline-2 outline-card has-[button]:p-0;
   }
 
   .cn-bubble-reactions-side-top {
@@ -1526,7 +1532,7 @@
 
   /* MARK: Attachment */
   .cn-attachment {
-    @apply w-fit rounded-xl focus-within:ring-1 focus-within:ring-ring/50;
+    @apply w-fit rounded-xl focus-within:outline-1 focus-within:outline-ring;
   }
 
   .cn-attachment-orientation-horizontal {
@@ -1628,7 +1634,7 @@
   }
 
   .cn-questionnaire-choice {
-    @apply gap-3 rounded-md border border-input bg-transparent px-4 py-3.5 text-sm shadow-xs hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-3 has-[>input:focus-visible]:ring-ring/50 data-invalid:border-destructive dark:bg-input/20 data-checked:border-primary/40 data-checked:bg-muted dark:data-checked:bg-muted;
+    @apply gap-3 rounded-md border border-input bg-transparent px-4 py-3.5 text-sm shadow-xs hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:outline-2 has-[>input:focus-visible]:outline-ring data-invalid:border-destructive dark:bg-input/20 data-checked:border-primary/40 data-checked:bg-muted dark:data-checked:bg-muted;
   }
 
   .cn-questionnaire-choice-indicator {
@@ -1660,7 +1666,7 @@
   }
 
   .cn-questionnaire-input {
-    @apply h-9 rounded-md border border-input bg-transparent px-2.5 py-1 text-base shadow-xs focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40;
+    @apply h-9 rounded-md border border-input bg-transparent px-2.5 py-1 text-base shadow-xs focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:border-destructive aria-invalid:outline-2 aria-invalid:outline-offset-2 aria-invalid:outline-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:outline-destructive/40;
   }
 
   .cn-questionnaire-error {
@@ -1673,11 +1679,11 @@
 
   /* MARK: Trace */
   .cn-trace {
-    @apply gap-2 *:has-[>[data-slot=trace-line]]:rounded-md *:has-[>[data-slot=trace-line]]:focus-visible:ring-3 *:has-[>[data-slot=trace-line]]:focus-visible:ring-ring/50;
+    @apply gap-2 *:has-[>[data-slot=trace-line]]:rounded-md *:has-[>[data-slot=trace-line]]:focus-visible:outline-2 *:has-[>[data-slot=trace-line]]:focus-visible:outline-offset-2 *:has-[>[data-slot=trace-line]]:focus-visible:outline-ring;
   }
 
   .cn-trace-collapsible-trigger {
-    @apply gap-1 rounded-md focus-visible:ring-3 focus-visible:ring-ring/50;
+    @apply gap-1 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
   }
 
   .cn-trace-line {
@@ -1698,7 +1704,7 @@
 
   /* MARK: Code Block */
   .cn-code-block {
-    @apply rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/50 data-[size=sm]:text-xs;
+    @apply rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:outline-2 has-[>[data-slot=code-block-content]:focus-visible]:outline-ring data-[size=sm]:text-xs;
   }
 
   .cn-code-block-variant-default {
