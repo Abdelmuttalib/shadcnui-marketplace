@@ -27,6 +27,7 @@ export function LinearAdapter({
       theme={theme as any}
       radius={radius}
       themeMode={themeMode}
+      global
     >
       <DesignSystemProvider components={Components} style={style}>
         <div className="linear-style" data-design-system="linear">

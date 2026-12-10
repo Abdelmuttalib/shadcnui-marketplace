@@ -27,6 +27,7 @@ export function LucidAdapter({
       theme={theme as any}
       radius={radius}
       themeMode={themeMode}
+      global
     >
       <DesignSystemProvider components={Components} style={style}>
         <div className="lucid-style" data-design-system="lucid">

@@ -27,6 +27,7 @@ export function NeonAdapter({
       theme={theme as any}
       radius={radius}
       themeMode={themeMode}
+      global
     >
       <DesignSystemProvider components={Components} style={style}>
         <div className="neon-style" data-design-system="neon">

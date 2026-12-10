@@ -27,6 +27,7 @@ export function SpectrumAdapter({
       theme={theme as any}
       radius={radius}
       themeMode={themeMode}
+      global
     >
       <DesignSystemProvider components={Components} style={style}>
         <div className="spectrum-style" data-design-system="spectrum">

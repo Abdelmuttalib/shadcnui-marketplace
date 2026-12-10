@@ -27,6 +27,7 @@ export function WedgesAdapter({
       theme={theme as any}
       radius={radius}
       themeMode={themeMode}
+      global
     >
       <DesignSystemProvider components={Components} style={style}>
         <div className="wedges-style" data-design-system="wedges">

@@ -27,6 +27,7 @@ export function SnowAdapter({
       theme={theme as any}
       radius={radius}
       themeMode={themeMode}
+      global
     >
       <DesignSystemProvider components={Components} style={style}>
         <div className="snow-style" data-design-system="snow">

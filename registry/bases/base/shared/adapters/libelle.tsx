@@ -27,6 +27,7 @@ export function LibelleAdapter({
       theme={theme as any}
       radius={radius}
       themeMode={themeMode}
+      global
     >
       <DesignSystemProvider components={Components} style={style}>
         <div className="libelle-style" data-design-system="libelle">
