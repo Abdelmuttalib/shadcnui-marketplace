@@ -2470,7 +2470,7 @@
   --libelle-secondary-foreground: oklch(1 0 0);
   --libelle-muted: oklch(0.29 0 0);
   --libelle-muted-foreground: oklch(0.66 0 0);
-  --libelle-accent: oklch(0.29 0.0577 282.19);
+  --libelle-accent: oklch(0.33 0.0577 282.19);
   --libelle-accent-foreground: oklch(1 0 0);
   --libelle-destructive: oklch(0.68 0.2054 24.67);
   --libelle-destructive-foreground: oklch(1 0 0);
